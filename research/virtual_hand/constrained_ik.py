@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Deterministic constrained multi-tip inverse kinematics (DS-H05-022).
 
 Solves fingertip position targets with joint-limit avoidance, and **refuses to
@@ -88,14 +88,28 @@ BASELINE_METHODS = (METHOD_TRANSPOSE, METHOD_PINV)
 
 REFUSAL_UNREACHABLE = "UNREACHABLE_TARGET"
 REFUSAL_ITERATION_LIMIT = "ITERATION_LIMIT"
+#: The solver stopped improving. This says something about the SOLVER, not
+#: about the target: a local method stalling on a target that provably exists is
+#: normal, and reporting it as unreachable turned a solver limitation into a
+#: false claim about the world.
+REFUSAL_STALLED = "STALLED_NO_CONVERGENCE"
 REFUSAL_SINGULAR = "SINGULAR_JACOBIAN"
 REFUSAL_NO_TARGETS = "NO_TARGETS"
 REFUSAL_UNKNOWN_TIP = "UNKNOWN_TIP"
 REFUSAL_MALFORMED_TARGET = "MALFORMED_TARGET"
 REFUSAL_NO_PROGRESS = "NO_PROGRESS"
-ALL_REFUSALS = (REFUSAL_UNREACHABLE, REFUSAL_ITERATION_LIMIT, REFUSAL_SINGULAR,
-                REFUSAL_NO_TARGETS, REFUSAL_UNKNOWN_TIP, REFUSAL_MALFORMED_TARGET,
-                REFUSAL_NO_PROGRESS)
+ALL_REFUSALS = (REFUSAL_UNREACHABLE, REFUSAL_ITERATION_LIMIT, REFUSAL_STALLED,
+                REFUSAL_SINGULAR, REFUSAL_NO_TARGETS, REFUSAL_UNKNOWN_TIP,
+                REFUSAL_MALFORMED_TARGET, REFUSAL_NO_PROGRESS)
+
+#: Refusals that assert something about the TARGET rather than the solver.
+#: Only these may be read as "this cannot be done".
+TARGET_CERTIFICATE_REFUSALS = (REFUSAL_UNREACHABLE,)
+
+#: Margin added to the analytic reach bound before calling a target certified
+#: unreachable, in metres. It absorbs the difference between summing link
+#: lengths and the true reachable set.
+REACH_CERTIFICATE_MARGIN_M = 1e-9
 
 LOCAL_AXIS = {"x": (1.0, 0.0, 0.0), "y": (0.0, 1.0, 0.0), "z": (0.0, 0.0, 1.0)}
 
@@ -343,6 +357,62 @@ def _validate_targets(targets):
     return ordered
 
 
+def tip_reach_bound_m(model=None, tip_name=None):
+    """Upper bound on the root-to-tip distance, as the sum of link lengths.
+
+    Each bone offset contributes at most its own length to the distance from the
+    root, and the sum is attained only when the chain is perfectly straight. So
+    this is a genuine bound, not an estimate: a target farther from the root
+    than this CANNOT be reached by any joint configuration, which is what makes
+    it a certificate rather than a guess.
+    """
+    model = model or rk.HandKinematicModel()
+    offsets = rk.default_bone_offsets()
+    names = [tip_name] if tip_name else TIP_NAMES
+    bounds = {}
+    for name in names:
+        tip_id = TIP_JOINT_IDS[name]
+        total = 0.0
+        joint = tip_id
+        while True:
+            parent = model.parent_of(joint)
+            if parent is None:
+                break
+            offset = offsets.get(joint)
+            if offset is not None:
+                total += math.sqrt(sum(c * c for c in offset))
+            joint = parent
+        bounds[name] = total
+    return bounds
+
+
+def certify_reachability(targets, model=None, root_position=(0.0, 0.0, 0.0),
+                         margin=REACH_CERTIFICATE_MARGIN_M):
+    """Say which targets are PROVABLY outside the reachable set.
+
+    Returns a dict with the per-tip distance, the bound it was compared against
+    and the certified list. A solver stall is deliberately NOT part of this: the
+    only thing that certifies infeasibility is geometry.
+    """
+    ordered = _validate_targets(targets)
+    model = model or rk.HandKinematicModel()
+    bounds = tip_reach_bound_m(model)
+    rows = {}
+    certified = []
+    for name, point in ordered:
+        distance = math.sqrt(sum((a - b) ** 2 for a, b in zip(point, root_position)))
+        bound = bounds[name]
+        is_out = distance > bound + margin
+        rows[name] = {"distance_m": distance, "reach_bound_m": bound,
+                      "certified_unreachable": is_out}
+        if is_out:
+            certified.append(name)
+    return {"per_tip": rows, "certified_unreachable": certified,
+            "margin_m": margin,
+            "root_position": list(root_position),
+            "basis": "sum of bone-offset lengths from root to tip"}
+
+
 @dataclass
 class IKResult:
     """Outcome of one solve. ``converged`` is the only success signal."""
@@ -361,6 +431,10 @@ class IKResult:
     tip_names: Tuple[str, ...] = ()
     restarts_used: int = 1
     restart_label: str = "zeros"
+    #: Geometry-based evidence about the TARGET, kept separate from the
+    #: solver's own outcome so the two can never be confused again.
+    certified_unreachable: bool = False
+    reach_certificate: Optional[Dict[str, object]] = None
 
     @property
     def max_tip_error_m(self) -> float:
@@ -381,6 +455,7 @@ class IKResult:
             "tip_names": list(self.tip_names),
             "restarts_used": self.restarts_used,
             "restart_label": self.restart_label,
+            "certified_unreachable": self.certified_unreachable,
         }
 
 
@@ -557,6 +632,7 @@ class ConstrainedIKSolver:
         """
         dof_specs = rk.default_dof_specs()
         moved = list(params)
+        clamps = 0
         for name, target in ordered_targets:
             tip_id = TIP_JOINT_IDS[name]
             for joint in reversed(self.model.ancestors_of(tip_id)):
@@ -594,11 +670,18 @@ class ConstrainedIKSolver:
                     low, high = (self.bounds[dof_index]
                                  if self.bounds is not None
                                  else dof_specs[dof_index].bounds_rad)
-                    moved[dof_index] = min(high, max(low,
-                                                     moved[dof_index] + gain * angle))
+                    proposed = moved[dof_index] + gain * angle
+                    bounded = min(high, max(low, proposed))
+                    if bounded != proposed:
+                        # CCD clamps inside its own update, so the event has to
+                        # be counted HERE. Previously the early continue path
+                        # left clip_events at zero and CCD looked as if it never
+                        # touched a limit.
+                        clamps += 1
+                    moved[dof_index] = bounded
                     fk = self._fk(moved)
                     tip = fk.positions[tip_id]
-        return moved
+        return moved, clamps
 
     # -- solve -------------------------------------------------------------
 
@@ -637,6 +720,11 @@ class ConstrainedIKSolver:
         ordered = _validate_targets(targets)
         tip_names = tuple(name for name, _ in ordered)
 
+        # A certificate, not a heuristic: geometry can prove a target is out of
+        # reach, and only that justifies UNREACHABLE_TARGET. A solver that
+        # merely stalls has said nothing about the target.
+        certificate = certify_reachability(targets, self.model)
+
         if initial_params is not None:
             starts = [("explicit", [float(v) for v in initial_params])]
         else:
@@ -650,11 +738,21 @@ class ConstrainedIKSolver:
             result = self._solve_from(ordered, tip_names, start)
             result.restart_label = label
             result.restarts_used = used
+            result.reach_certificate = certificate
             if result.converged:
                 return result
             if best is None or result.residual_m < best.residual_m:
                 best = result
         best.restarts_used = used
+
+        # Only NOW, after every start has failed, does the certificate decide
+        # what the failure means.
+        if certificate["certified_unreachable"]:
+            best.refusal = REFUSAL_UNREACHABLE
+            best.certified_unreachable = True
+        elif best.refusal == REFUSAL_UNREACHABLE:
+            # A stall must never be reported as an infeasibility claim.
+            best.refusal = REFUSAL_STALLED
         return best
 
     def _solve_from(self, ordered, tip_names, initial_params) -> IKResult:
@@ -694,18 +792,24 @@ class ConstrainedIKSolver:
                 converged = True
                 break
             if iteration == self.max_iterations:
-                # Still improving but out of budget: that is a different fault
-                # from a target that cannot be reached, and is never merged.
-                refusal = (REFUSAL_UNREACHABLE if stall > 0
+                # Out of budget while still improving is a different outcome
+                # from stalling, and neither is a claim about reachability.
+                refusal = (REFUSAL_STALLED if stall > 0
                            else REFUSAL_ITERATION_LIMIT)
                 break
             if stall > 12:
-                refusal = REFUSAL_UNREACHABLE
+                # The solver stopped improving. That is a statement about the
+                # solver; whether the target exists is decided by the reach
+                # certificate in solve(), never here.
+                refusal = REFUSAL_STALLED
                 break
 
             if self.method == METHOD_CCD:
-                params = self._step_ccd(fk, ordered, params)
+                params, ccd_clamps = self._step_ccd(fk, ordered, params)
+                clip_events += ccd_clamps
                 params, clipped = self._project(params)
+                if clipped:
+                    clip_events += len(clipped)
                 continue
 
             columns = analytic_jacobian(self.model, params, tip_names,
@@ -737,7 +841,7 @@ class ConstrainedIKSolver:
                 clip_events += len(clipped)
 
         if not converged and refusal is None:
-            refusal = REFUSAL_UNREACHABLE
+            refusal = REFUSAL_STALLED
 
         final_params = params if converged else best_params
         final_fk = self._fk(final_params)
@@ -749,8 +853,10 @@ class ConstrainedIKSolver:
         measured = max(final_errors.values()) if final_errors else float("inf")
         if converged and measured > max(self.tolerance_m,
                                         DEFAULT_TOLERANCE_M) * 10.0:
+            # Downgraded to a stall, not to unreachability: a failed tolerance
+            # re-check says the solver did not meet the bar, nothing more.
             converged = False
-            refusal = refusal or REFUSAL_UNREACHABLE
+            refusal = refusal or REFUSAL_STALLED
 
         return IKResult(
             method=self.method, converged=converged, refusal=refusal,

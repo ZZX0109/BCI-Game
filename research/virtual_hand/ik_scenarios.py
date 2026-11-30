@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Deterministic scenario matrix for the DS-H05-022 constrained IK solver.
 
 Runs four methods, a reachability/ROM/mirror stress set and four ablations, then
@@ -182,6 +182,11 @@ def unreachable_scenarios():
                 "residual_m": _round(result.residual_m),
                 "bound_violations": len(result.bound_violations),
                 "correctly_refused": not result.converged,
+                # Separate, because they answer different questions: whether the
+                # solver stopped, and whether the target provably cannot exist.
+                "certified_unreachable": result.certified_unreachable,
+                "refusal_asserts_target_unreachable":
+                    result.refusal in ik.TARGET_CERTIFICATE_REFUSALS,
             })
     return rows
 
@@ -340,6 +345,14 @@ def build_results():
         entry["worst_residual_m"] = _round(entry["worst_residual_m"])
 
     never_converged = all(r["correctly_refused"] for r in unreachable)
+    # Every refusal that CLAIMS the target is unreachable must carry a
+    # certificate; a stall must never wear that label.
+    certificate_backed = all(
+        (not r["refusal_asserts_target_unreachable"]) or r["certified_unreachable"]
+        for r in unreachable)
+    stall_mislabelled = sum(
+        1 for r in unreachable
+        if r["refusal"] == ik.REFUSAL_UNREACHABLE and not r["certified_unreachable"])
     zero_violations = all(r["bound_violations"] == BAR_BOUND_VIOLATIONS
                           for r in comparison)
 
@@ -380,6 +393,10 @@ def build_results():
             "zero_bound_violations": zero_violations,
             "unreachable_never_converges": never_converged,
             "unreachable_case_count": len(unreachable),
+            "unreachable_refusals_are_certificate_backed": certificate_backed,
+            "stalls_mislabelled_as_unreachable": stall_mislabelled,
+            "reach_bounds_m": {k: _round(v) for k, v in
+                               sorted(ik.tip_reach_bound_m(_model()).items())},
             "ccd_escapes_local_minimum_with_restarts": _ccd_restart_helped(
                 comparison),
             "transpose_reaches_bar": bool(

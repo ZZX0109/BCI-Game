@@ -1,4 +1,4 @@
-"""Tests for the DS-H05-022 constrained multi-tip IK solver.
+﻿"""Tests for the DS-H05-022 constrained multi-tip IK solver.
 
 Run with either of:
 
@@ -322,7 +322,11 @@ class RestartTests(unittest.TestCase):
                                        max_iterations=400,
                                        restarts=ik.FULL_RESTARTS).solve(targets)
         self.assertFalse(single.converged)
-        self.assertEqual(single.refusal, ik.REFUSAL_UNREACHABLE)
+        # A stall is a statement about the SOLVER. The old code reported
+        # UNREACHABLE_TARGET here, which was a false claim about the world: the
+        # target is the forward kinematics of a known pose and provably exists.
+        self.assertEqual(single.refusal, ik.REFUSAL_STALLED)
+        self.assertFalse(single.certified_unreachable)
         self.assertTrue(multi.converged)
         self.assertGreater(multi.restarts_used, 1)
         self.assertLessEqual(multi.residual_m, sc.BAR_ENDPOINT_ERROR_M)
@@ -470,6 +474,118 @@ class ScenarioMatrixTests(unittest.TestCase):
         joined = " ".join(self.results["limitations"]).lower()
         self.assertIn("synthetic", joined)
         self.assertIn("no device", joined)
+
+
+# ------------------------------------------------- REWORK regressions (v4 review) ---
+#
+# The review found that a solver STALL was being reported as UNREACHABLE_TARGET,
+# turning a limitation of the solver into a false claim about the target. It also
+# found that CCD clamps inside its own update and never counted them. Both are
+# fixed and pinned here.
+
+
+class RefusalSemanticsTests(unittest.TestCase):
+    """Stall, budget exhaustion and certified infeasibility are three outcomes."""
+
+    def test_a_known_reachable_target_is_never_called_unreachable(self):
+        m = model()
+        targets = nominal_targets()
+        # The target IS reachable: it is the forward kinematics of a pose that
+        # exists, so any configuration that fails on it failed the SOLVER.
+        for method in ik.ALL_METHODS:
+            result = ik.ConstrainedIKSolver(
+                model=m, method=method, max_iterations=400,
+                restarts=ik.SINGLE_START).solve(targets)
+            self.assertNotEqual(result.refusal, ik.REFUSAL_UNREACHABLE,
+                                "{} claimed a reachable target is "
+                                "unreachable".format(method))
+            self.assertFalse(result.certified_unreachable, method)
+
+    def test_a_stall_is_reported_as_a_stall(self):
+        m = model()
+        result = ik.ConstrainedIKSolver(
+            model=m, method=ik.METHOD_CCD, max_iterations=400,
+            restarts=ik.SINGLE_START).solve(nominal_targets())
+        self.assertFalse(result.converged)
+        self.assertEqual(result.refusal, ik.REFUSAL_STALLED)
+
+    def test_a_far_target_is_certified_unreachable(self):
+        m = model()
+        far = {name: (5.0, 5.0, 5.0) for name in ik.TIP_NAMES}
+        for method in ik.ALL_METHODS:
+            result = ik.ConstrainedIKSolver(
+                model=m, method=method, max_iterations=200).solve(far)
+            self.assertFalse(result.converged, method)
+            self.assertEqual(result.refusal, ik.REFUSAL_UNREACHABLE, method)
+            self.assertTrue(result.certified_unreachable, method)
+
+    def test_the_certificate_carries_its_own_evidence(self):
+        m = model()
+        far = {"IndexTip": (5.0, 5.0, 5.0)}
+        cert = ik.certify_reachability(far, m)
+        self.assertEqual(cert["certified_unreachable"], ["IndexTip"])
+        row = cert["per_tip"]["IndexTip"]
+        self.assertGreater(row["distance_m"], row["reach_bound_m"])
+        self.assertIn("basis", cert)
+
+    def test_a_reachable_target_fails_the_certificate(self):
+        m = model()
+        cert = ik.certify_reachability(nominal_targets(), m)
+        self.assertEqual(cert["certified_unreachable"], [])
+
+    def test_the_reach_bound_is_the_sum_of_link_lengths(self):
+        bounds = ik.tip_reach_bound_m(model())
+        for name, value in bounds.items():
+            self.assertGreater(value, 0.0, name)
+            self.assertLess(value, 0.5, name)  # a synthetic hand, not an arm
+        # The middle finger is the longest chain in this model.
+        self.assertEqual(max(bounds, key=bounds.get), "MiddleTip")
+
+    def test_a_target_exactly_on_the_bound_is_not_called_unreachable(self):
+        # The certificate must not fire on the boundary: summing link lengths
+        # is an upper bound attained only by a perfectly straight chain.
+        m = model()
+        bound = ik.tip_reach_bound_m(m)["IndexTip"]
+        cert = ik.certify_reachability({"IndexTip": (bound, 0.0, 0.0)}, m)
+        self.assertEqual(cert["certified_unreachable"], [])
+
+    def test_only_certificate_refusals_assert_things_about_the_target(self):
+        self.assertIn(ik.REFUSAL_UNREACHABLE, ik.TARGET_CERTIFICATE_REFUSALS)
+        self.assertNotIn(ik.REFUSAL_STALLED, ik.TARGET_CERTIFICATE_REFUSALS)
+        self.assertNotIn(ik.REFUSAL_ITERATION_LIMIT,
+                         ik.TARGET_CERTIFICATE_REFUSALS)
+
+
+class CCDClampAccountingTests(unittest.TestCase):
+    """CCD clamps in its own update, so it must count its own clamps."""
+
+    def test_ccd_reports_the_clamps_it_performs(self):
+        m = model()
+        result = ik.ConstrainedIKSolver(
+            model=m, method=ik.METHOD_CCD, max_iterations=400,
+            restarts=ik.FULL_RESTARTS).solve(nominal_targets())
+        self.assertTrue(result.converged)
+        # Reported as 0 before the fix, because the clamp happened inside
+        # _step_ccd and the counting only looked at project_limits.
+        self.assertGreater(result.clip_events, 0,
+                           "CCD clamped internally and reported nothing")
+
+    def test_every_method_reports_a_non_negative_clamp_count(self):
+        m = model()
+        for method in ik.ALL_METHODS:
+            result = ik.ConstrainedIKSolver(
+                model=m, method=method, max_iterations=400,
+                restarts=ik.FULL_RESTARTS).solve(nominal_targets())
+            self.assertGreaterEqual(result.clip_events, 0, method)
+
+    def test_dls_remains_clamp_free_on_a_nominal_target(self):
+        # The comparison is only meaningful if the damped solver is genuinely
+        # well behaved here, not merely less bad than the others.
+        m = model()
+        result = ik.ConstrainedIKSolver(
+            model=m, method=ik.METHOD_DLS, max_iterations=400,
+            restarts=ik.FULL_RESTARTS).solve(nominal_targets())
+        self.assertEqual(result.clip_events, 0)
 
 
 if __name__ == "__main__":
