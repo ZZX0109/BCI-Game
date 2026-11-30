@@ -287,7 +287,7 @@ class _ChannelState:
     """Private per-channel debounce and contact state."""
 
     __slots__ = ("in_contact", "object_id", "inside_frames", "outside_frames",
-                 "down_sequence")
+                 "down_sequence", "truth_grade")
 
     def __init__(self) -> None:
         self.in_contact = False
@@ -295,6 +295,10 @@ class _ChannelState:
         self.inside_frames = 0
         self.outside_frames = 0
         self.down_sequence: Optional[int] = None
+        # Provenance recorded when the contact opened. A contact established
+        # from measurements stays MEASURED when it ends because tracking was
+        # lost; the loss must not rewrite what the contact was made of.
+        self.truth_grade: Optional[str] = None
 
 
 # ------------------------------------------------------------------ oracle ---
@@ -399,8 +403,12 @@ class ContactOracle:
         if self._last_timestamp is not None and timestamp_s < self._last_timestamp:
             return StepResult(timestamp_s=timestamp_s, frame_status=FRAME_REVERSED,
                               events=[], active=self.active_channels())
-        self._last_timestamp = timestamp_s
 
+        # Validate the WHOLE frame before letting it touch any state. The clock
+        # used to advance first, so a frame that raised on a malformed sample
+        # had already moved _last_timestamp; a caller catching the error and
+        # retrying the same timestamp then faced a clock that had moved for a
+        # frame that was never processed.
         for key, sample in samples.items():
             if not (isinstance(key, tuple) and len(key) == 2):
                 raise ValueError(
@@ -412,6 +420,8 @@ class ContactOracle:
                 raise TypeError(
                     "sample for {} must be a FingerSample, got {!r}".format(
                         key, type(sample).__name__))
+
+        self._last_timestamp = timestamp_s
 
         events: List[ContactEvent] = []
         for hand, finger in ALL_FINGERS:
@@ -456,6 +466,19 @@ class ContactOracle:
         if stamp is None:
             return []
 
+        # A Cancel is an event in the stream, so its stamp has to obey the same
+        # rules as a frame timestamp. Accepting NaN here poisoned the stream
+        # (NaN compares false against everything, so the monotonicity check in
+        # validate_event_stream waved it through), and accepting a stamp
+        # earlier than the last frame emitted an event that its own validator
+        # then rejected.
+        if not math.isfinite(stamp):
+            raise ValueError("non-finite cancel timestamp: {!r}".format(stamp))
+        if self._last_timestamp is not None and stamp < self._last_timestamp:
+            raise ValueError(
+                "cancel timestamp {} precedes the last frame {}".format(
+                    stamp, self._last_timestamp))
+
         events: List[ContactEvent] = []
         for candidate_hand, candidate_finger in ALL_FINGERS:
             if hand is not None and candidate_hand != hand:
@@ -468,7 +491,14 @@ class ContactOracle:
                 continue
             events.append(self._terminate(candidate_hand, candidate_finger, state,
                                           stamp, EVENT_CANCEL, None, None,
-                                          TRUTH_SYNTHETIC, reason))
+                                          None, reason))
+
+        # Events emitted at a later stamp advance the clock, otherwise a
+        # subsequent step() could be accepted at an earlier time and produce a
+        # stream whose timestamps go backwards.
+        if timestamp_s is not None and (self._last_timestamp is None
+                                        or timestamp_s > self._last_timestamp):
+            self._last_timestamp = timestamp_s
         return events
 
     # -- internals ---------------------------------------------------------
@@ -479,18 +509,35 @@ class ContactOracle:
 
     def _terminate(self, hand, finger, state, timestamp_s, kind, distance,
                    velocity, grade, reason):
-        """Close an open contact. Clearing the latch first makes a duplicate
-        terminal impossible even if a caller reprocesses the same frame."""
+        """Close an open contact, recording WHICH object it terminated.
+
+        The latch is cleared first, so a duplicate terminal is impossible even
+        if a caller reprocesses the same frame. The contact's identity and
+        provenance are captured BEFORE that clearing: without them an ``Up`` or
+        a ``Cancel`` could not say what was released, a loss could not be told
+        apart from a release, and the validator had no object to check
+        continuity against.
+        """
+        object_id = state.object_id
+        # A terminal that carries no grade of its own (tracking loss has no
+        # measurement to read one from) inherits the grade the contact was
+        # established with. Defaulting to SYNTHETIC instead would relabel a
+        # measured contact as synthetic merely because it ended badly.
+        effective_grade = grade if grade is not None else state.truth_grade
+        if effective_grade is None:
+            effective_grade = TRUTH_SYNTHETIC
+
         state.in_contact = False
         state.object_id = None
+        state.truth_grade = None
         state.inside_frames = 0
         state.outside_frames = 0
         state.down_sequence = None
         return ContactEvent(
-            kind=kind, hand=hand, finger=finger, object_id=None,
+            kind=kind, hand=hand, finger=finger, object_id=object_id,
             timestamp_s=timestamp_s, sequence=self._next_sequence(),
             distance_m=distance, normal_velocity_mps=velocity,
-            truth_grade=grade, reason=reason)
+            truth_grade=effective_grade, reason=reason)
 
     def _step_channel(self, hand, finger, state, sample, timestamp_s):
         events: List[ContactEvent] = []
@@ -519,6 +566,9 @@ class ContactOracle:
             elif state.inside_frames >= self.down_debounce_frames:
                 state.in_contact = True
                 state.object_id = object_id
+                # Remember what the contact was made of, so a later terminal
+                # can report the same provenance instead of inventing one.
+                state.truth_grade = grade
                 events.append(self._emit(hand, finger, state, EVENT_DOWN,
                                          timestamp_s, distance,
                                          sample.normal_velocity_mps, grade, None))
@@ -570,7 +620,10 @@ class ContactOracle:
 
         state.outside_frames += 1
         if state.outside_frames >= self.loss_cancel_frames:
-            grade = TRUTH_SYNTHETIC if sample is None else sample.truth_grade
+            # No measurement, so no grade comes from a sample; _terminate falls
+            # back to the grade the contact was opened with. Passing SYNTHETIC
+            # here would overwrite a measured contact's provenance.
+            grade = None if sample is None else sample.truth_grade
             velocity = None if sample is None else sample.normal_velocity_mps
             events.append(self._terminate(
                 hand, finger, state, timestamp_s, EVENT_CANCEL, None, velocity,
@@ -602,6 +655,11 @@ def validate_event_stream(events: Sequence[ContactEvent]) -> List[str]:
     * exactly one terminal closes each ``Down`` (at most one terminal per Down)
     * sequence numbers strictly increase over the whole stream
     * timestamps never go backwards
+    * a ``Down`` names the object it is on, and the terminal that closes it
+      names the SAME object -- the object identity is carried across the whole
+      contact rather than being dropped at the end
+    * a ``Contact`` mirror appears only while a contact is genuinely open, and
+      reports the same object as its open ``Down`` (no ghost ``Contact``)
     """
     problems: List[str] = []
     open_down: Dict[str, ContactEvent] = {}
@@ -618,21 +676,49 @@ def validate_event_stream(events: Sequence[ContactEvent]) -> List[str]:
                 event.sequence, event.kind))
         last_sequence = max(last_sequence, event.sequence)
 
-        if last_timestamp is not None and event.timestamp_s < last_timestamp:
+        # A non-finite timestamp is checked explicitly rather than relying on
+        # the backwards comparison: NaN compares false against everything, so a
+        # NaN stamp slipped through the monotonicity test unnoticed.
+        if not math.isfinite(event.timestamp_s):
+            problems.append("event {} has a non-finite timestamp {!r}".format(
+                event.sequence, event.timestamp_s))
+        elif last_timestamp is not None and event.timestamp_s < last_timestamp:
             problems.append("timestamp went backwards at event {} ({})".format(
                 event.sequence, event.kind))
-        last_timestamp = event.timestamp_s
+        if math.isfinite(event.timestamp_s):
+            last_timestamp = event.timestamp_s
+
+        channel = event.channel
+
+        # The Contact state mirror is not an edge, but it still has to be
+        # backed by a real open contact: an unbacked mirror is a ghost.
+        if event.kind == EVENT_CONTACT:
+            if channel not in open_down:
+                problems.append(
+                    "ghost Contact on {} (event {}): no open Down".format(
+                        channel, event.sequence))
+            elif (event.object_id is not None
+                  and event.object_id != open_down[channel].object_id):
+                problems.append(
+                    "Contact on {} (event {}) reports object {!r} but its open "
+                    "Down (event {}) is on {!r}".format(
+                        channel, event.sequence, event.object_id,
+                        open_down[channel].sequence, open_down[channel].object_id))
+            continue
 
         if not event.is_edge:
             continue
 
-        channel = event.channel
         if event.kind == EVENT_DOWN:
             if channel in open_down:
                 problems.append(
                     "duplicate Down on {}: event {} opened while event {} was "
                     "still open".format(channel, event.sequence,
                                         open_down[channel].sequence))
+            if event.object_id is None:
+                problems.append(
+                    "Down on {} (event {}) does not name the object it is "
+                    "on".format(channel, event.sequence))
             open_down[channel] = event
         elif event.kind == EVENT_HELD:
             if channel not in open_down:
@@ -643,7 +729,21 @@ def validate_event_stream(events: Sequence[ContactEvent]) -> List[str]:
                 problems.append("{} on {} without an open Down (event {})".format(
                     event.kind, channel, event.sequence))
             else:
-                del open_down[channel]
+                terminated = open_down.pop(channel)
+                # Object continuity: the terminal must close the same object
+                # the Down opened. Without this the object id could silently
+                # change mid-contact and nobody would notice.
+                if event.object_id is None:
+                    problems.append(
+                        "{} on {} (event {}) does not name the object it "
+                        "terminated".format(event.kind, channel, event.sequence))
+                elif (terminated.object_id is not None
+                      and event.object_id != terminated.object_id):
+                    problems.append(
+                        "{} on {} (event {}) terminated object {!r} but its Down "
+                        "(event {}) was on {!r}".format(
+                            event.kind, channel, event.sequence, event.object_id,
+                            terminated.sequence, terminated.object_id))
 
     for channel, event in sorted(open_down.items()):
         problems.append("Down on {} (event {}) was never terminated".format(

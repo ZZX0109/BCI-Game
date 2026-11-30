@@ -847,5 +847,239 @@ class LifecycleTests(unittest.TestCase):
         self.assertRaises(ValueError, co.finger_index, "right", "Pinky")
 
 
+# ------------------------------------------------- REWORK regressions (v4 review) ---
+#
+# Five contract defects were found by independent diff review despite the 184
+# tests above passing. Each test below fails on the pre-rework implementation
+# and pins the corrected behaviour.
+
+
+class TerminatedObjectIdentityTests(unittest.TestCase):
+    """A terminal must say WHICH object it terminated."""
+
+    def test_up_records_the_object_it_terminated(self):
+        # The latch was cleared before the event was built, so Up and Cancel
+        # always carried object_id=None and the released object was lost.
+        oracle = co.ContactOracle()
+        events = feed(oracle, [0.02, 0.001, 0.001, 0.05, 0.05], object_id="table")
+        ups = [e for e in events if e.kind == co.EVENT_UP]
+        self.assertEqual(len(ups), 1)
+        self.assertEqual(ups[0].object_id, "table")
+
+    def test_explicit_cancel_records_the_object_it_terminated(self):
+        oracle = co.ContactOracle()
+        feed(oracle, [0.001, 0.001], object_id="cube")
+        cancels = oracle.cancel(reason=co.CANCEL_EXPLICIT)
+        self.assertEqual(len(cancels), 1)
+        self.assertEqual(cancels[0].object_id, "cube")
+
+    def test_loss_cancel_records_the_object_it_terminated(self):
+        oracle = co.ContactOracle(loss_cancel_frames=2)
+        events = feed(oracle, [0.001, 0.001], object_id="sphere")
+        for step in range(4):
+            events.extend(oracle.step((2 + step) * DT, {}).events)
+        cancels = [e for e in events if e.kind == co.EVENT_CANCEL]
+        self.assertEqual(len(cancels), 1)
+        self.assertEqual(cancels[0].object_id, "sphere")
+
+    def test_object_switch_cancel_records_the_object_it_terminated(self):
+        oracle = co.ContactOracle()
+        events = feed(oracle, [0.001, 0.001], object_id="table")
+        # Same channel, new object: the oracle must cancel the old contact and
+        # report the object it released.
+        result = oracle.step(2 * DT, {("right", "Index"): sample(0.001, object_id="cube")})
+        events.extend(result.events)
+        switch = [e for e in events
+                  if e.kind == co.EVENT_CANCEL
+                  and e.reason == co.CANCEL_OBJECT_SWITCH]
+        self.assertEqual(len(switch), 1)
+        self.assertEqual(switch[0].object_id, "table",
+                         "the switch cancel reported the NEW object, not the one released")
+
+    def test_a_full_stream_stays_object_continuous(self):
+        oracle = co.ContactOracle(loss_cancel_frames=2)
+        events = feed(oracle, [0.05, 0.001, 0.001, 0.001], object_id="table")
+        events.extend(oracle.step(4 * DT, {}).events)
+        events.extend(oracle.step(5 * DT, {}).events)
+        events.extend(oracle.step(6 * DT, {}).events)
+        self.assertEqual(co.validate_event_stream(events), [],
+                         "an emitted stream failed its own grammar")
+
+
+class ClockValidationOrderTests(unittest.TestCase):
+    """A frame rejected for bad input must not move the clock."""
+
+    def test_an_unknown_finger_does_not_advance_the_clock(self):
+        oracle = co.ContactOracle()
+        oracle.step(0.0, {("right", "Index"): sample(0.02, object_id="table")})
+        with self.assertRaises(ValueError):
+            oracle.step(1.0, {("right", "Thumbish"): sample(0.02)})
+        # The clock must still be at 0.0, so 0.5 is a legal next frame.
+        result = oracle.step(0.5, {("right", "Index"): sample(0.001, object_id="table")})
+        self.assertEqual(result.frame_status, co.FRAME_ACCEPTED,
+                         "the failed frame had already advanced the clock")
+
+    def test_a_non_sample_does_not_advance_the_clock(self):
+        oracle = co.ContactOracle()
+        oracle.step(0.0, {("right", "Index"): sample(0.02, object_id="table")})
+        with self.assertRaises(TypeError):
+            oracle.step(1.0, {("right", "Index"): "not a sample"})
+        result = oracle.step(0.5, {("right", "Index"): sample(0.001, object_id="table")})
+        self.assertEqual(result.frame_status, co.FRAME_ACCEPTED)
+
+    def test_a_malformed_key_does_not_advance_the_clock(self):
+        oracle = co.ContactOracle()
+        oracle.step(0.0, {("right", "Index"): sample(0.02, object_id="table")})
+        with self.assertRaises(ValueError):
+            oracle.step(1.0, {"right-Index": sample(0.02)})
+        result = oracle.step(0.5, {("right", "Index"): sample(0.001, object_id="table")})
+        self.assertEqual(result.frame_status, co.FRAME_ACCEPTED)
+
+    def test_a_rejected_frame_leaves_channel_state_untouched(self):
+        oracle = co.ContactOracle()
+        feed(oracle, [0.001, 0.001], object_id="table")
+        before = dict(oracle.active_channels())
+        with self.assertRaises(ValueError):
+            oracle.step(1.0, {("right", "Nope"): sample(0.02)})
+        self.assertEqual(dict(oracle.active_channels()), before)
+
+
+class CancelTimestampTests(unittest.TestCase):
+    """Cancel is an event in the stream, so its stamp obeys the same rules."""
+
+    def test_cancel_rejects_a_non_finite_timestamp(self):
+        oracle = co.ContactOracle()
+        feed(oracle, [0.001, 0.001])
+        for bad in (float("nan"), float("inf"), float("-inf")):
+            with self.assertRaises(ValueError):
+                oracle.cancel(timestamp_s=bad)
+
+    def test_cancel_rejects_a_backwards_timestamp(self):
+        oracle = co.ContactOracle()
+        feed(oracle, [0.001, 0.001], start_frame=10)
+        with self.assertRaises(ValueError):
+            oracle.cancel(timestamp_s=0.0)
+
+    def test_a_cancel_at_a_later_time_advances_the_clock(self):
+        oracle = co.ContactOracle()
+        feed(oracle, [0.001, 0.001])
+        oracle.cancel(timestamp_s=5.0)
+        result = oracle.step(1.0, {("right", "Index"): sample(0.001, object_id="table")})
+        self.assertEqual(result.frame_status, co.FRAME_REVERSED,
+                         "a frame before the cancel was accepted, so the stream "
+                         "timestamps would go backwards")
+
+    def test_the_stream_after_an_explicit_cancel_is_grammar_clean(self):
+        oracle = co.ContactOracle()
+        events = feed(oracle, [0.001, 0.001], object_id="table")
+        events.extend(oracle.cancel(timestamp_s=1.0, reason=co.CANCEL_EXPLICIT))
+        self.assertEqual(co.validate_event_stream(events), [])
+
+    def test_the_validator_flags_a_non_finite_timestamp(self):
+        # Defense in depth: even if a NaN stamp reached the stream another way,
+        # the validator must not wave it through.
+        factory = _EventFactory()
+        stream = [factory.make(co.EVENT_DOWN, 0.0),
+                  factory.make(co.EVENT_UP, float("nan"))]
+        problems = co.validate_event_stream(stream)
+        self.assertTrue(any("non-finite" in p for p in problems), problems)
+
+
+class ObjectContinuityValidationTests(unittest.TestCase):
+    """The validator must check object continuity, not just the grammar."""
+
+    def test_detects_an_object_change_between_down_and_up(self):
+        factory = _EventFactory()
+        stream = [factory.make(co.EVENT_DOWN, 0.0, object_id="table"),
+                  factory.make(co.EVENT_UP, DT, object_id="cube")]
+        problems = co.validate_event_stream(stream)
+        self.assertTrue(any("terminated object" in p for p in problems), problems)
+
+    def test_detects_a_terminal_that_names_no_object(self):
+        factory = _EventFactory()
+        stream = [factory.make(co.EVENT_DOWN, 0.0, object_id="table"),
+                  factory.make(co.EVENT_UP, DT, object_id=None)]
+        problems = co.validate_event_stream(stream)
+        self.assertTrue(any("does not name the object it terminated" in p
+                            for p in problems), problems)
+
+    def test_detects_a_down_that_names_no_object(self):
+        factory = _EventFactory()
+        stream = [factory.make(co.EVENT_DOWN, 0.0, object_id=None)]
+        problems = co.validate_event_stream(stream)
+        self.assertTrue(any("does not name the object it is on" in p
+                            for p in problems), problems)
+
+    def test_detects_a_ghost_contact_mirror(self):
+        factory = _EventFactory()
+        stream = [factory.make(co.EVENT_CONTACT, 0.0, object_id="table")]
+        problems = co.validate_event_stream(stream)
+        self.assertTrue(any("ghost Contact" in p for p in problems), problems)
+
+    def test_detects_a_mirror_on_the_wrong_object(self):
+        factory = _EventFactory()
+        stream = [factory.make(co.EVENT_DOWN, 0.0, object_id="table"),
+                  factory.make(co.EVENT_CONTACT, DT, object_id="cube")]
+        problems = co.validate_event_stream(stream)
+        self.assertTrue(any("reports object" in p for p in problems), problems)
+
+    def test_accepts_a_legitimate_mirror(self):
+        factory = _EventFactory()
+        stream = [factory.make(co.EVENT_DOWN, 0.0, object_id="table"),
+                  factory.make(co.EVENT_CONTACT, DT, object_id="table"),
+                  factory.make(co.EVENT_HELD, 2 * DT, object_id="table"),
+                  factory.make(co.EVENT_UP, 3 * DT, object_id="table")]
+        self.assertEqual(co.validate_event_stream(stream), [])
+
+
+class TerminalProvenanceTests(unittest.TestCase):
+    """Ending a contact must not rewrite what the contact was made of."""
+
+    def test_a_loss_cancel_keeps_a_measured_contacts_grade(self):
+        oracle = co.ContactOracle(loss_cancel_frames=2)
+        events = feed(oracle, [0.001, 0.001], object_id="table",
+                      truth_grade=co.TRUTH_MEASURED)
+        for step in range(4):
+            events.extend(oracle.step((2 + step) * DT, {}).events)
+        cancels = [e for e in events if e.kind == co.EVENT_CANCEL]
+        self.assertEqual(len(cancels), 1)
+        self.assertEqual(cancels[0].reason, co.CANCEL_TRACKING_LOST)
+        self.assertEqual(cancels[0].truth_grade, co.TRUTH_MEASURED,
+                         "the loss relabelled a measured contact as synthetic")
+
+    def test_a_loss_cancel_keeps_an_inferred_contacts_grade(self):
+        oracle = co.ContactOracle(loss_cancel_frames=2)
+        events = feed(oracle, [0.001, 0.001], object_id="table",
+                      truth_grade=co.TRUTH_INFERRED)
+        for step in range(4):
+            events.extend(oracle.step((2 + step) * DT, {}).events)
+        cancels = [e for e in events if e.kind == co.EVENT_CANCEL]
+        self.assertEqual(cancels[0].truth_grade, co.TRUTH_INFERRED)
+
+    def test_a_measured_up_keeps_the_measured_grade(self):
+        oracle = co.ContactOracle()
+        events = feed(oracle, [0.02, 0.001, 0.001, 0.05, 0.05],
+                      truth_grade=co.TRUTH_MEASURED)
+        ups = [e for e in events if e.kind == co.EVENT_UP]
+        self.assertEqual(ups[0].truth_grade, co.TRUTH_MEASURED)
+
+    def test_an_explicit_cancel_keeps_the_contacts_grade(self):
+        oracle = co.ContactOracle()
+        feed(oracle, [0.001, 0.001], truth_grade=co.TRUTH_MEASURED)
+        cancels = oracle.cancel(reason=co.CANCEL_EXPLICIT)
+        self.assertEqual(cancels[0].truth_grade, co.TRUTH_MEASURED)
+
+    def test_a_contact_state_is_fully_cleared_after_termination(self):
+        oracle = co.ContactOracle()
+        feed(oracle, [0.001, 0.001], object_id="table",
+             truth_grade=co.TRUTH_MEASURED)
+        oracle.cancel(reason=co.CANCEL_EXPLICIT)
+        state = oracle._channels[co.channel_key("right", "Index")]
+        self.assertFalse(state.in_contact)
+        self.assertIsNone(state.object_id)
+        self.assertIsNone(state.truth_grade)
+        self.assertIsNone(state.down_sequence)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
