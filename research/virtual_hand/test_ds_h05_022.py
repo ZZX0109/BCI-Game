@@ -588,5 +588,85 @@ class CCDClampAccountingTests(unittest.TestCase):
         self.assertEqual(result.clip_events, 0)
 
 
+class ScaledGeometryTests(unittest.TestCase):
+    """The certificate must be bound to the geometry the solver actually uses.
+
+    Defaulting to the standard offsets made the certificate contradict the
+    solver whenever a caller supplied a scaled hand: with doubled offsets a
+    genuinely reachable target was still measured against the old, shorter
+    bound and certified unreachable.
+    """
+
+    def _scaled_offsets(self, factor):
+        return {k: tuple(c * factor for c in v)
+                for k, v in rk.default_bone_offsets().items()}
+
+    def _target_at(self, offsets, pose=sc.NOMINAL_POSE):
+        m = model()
+        params = [pose] * len(rk.default_dof_specs())
+        fk = rk.forward_kinematics(m, joint_rotations=m.rotations_from_params(params),
+                                   bone_offsets=offsets)
+        return fk.position(ik.TIP_JOINT_IDS["IndexTip"])
+
+    def test_the_bound_scales_with_the_geometry(self):
+        m = model()
+        plain = ik.tip_reach_bound_m(m)["IndexTip"]
+        doubled = ik.tip_reach_bound_m(m, bone_offsets=self._scaled_offsets(2.0))["IndexTip"]
+        self.assertAlmostEqual(doubled, 2.0 * plain, places=9)
+
+    def test_the_stale_default_bound_would_misjudge_a_scaled_target(self):
+        # This is the reviewed defect, asserted directly: with doubled offsets
+        # the default-offset certificate calls a reachable target unreachable.
+        m = model()
+        offsets = self._scaled_offsets(2.0)
+        target = {"IndexTip": self._target_at(offsets)}
+        self.assertEqual(
+            ik.certify_reachability(target, m)["certified_unreachable"],
+            ["IndexTip"])
+        self.assertEqual(
+            ik.certify_reachability(target, m,
+                                    bone_offsets=offsets)["certified_unreachable"],
+            [])
+
+    def test_a_scaled_solver_does_not_certify_its_own_reachable_target(self):
+        m = model()
+        offsets = self._scaled_offsets(2.0)
+        target = {"IndexTip": self._target_at(offsets)}
+        result = ik.ConstrainedIKSolver(model=m, bone_offsets=offsets,
+                                        method=ik.METHOD_DLS,
+                                        max_iterations=400).solve(target)
+        self.assertFalse(result.certified_unreachable)
+        self.assertNotEqual(result.refusal, ik.REFUSAL_UNREACHABLE)
+
+    def test_a_scaled_target_beyond_even_the_scaled_bound_is_still_certified(self):
+        # Scaling the geometry must not disable the certificate.
+        m = model()
+        offsets = self._scaled_offsets(2.0)
+        far = {"IndexTip": (5.0, 5.0, 5.0)}
+        result = ik.ConstrainedIKSolver(model=m, bone_offsets=offsets,
+                                        max_iterations=200).solve(far)
+        self.assertTrue(result.certified_unreachable)
+        self.assertEqual(result.refusal, ik.REFUSAL_UNREACHABLE)
+
+    def test_a_shrunk_geometry_shrinks_the_certificate(self):
+        m = model()
+        offsets = self._scaled_offsets(0.5)
+        target = {"IndexTip": self._target_at(offsets)}
+        cert = ik.certify_reachability(target, m, bone_offsets=offsets)
+        self.assertEqual(cert["certified_unreachable"], [])
+        self.assertEqual(cert["bone_offsets"], "caller-supplied")
+
+    def test_converged_and_certified_unreachable_can_never_both_hold(self):
+        m = model()
+        offsets = self._scaled_offsets(2.0)
+        target = {"IndexTip": self._target_at(offsets)}
+        result = ik.ConstrainedIKSolver(model=m, bone_offsets=offsets,
+                                        method=ik.METHOD_DLS,
+                                        max_iterations=400).solve(target)
+        if result.converged:
+            self.assertFalse(result.certified_unreachable)
+        self.assertFalse(result.contradiction_detected)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

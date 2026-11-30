@@ -36,11 +36,22 @@ alone looks like it works until you measure how often it clips.
 
 Unreachable refusal
 -------------------
-Convergence is claimed **only** when the residual is measured within tolerance.
-A stalled residual yields ``UNREACHABLE_TARGET``; exhausting the iteration
-budget while still improving yields ``ITERATION_LIMIT``. These are different
-faults and are never merged, because "I ran out of iterations" and "this cannot
-be reached" call for different responses.
+Three outcomes are kept strictly apart, because collapsing them lets a solver
+limitation masquerade as a fact about the world:
+
+``UNREACHABLE_TARGET``   the TARGET cannot exist. Requires a GEOMETRIC
+                         certificate: the distance from the root exceeds the
+                         sum of the link lengths, which no joint configuration
+                         can span. Never inferred from a solver.
+``STALLED_NO_CONVERGENCE`` the SOLVER stopped improving. Says nothing about the
+                         target; a local method stalling on a target that
+                         provably exists is ordinary.
+``ITERATION_LIMIT``      the budget ran out while still improving.
+
+Convergence is claimed only when the residual is measured within tolerance. The
+certificate is computed from the SAME bone offsets, root position and frame the
+solver uses, and a converged solve can never also be certified unreachable --
+that exclusion is enforced rather than assumed.
 
 Reuse, not duplication
 ----------------------
@@ -357,7 +368,7 @@ def _validate_targets(targets):
     return ordered
 
 
-def tip_reach_bound_m(model=None, tip_name=None):
+def tip_reach_bound_m(model=None, tip_name=None, bone_offsets=None):
     """Upper bound on the root-to-tip distance, as the sum of link lengths.
 
     Each bone offset contributes at most its own length to the distance from the
@@ -365,9 +376,15 @@ def tip_reach_bound_m(model=None, tip_name=None):
     this is a genuine bound, not an estimate: a target farther from the root
     than this CANNOT be reached by any joint configuration, which is what makes
     it a certificate rather than a guess.
+
+    ``bone_offsets`` MUST be the geometry the solver actually uses. Defaulting
+    to the standard offsets made the certificate contradict the solver whenever
+    a caller supplied a scaled hand: with doubled offsets a genuinely reachable
+    target was still judged against the old, shorter bound and certified
+    unreachable.
     """
     model = model or rk.HandKinematicModel()
-    offsets = rk.default_bone_offsets()
+    offsets = bone_offsets if bone_offsets is not None else rk.default_bone_offsets()
     names = [tip_name] if tip_name else TIP_NAMES
     bounds = {}
     for name in names:
@@ -387,7 +404,7 @@ def tip_reach_bound_m(model=None, tip_name=None):
 
 
 def certify_reachability(targets, model=None, root_position=(0.0, 0.0, 0.0),
-                         margin=REACH_CERTIFICATE_MARGIN_M):
+                         margin=REACH_CERTIFICATE_MARGIN_M, bone_offsets=None):
     """Say which targets are PROVABLY outside the reachable set.
 
     Returns a dict with the per-tip distance, the bound it was compared against
@@ -396,7 +413,7 @@ def certify_reachability(targets, model=None, root_position=(0.0, 0.0, 0.0),
     """
     ordered = _validate_targets(targets)
     model = model or rk.HandKinematicModel()
-    bounds = tip_reach_bound_m(model)
+    bounds = tip_reach_bound_m(model, bone_offsets=bone_offsets)
     rows = {}
     certified = []
     for name, point in ordered:
@@ -410,6 +427,7 @@ def certify_reachability(targets, model=None, root_position=(0.0, 0.0, 0.0),
     return {"per_tip": rows, "certified_unreachable": certified,
             "margin_m": margin,
             "root_position": list(root_position),
+            "bone_offsets": "caller-supplied" if bone_offsets is not None else "default",
             "basis": "sum of bone-offset lengths from root to tip"}
 
 
@@ -435,6 +453,9 @@ class IKResult:
     #: solver's own outcome so the two can never be confused again.
     certified_unreachable: bool = False
     reach_certificate: Optional[Dict[str, object]] = None
+    #: Set when a converging solve and the certificate disagreed. Must stay
+    #: False in a healthy run; exposed rather than silently absorbed.
+    contradiction_detected: bool = False
 
     @property
     def max_tip_error_m(self) -> float:
@@ -456,6 +477,7 @@ class IKResult:
             "restarts_used": self.restarts_used,
             "restart_label": self.restart_label,
             "certified_unreachable": self.certified_unreachable,
+            "contradiction_detected": self.contradiction_detected,
         }
 
 
@@ -497,6 +519,10 @@ class ConstrainedIKSolver:
                             "unknown restart patterns: {}".format(sorted(unknown)))
         self.restarts = tuple(restarts)
         self.bone_offsets = bone_offsets
+        # Held so FK and the certificate are given the SAME frame; letting them
+        # default separately is how the two could drift apart.
+        self.root_position = (0.0, 0.0, 0.0)
+        self.root_rotation = (1.0, 0.0, 0.0, 0.0)
         self.bounds = tuple(bounds) if bounds is not None else None
         self._ndof = len(self.bounds) if self.bounds is not None \
             else len(rk.default_dof_specs())
@@ -723,7 +749,9 @@ class ConstrainedIKSolver:
         # A certificate, not a heuristic: geometry can prove a target is out of
         # reach, and only that justifies UNREACHABLE_TARGET. A solver that
         # merely stalls has said nothing about the target.
-        certificate = certify_reachability(targets, self.model)
+        certificate = certify_reachability(
+            targets, self.model, root_position=self.root_position,
+            bone_offsets=self.bone_offsets)
 
         if initial_params is not None:
             starts = [("explicit", [float(v) for v in initial_params])]
@@ -740,6 +768,16 @@ class ConstrainedIKSolver:
             result.restarts_used = used
             result.reach_certificate = certificate
             if result.converged:
+                # A solver that CONVERGED has proved the target reachable, so it
+                # cannot simultaneously be certified unreachable. Enforcing the
+                # exclusion here means a stale or mismatched bound can never
+                # produce the contradiction, whatever the geometry is.
+                if certificate["certified_unreachable"]:
+                    result.contradiction_detected = True
+                    result.certified_unreachable = False
+                    result.reach_certificate = dict(certificate)
+                    result.reach_certificate["certified_unreachable"] = []
+                    result.reach_certificate["overridden_by_convergence"] = True
                 return result
             if best is None or result.residual_m < best.residual_m:
                 best = result
