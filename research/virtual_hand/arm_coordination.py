@@ -87,6 +87,11 @@ JOINT_NAMES = ("shoulder_yaw", "shoulder_pitch", "elbow")
 LINK_LENGTHS_M = (0.28, 0.26)          # shoulder->elbow, elbow->wrist
 WRIST_OFFSET_M = 0.0                    # the target IS the wrist centre
 EDGE_BAND_FRACTION = 0.05               # within 5 percent of maximum reach
+#: The limit-avoidance bias is applied only while the residual is well above the
+#: tolerance; inside this factor it would be a residual floor.
+BIAS_FADE_FACTOR = 10.0
+#: Halvings allowed when searching for a step that reduces the residual.
+BACKTRACK_ATTEMPTS = 12
 
 _DEG = math.pi / 180.0
 ARM_BOUNDS_RAD: Tuple[Tuple[float, float], ...] = (
@@ -276,24 +281,43 @@ class ArmCoordinationOracle:
     # -- reachability -------------------------------------------------------
 
     def classify_reachability(self, target) -> Dict:
-        """REACHABLE, EDGE_REACHABLE or UNREACHABLE for one wrist target."""
+        """REACHABLE, EDGE_REACHABLE or UNREACHABLE for one wrist target.
+
+        BOTH ends of the declared band are enforced here. A point closer than the
+        minimum reach lies in the hollow region the folded chain cannot occupy, so
+        it is UNREACHABLE and is not deferred to the solver: the reviewed version
+        left the inner region to the solver's discretion and then reported a
+        target at the origin, 0.02 m inside the minimum reach, as REACHABLE while
+        the solve had not converged and the wrist residual was 0.1635 m.
+        """
         point = _point(target)
         distance = math.sqrt(sum(value * value for value in point))
         edge_floor = MAX_REACH_M * (1.0 - EDGE_BAND_FRACTION)
+        inner_ceiling = MIN_REACH_M - ci.REACH_CERTIFICATE_MARGIN_M
         if distance > MAX_REACH_M + ci.REACH_CERTIFICATE_MARGIN_M:
             label = CLASS_UNREACHABLE
+            reason = "BEYOND_MAX_REACH"
+        elif distance < inner_ceiling:
+            label = CLASS_UNREACHABLE
+            reason = "INSIDE_MIN_REACH"
         elif distance >= edge_floor:
             label = CLASS_EDGE
+            reason = "WITHIN_EDGE_BAND"
         else:
             label = CLASS_REACHABLE
+            reason = "WITHIN_BAND"
         return {
             "target_m": list(point),
             "distance_m": distance,
             "classification": label,
+            "reason": reason,
             "min_reach_m": MIN_REACH_M,
             "max_reach_m": MAX_REACH_M,
+            "reachable_band_m": [MIN_REACH_M, MAX_REACH_M],
             "edge_band_m": [edge_floor, MAX_REACH_M],
-            "note": "a distance inside the minimum reach is reachable only through the elbow fold; the solver decides that, not this classifier",
+            "note": ("the reachable set is a shell between the minimum and maximum "
+                     "reach; a distance inside the minimum reach is unreachable and "
+                     "is decided here, not by the solver"),
         }
 
     # -- solving ------------------------------------------------------------
@@ -339,29 +363,52 @@ class ArmCoordinationOracle:
             gram = [[sum(jacobian[i][k] * jacobian[j][k] for k in range(3))
                      + (self.damping if i == j else 0.0) for j in range(3)]
                     for i in range(3)]
-            deltas = [0.5 * value for value in _solve3(gram, error)]
+            # FULL damped step. The reviewed version halved it unconditionally,
+            # which left even plainly reachable targets above the tolerance.
+            deltas = _solve3(gram, error)
             dq = [sum(jacobian[i][k] * deltas[i] for i in range(3)) for k in range(3)]
             if method == METHOD_MINIMUM_NORM:
                 pass  # limit-blind and memoryless by construction
             else:
-                # Small, bounded corrections. There is deliberately NO permanent
-                # pull toward the starting pose: an anchor term of any non-zero
-                # weight leaves the solver at an equilibrium short of the target
-                # (measured: 3.9e-2 m error), so continuity is bought with a
-                # step-norm limit and a limit-avoidance bias only.
-                bias = ci.limit_avoidance_bias(params, self.centres, self.halfwidths, 1.0)
-                for index in range(3):
-                    dq[index] += BIAS_SCALE * self.limit_gain * bias[index]
+                # Small, bounded corrections with no permanent pull toward the
+                # starting pose. The limit-avoidance bias FADES OUT near the
+                # target: applied unconditionally it is a residual floor, which is
+                # why a mid-band target used to stall at 2.95e-4 m.
+                if norm > BIAS_FADE_FACTOR * self.tolerance_m:
+                    bias = ci.limit_avoidance_bias(params, self.centres,
+                                                   self.halfwidths, 1.0)
+                    for index in range(3):
+                        dq[index] += BIAS_SCALE * self.limit_gain * bias[index]
                 largest = max(abs(value) for value in dq)
                 if largest > self.max_step_rad:
                     scale = self.max_step_rad / largest
                     dq = [value * scale for value in dq]
-            for index in range(3):
-                params[index] += dq[index]
-            if project:
-                params, clipped = self._project(params)
-                clipped_total += len(clipped)
+            # Backtracking: a step is accepted only if it reduces the residual, so
+            # the reported convergence cannot come from wandering.
+            accepted = None
+            scale = 1.0
+            for _attempt in range(BACKTRACK_ATTEMPTS):
+                candidate = [params[index] + scale * dq[index] for index in range(3)]
+                clipped_now = []
+                if project:
+                    candidate, clipped_now = self._project(candidate)
+                end = forward_chain(candidate)
+                candidate_norm = math.sqrt(sum((point[i] - end[i]) ** 2
+                                               for i in range(3)))
+                if candidate_norm <= norm:
+                    accepted = (candidate, clipped_now)
+                    break
+                scale *= 0.5
+            if accepted is None:
+                # no descent direction exists from here: stop and report honestly
+                # rather than wandering for the remaining steps
+                break
+            params, clipped_now = accepted
+            clipped_total += len(clipped_now)
             path.append(list(params))
+            if candidate_norm <= self.tolerance_m:
+                converged = True
+                break
         return self._result(method, point, path, steps_used=steps_used,
                             converged=converged, clipped=clipped_total,
                             solved_params=params, previous=previous)
@@ -380,6 +427,21 @@ class ArmCoordinationOracle:
         end = forward_chain(final)
         error = math.sqrt(sum((point[i] - end[i]) ** 2 for i in range(3)))
         continuity = self.score_continuity(path, previous=previous)
+        # A solve that did not reach the target inside the declared tolerance is
+        # NOT a reached target, whatever the geometric classifier says about the
+        # distance. Reporting REACHABLE next to a 0.1635 m residual is the defect
+        # the review measured, so the resolved verdict is derived here.
+        converged = bool(converged) and error <= self.tolerance_m
+        geometric = self.classify_reachability(point)
+        if converged and geometric["classification"] != CLASS_UNREACHABLE:
+            verdict = geometric["classification"]
+            status = "CONVERGED"
+        elif geometric["classification"] == CLASS_UNREACHABLE:
+            verdict = CLASS_UNREACHABLE
+            status = "OUTSIDE_DECLARED_REACH"
+        else:
+            verdict = CLASS_UNREACHABLE
+            status = "NOT_CONVERGED"
         return {
             "method": method,
             "target_m": list(point),
@@ -387,6 +449,11 @@ class ArmCoordinationOracle:
             "final_params_rad": final,
             "final_wrist_m": list(end),
             "wrist_error_m": error,
+            "tolerance_m": self.tolerance_m,
+            "geometry_classification": geometric["classification"],
+            "geometry_reason": geometric["reason"],
+            "classification": verdict,
+            "solve_status": status,
             "steps_used": steps_used,
             "converged": converged,
             "limit_clips": clipped,
@@ -681,7 +748,7 @@ def main(argv=None) -> int:
 
     if args.target is not None:
         payload = solve_chain(args.target, method=args.method)
-    elif args.cases or args.json or args.out:
+    elif args.cases or args.emit_json or args.out:
         payload = build_summary()
     else:
         parser.error("nothing to do: pass --target or --cases")

@@ -275,5 +275,90 @@ class DeterminismTests(unittest.TestCase):
         self.assertLess(payload["wrist_error_m"], 1e-3)
 
 
+class ReachBandAndConvergenceTests(unittest.TestCase):
+    """The review: a target inside the minimum reach was called REACHABLE while
+    the solve had not converged and the wrist residual was 0.1635 m."""
+
+    def setUp(self):
+        self.oracle = ac.ArmCoordinationOracle()
+
+    def test_the_origin_is_unreachable_because_it_is_inside_the_minimum_reach(self):
+        verdict = self.oracle.classify_reachability([0.0, 0.0, 0.0])
+        self.assertEqual(verdict["classification"], ac.CLASS_UNREACHABLE)
+        self.assertEqual(verdict["reason"], "INSIDE_MIN_REACH")
+        self.assertLess(verdict["distance_m"], ac.MIN_REACH_M)
+        self.assertEqual(verdict["reachable_band_m"], [ac.MIN_REACH_M, ac.MAX_REACH_M])
+
+    def test_both_ends_of_the_band_are_enforced(self):
+        below = self.oracle.classify_reachability([0.0, 0.0, ac.MIN_REACH_M * 0.5])
+        above = self.oracle.classify_reachability([0.0, 0.0, ac.MAX_REACH_M * 1.5])
+        inside = self.oracle.classify_reachability([0.0, 0.0, ac.MAX_REACH_M * 0.5])
+        self.assertEqual(below["classification"], ac.CLASS_UNREACHABLE)
+        self.assertEqual(below["reason"], "INSIDE_MIN_REACH")
+        self.assertEqual(above["classification"], ac.CLASS_UNREACHABLE)
+        self.assertEqual(above["reason"], "BEYOND_MAX_REACH")
+        self.assertEqual(inside["classification"], ac.CLASS_REACHABLE)
+
+    def test_the_inner_region_is_decided_by_the_classifier_not_the_solver(self):
+        verdict = self.oracle.classify_reachability([0.0, 0.0, 0.0])
+        self.assertIn("not by the solver", verdict["note"])
+        self.assertNotIn("elbow fold", verdict["note"])
+
+    def test_the_reviewers_origin_solve_is_never_reachable(self):
+        result = self.oracle.solve_chain([0.0, 0.0, 0.0])
+        self.assertEqual(result["classification"], ac.CLASS_UNREACHABLE)
+        self.assertEqual(result["solve_status"], "OUTSIDE_DECLARED_REACH")
+        self.assertFalse(result["converged"])
+        # the reviewer measured this residual; it is far outside the tolerance
+        self.assertAlmostEqual(result["wrist_error_m"], 0.1635, places=3)
+        self.assertGreater(result["wrist_error_m"], result["tolerance_m"])
+
+    def test_a_reachable_verdict_requires_convergence_inside_tolerance(self):
+        for scenario in ac.build_scenarios():
+            target = scenario.get("target_m")
+            if target is None:
+                continue
+            for method in ac.ALL_METHODS:
+                result = self.oracle.solve_chain(target, method=method)
+                if result["classification"] in (ac.CLASS_REACHABLE, ac.CLASS_EDGE):
+                    self.assertTrue(result["converged"],
+                                    msg="{}/{}".format(scenario.get("case_id"), method))
+                    self.assertLessEqual(result["wrist_error_m"], result["tolerance_m"],
+                                         msg=str(result["target_m"]))
+                    self.assertEqual(result["solve_status"], "CONVERGED")
+
+    def test_a_mid_band_target_now_converges(self):
+        result = self.oracle.solve_chain([0.0, 0.0, 0.5 * ac.MAX_REACH_M])
+        self.assertEqual(result["classification"], ac.CLASS_REACHABLE)
+        self.assertEqual(result["solve_status"], "CONVERGED")
+        self.assertTrue(result["converged"])
+        self.assertLessEqual(result["wrist_error_m"], result["tolerance_m"])
+
+    def test_an_unconverged_solve_says_so(self):
+        result = self.oracle.solve_chain([0.0, 0.0, 0.5 * ac.MAX_REACH_M],
+                                        method=ac.METHOD_HAND_ONLY)
+        self.assertFalse(result["converged"])
+        self.assertEqual(result["classification"], ac.CLASS_UNREACHABLE)
+        self.assertEqual(result["solve_status"], "NOT_CONVERGED")
+        self.assertGreater(result["wrist_error_m"], result["tolerance_m"])
+
+    def test_the_residual_and_geometry_are_reported_separately(self):
+        result = self.oracle.solve_chain([0.0, 0.0, 0.0])
+        self.assertEqual(result["geometry_classification"], ac.CLASS_UNREACHABLE)
+        self.assertEqual(result["geometry_reason"], "INSIDE_MIN_REACH")
+        self.assertIn("tolerance_m", result)
+
+    def test_the_cli_out_path_works(self):
+        # the reviewed CLI read args.json while the parser stored emit_json, so
+        # every --out run crashed before writing its file
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "results.json")
+            code = ac.main(["--cases", "--out", path, "--quiet"])
+            self.assertEqual(code, 0)
+            with open(path, encoding="utf-8") as handle:
+                payload = json.load(handle)
+            self.assertEqual(payload["task"], "DS-H06-021")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
