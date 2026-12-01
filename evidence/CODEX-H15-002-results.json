@@ -1,0 +1,25 @@
+{
+  "schema": "codex-h15-002-evidence/v1",
+  "status": "PASS",
+  "tests": {
+    "targeted": {
+      "command": "python -W error::ResourceWarning -m unittest tests.virtual_hand.test_codex_h15_002 -v",
+      "passed": 19,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "integration": {
+      "command": "python -W error::ResourceWarning -m unittest research.virtual_hand.test_synergy_decoder tests.virtual_hand.test_validate_joint_frame",
+      "passed": 121,
+      "failed": 0,
+      "exit_code": 0
+    }
+  },
+  "commit": "recorded in Blackboard after commit creation",
+  "limitations": [
+    "software_or_synthetic_only",
+    "no_human_intent_claim",
+    "no_device_measurement_claim",
+    "no_clinical_claim"
+  ]
+}
