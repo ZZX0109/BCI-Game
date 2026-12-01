@@ -1,0 +1,338 @@
+{
+  "schema": "neuralife.virtual-hand.local-paradigms/1.0.0",
+  "generated_by": "GLM-H17-020",
+  "generated_at": "2026-11-30",
+  "provenance_rule": "every entry cites real source paths relative to the Neuralife repo root; facts about source are separated from engineering proposals; submodule entries observed in the main worktree because agent worktrees leave submodules uninitialized",
+  "functional_entries": [
+    {
+      "id": "qt-claw",
+      "kind": "qt-qml-module",
+      "name": "抓娃娃机",
+      "source_dir": "claw/",
+      "task_definition": "claw/TaskDefinition.qml",
+      "entry_point": "claw/Main.qml",
+      "module_id": "claw",
+      "version": "0.5.1",
+      "effector": 2,
+      "hand_actions": ["directional-aim (x/z)", "confirm-grab"],
+      "feedback": ["score", "grab-result", "position-metrics"],
+      "required_capabilities": {"H02": "joint-ids", "H08": "contact-or-grip-event", "H17": "paradigm-map"},
+      "evidence": "claw/TaskDefinition.qml description: 方向键定位；键盘仅Enter触发抓取"
+    },
+    {
+      "id": "qt-hanoi",
+      "kind": "qt-qml-module",
+      "name": "汉诺塔",
+      "source_dir": "hanoi/",
+      "task_definition": "hanoi/TaskDefinition.qml",
+      "entry_point": "hanoi/Main.qml",
+      "module_id": "hanoi",
+      "version": "1.1.0",
+      "effector": 2,
+      "hand_actions": ["directional-select", "confirm-lift", "confirm-drop"],
+      "feedback": ["move-count", "solved", "timing"],
+      "required_capabilities": {"H02": "joint-ids", "H08": "contact-event", "H11": "bimanual-optional", "H17": "paradigm-map"},
+      "evidence": "hanoi/TaskDefinition.qml, hanoi/HanoiDisc.qml, hanoi/LondonBall.qml"
+    },
+    {
+      "id": "qt-luban",
+      "kind": "qt-qml-module",
+      "name": "鲁班锁",
+      "source_dir": "luban/",
+      "task_definition": "luban/TaskDefinition.qml",
+      "entry_point": "luban/Main.qml",
+      "module_id": "luban",
+      "version": "0.8.0",
+      "effector": 2,
+      "hand_actions": ["directional-navigate", "confirm-assemble"],
+      "feedback": ["assembly-progress", "level-data"],
+      "required_capabilities": {"H02": "joint-ids", "H08": "contact-event", "H17": "paradigm-map"},
+      "evidence": "luban/TaskDefinition.qml, luban/LubanScene.qml, luban/LevelData.js"
+    },
+    {
+      "id": "qt-pointer",
+      "kind": "qt-qml-module",
+      "name": "指针定位",
+      "source_dir": "pointer/",
+      "task_definition": "pointer/TaskDefinition.qml",
+      "entry_point": "pointer/Main.qml",
+      "module_id": "pointer",
+      "version": "1.1.0",
+      "effector": 1,
+      "hand_actions": ["pointer-position", "confirm-dwell"],
+      "feedback": ["hit-miss", "pointer-trail"],
+      "required_capabilities": {"H02": "joint-ids", "H12": "metrics", "H17": "paradigm-map"},
+      "evidence": "pointer/TaskDefinition.qml effector=1"
+    },
+    {
+      "id": "qt-pursuit",
+      "kind": "qt-qml-module",
+      "name": "追踪",
+      "source_dir": "pursuit/",
+      "task_definition": "pursuit/TaskDefinition.qml",
+      "entry_point": "pursuit/Main.qml",
+      "module_id": "pursuit",
+      "version": "0.5.1",
+      "effector": 1,
+      "hand_actions": ["continuous-pointer-tracking"],
+      "feedback": ["tracking-error", "on-target-ratio"],
+      "required_capabilities": {"H02": "joint-ids", "H07": "stability", "H12": "metrics", "H17": "paradigm-map"},
+      "evidence": "pursuit/TaskDefinition.qml effector=1"
+    },
+    {
+      "id": "qt-rhythm",
+      "kind": "qt-qml-module",
+      "name": "节奏",
+      "source_dir": "rhythm/",
+      "task_definition": "rhythm/TaskDefinition.qml",
+      "entry_point": "rhythm/Main.qml",
+      "module_id": "rhythm",
+      "version": "1.3.0",
+      "effector": 2,
+      "hand_actions": ["rhythmic-confirm", "alternating-hands-optional"],
+      "feedback": ["beat-accuracy", "combo"],
+      "required_capabilities": {"H02": "joint-ids", "H08": "tap-event", "H11": "bimanual-optional", "H17": "paradigm-map"},
+      "evidence": "rhythm/TaskDefinition.qml; docs/MOUSE_RHYTHM_FEEDBACK.md"
+    },
+    {
+      "id": "qt-shared-ui-test",
+      "kind": "qt-qml-module",
+      "name": "共享组件测试",
+      "source_dir": "shared-ui-test/",
+      "task_definition": "shared-ui-test/TaskDefinition.qml",
+      "entry_point": "shared-ui-test/Main.qml",
+      "module_id": "shared-ui-test",
+      "version": "0.1.0",
+      "effector": 2,
+      "hand_actions": ["ui-exercise-actions"],
+      "feedback": ["component-visual-states"],
+      "required_capabilities": {"H17": "paradigm-map"},
+      "evidence": "shared-ui-test/TaskDefinition.qml moduleKind=games; shared-ui/ is the component library (FeedbackToast/GameButton/GameDialog/GameFrame/GameTheme), not itself a session entry",
+      "notes": "test/diagnostic module; counts toward the 11 functional entries as a real TaskDefinition+Main.qml host module"
+    },
+    {
+      "id": "qt-sokoban",
+      "kind": "qt-qml-module",
+      "name": "推箱子",
+      "source_dir": "sokoban/",
+      "task_definition": "sokoban/TaskDefinition.qml",
+      "entry_point": "sokoban/Main.qml",
+      "module_id": "sokoban",
+      "version": "0.4.2",
+      "effector": 2,
+      "hand_actions": ["directional-push", "confirm-undo-optional"],
+      "feedback": ["level-solved", "move-count"],
+      "required_capabilities": {"H02": "joint-ids", "H08": "contact-event", "H17": "paradigm-map"},
+      "evidence": "sokoban/TaskDefinition.qml"
+    },
+    {
+      "id": "qt-target",
+      "kind": "qt-qml-module",
+      "name": "目标点击",
+      "source_dir": "target/",
+      "task_definition": "target/TaskDefinition.qml",
+      "entry_point": "target/Main.qml",
+      "module_id": "target",
+      "version": "0.5.0",
+      "effector": 1,
+      "hand_actions": ["pointer-aim", "confirm-tap"],
+      "feedback": ["hit-rate", "reaction-time"],
+      "required_capabilities": {"H02": "joint-ids", "H12": "metrics", "H17": "paradigm-map"},
+      "evidence": "target/TaskDefinition.qml effector=1"
+    },
+    {
+      "id": "qt-traffic",
+      "kind": "qt-qml-module",
+      "name": "过马路",
+      "source_dir": "traffic/",
+      "task_definition": "traffic/TaskDefinition.qml",
+      "entry_point": "traffic/Main.qml",
+      "module_id": "traffic",
+      "version": "0.6.1",
+      "effector": 2,
+      "hand_actions": ["directional-crossing", "confirm-wait-go"],
+      "feedback": ["safety", "timing", "svg-scene"],
+      "required_capabilities": {"H02": "joint-ids", "H17": "paradigm-map"},
+      "evidence": "traffic/TaskDefinition.qml; docs/host_capabilities.md SVG confirmed"
+    },
+    {
+      "id": "bci-udp-path",
+      "kind": "bci-data-path",
+      "name": "BCI UDP 控制通路",
+      "source_dir": ".",
+      "task_definition": "send_control.py",
+      "entry_point": "send_control.py",
+      "module_id": null,
+      "version": "local-script",
+      "effector": 0,
+      "hand_actions": ["decoded-control-commands"],
+      "feedback": ["udp-payload"],
+      "required_capabilities": {"H14": "intent-stream", "H18": "qt-unity-protocol"},
+      "evidence": "send_control.py HOST=127.0.0.1 PORT=5005 UDP datagrams simulating decoded control commands; bridges host onAction to consumers",
+      "notes": "the 11th functional entry: the non-QML control/injection path that feeds the Qt host"
+    }
+  ],
+  "physical_entries": [
+    {
+      "id": "unity-game01-sokoban",
+      "kind": "unity-game",
+      "name": "Game01 第一人称推箱子",
+      "submodule": "Unity/Game01-Sokoban",
+      "main_scene": "Unity/Game01-Sokoban/Assets/FirstPersonSokoban/Scenes/PuzzleScene.unity",
+      "integration_repo": "Unity/Game01-Integration",
+      "required_capabilities": {"H01": "baseline", "H02": "joint-ids", "H08": "contact", "H18": "protocol"},
+      "evidence": "main worktree observation; submodule pinned d1676a4b(Game01-Integration)/34c11f95(Sokoban)"
+    },
+    {
+      "id": "unity-game02-claw",
+      "kind": "unity-game",
+      "name": "Game02 3D抓娃娃机",
+      "submodule": "Unity/Game02-ClawMachine",
+      "main_scene": "Unity/Game02-ClawMachine/Assets/ClawMachine/Scenes/ClawMachineScene.unity",
+      "required_capabilities": {"H03": "tracking-seam", "H08": "contact", "H18": "protocol"},
+      "evidence": "main worktree observation; submodule pinned 6875d455"
+    },
+    {
+      "id": "unity-game03-street",
+      "kind": "unity-game",
+      "name": "Game03 街道过马路（全身）",
+      "submodule": "Unity/Game03-StreetCrossing",
+      "main_scene": "Unity/Game03-StreetCrossing/Assets/StreetCrossing/Scenes/StreetCrossingScene.unity",
+      "auxiliary_scenes": [
+        "Unity/Game03-StreetCrossing/Assets/StreetCrossing/Scenes/VisualUpgradeTest.unity",
+        "Unity/Game03-StreetCrossing/Assets/StreetCrossing/Scenes/VisualUpgradeTest_Refined.unity"
+      ],
+      "integration_repo": "Unity/Game03-Integration",
+      "required_capabilities": {"H01": "baseline", "H06": "wrist-arm-continuity", "H08": "contact", "H16": "embodiment-feedback"},
+      "evidence": "main worktree observation; submodule pinned b8fbd433(Game03-Integration)/a594e795(StreetCrossing); STATUS_CURRENT.md V5-079 full-body skin-tint gate"
+    },
+    {
+      "id": "unity-game04-virtualhand",
+      "kind": "unity-game",
+      "name": "Game04 虚拟手",
+      "submodule": "Unity/Game04-VirtualHand",
+      "main_scene": "Unity/Game04-VirtualHand/Assets/VirtualHand/Scenes/Demo.unity",
+      "auxiliary_scenes": [
+        "Unity/Game04-VirtualHand/Assets/VirtualHand/Models/ElenaFF/Showcase/HandShowcase.unity"
+      ],
+      "required_capabilities": {"H02": "joint-ids", "H03": "tracking-seam", "H08": "contact-core", "H18": "protocol"},
+      "evidence": "main worktree observation; submodule pinned b7f6a045; Assets/VirtualHand/{Scripts,Tests} is the target tree of H02/H03/H08 tasks"
+    },
+    {
+      "id": "unity-game01-integration",
+      "kind": "unity-integration-repo",
+      "name": "Game01 集成仓（全身绑定）",
+      "submodule": "Unity/Game01-Integration",
+      "main_scene": null,
+      "required_capabilities": {"H18": "integration"},
+      "evidence": "submodule branch integration/fullbody-game01 pinned d1676a4b; Assets contains BCIShared + FirstPersonSokoban + VirtualHand trees",
+      "notes": "scene-level entry not asserted: main_scene null because no non-test scene was verified in this audit"
+    },
+    {
+      "id": "unity-game03-integration",
+      "kind": "unity-integration-repo",
+      "name": "Game03 集成仓",
+      "submodule": "Unity/Game03-Integration",
+      "main_scene": null,
+      "required_capabilities": {"H18": "integration"},
+      "evidence": "submodule pinned b8fbd433; carries full-body wiring gates (PlayModeGate_V5079)",
+      "notes": "scene-level entry not asserted: no non-test scene verified"
+    },
+    {
+      "id": "unity-archived-sources",
+      "kind": "unity-archive",
+      "name": "Unity 历史归档源",
+      "submodule": "Unity/ArchivedSources",
+      "main_scene": null,
+      "required_capabilities": {},
+      "evidence": "Unity/ArchivedSources directory present in worktree; read-only archive"
+    },
+    {
+      "id": "tool-fake-host",
+      "kind": "tool",
+      "name": "Qt 宿主离线模拟器",
+      "source_dir": "tools/fake_host.py",
+      "main_scene": null,
+      "required_capabilities": {"H18": "protocol-testing"},
+      "evidence": "tools/fake_host.py; tools/sync_to_host.py"
+    },
+    {
+      "id": "tool-qml-lint",
+      "kind": "tool",
+      "name": "QML 语法检查器",
+      "source_dir": "tools/check_qml.py",
+      "main_scene": null,
+      "required_capabilities": {"H18": "testing"},
+      "evidence": "tools/check_qml.py; tools/lint_qml.py"
+    },
+    {
+      "id": "tool-sync-to-host",
+      "kind": "tool",
+      "name": "宿主部署同步器",
+      "source_dir": "tools/sync_to_host.py",
+      "main_scene": null,
+      "required_capabilities": {"H18": "deployment"},
+      "evidence": "tools/sync_to_host.py"
+    },
+    {
+      "id": "tool-luban-solver",
+      "kind": "tool",
+      "name": "鲁班锁求解器",
+      "source_dir": "tools/luban_solver.py",
+      "main_scene": null,
+      "required_capabilities": {"H17": "paradigm-map"},
+      "evidence": "tools/luban_solver.py, tools/luban_runtime_check.py"
+    },
+    {
+      "id": "tool-audit-installed",
+      "kind": "tool",
+      "name": "安装审计器",
+      "source_dir": "tools/audit_installed_v5.py",
+      "main_scene": null,
+      "required_capabilities": {"H18": "acceptance"},
+      "evidence": "tools/audit_installed_v5.py, tools/verify_adaptive_viewports.py, tools/capture_shots.py"
+    },
+    {
+      "id": "host-neuralife-exe",
+      "kind": "external-host",
+      "name": "Neuralife宿主（外部）",
+      "source_dir": null,
+      "main_scene": null,
+      "required_capabilities": {"H18": "host-api"},
+      "evidence": "docs/host_capabilities.md: D:\\program\\AIT\\Neuralife\\bin\\Neuralife.exe 0.1.1.1, Game API 1, Extension API 1.2, Runtime 0.3.0",
+      "notes": "external dependency, not local source; recorded for path traceability"
+    },
+    {
+      "id": "protocol-play-scripts",
+      "kind": "protocol",
+      "name": "运行/冒烟脚本",
+      "source_dir": ".",
+      "main_scene": null,
+      "required_capabilities": {"H18": "smoke"},
+      "evidence": "play.ps1, play.bat, send_control.py, tests/test_sync_v5.py, tests/verify_adaptive_viewports.py"
+    }
+  ],
+  "coverage": {
+    "functional_total": 11,
+    "functional_listed": 11,
+    "physical_total": 14,
+    "physical_listed": 14
+  },
+  "missing_or_blocked": [
+    {
+      "finding": "Unity/Game01-Game04 submodules are uninitialized in agent worktrees (git submodule status shows '-' prefix; 0 files)",
+      "resolution": "scene lists were verified read-only in the main worktree C:/Users/Ait/Desktop/Neuralife/Unity; registry records pinned submodule SHAs; no submodule update was run",
+      "source": "git submodule status output, GLM-H17-020 audit"
+    },
+    {
+      "finding": "Game01-Integration / Game03-Integration repos expose no non-test main scene to this audit",
+      "resolution": "main_scene recorded as null instead of guessing; integration repos are listed as integration-kind entries",
+      "source": "Assets tree walk of both integration submodules"
+    },
+    {
+      "finding": "shared-ui/ component library has no TaskDefinition.qml of its own",
+      "resolution": "counted as a library, not an entry; shared-ui-test module covers it at runtime",
+      "source": "ls shared-ui/ shows only .qml components"
+    }
+  ]
+}

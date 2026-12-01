@@ -1,0 +1,269 @@
+{
+  "schema_version": "neuralife.virtual-hand.joint-id-registry/1.0.0",
+  "target_layout": "neuralife.public26/1.0.0",
+  "canonical_joints": [
+    {
+      "id": 1,
+      "name": "Wrist"
+    },
+    {
+      "id": 2,
+      "name": "Palm"
+    },
+    {
+      "id": 3,
+      "name": "ThumbMetacarpal"
+    },
+    {
+      "id": 4,
+      "name": "ThumbProximal"
+    },
+    {
+      "id": 5,
+      "name": "ThumbDistal"
+    },
+    {
+      "id": 6,
+      "name": "ThumbTip"
+    },
+    {
+      "id": 7,
+      "name": "IndexMetacarpal"
+    },
+    {
+      "id": 8,
+      "name": "IndexProximal"
+    },
+    {
+      "id": 9,
+      "name": "IndexIntermediate"
+    },
+    {
+      "id": 10,
+      "name": "IndexDistal"
+    },
+    {
+      "id": 11,
+      "name": "IndexTip"
+    },
+    {
+      "id": 12,
+      "name": "MiddleMetacarpal"
+    },
+    {
+      "id": 13,
+      "name": "MiddleProximal"
+    },
+    {
+      "id": 14,
+      "name": "MiddleIntermediate"
+    },
+    {
+      "id": 15,
+      "name": "MiddleDistal"
+    },
+    {
+      "id": 16,
+      "name": "MiddleTip"
+    },
+    {
+      "id": 17,
+      "name": "RingMetacarpal"
+    },
+    {
+      "id": 18,
+      "name": "RingProximal"
+    },
+    {
+      "id": 19,
+      "name": "RingIntermediate"
+    },
+    {
+      "id": 20,
+      "name": "RingDistal"
+    },
+    {
+      "id": 21,
+      "name": "RingTip"
+    },
+    {
+      "id": 22,
+      "name": "LittleMetacarpal"
+    },
+    {
+      "id": 23,
+      "name": "LittleProximal"
+    },
+    {
+      "id": 24,
+      "name": "LittleIntermediate"
+    },
+    {
+      "id": 25,
+      "name": "LittleDistal"
+    },
+    {
+      "id": 26,
+      "name": "LittleTip"
+    }
+  ],
+  "layouts": {
+    "neuralife.public26/1.0.0": {
+      "description": "Frozen engine-neutral payload: exactly 26 real joints, IDs 1..26, array index id-1.",
+      "mapping_to_canonical": [
+        null,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "marker_aliases": {},
+      "ambiguities": {}
+    },
+    "unity.xr.hands/1.4-enum": {
+      "description": "Unity XR Hands 1.4 enum semantics. Numeric joint samples are 1..26; 0 and 27 are sentinels.",
+      "mapping_to_canonical": [
+        null,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "marker_aliases": {
+        "1": [
+          "BeginMarker",
+          "Wrist"
+        ],
+        "27": [
+          "EndMarker"
+        ]
+      },
+      "ambiguities": {
+        "1": {
+          "candidates": [
+            "BeginMarker",
+            "Wrist"
+          ],
+          "joint_context_name": "Wrist",
+          "joint_context_status": "EXACT",
+          "reason": "The official enum aliases BeginMarker and Wrist at numeric value 1; a declared joint-sample context selects Wrist."
+        }
+      }
+    },
+    "neuralife.tracked-joint.palm-first/1": {
+      "description": "Pre-fix Neuralife enum: Palm=1, Wrist=2, IDs 3..26 unchanged, and EndMarker aliased LittleTip at 26.",
+      "mapping_to_canonical": [
+        null,
+        2,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "marker_aliases": {
+        "26": [
+          "LittleTip",
+          "EndMarker"
+        ]
+      },
+      "ambiguities": {
+        "26": {
+          "candidates": [
+            "LittleTip",
+            "EndMarker"
+          ],
+          "joint_context_name": "LittleTip",
+          "joint_context_status": "LOSSY",
+          "reason": "The legacy numeric value discarded whether 26 was LittleTip or EndMarker. A joint-sample or slot-table context may assume LittleTip, but the assumption remains recorded as lossy."
+        }
+      }
+    }
+  },
+  "evidence": [
+    {
+      "kind": "local_official_package_source",
+      "package": "com.unity.xr.hands@1.4.0",
+      "path": "Unity/Game03-Integration/Library/PackageCache/com.unity.xr.hands@1.4.0/Runtime/Enums.cs",
+      "sha256": "f7eca0cc9512f0eb005c3a0d5abe6fb9b6fb0446ca92ed134202e68f89c14cc5",
+      "verified_claim": "Invalid=0, BeginMarker=1, Wrist=BeginMarker, Palm=2, LittleTip=26, EndMarker=27"
+    },
+    {
+      "kind": "official_api_documentation",
+      "package_family": "com.unity.xr.hands@1.2",
+      "url": "https://docs.unity.cn/Packages/com.unity.xr.hands%401.2/api/UnityEngine.XR.Hands.XRHandJointID.html",
+      "verified_claim": "Published field table gives Invalid=0, BeginMarker=1, Wrist=1, Palm=2, LittleTip=26, EndMarker=27"
+    },
+    {
+      "kind": "official_manual",
+      "package_family": "com.unity.xr.hands@1.4",
+      "url": "https://docs.unity.cn/Packages/com.unity.xr.hands%401.4/manual/hand-data/xr-hand-access-data.html",
+      "verified_claim": "Iteration uses BeginMarker.ToIndex(), EndMarker.ToIndex(), and FromIndex(); raw enum integers are not array indices"
+    }
+  ],
+  "version_note": "The frozen H18 frame currently carries layout.version=1.4.3. No local 1.4.3 package source was available for this task; exact numeric evidence is local 1.4.0 plus official published API/manual evidence. This registry therefore names the verified 1.4 enum family rather than falsely claiming an inspected 1.4.3 package."
+}

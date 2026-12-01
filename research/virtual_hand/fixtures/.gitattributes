@@ -1,0 +1,8 @@
+# Golden fixture bytes are pinned by SHA-256 in fixtures/h05/manifest.json, so
+# Git must never rewrite their line endings. Without this, a checkout with
+# core.autocrlf=true would turn every LF into CRLF and every recorded hash
+# would stop matching.
+#
+# This mirrors the existing convention for Unity/ArchivedSources/** in the
+# repository root .gitattributes.
+* -text
