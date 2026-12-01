@@ -1,0 +1,5467 @@
+{
+  "ablations": {
+    "full": {
+      "cases": {
+        "debounce_before_threshold": {
+          "accepted_validator_problems": [],
+          "accepted_validator_violations": 0,
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "display_held_frames": 0,
+          "display_states": {
+            "HELD": 0,
+            "LIVE": 4,
+            "NONE": 36,
+            "UNMODELLED": 0
+          },
+          "duplicate_down": 0,
+          "engine": "ContactEligibilityOracle",
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 0,
+            "Down": 0,
+            "Held": 0,
+            "Up": 0
+          },
+          "event_stream_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "frames_reversed": 0,
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 0,
+          "no_callback_timeout_channel_frames": 0,
+          "strict_validator_problems": [],
+          "strict_validator_violations": 0,
+          "terminal_reasons": {},
+          "terminals": 0,
+          "terminals_without_down": 0,
+          "total_edges": 0,
+          "up_without_release_evidence": 0
+        },
+        "debounce_equal_threshold": {
+          "accepted_validator_problems": [],
+          "accepted_validator_violations": 0,
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "display_held_frames": 0,
+          "display_states": {
+            "HELD": 0,
+            "LIVE": 5,
+            "NONE": 45,
+            "UNMODELLED": 0
+          },
+          "duplicate_down": 0,
+          "engine": "ContactEligibilityOracle",
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 1,
+            "Down": 1,
+            "Held": 1,
+            "Up": 1
+          },
+          "event_stream_sha256": "15a7d149ac75f678357ca64761eb5e17ecb1d6e04b9286f157787d7f13b55617",
+          "frames_reversed": 0,
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "no_callback_timeout_channel_frames": 0,
+          "strict_validator_problems": [],
+          "strict_validator_violations": 0,
+          "terminal_reasons": {
+            "RELEASE_CONFIRMED": 1
+          },
+          "terminals": 1,
+          "terminals_without_down": 0,
+          "total_edges": 3,
+          "up_without_release_evidence": 0
+        },
+        "no_callback_timeout": {
+          "accepted_validator_problems": [],
+          "accepted_validator_violations": 0,
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "display_held_frames": 3,
+          "display_states": {
+            "HELD": 3,
+            "LIVE": 3,
+            "NONE": 54,
+            "UNMODELLED": 0
+          },
+          "duplicate_down": 0,
+          "engine": "ContactEligibilityOracle",
+          "event_counts": {
+            "Cancel": 1,
+            "Contact": 0,
+            "Down": 1,
+            "Held": 0,
+            "Up": 0
+          },
+          "event_stream_sha256": "e2f75f5863ea7b72ca68e17256d1ead782a1d81788dbc9255df8aaf47005ca77",
+          "frames_reversed": 0,
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "no_callback_timeout_channel_frames": 3,
+          "strict_validator_problems": [],
+          "strict_validator_violations": 0,
+          "terminal_reasons": {
+            "NO_CALLBACK_TIMEOUT": 1
+          },
+          "terminals": 1,
+          "terminals_without_down": 0,
+          "total_edges": 2,
+          "up_without_release_evidence": 0
+        },
+        "nominal_release": {
+          "accepted_validator_problems": [],
+          "accepted_validator_violations": 0,
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "display_held_frames": 0,
+          "display_states": {
+            "HELD": 0,
+            "LIVE": 7,
+            "NONE": 63,
+            "UNMODELLED": 0
+          },
+          "duplicate_down": 0,
+          "engine": "ContactEligibilityOracle",
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 2,
+            "Down": 1,
+            "Held": 2,
+            "Up": 1
+          },
+          "event_stream_sha256": "7a3ce87cfe914191cbc7b54f637d92044a47141fa4120700cccda204dcf97793",
+          "frames_reversed": 0,
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "no_callback_timeout_channel_frames": 0,
+          "strict_validator_problems": [],
+          "strict_validator_violations": 0,
+          "terminal_reasons": {
+            "RELEASE_CONFIRMED": 1
+          },
+          "terminals": 1,
+          "terminals_without_down": 0,
+          "total_edges": 4,
+          "up_without_release_evidence": 0
+        },
+        "object_identity_lost": {
+          "accepted_validator_problems": [],
+          "accepted_validator_violations": 0,
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "display_held_frames": 0,
+          "display_states": {
+            "HELD": 0,
+            "LIVE": 4,
+            "NONE": 36,
+            "UNMODELLED": 0
+          },
+          "duplicate_down": 0,
+          "engine": "ContactEligibilityOracle",
+          "event_counts": {
+            "Cancel": 1,
+            "Contact": 0,
+            "Down": 1,
+            "Held": 0,
+            "Up": 0
+          },
+          "event_stream_sha256": "3aeca69f2e84ee03decf5487cf2bfb2b7f959eb72f2bba9f64185a7724b448ee",
+          "frames_reversed": 0,
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "no_callback_timeout_channel_frames": 0,
+          "strict_validator_problems": [],
+          "strict_validator_violations": 0,
+          "terminal_reasons": {
+            "OBJECT_IDENTITY_LOST": 1
+          },
+          "terminals": 1,
+          "terminals_without_down": 0,
+          "total_edges": 2,
+          "up_without_release_evidence": 0
+        },
+        "object_switch_confirmed": {
+          "accepted_validator_problems": [],
+          "accepted_validator_violations": 0,
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "display_held_frames": 0,
+          "display_states": {
+            "HELD": 0,
+            "LIVE": 9,
+            "NONE": 81,
+            "UNMODELLED": 0
+          },
+          "duplicate_down": 0,
+          "engine": "ContactEligibilityOracle",
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 2,
+            "Down": 2,
+            "Held": 2,
+            "Up": 2
+          },
+          "event_stream_sha256": "eee270a73603f3fc4d9bb3bb78748c1935e72ea5f7321db8e51c21769cf1790d",
+          "frames_reversed": 0,
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "no_callback_timeout_channel_frames": 0,
+          "strict_validator_problems": [],
+          "strict_validator_violations": 0,
+          "terminal_reasons": {
+            "RELEASE_CONFIRMED": 2
+          },
+          "terminals": 2,
+          "terminals_without_down": 0,
+          "total_edges": 6,
+          "up_without_release_evidence": 0
+        },
+        "object_switch_unknown": {
+          "accepted_validator_problems": [],
+          "accepted_validator_violations": 0,
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "display_held_frames": 0,
+          "display_states": {
+            "HELD": 0,
+            "LIVE": 5,
+            "NONE": 45,
+            "UNMODELLED": 0
+          },
+          "duplicate_down": 0,
+          "engine": "ContactEligibilityOracle",
+          "event_counts": {
+            "Cancel": 1,
+            "Contact": 0,
+            "Down": 1,
+            "Held": 0,
+            "Up": 0
+          },
+          "event_stream_sha256": "5cbbc7feb01142348734811db338c9dd99e68703d62eb1a6e5f529b586f16189",
+          "frames_reversed": 0,
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "no_callback_timeout_channel_frames": 0,
+          "strict_validator_problems": [],
+          "strict_validator_violations": 0,
+          "terminal_reasons": {
+            "OBJECT_SWITCH_UNKNOWN": 1
+          },
+          "terminals": 1,
+          "terminals_without_down": 0,
+          "total_edges": 2,
+          "up_without_release_evidence": 0
+        },
+        "opposite_hand_invariant": {
+          "accepted_validator_problems": [],
+          "accepted_validator_violations": 0,
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "display_held_frames": 4,
+          "display_states": {
+            "HELD": 4,
+            "LIVE": 10,
+            "NONE": 56,
+            "UNMODELLED": 0
+          },
+          "duplicate_down": 0,
+          "engine": "ContactEligibilityOracle",
+          "event_counts": {
+            "Cancel": 1,
+            "Contact": 2,
+            "Down": 2,
+            "Held": 2,
+            "Up": 1
+          },
+          "event_stream_sha256": "5e609ca2e87e40f759b06c107b8acd35d2b876bec87ab228c8df23cb3b83e0ca",
+          "frames_reversed": 0,
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "no_callback_timeout_channel_frames": 4,
+          "strict_validator_problems": [],
+          "strict_validator_violations": 0,
+          "terminal_reasons": {
+            "NO_CALLBACK_TIMEOUT": 1,
+            "RELEASE_CONFIRMED": 1
+          },
+          "terminals": 2,
+          "terminals_without_down": 0,
+          "total_edges": 6,
+          "up_without_release_evidence": 0
+        },
+        "recover_inside_no_separation": {
+          "accepted_validator_problems": [],
+          "accepted_validator_violations": 0,
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "display_held_frames": 1,
+          "display_states": {
+            "HELD": 1,
+            "LIVE": 12,
+            "NONE": 117,
+            "UNMODELLED": 0
+          },
+          "duplicate_down": 0,
+          "engine": "ContactEligibilityOracle",
+          "event_counts": {
+            "Cancel": 1,
+            "Contact": 1,
+            "Down": 2,
+            "Held": 1,
+            "Up": 1
+          },
+          "event_stream_sha256": "52a1d33edeb4696a0adfeb7a49fc127fe7722f08a5029acd7e74de7fab5e5aff",
+          "frames_reversed": 0,
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "no_callback_timeout_channel_frames": 1,
+          "strict_validator_problems": [],
+          "strict_validator_violations": 0,
+          "terminal_reasons": {
+            "NO_CALLBACK_TIMEOUT": 1,
+            "RELEASE_CONFIRMED": 1
+          },
+          "terminals": 2,
+          "terminals_without_down": 0,
+          "total_edges": 5,
+          "up_without_release_evidence": 0
+        },
+        "required_joint_invalid": {
+          "accepted_validator_problems": [],
+          "accepted_validator_violations": 0,
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "display_held_frames": 2,
+          "display_states": {
+            "HELD": 2,
+            "LIVE": 3,
+            "NONE": 45,
+            "UNMODELLED": 0
+          },
+          "duplicate_down": 0,
+          "engine": "ContactEligibilityOracle",
+          "event_counts": {
+            "Cancel": 1,
+            "Contact": 0,
+            "Down": 1,
+            "Held": 0,
+            "Up": 0
+          },
+          "event_stream_sha256": "c152db71d469826e2ef236a2e5d50d810ff4c1c880f8f265a8779a8038fb4586",
+          "frames_reversed": 0,
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "no_callback_timeout_channel_frames": 0,
+          "strict_validator_problems": [],
+          "strict_validator_violations": 0,
+          "terminal_reasons": {
+            "REQUIRED_JOINT_INVALID": 1
+          },
+          "terminals": 1,
+          "terminals_without_down": 0,
+          "total_edges": 2,
+          "up_without_release_evidence": 0
+        },
+        "reversed_timestamp": {
+          "accepted_validator_problems": [],
+          "accepted_validator_violations": 0,
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "display_held_frames": 0,
+          "display_states": {
+            "HELD": 0,
+            "LIVE": 7,
+            "NONE": 63,
+            "UNMODELLED": 0
+          },
+          "duplicate_down": 0,
+          "engine": "ContactEligibilityOracle",
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 2,
+            "Down": 1,
+            "Held": 2,
+            "Up": 1
+          },
+          "event_stream_sha256": "7a3ce87cfe914191cbc7b54f637d92044a47141fa4120700cccda204dcf97793",
+          "frames_reversed": 1,
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "no_callback_timeout_channel_frames": 0,
+          "strict_validator_problems": [],
+          "strict_validator_violations": 0,
+          "terminal_reasons": {
+            "RELEASE_CONFIRMED": 1
+          },
+          "terminals": 1,
+          "terminals_without_down": 0,
+          "total_edges": 4,
+          "up_without_release_evidence": 0
+        },
+        "same_timestamp_frame": {
+          "accepted_validator_problems": [],
+          "accepted_validator_violations": 0,
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "display_held_frames": 0,
+          "display_states": {
+            "HELD": 0,
+            "LIVE": 6,
+            "NONE": 54,
+            "UNMODELLED": 0
+          },
+          "duplicate_down": 0,
+          "engine": "ContactEligibilityOracle",
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 2,
+            "Down": 1,
+            "Held": 2,
+            "Up": 1
+          },
+          "event_stream_sha256": "176e2568db6158f41eeda1646766cccb324176f487b2a37eb16cb5c3cba189ba",
+          "frames_reversed": 0,
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "no_callback_timeout_channel_frames": 0,
+          "strict_validator_problems": [],
+          "strict_validator_violations": 0,
+          "terminal_reasons": {
+            "RELEASE_CONFIRMED": 1
+          },
+          "terminals": 1,
+          "terminals_without_down": 0,
+          "total_edges": 4,
+          "up_without_release_evidence": 0
+        },
+        "segment_reset": {
+          "accepted_validator_problems": [],
+          "accepted_validator_violations": 0,
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "display_held_frames": 0,
+          "display_states": {
+            "HELD": 0,
+            "LIVE": 4,
+            "NONE": 36,
+            "UNMODELLED": 0
+          },
+          "duplicate_down": 0,
+          "engine": "ContactEligibilityOracle",
+          "event_counts": {
+            "Cancel": 1,
+            "Contact": 0,
+            "Down": 1,
+            "Held": 0,
+            "Up": 0
+          },
+          "event_stream_sha256": "dfb4bc77f2325da7acb2f465fd64546649be9fae351b3ed9cff4ed61e497a5dd",
+          "frames_reversed": 0,
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "no_callback_timeout_channel_frames": 0,
+          "strict_validator_problems": [],
+          "strict_validator_violations": 0,
+          "terminal_reasons": {
+            "SEGMENT_RESET": 1
+          },
+          "terminals": 1,
+          "terminals_without_down": 0,
+          "total_edges": 2,
+          "up_without_release_evidence": 0
+        },
+        "stale_arrival_timeout": {
+          "accepted_validator_problems": [],
+          "accepted_validator_violations": 0,
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "display_held_frames": 0,
+          "display_states": {
+            "HELD": 0,
+            "LIVE": 4,
+            "NONE": 36,
+            "UNMODELLED": 0
+          },
+          "duplicate_down": 0,
+          "engine": "ContactEligibilityOracle",
+          "event_counts": {
+            "Cancel": 1,
+            "Contact": 0,
+            "Down": 1,
+            "Held": 0,
+            "Up": 0
+          },
+          "event_stream_sha256": "cc37adef4a634f39fe01f8ca33bf844be5092a884c0d111ab987f68c2e3cf618",
+          "frames_reversed": 0,
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "no_callback_timeout_channel_frames": 1,
+          "strict_validator_problems": [],
+          "strict_validator_violations": 0,
+          "terminal_reasons": {
+            "NO_CALLBACK_TIMEOUT": 1
+          },
+          "terminals": 1,
+          "terminals_without_down": 0,
+          "total_edges": 2,
+          "up_without_release_evidence": 0
+        }
+      },
+      "failing_cases": [],
+      "terminal_reasons": {
+        "NO_CALLBACK_TIMEOUT": 4,
+        "OBJECT_IDENTITY_LOST": 1,
+        "OBJECT_SWITCH_UNKNOWN": 1,
+        "RELEASE_CONFIRMED": 8,
+        "REQUIRED_JOINT_INVALID": 1,
+        "SEGMENT_RESET": 1
+      },
+      "totals": {
+        "accepted_validator_violations": 0,
+        "auto_continuations": 0,
+        "display_contact_separation_violations": 0,
+        "display_held_frames": 10,
+        "duplicate_down": 0,
+        "expectation_failures": 0,
+        "frames_reversed": 1,
+        "ghost_after_terminal": 0,
+        "mask_violations": 0,
+        "max_terminals_per_down": 13,
+        "no_callback_timeout_channel_frames": 9,
+        "strict_validator_violations": 0,
+        "terminals": 16,
+        "terminals_without_down": 0,
+        "total_edges": 44,
+        "up_without_release_evidence": 0
+      }
+    },
+    "switches": {
+      "display_separation": {
+        "delta_vs_full": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "expectation_failures": 1,
+          "mask_violations": 0,
+          "no_callback_timeout_channel_frames": 0,
+          "up_without_release_evidence": 0
+        },
+        "failing_cases": [
+          "required_joint_invalid"
+        ],
+        "meaningful": true,
+        "summary": {
+          "cases": {
+            "debounce_before_threshold": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 36,
+                "LIVE": 4,
+                "NONE": 0,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 0,
+                "Down": 0,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 0,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {},
+              "terminals": 0,
+              "terminals_without_down": 0,
+              "total_edges": 0,
+              "up_without_release_evidence": 0
+            },
+            "debounce_equal_threshold": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 45,
+                "LIVE": 5,
+                "NONE": 0,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 1,
+                "Down": 1,
+                "Held": 1,
+                "Up": 1
+              },
+              "event_stream_sha256": "15a7d149ac75f678357ca64761eb5e17ecb1d6e04b9286f157787d7f13b55617",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 3,
+              "up_without_release_evidence": 0
+            },
+            "no_callback_timeout": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 3,
+              "display_states": {
+                "HELD": 57,
+                "LIVE": 3,
+                "NONE": 0,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "e2f75f5863ea7b72ca68e17256d1ead782a1d81788dbc9255df8aaf47005ca77",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 3,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "nominal_release": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 63,
+                "LIVE": 7,
+                "NONE": 0,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "7a3ce87cfe914191cbc7b54f637d92044a47141fa4120700cccda204dcf97793",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 4,
+              "up_without_release_evidence": 0
+            },
+            "object_identity_lost": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 36,
+                "LIVE": 4,
+                "NONE": 0,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "3aeca69f2e84ee03decf5487cf2bfb2b7f959eb72f2bba9f64185a7724b448ee",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "OBJECT_IDENTITY_LOST": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "object_switch_confirmed": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 81,
+                "LIVE": 9,
+                "NONE": 0,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 2,
+                "Held": 2,
+                "Up": 2
+              },
+              "event_stream_sha256": "eee270a73603f3fc4d9bb3bb78748c1935e72ea5f7321db8e51c21769cf1790d",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 2
+              },
+              "terminals": 2,
+              "terminals_without_down": 0,
+              "total_edges": 6,
+              "up_without_release_evidence": 0
+            },
+            "object_switch_unknown": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 45,
+                "LIVE": 5,
+                "NONE": 0,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "5cbbc7feb01142348734811db338c9dd99e68703d62eb1a6e5f529b586f16189",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "OBJECT_SWITCH_UNKNOWN": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "opposite_hand_invariant": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 4,
+              "display_states": {
+                "HELD": 60,
+                "LIVE": 10,
+                "NONE": 0,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 2,
+                "Down": 2,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "5e609ca2e87e40f759b06c107b8acd35d2b876bec87ab228c8df23cb3b83e0ca",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 4,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1,
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 2,
+              "terminals_without_down": 0,
+              "total_edges": 6,
+              "up_without_release_evidence": 0
+            },
+            "recover_inside_no_separation": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 1,
+              "display_states": {
+                "HELD": 118,
+                "LIVE": 12,
+                "NONE": 0,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 1,
+                "Down": 2,
+                "Held": 1,
+                "Up": 1
+              },
+              "event_stream_sha256": "52a1d33edeb4696a0adfeb7a49fc127fe7722f08a5029acd7e74de7fab5e5aff",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 1,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1,
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 2,
+              "terminals_without_down": 0,
+              "total_edges": 5,
+              "up_without_release_evidence": 0
+            },
+            "required_joint_invalid": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 45,
+                "LIVE": 5,
+                "NONE": 0,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "c152db71d469826e2ef236a2e5d50d810ff4c1c880f8f265a8779a8038fb4586",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "REQUIRED_JOINT_INVALID": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "reversed_timestamp": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 63,
+                "LIVE": 7,
+                "NONE": 0,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "7a3ce87cfe914191cbc7b54f637d92044a47141fa4120700cccda204dcf97793",
+              "frames_reversed": 1,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 4,
+              "up_without_release_evidence": 0
+            },
+            "same_timestamp_frame": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 54,
+                "LIVE": 6,
+                "NONE": 0,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "176e2568db6158f41eeda1646766cccb324176f487b2a37eb16cb5c3cba189ba",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 4,
+              "up_without_release_evidence": 0
+            },
+            "segment_reset": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 36,
+                "LIVE": 4,
+                "NONE": 0,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "dfb4bc77f2325da7acb2f465fd64546649be9fae351b3ed9cff4ed61e497a5dd",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "SEGMENT_RESET": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "stale_arrival_timeout": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 36,
+                "LIVE": 4,
+                "NONE": 0,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "cc37adef4a634f39fe01f8ca33bf844be5092a884c0d111ab987f68c2e3cf618",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 1,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            }
+          },
+          "failing_cases": [
+            "required_joint_invalid"
+          ],
+          "terminal_reasons": {
+            "NO_CALLBACK_TIMEOUT": 4,
+            "OBJECT_IDENTITY_LOST": 1,
+            "OBJECT_SWITCH_UNKNOWN": 1,
+            "RELEASE_CONFIRMED": 8,
+            "REQUIRED_JOINT_INVALID": 1,
+            "SEGMENT_RESET": 1
+          },
+          "totals": {
+            "accepted_validator_violations": 0,
+            "auto_continuations": 0,
+            "display_contact_separation_violations": 0,
+            "display_held_frames": 8,
+            "duplicate_down": 0,
+            "expectation_failures": 1,
+            "frames_reversed": 1,
+            "ghost_after_terminal": 0,
+            "mask_violations": 0,
+            "max_terminals_per_down": 13,
+            "no_callback_timeout_channel_frames": 9,
+            "strict_validator_violations": 0,
+            "terminals": 16,
+            "terminals_without_down": 0,
+            "total_edges": 44,
+            "up_without_release_evidence": 0
+          }
+        },
+        "switched_off": "display_separation",
+        "terminal_reason_delta": {}
+      },
+      "identity_aware": {
+        "delta_vs_full": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "expectation_failures": 2,
+          "mask_violations": 0,
+          "no_callback_timeout_channel_frames": 0,
+          "up_without_release_evidence": 0
+        },
+        "failing_cases": [
+          "object_identity_lost",
+          "object_switch_unknown"
+        ],
+        "meaningful": true,
+        "summary": {
+          "cases": {
+            "debounce_before_threshold": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 0,
+                "Down": 0,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 0,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {},
+              "terminals": 0,
+              "terminals_without_down": 0,
+              "total_edges": 0,
+              "up_without_release_evidence": 0
+            },
+            "debounce_equal_threshold": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 5,
+                "NONE": 45,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 1,
+                "Down": 1,
+                "Held": 1,
+                "Up": 1
+              },
+              "event_stream_sha256": "15a7d149ac75f678357ca64761eb5e17ecb1d6e04b9286f157787d7f13b55617",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 3,
+              "up_without_release_evidence": 0
+            },
+            "no_callback_timeout": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 3,
+              "display_states": {
+                "HELD": 3,
+                "LIVE": 3,
+                "NONE": 54,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "e2f75f5863ea7b72ca68e17256d1ead782a1d81788dbc9255df8aaf47005ca77",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 3,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "nominal_release": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 7,
+                "NONE": 63,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "7a3ce87cfe914191cbc7b54f637d92044a47141fa4120700cccda204dcf97793",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 4,
+              "up_without_release_evidence": 0
+            },
+            "object_identity_lost": {
+              "accepted_validator_problems": [
+                "Down on right/Index (event 1) was never terminated"
+              ],
+              "accepted_validator_violations": 1,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 1,
+                "Down": 1,
+                "Held": 1,
+                "Up": 0
+              },
+              "event_stream_sha256": "3782c8c4c119f976468cf00f7ae9fe81d4b61d69c7f6ef47dbd6dabee1d2a17c",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 0,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [
+                "Down on right/Index (event 1) was never terminated"
+              ],
+              "strict_validator_violations": 1,
+              "terminal_reasons": {},
+              "terminals": 0,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "object_switch_confirmed": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 9,
+                "NONE": 81,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 2,
+                "Held": 2,
+                "Up": 2
+              },
+              "event_stream_sha256": "eee270a73603f3fc4d9bb3bb78748c1935e72ea5f7321db8e51c21769cf1790d",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 2
+              },
+              "terminals": 2,
+              "terminals_without_down": 0,
+              "total_edges": 6,
+              "up_without_release_evidence": 0
+            },
+            "object_switch_unknown": {
+              "accepted_validator_problems": [
+                "Down on right/Index (event 1) was never terminated"
+              ],
+              "accepted_validator_violations": 1,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 5,
+                "NONE": 45,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 0
+              },
+              "event_stream_sha256": "fb8602fa295230ce4e51ea8d6e8d999e13aacdf302fce4b6a36a2455d0f5cdce",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 0,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [
+                "Down on right/Index (event 1) was never terminated"
+              ],
+              "strict_validator_violations": 1,
+              "terminal_reasons": {},
+              "terminals": 0,
+              "terminals_without_down": 0,
+              "total_edges": 3,
+              "up_without_release_evidence": 0
+            },
+            "opposite_hand_invariant": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 4,
+              "display_states": {
+                "HELD": 4,
+                "LIVE": 10,
+                "NONE": 56,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 2,
+                "Down": 2,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "5e609ca2e87e40f759b06c107b8acd35d2b876bec87ab228c8df23cb3b83e0ca",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 4,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1,
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 2,
+              "terminals_without_down": 0,
+              "total_edges": 6,
+              "up_without_release_evidence": 0
+            },
+            "recover_inside_no_separation": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 1,
+              "display_states": {
+                "HELD": 1,
+                "LIVE": 12,
+                "NONE": 117,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 1,
+                "Down": 2,
+                "Held": 1,
+                "Up": 1
+              },
+              "event_stream_sha256": "52a1d33edeb4696a0adfeb7a49fc127fe7722f08a5029acd7e74de7fab5e5aff",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 1,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1,
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 2,
+              "terminals_without_down": 0,
+              "total_edges": 5,
+              "up_without_release_evidence": 0
+            },
+            "required_joint_invalid": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 2,
+              "display_states": {
+                "HELD": 2,
+                "LIVE": 3,
+                "NONE": 45,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "c152db71d469826e2ef236a2e5d50d810ff4c1c880f8f265a8779a8038fb4586",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "REQUIRED_JOINT_INVALID": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "reversed_timestamp": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 7,
+                "NONE": 63,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "7a3ce87cfe914191cbc7b54f637d92044a47141fa4120700cccda204dcf97793",
+              "frames_reversed": 1,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 4,
+              "up_without_release_evidence": 0
+            },
+            "same_timestamp_frame": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 6,
+                "NONE": 54,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "176e2568db6158f41eeda1646766cccb324176f487b2a37eb16cb5c3cba189ba",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 4,
+              "up_without_release_evidence": 0
+            },
+            "segment_reset": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "dfb4bc77f2325da7acb2f465fd64546649be9fae351b3ed9cff4ed61e497a5dd",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "SEGMENT_RESET": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "stale_arrival_timeout": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "cc37adef4a634f39fe01f8ca33bf844be5092a884c0d111ab987f68c2e3cf618",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 1,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            }
+          },
+          "failing_cases": [
+            "object_identity_lost",
+            "object_switch_unknown"
+          ],
+          "terminal_reasons": {
+            "NO_CALLBACK_TIMEOUT": 4,
+            "RELEASE_CONFIRMED": 8,
+            "REQUIRED_JOINT_INVALID": 1,
+            "SEGMENT_RESET": 1
+          },
+          "totals": {
+            "accepted_validator_violations": 2,
+            "auto_continuations": 0,
+            "display_contact_separation_violations": 0,
+            "display_held_frames": 10,
+            "duplicate_down": 0,
+            "expectation_failures": 2,
+            "frames_reversed": 1,
+            "ghost_after_terminal": 0,
+            "mask_violations": 0,
+            "max_terminals_per_down": 11,
+            "no_callback_timeout_channel_frames": 9,
+            "strict_validator_violations": 2,
+            "terminals": 14,
+            "terminals_without_down": 0,
+            "total_edges": 45,
+            "up_without_release_evidence": 0
+          }
+        },
+        "switched_off": "identity_aware",
+        "terminal_reason_delta": {
+          "OBJECT_IDENTITY_LOST": -1,
+          "OBJECT_SWITCH_UNKNOWN": -1
+        }
+      },
+      "mask_aware": {
+        "delta_vs_full": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "expectation_failures": 1,
+          "mask_violations": 2,
+          "no_callback_timeout_channel_frames": 0,
+          "up_without_release_evidence": 0
+        },
+        "failing_cases": [
+          "required_joint_invalid"
+        ],
+        "meaningful": true,
+        "summary": {
+          "cases": {
+            "debounce_before_threshold": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 0,
+                "Down": 0,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 0,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {},
+              "terminals": 0,
+              "terminals_without_down": 0,
+              "total_edges": 0,
+              "up_without_release_evidence": 0
+            },
+            "debounce_equal_threshold": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 5,
+                "NONE": 45,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 1,
+                "Down": 1,
+                "Held": 1,
+                "Up": 1
+              },
+              "event_stream_sha256": "15a7d149ac75f678357ca64761eb5e17ecb1d6e04b9286f157787d7f13b55617",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 3,
+              "up_without_release_evidence": 0
+            },
+            "no_callback_timeout": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 3,
+              "display_states": {
+                "HELD": 3,
+                "LIVE": 3,
+                "NONE": 54,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "e2f75f5863ea7b72ca68e17256d1ead782a1d81788dbc9255df8aaf47005ca77",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 3,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "nominal_release": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 7,
+                "NONE": 63,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "7a3ce87cfe914191cbc7b54f637d92044a47141fa4120700cccda204dcf97793",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 4,
+              "up_without_release_evidence": 0
+            },
+            "object_identity_lost": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "3aeca69f2e84ee03decf5487cf2bfb2b7f959eb72f2bba9f64185a7724b448ee",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "OBJECT_IDENTITY_LOST": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "object_switch_confirmed": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 9,
+                "NONE": 81,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 2,
+                "Held": 2,
+                "Up": 2
+              },
+              "event_stream_sha256": "eee270a73603f3fc4d9bb3bb78748c1935e72ea5f7321db8e51c21769cf1790d",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 2
+              },
+              "terminals": 2,
+              "terminals_without_down": 0,
+              "total_edges": 6,
+              "up_without_release_evidence": 0
+            },
+            "object_switch_unknown": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 5,
+                "NONE": 45,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "5cbbc7feb01142348734811db338c9dd99e68703d62eb1a6e5f529b586f16189",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "OBJECT_SWITCH_UNKNOWN": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "opposite_hand_invariant": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 4,
+              "display_states": {
+                "HELD": 4,
+                "LIVE": 10,
+                "NONE": 56,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 2,
+                "Down": 2,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "5e609ca2e87e40f759b06c107b8acd35d2b876bec87ab228c8df23cb3b83e0ca",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 4,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1,
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 2,
+              "terminals_without_down": 0,
+              "total_edges": 6,
+              "up_without_release_evidence": 0
+            },
+            "recover_inside_no_separation": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 1,
+              "display_states": {
+                "HELD": 1,
+                "LIVE": 12,
+                "NONE": 117,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 1,
+                "Down": 2,
+                "Held": 1,
+                "Up": 1
+              },
+              "event_stream_sha256": "52a1d33edeb4696a0adfeb7a49fc127fe7722f08a5029acd7e74de7fab5e5aff",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 1,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1,
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 2,
+              "terminals_without_down": 0,
+              "total_edges": 5,
+              "up_without_release_evidence": 0
+            },
+            "required_joint_invalid": {
+              "accepted_validator_problems": [
+                "Down on right/Index (event 1) was never terminated"
+              ],
+              "accepted_validator_violations": 1,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 5,
+                "NONE": 45,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 0
+              },
+              "event_stream_sha256": "fb8602fa295230ce4e51ea8d6e8d999e13aacdf302fce4b6a36a2455d0f5cdce",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 2,
+              "max_terminals_per_down": 0,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [
+                "Down on right/Index (event 1) was never terminated"
+              ],
+              "strict_validator_violations": 1,
+              "terminal_reasons": {},
+              "terminals": 0,
+              "terminals_without_down": 0,
+              "total_edges": 3,
+              "up_without_release_evidence": 0
+            },
+            "reversed_timestamp": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 7,
+                "NONE": 63,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "7a3ce87cfe914191cbc7b54f637d92044a47141fa4120700cccda204dcf97793",
+              "frames_reversed": 1,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 4,
+              "up_without_release_evidence": 0
+            },
+            "same_timestamp_frame": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 6,
+                "NONE": 54,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "176e2568db6158f41eeda1646766cccb324176f487b2a37eb16cb5c3cba189ba",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 4,
+              "up_without_release_evidence": 0
+            },
+            "segment_reset": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "dfb4bc77f2325da7acb2f465fd64546649be9fae351b3ed9cff4ed61e497a5dd",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "SEGMENT_RESET": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "stale_arrival_timeout": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "cc37adef4a634f39fe01f8ca33bf844be5092a884c0d111ab987f68c2e3cf618",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 1,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            }
+          },
+          "failing_cases": [
+            "required_joint_invalid"
+          ],
+          "terminal_reasons": {
+            "NO_CALLBACK_TIMEOUT": 4,
+            "OBJECT_IDENTITY_LOST": 1,
+            "OBJECT_SWITCH_UNKNOWN": 1,
+            "RELEASE_CONFIRMED": 8,
+            "SEGMENT_RESET": 1
+          },
+          "totals": {
+            "accepted_validator_violations": 1,
+            "auto_continuations": 0,
+            "display_contact_separation_violations": 0,
+            "display_held_frames": 8,
+            "duplicate_down": 0,
+            "expectation_failures": 1,
+            "frames_reversed": 1,
+            "ghost_after_terminal": 0,
+            "mask_violations": 2,
+            "max_terminals_per_down": 12,
+            "no_callback_timeout_channel_frames": 9,
+            "strict_validator_violations": 1,
+            "terminals": 15,
+            "terminals_without_down": 0,
+            "total_edges": 45,
+            "up_without_release_evidence": 0
+          }
+        },
+        "switched_off": "mask_aware",
+        "terminal_reason_delta": {
+          "REQUIRED_JOINT_INVALID": -1
+        }
+      },
+      "require_confirmed_separation": {
+        "delta_vs_full": {
+          "auto_continuations": 1,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "expectation_failures": 1,
+          "mask_violations": 0,
+          "no_callback_timeout_channel_frames": 0,
+          "up_without_release_evidence": 0
+        },
+        "failing_cases": [
+          "recover_inside_no_separation"
+        ],
+        "meaningful": true,
+        "summary": {
+          "cases": {
+            "debounce_before_threshold": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 0,
+                "Down": 0,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 0,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {},
+              "terminals": 0,
+              "terminals_without_down": 0,
+              "total_edges": 0,
+              "up_without_release_evidence": 0
+            },
+            "debounce_equal_threshold": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 5,
+                "NONE": 45,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 1,
+                "Down": 1,
+                "Held": 1,
+                "Up": 1
+              },
+              "event_stream_sha256": "15a7d149ac75f678357ca64761eb5e17ecb1d6e04b9286f157787d7f13b55617",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 3,
+              "up_without_release_evidence": 0
+            },
+            "no_callback_timeout": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 3,
+              "display_states": {
+                "HELD": 3,
+                "LIVE": 3,
+                "NONE": 54,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "e2f75f5863ea7b72ca68e17256d1ead782a1d81788dbc9255df8aaf47005ca77",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 3,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "nominal_release": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 7,
+                "NONE": 63,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "7a3ce87cfe914191cbc7b54f637d92044a47141fa4120700cccda204dcf97793",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 4,
+              "up_without_release_evidence": 0
+            },
+            "object_identity_lost": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "3aeca69f2e84ee03decf5487cf2bfb2b7f959eb72f2bba9f64185a7724b448ee",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "OBJECT_IDENTITY_LOST": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "object_switch_confirmed": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 9,
+                "NONE": 81,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 2,
+                "Held": 2,
+                "Up": 2
+              },
+              "event_stream_sha256": "eee270a73603f3fc4d9bb3bb78748c1935e72ea5f7321db8e51c21769cf1790d",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 2
+              },
+              "terminals": 2,
+              "terminals_without_down": 0,
+              "total_edges": 6,
+              "up_without_release_evidence": 0
+            },
+            "object_switch_unknown": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 5,
+                "NONE": 45,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "5cbbc7feb01142348734811db338c9dd99e68703d62eb1a6e5f529b586f16189",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "OBJECT_SWITCH_UNKNOWN": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "opposite_hand_invariant": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 4,
+              "display_states": {
+                "HELD": 4,
+                "LIVE": 10,
+                "NONE": 56,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 2,
+                "Down": 2,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "5e609ca2e87e40f759b06c107b8acd35d2b876bec87ab228c8df23cb3b83e0ca",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 4,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1,
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 2,
+              "terminals_without_down": 0,
+              "total_edges": 6,
+              "up_without_release_evidence": 0
+            },
+            "recover_inside_no_separation": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 1,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 1,
+              "display_states": {
+                "HELD": 1,
+                "LIVE": 12,
+                "NONE": 117,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 3,
+                "Down": 3,
+                "Held": 3,
+                "Up": 2
+              },
+              "event_stream_sha256": "2b314247a4f115a68787bc2461025940e30e17c6eb0e909372d863721b3e9020",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 1,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1,
+                "RELEASE_CONFIRMED": 2
+              },
+              "terminals": 3,
+              "terminals_without_down": 0,
+              "total_edges": 9,
+              "up_without_release_evidence": 0
+            },
+            "required_joint_invalid": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 2,
+              "display_states": {
+                "HELD": 2,
+                "LIVE": 3,
+                "NONE": 45,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "c152db71d469826e2ef236a2e5d50d810ff4c1c880f8f265a8779a8038fb4586",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "REQUIRED_JOINT_INVALID": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "reversed_timestamp": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 7,
+                "NONE": 63,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "7a3ce87cfe914191cbc7b54f637d92044a47141fa4120700cccda204dcf97793",
+              "frames_reversed": 1,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 4,
+              "up_without_release_evidence": 0
+            },
+            "same_timestamp_frame": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 6,
+                "NONE": 54,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "176e2568db6158f41eeda1646766cccb324176f487b2a37eb16cb5c3cba189ba",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 4,
+              "up_without_release_evidence": 0
+            },
+            "segment_reset": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "dfb4bc77f2325da7acb2f465fd64546649be9fae351b3ed9cff4ed61e497a5dd",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "SEGMENT_RESET": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "stale_arrival_timeout": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "cc37adef4a634f39fe01f8ca33bf844be5092a884c0d111ab987f68c2e3cf618",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 1,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            }
+          },
+          "failing_cases": [
+            "recover_inside_no_separation"
+          ],
+          "terminal_reasons": {
+            "NO_CALLBACK_TIMEOUT": 4,
+            "OBJECT_IDENTITY_LOST": 1,
+            "OBJECT_SWITCH_UNKNOWN": 1,
+            "RELEASE_CONFIRMED": 9,
+            "REQUIRED_JOINT_INVALID": 1,
+            "SEGMENT_RESET": 1
+          },
+          "totals": {
+            "accepted_validator_violations": 0,
+            "auto_continuations": 1,
+            "display_contact_separation_violations": 0,
+            "display_held_frames": 10,
+            "duplicate_down": 0,
+            "expectation_failures": 1,
+            "frames_reversed": 1,
+            "ghost_after_terminal": 0,
+            "mask_violations": 0,
+            "max_terminals_per_down": 13,
+            "no_callback_timeout_channel_frames": 9,
+            "strict_validator_violations": 0,
+            "terminals": 17,
+            "terminals_without_down": 0,
+            "total_edges": 48,
+            "up_without_release_evidence": 0
+          }
+        },
+        "switched_off": "require_confirmed_separation",
+        "terminal_reason_delta": {
+          "RELEASE_CONFIRMED": 1
+        }
+      },
+      "segment_aware": {
+        "delta_vs_full": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "expectation_failures": 1,
+          "mask_violations": 0,
+          "no_callback_timeout_channel_frames": 0,
+          "up_without_release_evidence": 0
+        },
+        "failing_cases": [
+          "segment_reset"
+        ],
+        "meaningful": true,
+        "summary": {
+          "cases": {
+            "debounce_before_threshold": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 0,
+                "Down": 0,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 0,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {},
+              "terminals": 0,
+              "terminals_without_down": 0,
+              "total_edges": 0,
+              "up_without_release_evidence": 0
+            },
+            "debounce_equal_threshold": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 5,
+                "NONE": 45,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 1,
+                "Down": 1,
+                "Held": 1,
+                "Up": 1
+              },
+              "event_stream_sha256": "15a7d149ac75f678357ca64761eb5e17ecb1d6e04b9286f157787d7f13b55617",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 3,
+              "up_without_release_evidence": 0
+            },
+            "no_callback_timeout": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 3,
+              "display_states": {
+                "HELD": 3,
+                "LIVE": 3,
+                "NONE": 54,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "e2f75f5863ea7b72ca68e17256d1ead782a1d81788dbc9255df8aaf47005ca77",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 3,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "nominal_release": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 7,
+                "NONE": 63,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "7a3ce87cfe914191cbc7b54f637d92044a47141fa4120700cccda204dcf97793",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 4,
+              "up_without_release_evidence": 0
+            },
+            "object_identity_lost": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "3aeca69f2e84ee03decf5487cf2bfb2b7f959eb72f2bba9f64185a7724b448ee",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "OBJECT_IDENTITY_LOST": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "object_switch_confirmed": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 9,
+                "NONE": 81,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 2,
+                "Held": 2,
+                "Up": 2
+              },
+              "event_stream_sha256": "eee270a73603f3fc4d9bb3bb78748c1935e72ea5f7321db8e51c21769cf1790d",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 2
+              },
+              "terminals": 2,
+              "terminals_without_down": 0,
+              "total_edges": 6,
+              "up_without_release_evidence": 0
+            },
+            "object_switch_unknown": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 5,
+                "NONE": 45,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "5cbbc7feb01142348734811db338c9dd99e68703d62eb1a6e5f529b586f16189",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "OBJECT_SWITCH_UNKNOWN": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "opposite_hand_invariant": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 4,
+              "display_states": {
+                "HELD": 4,
+                "LIVE": 10,
+                "NONE": 56,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 2,
+                "Down": 2,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "5e609ca2e87e40f759b06c107b8acd35d2b876bec87ab228c8df23cb3b83e0ca",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 4,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1,
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 2,
+              "terminals_without_down": 0,
+              "total_edges": 6,
+              "up_without_release_evidence": 0
+            },
+            "recover_inside_no_separation": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 1,
+              "display_states": {
+                "HELD": 1,
+                "LIVE": 12,
+                "NONE": 117,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 1,
+                "Down": 2,
+                "Held": 1,
+                "Up": 1
+              },
+              "event_stream_sha256": "52a1d33edeb4696a0adfeb7a49fc127fe7722f08a5029acd7e74de7fab5e5aff",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 1,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1,
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 2,
+              "terminals_without_down": 0,
+              "total_edges": 5,
+              "up_without_release_evidence": 0
+            },
+            "required_joint_invalid": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 2,
+              "display_states": {
+                "HELD": 2,
+                "LIVE": 3,
+                "NONE": 45,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "c152db71d469826e2ef236a2e5d50d810ff4c1c880f8f265a8779a8038fb4586",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "REQUIRED_JOINT_INVALID": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "reversed_timestamp": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 7,
+                "NONE": 63,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "7a3ce87cfe914191cbc7b54f637d92044a47141fa4120700cccda204dcf97793",
+              "frames_reversed": 1,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 4,
+              "up_without_release_evidence": 0
+            },
+            "same_timestamp_frame": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 6,
+                "NONE": 54,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "176e2568db6158f41eeda1646766cccb324176f487b2a37eb16cb5c3cba189ba",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 4,
+              "up_without_release_evidence": 0
+            },
+            "segment_reset": {
+              "accepted_validator_problems": [
+                "Down on right/Index (event 1) was never terminated"
+              ],
+              "accepted_validator_violations": 1,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 1,
+                "Down": 1,
+                "Held": 1,
+                "Up": 0
+              },
+              "event_stream_sha256": "3782c8c4c119f976468cf00f7ae9fe81d4b61d69c7f6ef47dbd6dabee1d2a17c",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 0,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [
+                "Down on right/Index (event 1) was never terminated"
+              ],
+              "strict_validator_violations": 1,
+              "terminal_reasons": {},
+              "terminals": 0,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "stale_arrival_timeout": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "cc37adef4a634f39fe01f8ca33bf844be5092a884c0d111ab987f68c2e3cf618",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 1,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "NO_CALLBACK_TIMEOUT": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            }
+          },
+          "failing_cases": [
+            "segment_reset"
+          ],
+          "terminal_reasons": {
+            "NO_CALLBACK_TIMEOUT": 4,
+            "OBJECT_IDENTITY_LOST": 1,
+            "OBJECT_SWITCH_UNKNOWN": 1,
+            "RELEASE_CONFIRMED": 8,
+            "REQUIRED_JOINT_INVALID": 1
+          },
+          "totals": {
+            "accepted_validator_violations": 1,
+            "auto_continuations": 0,
+            "display_contact_separation_violations": 0,
+            "display_held_frames": 10,
+            "duplicate_down": 0,
+            "expectation_failures": 1,
+            "frames_reversed": 1,
+            "ghost_after_terminal": 0,
+            "mask_violations": 0,
+            "max_terminals_per_down": 12,
+            "no_callback_timeout_channel_frames": 9,
+            "strict_validator_violations": 1,
+            "terminals": 15,
+            "terminals_without_down": 0,
+            "total_edges": 44,
+            "up_without_release_evidence": 0
+          }
+        },
+        "switched_off": "segment_aware",
+        "terminal_reason_delta": {
+          "SEGMENT_RESET": -1
+        }
+      },
+      "timeout_aware": {
+        "delta_vs_full": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "expectation_failures": 4,
+          "mask_violations": 0,
+          "no_callback_timeout_channel_frames": -9,
+          "up_without_release_evidence": 0
+        },
+        "failing_cases": [
+          "no_callback_timeout",
+          "opposite_hand_invariant",
+          "recover_inside_no_separation",
+          "stale_arrival_timeout"
+        ],
+        "meaningful": true,
+        "summary": {
+          "cases": {
+            "debounce_before_threshold": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 0,
+                "Down": 0,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 0,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {},
+              "terminals": 0,
+              "terminals_without_down": 0,
+              "total_edges": 0,
+              "up_without_release_evidence": 0
+            },
+            "debounce_equal_threshold": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 5,
+                "NONE": 45,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 1,
+                "Down": 1,
+                "Held": 1,
+                "Up": 1
+              },
+              "event_stream_sha256": "15a7d149ac75f678357ca64761eb5e17ecb1d6e04b9286f157787d7f13b55617",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 3,
+              "up_without_release_evidence": 0
+            },
+            "no_callback_timeout": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 3,
+              "display_states": {
+                "HELD": 3,
+                "LIVE": 3,
+                "NONE": 54,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "098c15ff94855f4d4d2526f765400dcd903e81f4c4fb0c022e233bb6a49fcf7d",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "INVALID_SAMPLE": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "nominal_release": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 7,
+                "NONE": 63,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "7a3ce87cfe914191cbc7b54f637d92044a47141fa4120700cccda204dcf97793",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 4,
+              "up_without_release_evidence": 0
+            },
+            "object_identity_lost": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "3aeca69f2e84ee03decf5487cf2bfb2b7f959eb72f2bba9f64185a7724b448ee",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "OBJECT_IDENTITY_LOST": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "object_switch_confirmed": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 9,
+                "NONE": 81,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 2,
+                "Held": 2,
+                "Up": 2
+              },
+              "event_stream_sha256": "eee270a73603f3fc4d9bb3bb78748c1935e72ea5f7321db8e51c21769cf1790d",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 2
+              },
+              "terminals": 2,
+              "terminals_without_down": 0,
+              "total_edges": 6,
+              "up_without_release_evidence": 0
+            },
+            "object_switch_unknown": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 5,
+                "NONE": 45,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "5cbbc7feb01142348734811db338c9dd99e68703d62eb1a6e5f529b586f16189",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "OBJECT_SWITCH_UNKNOWN": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "opposite_hand_invariant": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 4,
+              "display_states": {
+                "HELD": 4,
+                "LIVE": 10,
+                "NONE": 56,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 2,
+                "Down": 2,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "58eb329052011d100fcf35be690efbe9368abf62df10c8ff3ff05e0ab669e45e",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "INVALID_SAMPLE": 1,
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 2,
+              "terminals_without_down": 0,
+              "total_edges": 6,
+              "up_without_release_evidence": 0
+            },
+            "recover_inside_no_separation": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 1,
+              "display_states": {
+                "HELD": 1,
+                "LIVE": 12,
+                "NONE": 117,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 1,
+                "Down": 2,
+                "Held": 1,
+                "Up": 1
+              },
+              "event_stream_sha256": "53d81efd006593f14b622e2aefdbdb12beb5443189f34a39ff1c2a8724ca724a",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "INVALID_SAMPLE": 1,
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 2,
+              "terminals_without_down": 0,
+              "total_edges": 5,
+              "up_without_release_evidence": 0
+            },
+            "required_joint_invalid": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 2,
+              "display_states": {
+                "HELD": 2,
+                "LIVE": 3,
+                "NONE": 45,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "c152db71d469826e2ef236a2e5d50d810ff4c1c880f8f265a8779a8038fb4586",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "REQUIRED_JOINT_INVALID": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "reversed_timestamp": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 7,
+                "NONE": 63,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "7a3ce87cfe914191cbc7b54f637d92044a47141fa4120700cccda204dcf97793",
+              "frames_reversed": 1,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 4,
+              "up_without_release_evidence": 0
+            },
+            "same_timestamp_frame": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 6,
+                "NONE": 54,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 2,
+                "Down": 1,
+                "Held": 2,
+                "Up": 1
+              },
+              "event_stream_sha256": "176e2568db6158f41eeda1646766cccb324176f487b2a37eb16cb5c3cba189ba",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "RELEASE_CONFIRMED": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 4,
+              "up_without_release_evidence": 0
+            },
+            "segment_reset": {
+              "accepted_validator_problems": [],
+              "accepted_validator_violations": 0,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 1,
+                "Contact": 0,
+                "Down": 1,
+                "Held": 0,
+                "Up": 0
+              },
+              "event_stream_sha256": "dfb4bc77f2325da7acb2f465fd64546649be9fae351b3ed9cff4ed61e497a5dd",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 1,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [],
+              "strict_validator_violations": 0,
+              "terminal_reasons": {
+                "SEGMENT_RESET": 1
+              },
+              "terminals": 1,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            },
+            "stale_arrival_timeout": {
+              "accepted_validator_problems": [
+                "Down on right/Index (event 1) was never terminated"
+              ],
+              "accepted_validator_violations": 1,
+              "auto_continuations": 0,
+              "display_contact_separation_violations": 0,
+              "display_held_frames": 0,
+              "display_states": {
+                "HELD": 0,
+                "LIVE": 4,
+                "NONE": 36,
+                "UNMODELLED": 0
+              },
+              "duplicate_down": 0,
+              "engine": "ContactEligibilityOracle",
+              "event_counts": {
+                "Cancel": 0,
+                "Contact": 1,
+                "Down": 1,
+                "Held": 1,
+                "Up": 0
+              },
+              "event_stream_sha256": "3782c8c4c119f976468cf00f7ae9fe81d4b61d69c7f6ef47dbd6dabee1d2a17c",
+              "frames_reversed": 0,
+              "ghost_after_terminal": 0,
+              "mask_violations": 0,
+              "max_terminals_per_down": 0,
+              "no_callback_timeout_channel_frames": 0,
+              "strict_validator_problems": [
+                "Down on right/Index (event 1) was never terminated"
+              ],
+              "strict_validator_violations": 1,
+              "terminal_reasons": {},
+              "terminals": 0,
+              "terminals_without_down": 0,
+              "total_edges": 2,
+              "up_without_release_evidence": 0
+            }
+          },
+          "failing_cases": [
+            "no_callback_timeout",
+            "opposite_hand_invariant",
+            "recover_inside_no_separation",
+            "stale_arrival_timeout"
+          ],
+          "terminal_reasons": {
+            "INVALID_SAMPLE": 3,
+            "OBJECT_IDENTITY_LOST": 1,
+            "OBJECT_SWITCH_UNKNOWN": 1,
+            "RELEASE_CONFIRMED": 8,
+            "REQUIRED_JOINT_INVALID": 1,
+            "SEGMENT_RESET": 1
+          },
+          "totals": {
+            "accepted_validator_violations": 1,
+            "auto_continuations": 0,
+            "display_contact_separation_violations": 0,
+            "display_held_frames": 10,
+            "duplicate_down": 0,
+            "expectation_failures": 4,
+            "frames_reversed": 1,
+            "ghost_after_terminal": 0,
+            "mask_violations": 0,
+            "max_terminals_per_down": 12,
+            "no_callback_timeout_channel_frames": 0,
+            "strict_validator_violations": 1,
+            "terminals": 15,
+            "terminals_without_down": 0,
+            "total_edges": 44,
+            "up_without_release_evidence": 0
+          }
+        },
+        "switched_off": "timeout_aware",
+        "terminal_reason_delta": {
+          "INVALID_SAMPLE": 3,
+          "NO_CALLBACK_TIMEOUT": -4
+        }
+      }
+    }
+  },
+  "baseline_dependency": {
+    "CODEX-H18-001": "5b2b1055d7062261f364ce488df6feb8ae75abdd",
+    "DS-H08-001": "ec872883bc72e99f5f07bd9398f8bc7972854858",
+    "note": "The two accepted heads are divergent; only the DS-H08-001 head contains research/virtual_hand/contact_oracle.py, the module this task extends, so ec87288 is the base and H18 semantics are preserved as a behavioural contract.",
+    "worktree_base": "ec872883bc72e99f5f07bd9398f8bc7972854858"
+  },
+  "baselines": [
+    {
+      "capabilities": {
+        "display_separation": false,
+        "mask_aware": false,
+        "separation_rearm": false,
+        "timeout_aware": false
+      },
+      "class": "AcceptedOracleBaseline",
+      "name": "accepted_ds_h08_001",
+      "per_case": {
+        "debounce_before_threshold": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 0,
+            "Down": 0,
+            "Held": 0,
+            "Up": 0
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 0,
+          "terminal_reasons": {},
+          "up_without_release_evidence": 0
+        },
+        "debounce_equal_threshold": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 2,
+            "Down": 1,
+            "Held": 1,
+            "Up": 1
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "UNSPECIFIED": 1
+          },
+          "up_without_release_evidence": 0
+        },
+        "no_callback_timeout": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 1,
+            "Contact": 1,
+            "Down": 1,
+            "Held": 0,
+            "Up": 0
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "TRACKING_LOST": 1
+          },
+          "up_without_release_evidence": 0
+        },
+        "nominal_release": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 3,
+            "Down": 1,
+            "Held": 2,
+            "Up": 1
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "UNSPECIFIED": 1
+          },
+          "up_without_release_evidence": 0
+        },
+        "object_identity_lost": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 1,
+            "Contact": 1,
+            "Down": 1,
+            "Held": 0,
+            "Up": 0
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "OBJECT_SWITCH": 1
+          },
+          "up_without_release_evidence": 0
+        },
+        "object_switch_confirmed": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 4,
+            "Down": 2,
+            "Held": 2,
+            "Up": 2
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "UNSPECIFIED": 2
+          },
+          "up_without_release_evidence": 0
+        },
+        "object_switch_unknown": {
+          "auto_continuations": 1,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 1,
+            "Contact": 2,
+            "Down": 2,
+            "Held": 0,
+            "Up": 0
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "OBJECT_SWITCH": 1
+          },
+          "up_without_release_evidence": 0
+        },
+        "opposite_hand_invariant": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 1,
+            "Contact": 4,
+            "Down": 2,
+            "Held": 2,
+            "Up": 1
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "TRACKING_LOST": 1,
+            "UNSPECIFIED": 1
+          },
+          "up_without_release_evidence": 0
+        },
+        "recover_inside_no_separation": {
+          "auto_continuations": 1,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 1,
+            "Contact": 6,
+            "Down": 3,
+            "Held": 3,
+            "Up": 2
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "TRACKING_LOST": 1,
+            "UNSPECIFIED": 2
+          },
+          "up_without_release_evidence": 0
+        },
+        "required_joint_invalid": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 3,
+            "Down": 1,
+            "Held": 2,
+            "Up": 0
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 2,
+          "max_terminals_per_down": 0,
+          "terminal_reasons": {},
+          "up_without_release_evidence": 0
+        },
+        "reversed_timestamp": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 3,
+            "Down": 1,
+            "Held": 2,
+            "Up": 1
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "UNSPECIFIED": 1
+          },
+          "up_without_release_evidence": 0
+        },
+        "same_timestamp_frame": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 3,
+            "Down": 1,
+            "Held": 2,
+            "Up": 1
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "UNSPECIFIED": 1
+          },
+          "up_without_release_evidence": 0
+        },
+        "segment_reset": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 2,
+            "Down": 1,
+            "Held": 1,
+            "Up": 0
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 0,
+          "terminal_reasons": {},
+          "up_without_release_evidence": 0
+        },
+        "stale_arrival_timeout": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 2,
+            "Down": 1,
+            "Held": 1,
+            "Up": 0
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 0,
+          "terminal_reasons": {},
+          "up_without_release_evidence": 0
+        }
+      },
+      "totals": {
+        "auto_continuations": 2,
+        "display_contact_separation_violations": 0,
+        "duplicate_down": 0,
+        "ghost_after_terminal": 0,
+        "mask_violations": 2,
+        "max_terminals_per_down": 1,
+        "up_without_release_evidence": 0
+      }
+    },
+    {
+      "capabilities": {
+        "display_separation": false,
+        "mask_aware": false,
+        "separation_rearm": false,
+        "timeout_aware": false
+      },
+      "class": "NaiveThresholdBaseline",
+      "name": "naive_threshold",
+      "per_case": {
+        "debounce_before_threshold": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 0,
+            "Down": 1,
+            "Held": 0,
+            "Up": 1
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "UNSPECIFIED": 1
+          },
+          "up_without_release_evidence": 1
+        },
+        "debounce_equal_threshold": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 0,
+            "Down": 1,
+            "Held": 1,
+            "Up": 1
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "UNSPECIFIED": 1
+          },
+          "up_without_release_evidence": 1
+        },
+        "no_callback_timeout": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 0,
+            "Down": 1,
+            "Held": 1,
+            "Up": 1
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "UNSPECIFIED": 1
+          },
+          "up_without_release_evidence": 1
+        },
+        "nominal_release": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 0,
+            "Down": 1,
+            "Held": 2,
+            "Up": 1
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "UNSPECIFIED": 1
+          },
+          "up_without_release_evidence": 1
+        },
+        "object_identity_lost": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 0,
+            "Down": 1,
+            "Held": 2,
+            "Up": 0
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 0,
+          "terminal_reasons": {},
+          "up_without_release_evidence": 0
+        },
+        "object_switch_confirmed": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 0,
+            "Down": 2,
+            "Held": 2,
+            "Up": 2
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "UNSPECIFIED": 2
+          },
+          "up_without_release_evidence": 2
+        },
+        "object_switch_unknown": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 0,
+            "Down": 1,
+            "Held": 3,
+            "Up": 0
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 0,
+          "terminal_reasons": {},
+          "up_without_release_evidence": 0
+        },
+        "opposite_hand_invariant": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 0,
+            "Down": 2,
+            "Held": 3,
+            "Up": 2
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "UNSPECIFIED": 2
+          },
+          "up_without_release_evidence": 2
+        },
+        "recover_inside_no_separation": {
+          "auto_continuations": 1,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 0,
+            "Down": 3,
+            "Held": 4,
+            "Up": 3
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "UNSPECIFIED": 3
+          },
+          "up_without_release_evidence": 3
+        },
+        "required_joint_invalid": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 0,
+            "Down": 1,
+            "Held": 3,
+            "Up": 0
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 2,
+          "max_terminals_per_down": 0,
+          "terminal_reasons": {},
+          "up_without_release_evidence": 0
+        },
+        "reversed_timestamp": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 0,
+            "Down": 1,
+            "Held": 3,
+            "Up": 1
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "UNSPECIFIED": 1
+          },
+          "up_without_release_evidence": 1
+        },
+        "same_timestamp_frame": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 0,
+            "Down": 1,
+            "Held": 2,
+            "Up": 1
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 1,
+          "terminal_reasons": {
+            "UNSPECIFIED": 1
+          },
+          "up_without_release_evidence": 1
+        },
+        "segment_reset": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 0,
+            "Down": 1,
+            "Held": 2,
+            "Up": 0
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 0,
+          "terminal_reasons": {},
+          "up_without_release_evidence": 0
+        },
+        "stale_arrival_timeout": {
+          "auto_continuations": 0,
+          "display_contact_separation_violations": 0,
+          "duplicate_down": 0,
+          "event_counts": {
+            "Cancel": 0,
+            "Contact": 0,
+            "Down": 1,
+            "Held": 2,
+            "Up": 0
+          },
+          "ghost_after_terminal": 0,
+          "mask_violations": 0,
+          "max_terminals_per_down": 0,
+          "terminal_reasons": {},
+          "up_without_release_evidence": 0
+        }
+      },
+      "totals": {
+        "auto_continuations": 1,
+        "display_contact_separation_violations": 0,
+        "duplicate_down": 0,
+        "ghost_after_terminal": 0,
+        "mask_violations": 2,
+        "max_terminals_per_down": 1,
+        "up_without_release_evidence": 13
+      }
+    }
+  ],
+  "candidate": {
+    "cases": {
+      "debounce_before_threshold": {
+        "accepted_validator_problems": [],
+        "accepted_validator_violations": 0,
+        "auto_continuations": 0,
+        "display_contact_separation_violations": 0,
+        "display_held_frames": 0,
+        "display_states": {
+          "HELD": 0,
+          "LIVE": 4,
+          "NONE": 36,
+          "UNMODELLED": 0
+        },
+        "duplicate_down": 0,
+        "engine": "ContactEligibilityOracle",
+        "event_counts": {
+          "Cancel": 0,
+          "Contact": 0,
+          "Down": 0,
+          "Held": 0,
+          "Up": 0
+        },
+        "event_stream_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "frames_reversed": 0,
+        "ghost_after_terminal": 0,
+        "mask_violations": 0,
+        "max_terminals_per_down": 0,
+        "no_callback_timeout_channel_frames": 0,
+        "strict_validator_problems": [],
+        "strict_validator_violations": 0,
+        "terminal_reasons": {},
+        "terminals": 0,
+        "terminals_without_down": 0,
+        "total_edges": 0,
+        "up_without_release_evidence": 0
+      },
+      "debounce_equal_threshold": {
+        "accepted_validator_problems": [],
+        "accepted_validator_violations": 0,
+        "auto_continuations": 0,
+        "display_contact_separation_violations": 0,
+        "display_held_frames": 0,
+        "display_states": {
+          "HELD": 0,
+          "LIVE": 5,
+          "NONE": 45,
+          "UNMODELLED": 0
+        },
+        "duplicate_down": 0,
+        "engine": "ContactEligibilityOracle",
+        "event_counts": {
+          "Cancel": 0,
+          "Contact": 1,
+          "Down": 1,
+          "Held": 1,
+          "Up": 1
+        },
+        "event_stream_sha256": "15a7d149ac75f678357ca64761eb5e17ecb1d6e04b9286f157787d7f13b55617",
+        "frames_reversed": 0,
+        "ghost_after_terminal": 0,
+        "mask_violations": 0,
+        "max_terminals_per_down": 1,
+        "no_callback_timeout_channel_frames": 0,
+        "strict_validator_problems": [],
+        "strict_validator_violations": 0,
+        "terminal_reasons": {
+          "RELEASE_CONFIRMED": 1
+        },
+        "terminals": 1,
+        "terminals_without_down": 0,
+        "total_edges": 3,
+        "up_without_release_evidence": 0
+      },
+      "no_callback_timeout": {
+        "accepted_validator_problems": [],
+        "accepted_validator_violations": 0,
+        "auto_continuations": 0,
+        "display_contact_separation_violations": 0,
+        "display_held_frames": 3,
+        "display_states": {
+          "HELD": 3,
+          "LIVE": 3,
+          "NONE": 54,
+          "UNMODELLED": 0
+        },
+        "duplicate_down": 0,
+        "engine": "ContactEligibilityOracle",
+        "event_counts": {
+          "Cancel": 1,
+          "Contact": 0,
+          "Down": 1,
+          "Held": 0,
+          "Up": 0
+        },
+        "event_stream_sha256": "e2f75f5863ea7b72ca68e17256d1ead782a1d81788dbc9255df8aaf47005ca77",
+        "frames_reversed": 0,
+        "ghost_after_terminal": 0,
+        "mask_violations": 0,
+        "max_terminals_per_down": 1,
+        "no_callback_timeout_channel_frames": 3,
+        "strict_validator_problems": [],
+        "strict_validator_violations": 0,
+        "terminal_reasons": {
+          "NO_CALLBACK_TIMEOUT": 1
+        },
+        "terminals": 1,
+        "terminals_without_down": 0,
+        "total_edges": 2,
+        "up_without_release_evidence": 0
+      },
+      "nominal_release": {
+        "accepted_validator_problems": [],
+        "accepted_validator_violations": 0,
+        "auto_continuations": 0,
+        "display_contact_separation_violations": 0,
+        "display_held_frames": 0,
+        "display_states": {
+          "HELD": 0,
+          "LIVE": 7,
+          "NONE": 63,
+          "UNMODELLED": 0
+        },
+        "duplicate_down": 0,
+        "engine": "ContactEligibilityOracle",
+        "event_counts": {
+          "Cancel": 0,
+          "Contact": 2,
+          "Down": 1,
+          "Held": 2,
+          "Up": 1
+        },
+        "event_stream_sha256": "7a3ce87cfe914191cbc7b54f637d92044a47141fa4120700cccda204dcf97793",
+        "frames_reversed": 0,
+        "ghost_after_terminal": 0,
+        "mask_violations": 0,
+        "max_terminals_per_down": 1,
+        "no_callback_timeout_channel_frames": 0,
+        "strict_validator_problems": [],
+        "strict_validator_violations": 0,
+        "terminal_reasons": {
+          "RELEASE_CONFIRMED": 1
+        },
+        "terminals": 1,
+        "terminals_without_down": 0,
+        "total_edges": 4,
+        "up_without_release_evidence": 0
+      },
+      "object_identity_lost": {
+        "accepted_validator_problems": [],
+        "accepted_validator_violations": 0,
+        "auto_continuations": 0,
+        "display_contact_separation_violations": 0,
+        "display_held_frames": 0,
+        "display_states": {
+          "HELD": 0,
+          "LIVE": 4,
+          "NONE": 36,
+          "UNMODELLED": 0
+        },
+        "duplicate_down": 0,
+        "engine": "ContactEligibilityOracle",
+        "event_counts": {
+          "Cancel": 1,
+          "Contact": 0,
+          "Down": 1,
+          "Held": 0,
+          "Up": 0
+        },
+        "event_stream_sha256": "3aeca69f2e84ee03decf5487cf2bfb2b7f959eb72f2bba9f64185a7724b448ee",
+        "frames_reversed": 0,
+        "ghost_after_terminal": 0,
+        "mask_violations": 0,
+        "max_terminals_per_down": 1,
+        "no_callback_timeout_channel_frames": 0,
+        "strict_validator_problems": [],
+        "strict_validator_violations": 0,
+        "terminal_reasons": {
+          "OBJECT_IDENTITY_LOST": 1
+        },
+        "terminals": 1,
+        "terminals_without_down": 0,
+        "total_edges": 2,
+        "up_without_release_evidence": 0
+      },
+      "object_switch_confirmed": {
+        "accepted_validator_problems": [],
+        "accepted_validator_violations": 0,
+        "auto_continuations": 0,
+        "display_contact_separation_violations": 0,
+        "display_held_frames": 0,
+        "display_states": {
+          "HELD": 0,
+          "LIVE": 9,
+          "NONE": 81,
+          "UNMODELLED": 0
+        },
+        "duplicate_down": 0,
+        "engine": "ContactEligibilityOracle",
+        "event_counts": {
+          "Cancel": 0,
+          "Contact": 2,
+          "Down": 2,
+          "Held": 2,
+          "Up": 2
+        },
+        "event_stream_sha256": "eee270a73603f3fc4d9bb3bb78748c1935e72ea5f7321db8e51c21769cf1790d",
+        "frames_reversed": 0,
+        "ghost_after_terminal": 0,
+        "mask_violations": 0,
+        "max_terminals_per_down": 1,
+        "no_callback_timeout_channel_frames": 0,
+        "strict_validator_problems": [],
+        "strict_validator_violations": 0,
+        "terminal_reasons": {
+          "RELEASE_CONFIRMED": 2
+        },
+        "terminals": 2,
+        "terminals_without_down": 0,
+        "total_edges": 6,
+        "up_without_release_evidence": 0
+      },
+      "object_switch_unknown": {
+        "accepted_validator_problems": [],
+        "accepted_validator_violations": 0,
+        "auto_continuations": 0,
+        "display_contact_separation_violations": 0,
+        "display_held_frames": 0,
+        "display_states": {
+          "HELD": 0,
+          "LIVE": 5,
+          "NONE": 45,
+          "UNMODELLED": 0
+        },
+        "duplicate_down": 0,
+        "engine": "ContactEligibilityOracle",
+        "event_counts": {
+          "Cancel": 1,
+          "Contact": 0,
+          "Down": 1,
+          "Held": 0,
+          "Up": 0
+        },
+        "event_stream_sha256": "5cbbc7feb01142348734811db338c9dd99e68703d62eb1a6e5f529b586f16189",
+        "frames_reversed": 0,
+        "ghost_after_terminal": 0,
+        "mask_violations": 0,
+        "max_terminals_per_down": 1,
+        "no_callback_timeout_channel_frames": 0,
+        "strict_validator_problems": [],
+        "strict_validator_violations": 0,
+        "terminal_reasons": {
+          "OBJECT_SWITCH_UNKNOWN": 1
+        },
+        "terminals": 1,
+        "terminals_without_down": 0,
+        "total_edges": 2,
+        "up_without_release_evidence": 0
+      },
+      "opposite_hand_invariant": {
+        "accepted_validator_problems": [],
+        "accepted_validator_violations": 0,
+        "auto_continuations": 0,
+        "display_contact_separation_violations": 0,
+        "display_held_frames": 4,
+        "display_states": {
+          "HELD": 4,
+          "LIVE": 10,
+          "NONE": 56,
+          "UNMODELLED": 0
+        },
+        "duplicate_down": 0,
+        "engine": "ContactEligibilityOracle",
+        "event_counts": {
+          "Cancel": 1,
+          "Contact": 2,
+          "Down": 2,
+          "Held": 2,
+          "Up": 1
+        },
+        "event_stream_sha256": "5e609ca2e87e40f759b06c107b8acd35d2b876bec87ab228c8df23cb3b83e0ca",
+        "frames_reversed": 0,
+        "ghost_after_terminal": 0,
+        "mask_violations": 0,
+        "max_terminals_per_down": 1,
+        "no_callback_timeout_channel_frames": 4,
+        "strict_validator_problems": [],
+        "strict_validator_violations": 0,
+        "terminal_reasons": {
+          "NO_CALLBACK_TIMEOUT": 1,
+          "RELEASE_CONFIRMED": 1
+        },
+        "terminals": 2,
+        "terminals_without_down": 0,
+        "total_edges": 6,
+        "up_without_release_evidence": 0
+      },
+      "recover_inside_no_separation": {
+        "accepted_validator_problems": [],
+        "accepted_validator_violations": 0,
+        "auto_continuations": 0,
+        "display_contact_separation_violations": 0,
+        "display_held_frames": 1,
+        "display_states": {
+          "HELD": 1,
+          "LIVE": 12,
+          "NONE": 117,
+          "UNMODELLED": 0
+        },
+        "duplicate_down": 0,
+        "engine": "ContactEligibilityOracle",
+        "event_counts": {
+          "Cancel": 1,
+          "Contact": 1,
+          "Down": 2,
+          "Held": 1,
+          "Up": 1
+        },
+        "event_stream_sha256": "52a1d33edeb4696a0adfeb7a49fc127fe7722f08a5029acd7e74de7fab5e5aff",
+        "frames_reversed": 0,
+        "ghost_after_terminal": 0,
+        "mask_violations": 0,
+        "max_terminals_per_down": 1,
+        "no_callback_timeout_channel_frames": 1,
+        "strict_validator_problems": [],
+        "strict_validator_violations": 0,
+        "terminal_reasons": {
+          "NO_CALLBACK_TIMEOUT": 1,
+          "RELEASE_CONFIRMED": 1
+        },
+        "terminals": 2,
+        "terminals_without_down": 0,
+        "total_edges": 5,
+        "up_without_release_evidence": 0
+      },
+      "required_joint_invalid": {
+        "accepted_validator_problems": [],
+        "accepted_validator_violations": 0,
+        "auto_continuations": 0,
+        "display_contact_separation_violations": 0,
+        "display_held_frames": 2,
+        "display_states": {
+          "HELD": 2,
+          "LIVE": 3,
+          "NONE": 45,
+          "UNMODELLED": 0
+        },
+        "duplicate_down": 0,
+        "engine": "ContactEligibilityOracle",
+        "event_counts": {
+          "Cancel": 1,
+          "Contact": 0,
+          "Down": 1,
+          "Held": 0,
+          "Up": 0
+        },
+        "event_stream_sha256": "c152db71d469826e2ef236a2e5d50d810ff4c1c880f8f265a8779a8038fb4586",
+        "frames_reversed": 0,
+        "ghost_after_terminal": 0,
+        "mask_violations": 0,
+        "max_terminals_per_down": 1,
+        "no_callback_timeout_channel_frames": 0,
+        "strict_validator_problems": [],
+        "strict_validator_violations": 0,
+        "terminal_reasons": {
+          "REQUIRED_JOINT_INVALID": 1
+        },
+        "terminals": 1,
+        "terminals_without_down": 0,
+        "total_edges": 2,
+        "up_without_release_evidence": 0
+      },
+      "reversed_timestamp": {
+        "accepted_validator_problems": [],
+        "accepted_validator_violations": 0,
+        "auto_continuations": 0,
+        "display_contact_separation_violations": 0,
+        "display_held_frames": 0,
+        "display_states": {
+          "HELD": 0,
+          "LIVE": 7,
+          "NONE": 63,
+          "UNMODELLED": 0
+        },
+        "duplicate_down": 0,
+        "engine": "ContactEligibilityOracle",
+        "event_counts": {
+          "Cancel": 0,
+          "Contact": 2,
+          "Down": 1,
+          "Held": 2,
+          "Up": 1
+        },
+        "event_stream_sha256": "7a3ce87cfe914191cbc7b54f637d92044a47141fa4120700cccda204dcf97793",
+        "frames_reversed": 1,
+        "ghost_after_terminal": 0,
+        "mask_violations": 0,
+        "max_terminals_per_down": 1,
+        "no_callback_timeout_channel_frames": 0,
+        "strict_validator_problems": [],
+        "strict_validator_violations": 0,
+        "terminal_reasons": {
+          "RELEASE_CONFIRMED": 1
+        },
+        "terminals": 1,
+        "terminals_without_down": 0,
+        "total_edges": 4,
+        "up_without_release_evidence": 0
+      },
+      "same_timestamp_frame": {
+        "accepted_validator_problems": [],
+        "accepted_validator_violations": 0,
+        "auto_continuations": 0,
+        "display_contact_separation_violations": 0,
+        "display_held_frames": 0,
+        "display_states": {
+          "HELD": 0,
+          "LIVE": 6,
+          "NONE": 54,
+          "UNMODELLED": 0
+        },
+        "duplicate_down": 0,
+        "engine": "ContactEligibilityOracle",
+        "event_counts": {
+          "Cancel": 0,
+          "Contact": 2,
+          "Down": 1,
+          "Held": 2,
+          "Up": 1
+        },
+        "event_stream_sha256": "176e2568db6158f41eeda1646766cccb324176f487b2a37eb16cb5c3cba189ba",
+        "frames_reversed": 0,
+        "ghost_after_terminal": 0,
+        "mask_violations": 0,
+        "max_terminals_per_down": 1,
+        "no_callback_timeout_channel_frames": 0,
+        "strict_validator_problems": [],
+        "strict_validator_violations": 0,
+        "terminal_reasons": {
+          "RELEASE_CONFIRMED": 1
+        },
+        "terminals": 1,
+        "terminals_without_down": 0,
+        "total_edges": 4,
+        "up_without_release_evidence": 0
+      },
+      "segment_reset": {
+        "accepted_validator_problems": [],
+        "accepted_validator_violations": 0,
+        "auto_continuations": 0,
+        "display_contact_separation_violations": 0,
+        "display_held_frames": 0,
+        "display_states": {
+          "HELD": 0,
+          "LIVE": 4,
+          "NONE": 36,
+          "UNMODELLED": 0
+        },
+        "duplicate_down": 0,
+        "engine": "ContactEligibilityOracle",
+        "event_counts": {
+          "Cancel": 1,
+          "Contact": 0,
+          "Down": 1,
+          "Held": 0,
+          "Up": 0
+        },
+        "event_stream_sha256": "dfb4bc77f2325da7acb2f465fd64546649be9fae351b3ed9cff4ed61e497a5dd",
+        "frames_reversed": 0,
+        "ghost_after_terminal": 0,
+        "mask_violations": 0,
+        "max_terminals_per_down": 1,
+        "no_callback_timeout_channel_frames": 0,
+        "strict_validator_problems": [],
+        "strict_validator_violations": 0,
+        "terminal_reasons": {
+          "SEGMENT_RESET": 1
+        },
+        "terminals": 1,
+        "terminals_without_down": 0,
+        "total_edges": 2,
+        "up_without_release_evidence": 0
+      },
+      "stale_arrival_timeout": {
+        "accepted_validator_problems": [],
+        "accepted_validator_violations": 0,
+        "auto_continuations": 0,
+        "display_contact_separation_violations": 0,
+        "display_held_frames": 0,
+        "display_states": {
+          "HELD": 0,
+          "LIVE": 4,
+          "NONE": 36,
+          "UNMODELLED": 0
+        },
+        "duplicate_down": 0,
+        "engine": "ContactEligibilityOracle",
+        "event_counts": {
+          "Cancel": 1,
+          "Contact": 0,
+          "Down": 1,
+          "Held": 0,
+          "Up": 0
+        },
+        "event_stream_sha256": "cc37adef4a634f39fe01f8ca33bf844be5092a884c0d111ab987f68c2e3cf618",
+        "frames_reversed": 0,
+        "ghost_after_terminal": 0,
+        "mask_violations": 0,
+        "max_terminals_per_down": 1,
+        "no_callback_timeout_channel_frames": 1,
+        "strict_validator_problems": [],
+        "strict_validator_violations": 0,
+        "terminal_reasons": {
+          "NO_CALLBACK_TIMEOUT": 1
+        },
+        "terminals": 1,
+        "terminals_without_down": 0,
+        "total_edges": 2,
+        "up_without_release_evidence": 0
+      }
+    },
+    "failing_cases": [],
+    "totals": {
+      "accepted_validator_violations": 0,
+      "auto_continuations": 0,
+      "display_contact_separation_violations": 0,
+      "display_held_frames": 10,
+      "duplicate_down": 0,
+      "expectation_failures": 0,
+      "frames_reversed": 1,
+      "ghost_after_terminal": 0,
+      "mask_violations": 0,
+      "max_terminals_per_down": 13,
+      "no_callback_timeout_channel_frames": 9,
+      "strict_validator_violations": 0,
+      "terminals": 16,
+      "terminals_without_down": 0,
+      "total_edges": 44,
+      "up_without_release_evidence": 0
+    }
+  },
+  "config": {
+    "display_separation": true,
+    "down_debounce_frames": 2,
+    "down_distance_m": 0.008,
+    "emit_contact_mirror": true,
+    "identity_aware": true,
+    "mask_aware": true,
+    "no_callback_timeout_frames": 1,
+    "no_callback_timeout_s": 0.05,
+    "require_confirmed_separation": true,
+    "segment_aware": true,
+    "separation_frames": 2,
+    "timeout_aware": true,
+    "up_debounce_frames": 2,
+    "up_distance_m": 0.014
+  },
+  "fault_families": [
+    "DROP_SAMPLE",
+    "INVALID_SAMPLE",
+    "NON_FINITE_DISTANCE",
+    "REVERSED_TIMESTAMP",
+    "DUPLICATE_TIMESTAMP",
+    "STALE_ARRIVAL",
+    "OBJECT_SWITCH_UNKNOWN",
+    "OBJECT_IDENTITY_LOST",
+    "SEGMENT_RESET",
+    "MASK_INVALID",
+    "FRAME_DUPLICATE",
+    "THRESHOLD_CROSS"
+  ],
+  "gate": {
+    "checks": [
+      {
+        "check": "scenario expectations",
+        "detail": [],
+        "status": "PASS"
+      },
+      {
+        "check": "max one terminal per Down",
+        "detail": 1,
+        "status": "PASS"
+      },
+      {
+        "check": "no duplicate Down",
+        "detail": 0,
+        "status": "PASS"
+      },
+      {
+        "check": "unknown release never becomes Up",
+        "detail": 0,
+        "status": "PASS"
+      },
+      {
+        "check": "no automatic continuation after a terminal",
+        "detail": 0,
+        "status": "PASS"
+      },
+      {
+        "check": "necessary-joint masks enforced while open",
+        "detail": 0,
+        "status": "PASS"
+      },
+      {
+        "check": "display/contact separation preserved",
+        "detail": 0,
+        "status": "PASS"
+      },
+      {
+        "check": "accepted grammar validator clean",
+        "detail": 0,
+        "status": "PASS"
+      },
+      {
+        "check": "strict validator clean",
+        "detail": 0,
+        "status": "PASS"
+      },
+      {
+        "check": "mutation corpus detected >= 100",
+        "detail": {
+          "detected": 128,
+          "total": 128
+        },
+        "status": "PASS"
+      },
+      {
+        "check": "baseline non-vacuity",
+        "detail": {
+          "accepted_auto_continuations": 2,
+          "accepted_mask_violations": 2,
+          "candidate_auto_continuations": 0,
+          "candidate_mask_violations": 0,
+          "candidate_up_without_release_evidence": 0,
+          "naive_up_without_release_evidence": 13
+        },
+        "status": "PASS"
+      },
+      {
+        "check": "every single-switch ablation changes the matrix",
+        "detail": {
+          "display_separation": true,
+          "identity_aware": true,
+          "mask_aware": true,
+          "require_confirmed_separation": true,
+          "segment_aware": true,
+          "timeout_aware": true
+        },
+        "status": "PASS"
+      },
+      {
+        "check": "deterministic replay",
+        "detail": "two independent replays compared",
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  },
+  "invariants": {
+    "accepted_validator_violations": 0,
+    "auto_continuations": 0,
+    "display_contact_separation_violations": 0,
+    "duplicate_down": 0,
+    "ghost_after_terminal": 0,
+    "mask_violations": 0,
+    "max_terminals_per_down": 1,
+    "strict_validator_violations": 0,
+    "terminals_without_down": 0,
+    "up_without_release_evidence": 0
+  },
+  "methods": [
+    {
+      "class": "ContactEligibilityOracle + EpisodeOracle",
+      "design": [
+        "necessary-joint masks",
+        "injected monotonic clock",
+        "display/contact separation",
+        "confirmed-separation re-arm",
+        "typed terminal reasons",
+        "structural Up mapping"
+      ],
+      "engine": "candidate"
+    },
+    {
+      "class": "AcceptedOracleBaseline",
+      "design": [
+        "distance Schmitt trigger from DS-H08-001@ec87288",
+        "frame-count loss cancel",
+        "no mask",
+        "no display state"
+      ],
+      "engine": "accepted_ds_h08_001"
+    },
+    {
+      "class": "NaiveThresholdBaseline",
+      "design": [
+        "instant threshold",
+        "no debounce",
+        "no mask",
+        "any non-inside reason reported as Up"
+      ],
+      "engine": "naive_threshold"
+    }
+  ],
+  "metric_definitions": {
+    "auto_continuations": "Down that opened without a confirmed separation since the previous terminal",
+    "display_contact_separation_violations": "frame in which the display held a pose and a contact edge was emitted",
+    "mask_violations": "frame in which a required joint was invalid while a contact was open",
+    "max_terminals_per_down": "largest number of terminals observed for one Down",
+    "no_callback_timeout_channel_frames": "channel-frames whose eligibility reason was NO_CALLBACK_TIMEOUT, including channels with no sample",
+    "unknown_release_never_up": "kind must equal terminal_kind_for_reason(reason); only RELEASE_CONFIRMED yields Up",
+    "up_without_release_evidence": "Up terminals not preceded by separation_frames consecutive credible outside frames"
+  },
+  "module": "research/virtual_hand/contact_eligibility_oracle.py",
+  "module_sha256": "c74f71d074520b1ec2dc162d2281dc412848e91b4df3a292fd9c97cd8f7218da",
+  "mutation_corpus": {
+    "baseline_observable_sha256": "82224da28e1a34d635c5b59d3293503d0c0c42539d2629c7fbd797097b259450",
+    "by_family": {
+      "DROP_SAMPLE": {
+        "detected": 11,
+        "total": 11
+      },
+      "DUPLICATE_TIMESTAMP": {
+        "detected": 11,
+        "total": 11
+      },
+      "FRAME_DUPLICATE": {
+        "detected": 10,
+        "total": 10
+      },
+      "INVALID_SAMPLE": {
+        "detected": 11,
+        "total": 11
+      },
+      "MASK_INVALID": {
+        "detected": 10,
+        "total": 10
+      },
+      "NON_FINITE_DISTANCE": {
+        "detected": 11,
+        "total": 11
+      },
+      "OBJECT_IDENTITY_LOST": {
+        "detected": 11,
+        "total": 11
+      },
+      "OBJECT_SWITCH_UNKNOWN": {
+        "detected": 11,
+        "total": 11
+      },
+      "REVERSED_TIMESTAMP": {
+        "detected": 11,
+        "total": 11
+      },
+      "SEGMENT_RESET": {
+        "detected": 10,
+        "total": 10
+      },
+      "STALE_ARRIVAL": {
+        "detected": 11,
+        "total": 11
+      },
+      "THRESHOLD_CROSS": {
+        "detected": 10,
+        "total": 10
+      }
+    },
+    "detected": 128,
+    "detection_rule": "typed refusal, or any change in the reported verdict record (timestamp, frame status, per-channel geometry/eligibility/reason/display/edges) or in the emitted event stream",
+    "note": "Channel-order permutations are excluded by design: they are an invariance control, not a mutation to detect.",
+    "seed": 2026,
+    "total": 128,
+    "undetected": []
+  },
+  "non_vacuity": {
+    "accepted_auto_continuations": 2,
+    "accepted_mask_violations": 2,
+    "candidate_auto_continuations": 0,
+    "candidate_mask_violations": 0,
+    "candidate_up_without_release_evidence": 0,
+    "naive_up_without_release_evidence": 13
+  },
+  "route": "tencent-tokenhub/deepseek-v4.1-flash",
+  "scenarios": [
+    {
+      "case_id": "nominal_release",
+      "passed": true,
+      "tags": [
+        "nominal",
+        "release"
+      ]
+    },
+    {
+      "case_id": "no_callback_timeout",
+      "passed": true,
+      "tags": [
+        "loss",
+        "timeout",
+        "display_held"
+      ]
+    },
+    {
+      "case_id": "recover_inside_no_separation",
+      "passed": true,
+      "tags": [
+        "loss",
+        "recovery",
+        "no_auto_continuation"
+      ]
+    },
+    {
+      "case_id": "debounce_before_threshold",
+      "passed": true,
+      "tags": [
+        "debounce",
+        "before"
+      ]
+    },
+    {
+      "case_id": "debounce_equal_threshold",
+      "passed": true,
+      "tags": [
+        "debounce",
+        "equal"
+      ]
+    },
+    {
+      "case_id": "object_switch_unknown",
+      "passed": true,
+      "tags": [
+        "identity",
+        "switch",
+        "unknown_release"
+      ]
+    },
+    {
+      "case_id": "object_switch_confirmed",
+      "passed": true,
+      "tags": [
+        "identity",
+        "switch",
+        "confirmed_release"
+      ]
+    },
+    {
+      "case_id": "object_identity_lost",
+      "passed": true,
+      "tags": [
+        "identity",
+        "lost"
+      ]
+    },
+    {
+      "case_id": "segment_reset",
+      "passed": true,
+      "tags": [
+        "segment",
+        "reset"
+      ]
+    },
+    {
+      "case_id": "required_joint_invalid",
+      "passed": true,
+      "tags": [
+        "mask",
+        "invalid"
+      ]
+    },
+    {
+      "case_id": "stale_arrival_timeout",
+      "passed": true,
+      "tags": [
+        "clock",
+        "stale",
+        "timeout"
+      ]
+    },
+    {
+      "case_id": "same_timestamp_frame",
+      "passed": true,
+      "tags": [
+        "clock",
+        "same_timestamp"
+      ]
+    },
+    {
+      "case_id": "reversed_timestamp",
+      "passed": true,
+      "tags": [
+        "clock",
+        "reversed"
+      ]
+    },
+    {
+      "case_id": "opposite_hand_invariant",
+      "passed": true,
+      "tags": [
+        "invariance",
+        "opposite_hand"
+      ]
+    }
+  ],
+  "schema": "contact-eligibility-episode-results/v1",
+  "seed_policy": "No randomness in the scenario matrix. The mutation corpus uses random.Random(2026) only to choose a frame index, so it is reproducible.",
+  "task": "DS-H08-022",
+  "units": {
+    "distance": "m",
+    "geometry": "declared frame",
+    "joint_ids": "local 0..26 space, not H18 public ids",
+    "time": "s"
+  },
+  "version": "1.0.0"
+}
