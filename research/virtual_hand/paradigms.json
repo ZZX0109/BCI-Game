@@ -1,0 +1,915 @@
+{
+ "coverage": {
+  "functional_mapped": 11,
+  "functional_total": 11,
+  "physical_mapped": 14,
+  "physical_total": 14
+ },
+ "evidence_grades": [
+  "published_rct",
+  "published_observational",
+  "product_documentation",
+  "implementation_only",
+  "inferred"
+ ],
+ "generated_from": {
+  "access": "read-only cross-branch reference; not redistributed here",
+  "registry": "contracts/virtual_hand/local_paradigms.json",
+  "registry_generated_by": "GLM-H17-020",
+  "registry_schema": "neuralife.virtual-hand.local-paradigms/1.0.0"
+ },
+ "provenance_classes": [
+  "published",
+  "product",
+  "inferred",
+  "local_implementation"
+ ],
+ "records": [
+  {
+   "clinical_pass": false,
+   "contact_demand": "contact_grasp",
+   "dose": null,
+   "dose_declared": false,
+   "effector": 2,
+   "evidence_grade": "implementation_only",
+   "feedback": [
+    "score",
+    "grab-result",
+    "position-metrics"
+   ],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "qt-qml-module",
+   "laterality": "unilateral",
+   "module_id": "claw",
+   "paradigm_id": "qt-claw",
+   "progression": null,
+   "required_capabilities": [
+    "H02",
+    "H08",
+    "H17"
+   ],
+   "source_class": "local_implementation",
+   "source_dir": "claw/",
+   "source_entry": "claw/TaskDefinition.qml",
+   "target_ability": null,
+   "task_action": [
+    "directional-aim (x/z)",
+    "confirm-grab"
+   ]
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "contact_grasp",
+   "dose": null,
+   "dose_declared": false,
+   "effector": 2,
+   "evidence_grade": "implementation_only",
+   "feedback": [
+    "move-count",
+    "solved",
+    "timing"
+   ],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "qt-qml-module",
+   "laterality": "unilateral",
+   "module_id": "hanoi",
+   "paradigm_id": "qt-hanoi",
+   "progression": null,
+   "required_capabilities": [
+    "H02",
+    "H08",
+    "H11",
+    "H17"
+   ],
+   "source_class": "local_implementation",
+   "source_dir": "hanoi/",
+   "source_entry": "hanoi/TaskDefinition.qml",
+   "target_ability": null,
+   "task_action": [
+    "directional-select",
+    "confirm-lift",
+    "confirm-drop"
+   ]
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "contact_grasp",
+   "dose": null,
+   "dose_declared": false,
+   "effector": 2,
+   "evidence_grade": "implementation_only",
+   "feedback": [
+    "assembly-progress",
+    "level-data"
+   ],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "qt-qml-module",
+   "laterality": "unilateral",
+   "module_id": "luban",
+   "paradigm_id": "qt-luban",
+   "progression": null,
+   "required_capabilities": [
+    "H02",
+    "H08",
+    "H17"
+   ],
+   "source_class": "local_implementation",
+   "source_dir": "luban/",
+   "source_entry": "luban/TaskDefinition.qml",
+   "target_ability": null,
+   "task_action": [
+    "directional-navigate",
+    "confirm-assemble"
+   ]
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "no_contact",
+   "dose": null,
+   "dose_declared": false,
+   "effector": 1,
+   "evidence_grade": "implementation_only",
+   "feedback": [
+    "hit-miss",
+    "pointer-trail"
+   ],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "qt-qml-module",
+   "laterality": "unilateral",
+   "module_id": "pointer",
+   "paradigm_id": "qt-pointer",
+   "progression": null,
+   "required_capabilities": [
+    "H02",
+    "H12",
+    "H17"
+   ],
+   "source_class": "local_implementation",
+   "source_dir": "pointer/",
+   "source_entry": "pointer/TaskDefinition.qml",
+   "target_ability": null,
+   "task_action": [
+    "pointer-position",
+    "confirm-dwell"
+   ]
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "no_contact",
+   "dose": null,
+   "dose_declared": false,
+   "effector": 1,
+   "evidence_grade": "implementation_only",
+   "feedback": [
+    "tracking-error",
+    "on-target-ratio"
+   ],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "qt-qml-module",
+   "laterality": "unilateral",
+   "module_id": "pursuit",
+   "paradigm_id": "qt-pursuit",
+   "progression": null,
+   "required_capabilities": [
+    "H02",
+    "H07",
+    "H12",
+    "H17"
+   ],
+   "source_class": "local_implementation",
+   "source_dir": "pursuit/",
+   "source_entry": "pursuit/TaskDefinition.qml",
+   "target_ability": null,
+   "task_action": [
+    "continuous-pointer-tracking"
+   ]
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "contact_grasp",
+   "dose": null,
+   "dose_declared": false,
+   "effector": 2,
+   "evidence_grade": "implementation_only",
+   "feedback": [
+    "beat-accuracy",
+    "combo"
+   ],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "qt-qml-module",
+   "laterality": "unilateral",
+   "module_id": "rhythm",
+   "paradigm_id": "qt-rhythm",
+   "progression": null,
+   "required_capabilities": [
+    "H02",
+    "H08",
+    "H11",
+    "H17"
+   ],
+   "source_class": "local_implementation",
+   "source_dir": "rhythm/",
+   "source_entry": "rhythm/TaskDefinition.qml",
+   "target_ability": null,
+   "task_action": [
+    "rhythmic-confirm",
+    "alternating-hands-optional"
+   ]
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "contact_grasp",
+   "dose": null,
+   "dose_declared": false,
+   "effector": 2,
+   "evidence_grade": "implementation_only",
+   "feedback": [
+    "component-visual-states"
+   ],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "qt-qml-module",
+   "laterality": "unilateral",
+   "module_id": "shared-ui-test",
+   "paradigm_id": "qt-shared-ui-test",
+   "progression": null,
+   "required_capabilities": [
+    "H17"
+   ],
+   "source_class": "local_implementation",
+   "source_dir": "shared-ui-test/",
+   "source_entry": "shared-ui-test/TaskDefinition.qml",
+   "target_ability": null,
+   "task_action": [
+    "ui-exercise-actions"
+   ]
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "contact_grasp",
+   "dose": null,
+   "dose_declared": false,
+   "effector": 2,
+   "evidence_grade": "implementation_only",
+   "feedback": [
+    "level-solved",
+    "move-count"
+   ],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "qt-qml-module",
+   "laterality": "unilateral",
+   "module_id": "sokoban",
+   "paradigm_id": "qt-sokoban",
+   "progression": null,
+   "required_capabilities": [
+    "H02",
+    "H08",
+    "H17"
+   ],
+   "source_class": "local_implementation",
+   "source_dir": "sokoban/",
+   "source_entry": "sokoban/TaskDefinition.qml",
+   "target_ability": null,
+   "task_action": [
+    "directional-push",
+    "confirm-undo-optional"
+   ]
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "no_contact",
+   "dose": null,
+   "dose_declared": false,
+   "effector": 1,
+   "evidence_grade": "implementation_only",
+   "feedback": [
+    "hit-rate",
+    "reaction-time"
+   ],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "qt-qml-module",
+   "laterality": "unilateral",
+   "module_id": "target",
+   "paradigm_id": "qt-target",
+   "progression": null,
+   "required_capabilities": [
+    "H02",
+    "H12",
+    "H17"
+   ],
+   "source_class": "local_implementation",
+   "source_dir": "target/",
+   "source_entry": "target/TaskDefinition.qml",
+   "target_ability": null,
+   "task_action": [
+    "pointer-aim",
+    "confirm-tap"
+   ]
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "contact_grasp",
+   "dose": null,
+   "dose_declared": false,
+   "effector": 2,
+   "evidence_grade": "implementation_only",
+   "feedback": [
+    "safety",
+    "timing",
+    "svg-scene"
+   ],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "qt-qml-module",
+   "laterality": "unilateral",
+   "module_id": "traffic",
+   "paradigm_id": "qt-traffic",
+   "progression": null,
+   "required_capabilities": [
+    "H02",
+    "H17"
+   ],
+   "source_class": "local_implementation",
+   "source_dir": "traffic/",
+   "source_entry": "traffic/TaskDefinition.qml",
+   "target_ability": null,
+   "task_action": [
+    "directional-crossing",
+    "confirm-wait-go"
+   ]
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "no_contact",
+   "dose": null,
+   "dose_declared": false,
+   "effector": 0,
+   "evidence_grade": "implementation_only",
+   "feedback": [
+    "udp-payload"
+   ],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "bci-data-path",
+   "laterality": "unilateral",
+   "module_id": null,
+   "paradigm_id": "bci-udp-path",
+   "progression": null,
+   "required_capabilities": [
+    "H14",
+    "H18"
+   ],
+   "source_class": "local_implementation",
+   "source_dir": ".",
+   "source_entry": "send_control.py",
+   "target_ability": null,
+   "task_action": [
+    "decoded-control-commands"
+   ]
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "no_contact",
+   "dose": null,
+   "dose_declared": false,
+   "effector": null,
+   "evidence_grade": "implementation_only",
+   "feedback": [],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "unity-game",
+   "laterality": "unilateral",
+   "module_id": null,
+   "paradigm_id": "unity-game01-sokoban",
+   "progression": null,
+   "required_capabilities": [
+    "H01",
+    "H02",
+    "H08",
+    "H18"
+   ],
+   "source_absent_reason": "Unity scene observed read-only in the main worktree because agent worktrees leave submodules uninitialised; the audit registry records the same limit",
+   "source_class": "local_implementation",
+   "source_dir": null,
+   "source_entry": null,
+   "target_ability": null,
+   "task_action": null
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "no_contact",
+   "dose": null,
+   "dose_declared": false,
+   "effector": null,
+   "evidence_grade": "implementation_only",
+   "feedback": [],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "unity-game",
+   "laterality": "unilateral",
+   "module_id": null,
+   "paradigm_id": "unity-game02-claw",
+   "progression": null,
+   "required_capabilities": [
+    "H03",
+    "H08",
+    "H18"
+   ],
+   "source_absent_reason": "Unity scene observed read-only in the main worktree because agent worktrees leave submodules uninitialised; the audit registry records the same limit",
+   "source_class": "local_implementation",
+   "source_dir": null,
+   "source_entry": null,
+   "target_ability": null,
+   "task_action": null
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "no_contact",
+   "dose": null,
+   "dose_declared": false,
+   "effector": null,
+   "evidence_grade": "implementation_only",
+   "feedback": [],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "unity-game",
+   "laterality": "unilateral",
+   "module_id": null,
+   "paradigm_id": "unity-game03-street",
+   "progression": null,
+   "required_capabilities": [
+    "H01",
+    "H06",
+    "H08",
+    "H16"
+   ],
+   "source_absent_reason": "Unity scene observed read-only in the main worktree because agent worktrees leave submodules uninitialised; the audit registry records the same limit",
+   "source_class": "local_implementation",
+   "source_dir": null,
+   "source_entry": null,
+   "target_ability": null,
+   "task_action": null
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "no_contact",
+   "dose": null,
+   "dose_declared": false,
+   "effector": null,
+   "evidence_grade": "implementation_only",
+   "feedback": [],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "unity-game",
+   "laterality": "unilateral",
+   "module_id": null,
+   "paradigm_id": "unity-game04-virtualhand",
+   "progression": null,
+   "required_capabilities": [
+    "H02",
+    "H03",
+    "H08",
+    "H18"
+   ],
+   "source_absent_reason": "Unity scene observed read-only in the main worktree because agent worktrees leave submodules uninitialised; the audit registry records the same limit",
+   "source_class": "local_implementation",
+   "source_dir": null,
+   "source_entry": null,
+   "target_ability": null,
+   "task_action": null
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "no_contact",
+   "dose": null,
+   "dose_declared": false,
+   "effector": null,
+   "evidence_grade": "implementation_only",
+   "feedback": [],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "unity-integration-repo",
+   "laterality": "unilateral",
+   "module_id": null,
+   "paradigm_id": "unity-game01-integration",
+   "progression": null,
+   "required_capabilities": [
+    "H18"
+   ],
+   "source_absent_reason": "Unity scene observed read-only in the main worktree because agent worktrees leave submodules uninitialised; the audit registry records the same limit",
+   "source_class": "local_implementation",
+   "source_dir": null,
+   "source_entry": null,
+   "target_ability": null,
+   "task_action": null
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "no_contact",
+   "dose": null,
+   "dose_declared": false,
+   "effector": null,
+   "evidence_grade": "implementation_only",
+   "feedback": [],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "unity-integration-repo",
+   "laterality": "unilateral",
+   "module_id": null,
+   "paradigm_id": "unity-game03-integration",
+   "progression": null,
+   "required_capabilities": [
+    "H18"
+   ],
+   "source_absent_reason": "Unity scene observed read-only in the main worktree because agent worktrees leave submodules uninitialised; the audit registry records the same limit",
+   "source_class": "local_implementation",
+   "source_dir": null,
+   "source_entry": null,
+   "target_ability": null,
+   "task_action": null
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "no_contact",
+   "dose": null,
+   "dose_declared": false,
+   "effector": null,
+   "evidence_grade": "implementation_only",
+   "feedback": [],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "unity-archive",
+   "laterality": "unilateral",
+   "module_id": null,
+   "paradigm_id": "unity-archived-sources",
+   "progression": null,
+   "required_capabilities": [],
+   "source_absent_reason": "Unity scene observed read-only in the main worktree because agent worktrees leave submodules uninitialised; the audit registry records the same limit",
+   "source_class": "local_implementation",
+   "source_dir": null,
+   "source_entry": null,
+   "target_ability": null,
+   "task_action": null
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "no_contact",
+   "dose": null,
+   "dose_declared": false,
+   "effector": null,
+   "evidence_grade": "implementation_only",
+   "feedback": [],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "tool",
+   "laterality": "unilateral",
+   "module_id": null,
+   "paradigm_id": "tool-fake-host",
+   "progression": null,
+   "required_capabilities": [
+    "H18"
+   ],
+   "source_class": "local_implementation",
+   "source_dir": "tools/fake_host.py",
+   "source_entry": "tools/fake_host.py",
+   "target_ability": null,
+   "task_action": null
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "no_contact",
+   "dose": null,
+   "dose_declared": false,
+   "effector": null,
+   "evidence_grade": "implementation_only",
+   "feedback": [],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "tool",
+   "laterality": "unilateral",
+   "module_id": null,
+   "paradigm_id": "tool-qml-lint",
+   "progression": null,
+   "required_capabilities": [
+    "H18"
+   ],
+   "source_class": "local_implementation",
+   "source_dir": "tools/check_qml.py",
+   "source_entry": "tools/check_qml.py",
+   "target_ability": null,
+   "task_action": null
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "no_contact",
+   "dose": null,
+   "dose_declared": false,
+   "effector": null,
+   "evidence_grade": "implementation_only",
+   "feedback": [],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "tool",
+   "laterality": "unilateral",
+   "module_id": null,
+   "paradigm_id": "tool-sync-to-host",
+   "progression": null,
+   "required_capabilities": [
+    "H18"
+   ],
+   "source_class": "local_implementation",
+   "source_dir": "tools/sync_to_host.py",
+   "source_entry": "tools/sync_to_host.py",
+   "target_ability": null,
+   "task_action": null
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "no_contact",
+   "dose": null,
+   "dose_declared": false,
+   "effector": null,
+   "evidence_grade": "implementation_only",
+   "feedback": [],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "tool",
+   "laterality": "unilateral",
+   "module_id": null,
+   "paradigm_id": "tool-luban-solver",
+   "progression": null,
+   "required_capabilities": [
+    "H17"
+   ],
+   "source_class": "local_implementation",
+   "source_dir": "tools/luban_solver.py",
+   "source_entry": "tools/luban_solver.py",
+   "target_ability": null,
+   "task_action": null
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "no_contact",
+   "dose": null,
+   "dose_declared": false,
+   "effector": null,
+   "evidence_grade": "implementation_only",
+   "feedback": [],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "tool",
+   "laterality": "unilateral",
+   "module_id": null,
+   "paradigm_id": "tool-audit-installed",
+   "progression": null,
+   "required_capabilities": [
+    "H18"
+   ],
+   "source_class": "local_implementation",
+   "source_dir": "tools/audit_installed_v5.py",
+   "source_entry": "tools/audit_installed_v5.py",
+   "target_ability": null,
+   "task_action": null
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "no_contact",
+   "dose": null,
+   "dose_declared": false,
+   "effector": null,
+   "evidence_grade": "implementation_only",
+   "feedback": [],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "external-host",
+   "laterality": "unilateral",
+   "module_id": null,
+   "paradigm_id": "host-neuralife-exe",
+   "progression": null,
+   "required_capabilities": [
+    "H18"
+   ],
+   "source_absent_reason": "Unity scene observed read-only in the main worktree because agent worktrees leave submodules uninitialised; the audit registry records the same limit",
+   "source_class": "local_implementation",
+   "source_dir": null,
+   "source_entry": null,
+   "target_ability": null,
+   "task_action": null
+  },
+  {
+   "clinical_pass": false,
+   "contact_demand": "no_contact",
+   "dose": null,
+   "dose_declared": false,
+   "effector": null,
+   "evidence_grade": "implementation_only",
+   "feedback": [],
+   "inferred_fields": [
+    "contact_demand",
+    "dose",
+    "evidence_grade",
+    "laterality",
+    "progression",
+    "target_ability",
+    "task_action"
+   ],
+   "kind": "protocol",
+   "laterality": "unilateral",
+   "module_id": null,
+   "paradigm_id": "protocol-play-scripts",
+   "progression": null,
+   "required_capabilities": [
+    "H18"
+   ],
+   "source_class": "local_implementation",
+   "source_dir": ".",
+   "source_entry": ".",
+   "target_ability": null,
+   "task_action": null
+  }
+ ],
+ "schema": "paradigm-ontology/v1",
+ "units": {
+  "dose": [
+   "repetitions",
+   "minutes",
+   "difficulty_units"
+  ]
+ }
+}
