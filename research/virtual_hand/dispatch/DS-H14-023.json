@@ -1,0 +1,62 @@
+{
+  "task_id": "DS-H14-023",
+  "state_at_dispatch": "READY",
+  "authorized_role": "deepseek",
+  "spec_sha256": "eb1ff78322f70abf8279d43112dbeb42fc9e72bf833a9c6a0cb75e722a91bb6f",
+  "board_operation": "hb0005-ds-h14-023-ready",
+  "board_version_at_dispatch": 986,
+  "baseline": "0f8a80b95a618d3f17d66ae34ada365b03490441",
+  "task_branch": "agent/deepseek-h14-023",
+  "dependency_proofs": {
+    "DS-H14-022": "2448f402eada209631d1b143809acccf0dc1280a",
+    "DS-H18-022": "92a8d007a3acfa642c4a077ce859245f65c10d48"
+  },
+  "frozen_scope": {
+    "targets": {
+      "files": [
+        "PLANNED:research/virtual_hand/multimodal_fusion.py",
+        "PLANNED:research/virtual_hand/test_ds_h14_023.py",
+        "PLANNED:research/virtual_hand/DS-H14-023.md",
+        "PLANNED:research/virtual_hand/results/DS-H14-023.json"
+      ],
+      "classes": [
+        "MultimodalFusionBenchmark"
+      ],
+      "functions": [
+        "early_fuse",
+        "late_fuse",
+        "gated_fuse"
+      ]
+    },
+    "steps": [
+      "verify dependencies and establish a clean isolated baseline",
+      "implement the method and at least two meaningful baselines",
+      "build the full scenario matrix and at least three ablation or fault families",
+      "run targeted tests and necessary local integration tests",
+      "emit deterministic machine-readable results and a methods/limitations report",
+      "after 3-to-5 compatible task candidates, participate in one grouped full research regression checkpoint",
+      "create one reviewable local commit and submit exact evidence to Blackboard"
+    ],
+    "acceptance": [
+      "actual tencent-tokenhub/deepseek-v4.1-flash route evidence recorded",
+      "existing or new session is allowed and session age is not an acceptance gate",
+      "implementation, baselines, scenario matrix and ablations are present",
+      "targeted tests pass; grouped full regression is required only at the configured checkpoint",
+      "synthetic results are never presented as device, patient or clinical performance"
+    ],
+    "forbidden_scope": [
+      "no push or merge",
+      "no dependency installation",
+      "no Unity production edit",
+      "no dirty main-worktree edit",
+      "no patient/device/clinical claim",
+      "no dataset or model download without separate authorization"
+    ]
+  },
+  "compatibility": {
+    "tests": 214,
+    "passed": 214,
+    "exit_code": 0,
+    "command": "python -B -X dev -W error::ResourceWarning -m unittest research.virtual_hand.test_clock_sync research.virtual_hand.test_interaction_metrics research.virtual_hand.test_ds_h14_022"
+  }
+}
