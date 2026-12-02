@@ -1,0 +1,135 @@
+{
+  "id": "GLM-H02-107",
+  "parent_task_id": "NONE",
+  "h_module": "H02",
+  "phase": "LONG-TERM-V112-107",
+  "owner": "glm",
+  "spec_version": 1,
+  "priority": "P0",
+  "initial_state": "TODO",
+  "planning_status": "PROPOSED_SOURCE_FREEZE_REQUIRED",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "Hand Joint Lab：每关节滑条、实时角度/轴向、逐指动作测试",
+  "current_code": "PLANNED-FREEZE: inspect the named local repository/worktree before READY; no existing symbol or behavior is asserted by this candidate spec.",
+  "dependencies": [
+    "NONE: candidate remains TODO until source/permission freeze"
+  ],
+  "raw_planning_dependencies": "GLM-H02-101至105",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h02-107",
+  "git_baseline": "PLANNED-FREEZE: Codex must record branch@commit and clean/dirty status before READY",
+  "targets": {
+    "files": [
+      "PLANNED-FREEZE:Assets/VirtualHand/Scripts/H02/glm-h02-107.cs",
+      "PLANNED-FREEZE:Assets/VirtualHand/Tests/glm-h02-107Tests.cs"
+    ],
+    "classes": [
+      "PLANNED-FREEZE:GLMH02107Runtime"
+    ],
+    "functions": [
+      "PLANNED-FREEZE:public interface after source inspection"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Hand Joint Lab：每关节滑条、实时角度/轴向、逐指动作测试"
+    ],
+    "modify": [
+      "Only inspected, task-owned files frozen before READY"
+    ],
+    "preserve": [
+      "public joint-frame/1.0.0 provenance, authority, measurement and assistance separation",
+      "legacy behavior and unrelated user changes"
+    ]
+  },
+  "algorithm": {
+    "method": "Hand Joint Lab：每关节滑条、实时角度/轴向、逐指动作测试",
+    "rationale": "Candidate decomposition from the user-supplied v112 extension; exact implementation must be frozen against current source before execution."
+  },
+  "io": {
+    "inputs": [
+      "versioned joint/source/event data appropriate to the capability; freeze exact types and rates before READY"
+    ],
+    "outputs": [
+      "deterministic implementation or reference result plus evidence; freeze exact schema before READY"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "neuralife.virtual-hand.joint-frame/1.0.0 or an explicitly versioned adapter"
+    ],
+    "units": [
+      "SI units/radians unless the inspected provider contract explicitly states and converts otherwise"
+    ],
+    "provenance": [
+      "raw measurement, device estimate, inference, prediction, mirror, preset, assistance and final output remain distinct"
+    ],
+    "permissions": [
+      "no new hardware, dataset, asset or human use without license/access/authorization evidence"
+    ]
+  },
+  "steps": [
+    "Inspect current source, existing accepted dependencies and dirty state; freeze exact files/classes/functions/thresholds.",
+    "Create or reuse the isolated task worktree without modifying the main checkout.",
+    "Implement the smallest complete capability slice described by this task; do not satisfy it with data structures alone.",
+    "Add deterministic unit/integration tests and relevant visual/device tests; distinguish synthetic, replay and real-device evidence.",
+    "Run targeted tests, record exit codes and artifacts, create one local commit, then transition to REVIEW_PENDING."
+  ],
+  "edge_cases": [
+    "missing/invalid/stale input cancels safely without ghost events",
+    "left/right hand and crossed-hand identity remain explicit",
+    "predicted or assisted motion never becomes measured user motion",
+    "blocked hardware/license/ethics paths remain BLOCKED rather than simulated as passed"
+  ],
+  "experiments": [
+    "baseline vs new method on the same versioned input",
+    "failure injection appropriate to the capability",
+    "ablation only where it answers an implementation decision"
+  ],
+  "tests": {
+    "unit": [
+      "逐关节操作及结果可复算；手动/回放/真机清楚分离"
+    ],
+    "integration": [
+      "task-owned input-to-output path with deterministic replay and source/authority assertions"
+    ],
+    "visual": [
+      "capture only when geometry/interaction is visible; label desktop, replay, simulator and real device separately"
+    ]
+  },
+  "metrics": [
+    "逐关节操作及结果可复算；手动/回放/真机清楚分离",
+    "all event counts use explicit denominators; zero ghost/duplicate terminal events"
+  ],
+  "reproduce_commands": [
+    "PLANNED-FREEZE: exact command, tool version, test filter and output path must replace this marker before READY"
+  ],
+  "artifacts": [
+    "evidence/GLM-H02-107-test-report.md",
+    "evidence/GLM-H02-107-results.json"
+  ],
+  "deliverables": [
+    "Hand Joint Lab：每关节滑条、实时角度/轴向、逐指动作测试",
+    "逐关节操作及结果可复算；手动/回放/真机清楚分离",
+    "source-freeze record and local commit/test receipts"
+  ],
+  "acceptance": [
+    "逐关节操作及结果可复算；手动/回放/真机清楚分离",
+    "Codex independent review confirms exact files, route, commit, tests and no forbidden-scope change"
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "revert the isolated local commit; do not reset, delete user files, or rewrite accepted history"
+  ],
+  "forbidden_scope": [
+    "no push or merge",
+    "no dependency installation or Unity upgrade",
+    "no main-worktree overwrite",
+    "no human/FES/clinical/robot-hardware action without separate authorization",
+    "no simulated result presented as real measurement"
+  ]
+}

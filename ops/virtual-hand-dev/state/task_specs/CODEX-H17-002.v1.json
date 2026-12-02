@@ -1,0 +1,138 @@
+{
+  "id": "CODEX-H17-002",
+  "h_module": "H17",
+  "phase": "P6-PARADIGM-READINESS-DEPENDENCY-CLOSURE",
+  "owner": "codex",
+  "spec_version": 1,
+  "priority": "P2",
+  "problem": "Generate executable adapter contracts and dependency closure for all 25 local paradigms.",
+  "current_code": "The source map and coverage gate do not yet provide per-entry input, output, authority, feedback and acceptance fixtures.",
+  "dependencies": [
+    "CODEX-H17-001 ACCEPTED",
+    "DS-H17-020 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/codex-h17-002",
+  "git_baseline": "Use a dedicated isolated Codex task branch from the latest accepted dependency head or a temporary copied control root for control-plane drills.",
+  "targets": {
+    "files": [
+      "PLANNED:tools/virtual_hand/build_paradigm_readiness.py",
+      "PLANNED:tests/virtual_hand/test_codex_h17_002.py",
+      "PLANNED:evidence/CODEX-H17-002.md",
+      "PLANNED:evidence/CODEX-H17-002-results.json"
+    ],
+    "classes": [
+      "ParadigmReadinessBuilder"
+    ],
+    "functions": [
+      "resolve_dependencies",
+      "validate_adapter",
+      "emit_dashboard"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "independent gate or control implementation, adversarial fixtures, tests and machine-readable evidence"
+    ],
+    "modify": [
+      "only scoped files named by the immutable task specification"
+    ],
+    "preserve": [
+      "frozen contracts, role boundaries, current cycle deadline and accepted candidate branches"
+    ]
+  },
+  "algorithm": {
+    "method": "Join the local registry to accepted capability gates and emit truthful PASS, FAIL or BLOCKED per entry.",
+    "rationale": "Codex must perform real integration, evidence validation and failure injection rather than only dispatching other models."
+  },
+  "io": {
+    "inputs": [
+      "accepted candidate artifacts, canonical fixtures, redacted receipts or copied control state as applicable"
+    ],
+    "outputs": [
+      "deterministic PASS/FAIL/BLOCKED result with exact evidence and refusal reason"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "H18 canonical or explicitly declared control-plane domain"
+    ],
+    "units": [
+      "SI units and declared clock domains where applicable"
+    ],
+    "provenance": [
+      "candidate, reference, replay and synthetic evidence remain distinct"
+    ],
+    "permissions": [
+      "local isolated code, synthetic fixtures and redacted operational metadata only"
+    ]
+  },
+  "steps": [
+    "verify dependencies and create a clean isolated baseline",
+    "implement the independent gate or control tool",
+    "build adversarial mutations and failure-injection fixtures",
+    "run targeted tests and task-chain integration checks",
+    "group compatible candidates and run broad regression only after 3-to-5 completed tasks or a frozen-contract change",
+    "write machine-readable evidence and one reviewable local commit"
+  ],
+  "edge_cases": [
+    "missing integration repo scene",
+    "unsupported modality",
+    "partial adapter",
+    "stale evidence",
+    "non-keyboard path absent"
+  ],
+  "experiments": [
+    "nominal accepted candidate",
+    "at least three adversarial mutations",
+    "dependency or evidence absence refusal"
+  ],
+  "tests": {
+    "unit": [
+      "schema, invariant and mutation tests"
+    ],
+    "integration": [
+      "cross-candidate or copied-control-state verification at the logical checkpoint"
+    ],
+    "visual": [
+      "no human or device claim; UI evidence only when explicitly required"
+    ]
+  },
+  "metrics": [
+    "11/11 functional and 14/14 physical entries classified",
+    "all blockers traceable",
+    "one non-keyboard shared-stack path executed"
+  ],
+  "reproduce_commands": [
+    "targeted tests for CODEX-H17-002",
+    "one grouped broad regression after 3-to-5 compatible task candidates"
+  ],
+  "artifacts": [
+    "gate or control implementation",
+    "adversarial fixtures",
+    "machine-readable result",
+    "review report"
+  ],
+  "deliverables": [
+    "one clean local commit with exact commands, exit codes and candidate SHAs"
+  ],
+  "acceptance": [
+    "independent expectations are not copied from the candidate implementation",
+    "targeted tests pass",
+    "broad regression is checkpointed rather than repeated after every small task",
+    "no route, device, clinical or execution evidence is inferred"
+  ],
+  "downstream_dependencies": [
+    "CODEX-INTEGRATION-001"
+  ],
+  "rollback": [
+    "keep the task branch isolated and revert only this task commit if admission fails"
+  ],
+  "forbidden_scope": [
+    "no push or merge",
+    "no dependency install or Unity upgrade",
+    "no dirty main-worktree edit",
+    "no cycle extension or budget expansion",
+    "no secret extraction",
+    "no human/device/clinical claim"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id":"GLM-H09-020","h_module":"H09","phase":"P3-NONKEYBOARD-PHYSICAL-BASELINE","owner":"glm","spec_version":1,"priority":"P1",
+  "problem":"Implement a provider-neutral non-keyboard physical interaction baseline covering push, grasp, hold, rotate, release and travel-button actions.",
+  "current_code":"H08 contact core is accepted, but no accepted generic object-manipulation consumer proves physical generality beyond keys.",
+  "dependencies":["GLM-H08-014 ACCEPTED","GLM-H03-011 ACCEPTED","DS-H09-020 ACCEPTED or Codex-approved provisional metrics"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h09-physical","git_baseline":"Game04 isolated branch from accepted tracking/contact base",
+  "targets":{"files":["PLANNED:Assets/VirtualHand/Scripts/Runtime/Interaction/PhysicalHandInteractor.cs","PLANNED:Assets/VirtualHand/Tests/PhysicalHandInteractorTests.cs","PLANNED:Assets/VirtualHand/Tests/PlayMode/PhysicalHandPlayModeTests.cs"],"classes":["PhysicalHandInteractor"],"functions":["Push","BeginGrasp","UpdateGrasp","Release"]},
+  "change_plan":{"add":["generic interactor, test objects and tests"],"modify":["consume H08 events only"],"preserve":["contact core has no object-specific rules"]},
+  "algorithm":{"method":"event-driven object authority with kinematic contact constraints, explicit release and simulated slip/drop metrics","rationale":"A non-keyboard baseline proves minimum generality."},
+  "io":{"inputs":["finger events and object rigid-body state"],"outputs":["push/grasp/hold/rotate/release actions and evidence logs"]},
+  "data_contract":{"coordinates":["world/object/contact frames declared"],"units":["m, rad, s"],"provenance":["Unity simulation not real force"],"permissions":["synthetic scene"]},
+  "steps":["build generic interactor","add cube/cylinder/button fixtures","test push/grasp/rotate/release/loss","PlayMode","full tests","report/commit"],
+  "edge_cases":["two fingers","two hands","loss mid-grasp","object switch","high velocity","duplicate terminals"] ,
+  "experiments":["pick-hold-rotate-release and failure traces"],
+  "tests":{"unit":["authority and state transitions"],"integration":["H08 events"],"visual":["non-keyboard PlayMode"]},
+  "metrics":["zero stuck grasp","zero duplicate terminals","penetration/slip/drop reported","no force claim"] ,
+  "reproduce_commands":["targeted EditMode PhysicalHandInteractorTests","PlayMode PhysicalHandPlayModeTests","full tests"],
+  "artifacts":["interactor","fixtures","tests","logs"],"deliverables":["generic physical interaction baseline"],
+  "acceptance":["actual GLM route recorded","old or new session allowed","non-keyboard PlayMode passes","tests pass","engine force labelled simulated"],
+  "downstream_dependencies":["GLM-H11-020","rehabilitation object tasks"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no keyboard-specific logic","no real force claim","no dependency install","no push/merge"]
+}

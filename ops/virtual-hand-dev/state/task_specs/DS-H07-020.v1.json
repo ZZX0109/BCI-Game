@@ -1,0 +1,93 @@
+{
+  "id": "DS-H07-020",
+  "h_module": "H07",
+  "phase": "R2-ONE-EURO-COMPARATIVE-BASELINE",
+  "owner": "deepseek",
+  "spec_version": 1,
+  "priority": "P0",
+  "problem": "Add a deterministic One Euro Filter baseline and compare it fairly with raw tracking and the existing stability oracle across rates, noise, motion and loss conditions.",
+  "current_code": "The technical baseline at commit 3410a96 implements an alpha-beta style tracking stability oracle, but no independently parameterized One Euro baseline or apples-to-apples benchmark exists.",
+  "dependencies": [
+    "Read-only technical baseline commit 3410a96b5b4e3e83ca13828e2aa74813d2f84d63 exists; this comparison is allowed before process acceptance and must label conclusions provisional."
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h07-one-euro",
+  "git_baseline": "agent/deepseek-h07-one-euro from 3410a96b5b4e3e83ca13828e2aa74813d2f84d63",
+  "targets": {
+    "files": [
+      "PLANNED:research/virtual_hand/one_euro_filter.py",
+      "PLANNED:research/virtual_hand/benchmark_tracking_filters.py",
+      "PLANNED:research/virtual_hand/tests/test_one_euro_filter.py",
+      "PLANNED:research/virtual_hand/DS-H07-020.md"
+    ],
+    "classes": ["OneEuroFilter", "FilterBenchmark"],
+    "functions": ["filter", "alpha", "benchmark"]
+  },
+  "change_plan": {
+    "add": ["standard-library One Euro implementation", "fixed-seed comparative benchmark", "tests and report"],
+    "modify": ["no Unity source and no existing oracle behavior"],
+    "preserve": ["RAW, FILTERED and MODEL_PREDICTION provenance", "loss and reacquisition semantics"]
+  },
+  "algorithm": {
+    "method": "One Euro adaptive low-pass filtering with cutoff = min_cutoff + beta * filtered derivative magnitude, alpha = 1 / (1 + tau / dt), compared against raw and the existing stability oracle on identical traces.",
+    "rationale": "One Euro is a widely reused real-time baseline, but it must be evaluated for both jitter reduction and induced latency rather than assumed superior."
+  },
+  "io": {
+    "inputs": ["timestamped scalar/vector/quaternion synthetic trajectories with fixed seeds, validity and loss intervals"],
+    "outputs": ["filtered samples, provenance, parameter set, jitter/lag/error/loss metrics and deterministic JSON summary"]
+  },
+  "data_contract": {
+    "coordinates": ["provider-neutral caller-declared frame"],
+    "units": ["metres, radians, seconds"],
+    "provenance": ["RAW, ONE_EURO_FILTERED, EXISTING_FILTERED kept distinct"],
+    "permissions": ["synthetic traces only; no patient or device recording"]
+  },
+  "steps": [
+    "verify exact route, clean branch, baseline and task hash",
+    "implement One Euro without third-party dependency",
+    "build fixed-seed 60/90/120 Hz benchmark and parameter sweep",
+    "test steady, ramp, sinusoid, abrupt reversal, jitter, duplicate/out-of-order timestamps and 1-10 frame loss",
+    "run new and related old tests",
+    "write limitations and single local commit",
+    "self-transition task to REVIEW_PENDING with evidence"
+  ],
+  "edge_cases": [
+    "first sample", "zero/negative dt", "duplicate/out-of-order timestamp", "NaN/Inf",
+    "q versus -q", "left/right isolation", "1-10 frame loss", "reacquisition", "abrupt direction change"
+  ],
+  "experiments": [
+    "fixed seeds across 60/90/120 Hz",
+    "min_cutoff and beta sweep with held-out trajectories",
+    "raw versus One Euro versus existing oracle on identical timestamps"
+  ],
+  "tests": {
+    "unit": ["formula, determinism, invalid time, quaternion shortest path, loss refusal"],
+    "integration": ["reuse existing H07 synthetic scenarios and compare all three pipelines"],
+    "visual": ["none"]
+  },
+  "metrics": [
+    "report RMS jitter reduction, p50/p95 lag and tracking error for every method",
+    "One Euro candidate must reduce stationary RMS jitter by at least 30 percent without more than 2 frames added lag",
+    "after validity loss no output may be relabeled as measured or silently treated as reacquired",
+    "same seed and parameters produce byte-identical JSON"
+  ],
+  "reproduce_commands": [
+    "python -m unittest discover -s research/virtual_hand/tests -p test_one_euro_filter.py -v",
+    "python research/virtual_hand/benchmark_tracking_filters.py --output evidence/DS-H07-020-benchmark.json"
+  ],
+  "artifacts": ["implementation", "tests", "benchmark JSON", "DS-H07-020.md"],
+  "deliverables": ["One Euro reference baseline", "comparative result table", "parameter recommendation with refusal conditions", "single local commit"],
+  "acceptance": [
+    "actual route is tencent-tokenhub/deepseek-v4.1-flash in a new task-specific session",
+    "standard library only and worktree clean before start",
+    "all new and related tests pass",
+    "raw/One Euro/existing oracle use identical input traces and timestamps",
+    "report does not claim occlusion recovery, device performance or clinical benefit",
+    "task is written back by DeepSeek through deepseek-blackboard.ps1"
+  ],
+  "downstream_dependencies": ["GLM-H03 provider smoothing selection", "H12 typing jitter/latency acceptance"],
+  "rollback": ["revert the isolated task commit"],
+  "forbidden_scope": [
+    "no dependency installation", "no Unity production source edit", "no model/data download",
+    "no push or merge", "no patient/device claim", "do not modify the existing H07 oracle to make the baseline win"
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "CODEX-H11-001",
+  "h_module": "H11",
+  "phase": "P3-BIMANUAL-CONCURRENCY-GATE",
+  "owner": "codex",
+  "spec_version": 1,
+  "priority": "P1",
+  "problem": "Implement a bimanual concurrency, handoff and authority admission gate.",
+  "current_code": "No independent gate proves left/right input order invariance, comparable clocks and single ownership.",
+  "dependencies": [
+    "GLM-H11-020 ACCEPTED",
+    "DS-H11-020 ACCEPTED",
+    "CODEX-H08-003 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/codex-h11-001",
+  "git_baseline": "Use a dedicated isolated Codex task branch from the latest accepted dependency head or a temporary copied control root for control-plane drills.",
+  "targets": {
+    "files": [
+      "PLANNED:tools/virtual_hand/check_bimanual_concurrency.py",
+      "PLANNED:tests/virtual_hand/test_codex_h11_001.py",
+      "PLANNED:evidence/CODEX-H11-001.md",
+      "PLANNED:evidence/CODEX-H11-001-results.json"
+    ],
+    "classes": [
+      "BimanualConcurrencyGate"
+    ],
+    "functions": [
+      "normalize_order",
+      "compare_handoff",
+      "verify_authority"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "independent gate or control implementation, adversarial fixtures, tests and machine-readable evidence"
+    ],
+    "modify": [
+      "only scoped files named by the immutable task specification"
+    ],
+    "preserve": [
+      "frozen contracts, role boundaries, current cycle deadline and accepted candidate branches"
+    ]
+  },
+  "algorithm": {
+    "method": "Replay permutations of same-time events, hand loss and shared-object transfer against independent expectations.",
+    "rationale": "Codex must perform real integration, evidence validation and failure injection rather than only dispatching other models."
+  },
+  "io": {
+    "inputs": [
+      "accepted candidate artifacts, canonical fixtures, redacted receipts or copied control state as applicable"
+    ],
+    "outputs": [
+      "deterministic PASS/FAIL/BLOCKED result with exact evidence and refusal reason"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "H18 canonical or explicitly declared control-plane domain"
+    ],
+    "units": [
+      "SI units and declared clock domains where applicable"
+    ],
+    "provenance": [
+      "candidate, reference, replay and synthetic evidence remain distinct"
+    ],
+    "permissions": [
+      "local isolated code, synthetic fixtures and redacted operational metadata only"
+    ]
+  },
+  "steps": [
+    "verify dependencies and create a clean isolated baseline",
+    "implement the independent gate or control tool",
+    "build adversarial mutations and failure-injection fixtures",
+    "run targeted tests and task-chain integration checks",
+    "group compatible candidates and run broad regression only after 3-to-5 completed tasks or a frozen-contract change",
+    "write machine-readable evidence and one reviewable local commit"
+  ],
+  "edge_cases": [
+    "same timestamp",
+    "input order swap",
+    "one-hand loss",
+    "clock mismatch",
+    "handoff reversal"
+  ],
+  "experiments": [
+    "nominal accepted candidate",
+    "at least three adversarial mutations",
+    "dependency or evidence absence refusal"
+  ],
+  "tests": {
+    "unit": [
+      "schema, invariant and mutation tests"
+    ],
+    "integration": [
+      "cross-candidate or copied-control-state verification at the logical checkpoint"
+    ],
+    "visual": [
+      "no human or device claim; UI evidence only when explicitly required"
+    ]
+  },
+  "metrics": [
+    "normalized result order-invariant",
+    "one owner after handoff",
+    "no missing or duplicate event"
+  ],
+  "reproduce_commands": [
+    "targeted tests for CODEX-H11-001",
+    "one grouped broad regression after 3-to-5 compatible task candidates"
+  ],
+  "artifacts": [
+    "gate or control implementation",
+    "adversarial fixtures",
+    "machine-readable result",
+    "review report"
+  ],
+  "deliverables": [
+    "one clean local commit with exact commands, exit codes and candidate SHAs"
+  ],
+  "acceptance": [
+    "independent expectations are not copied from the candidate implementation",
+    "targeted tests pass",
+    "broad regression is checkpointed rather than repeated after every small task",
+    "no route, device, clinical or execution evidence is inferred"
+  ],
+  "downstream_dependencies": [
+    "CODEX-H12-004",
+    "CODEX-H17-002"
+  ],
+  "rollback": [
+    "keep the task branch isolated and revert only this task commit if admission fails"
+  ],
+  "forbidden_scope": [
+    "no push or merge",
+    "no dependency install or Unity upgrade",
+    "no dirty main-worktree edit",
+    "no cycle extension or budget expansion",
+    "no secret extraction",
+    "no human/device/clinical claim"
+  ]
+}

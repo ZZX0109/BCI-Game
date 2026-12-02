@@ -1,0 +1,22 @@
+{
+  "id":"GLM-H05-020","h_module":"H05","phase":"P2-UNITY-FK-PARITY-EXPORT","owner":"glm","spec_version":1,"priority":"P0",
+  "problem":"Export deterministic Unity retargeting results for the accepted H05 golden corpus so cross-language parity can be measured instead of inferred.",
+  "current_code":"DS-H05-002 provides 26 deterministic fixtures, but Unity has no fixture importer/exporter or parity evidence.",
+  "dependencies":["DS-H05-002 ACCEPTED","CODEX-H18-001 ACCEPTED","CODEX-H02-001 ACCEPTED"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h05-unity-parity","git_baseline":"Game04 isolated branch from accepted contract integration base",
+  "targets":{"files":["PLANNED:Assets/VirtualHand/Scripts/Runtime/Retargeting/GoldenFixtureAdapter.cs","PLANNED:Assets/VirtualHand/Tests/GoldenFixtureParityTests.cs","PLANNED:evidence/GLM-H05-020-unity-output.json"],"classes":["GoldenFixtureAdapter"],"functions":["Load","Evaluate","Export"]},
+  "change_plan":{"add":["fixture adapter, exporter and tests"],"modify":["retargeter only through public API"],"preserve":["gold corpus immutable"]},
+  "algorithm":{"method":"evaluate each accepted fixture in double-aware Unity code and export keyed positions/quaternions/validity","rationale":"Produces an independent Unity side for Codex parity."},
+  "io":{"inputs":["H05-GOLDEN-1.0.0 JSON"],"outputs":["canonical Unity JSON"]},
+  "data_contract":{"coordinates":["canonical RH declared by fixture adapter"],"units":["m, rad, quaternion xyzw"],"provenance":["synthetic oracle versus Unity output separate"],"permissions":["synthetic"]},
+  "steps":["freeze corpus hash","implement importer/exporter","test q/-q and validity","run targeted/full EditMode","report","commit"],
+  "edge_cases":["q/-q","left/right","missing joint","float tolerance","root transform","invalid ancestry"],
+  "experiments":["all 26 fixtures"],
+  "tests":{"unit":["parser and export determinism"],"integration":["all fixtures through Unity retargeter"],"visual":["none"]},
+  "metrics":["26/26 fixtures exported","same run byte-identical","no componentwise quaternion false failure"],
+  "reproduce_commands":["targeted EditMode GoldenFixtureParityTests","full EditMode"],
+  "artifacts":["adapter","tests","Unity output","report"],"deliverables":["Unity parity producer and single commit"],
+  "acceptance":["actual GLM route recorded","all tests pass","gold corpus hash verified","no oracle modification"],
+  "downstream_dependencies":["CODEX-H05-002"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no golden fixture edit","no dependency install","no push/merge","no hardware claim"]
+}

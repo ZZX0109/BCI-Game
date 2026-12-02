@@ -1,0 +1,22 @@
+{
+  "id":"GLM-H03-022","h_module":"H03","phase":"P2-ULTRALEAP-ADAPTER","owner":"glm","spec_version":1,"priority":"P1",
+  "problem":"Implement an Ultraleap adapter with one authoritative input route, explicit millimetre conversion and lifecycle semantics.",
+  "current_code":"No Ultraleap package, tracking service or adapter is present.",
+  "dependencies":["GLM-H03-011 ACCEPTED","CODEX-H18-020 ACCEPTED","CODEX-H18-021 ACCEPTED"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h03-ultraleap","git_baseline":"Game04 isolated provider-contract base",
+  "targets":{"files":["PLANNED:Assets/VirtualHand/Scripts/Runtime/Tracking/UltraleapJointSource.cs","PLANNED:Assets/VirtualHand/Tests/UltraleapJointSourceTests.cs"],"classes":["UltraleapJointSource"],"functions":["MapHand","Start","Stop"]},
+  "change_plan":{"add":["adapter and replay tests"],"modify":["dependency only after gate"],"preserve":["single authority route"]},
+  "algorithm":{"method":"map Leap hand bones/arm/wrist through one selected provider API into canonical samples with mm-to-m conversion","rationale":"Parallel Leap and XR Hands subsystems would duplicate authority."},
+  "io":{"inputs":["Ultraleap hand frames"],"outputs":["neutral 26-slot samples"]},
+  "data_contract":{"coordinates":["Leap frame transform declared"],"units":["mm input, m output, s"],"provenance":["DEVICE_ESTIMATE"],"permissions":["plugin code and tracking runtime terms separate"]},
+  "steps":["select authority route","compatibility proof","adapter","unit conversion/loss tests","targeted/full tests","report","commit"],
+  "edge_cases":["service missing","one hand","arm absent","handedness","duplicate subsystem","reconnect"],
+  "experiments":["synthetic Leap replay"],
+  "tests":{"unit":["mapping/units/lifecycle"],"integration":["neutral conformance"],"visual":["hardware only when available"]},
+  "metrics":["exact mm-to-m tests","zero duplicate authority","honest hardware status"],
+  "reproduce_commands":["targeted EditMode UltraleapJointSourceTests","full EditMode"],
+  "artifacts":["adapter","tests","compatibility report"],"deliverables":["Ultraleap adapter baseline"],
+  "acceptance":["actual GLM route recorded","tests pass","one authority route","no hardware claim without device"],
+  "downstream_dependencies":["physical hands interaction"],"rollback":["revert commit/dependency"],
+  "forbidden_scope":["no dual subsystem","no unapproved install","no push/merge"]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "DS-H09-152",
+  "parent_task_id": "DS-H09-021",
+  "h_module": "H09",
+  "owner": "deepseek",
+  "phase": "P2-ISOLATED-CAPABILITY",
+  "spec_version": 1,
+  "initial_state": "READY",
+  "priority": "P1",
+  "problem": "Implement a geometric support-margin reference for projected planar contact sets used in a future grasp taxonomy, with an explicit degenerate/refusal result.",
+  "current_code": "Reuse conventions from accepted DS-H08-001 contact event code in research/virtual_hand. New isolated geometry module. Existing grasp metric tasks cover slipping/time-series quality and future full taxonomy, which this task does not compute.",
+  "dependencies": [
+    "DS-H08-001 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h09-152",
+  "git_baseline": "agent/ds-h09-152@ec872883bc72e99f5f07bd9398f8bc7972854858, clean at dispatch",
+  "targets": {
+    "files": [
+      "PLANNED:research/virtual_hand/planar_contact_margin.py",
+      "PLANNED:research/virtual_hand/test_planar_contact_margin.py",
+      "PLANNED:research/virtual_hand/fixtures/DS-H09-152-planar-contact.json",
+      "PLANNED:research/virtual_hand/results/DS-H09-152.json",
+      "PLANNED:research/virtual_hand/DS-H09-152.md"
+    ],
+    "classes": [
+      "PlanarContactMargin"
+    ],
+    "functions": [
+      "evaluate_support",
+      "convex_hull"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "research/virtual_hand/planar_contact_margin.py",
+      "research/virtual_hand/test_planar_contact_margin.py",
+      "research/virtual_hand/fixtures/DS-H09-152-planar-contact.json",
+      "research/virtual_hand/results/DS-H09-152.json",
+      "research/virtual_hand/DS-H09-152.md"
+    ],
+    "modify": [
+      "New task-owned files only. Unity adds .meta files alongside new assets and scripts."
+    ],
+    "preserve": [
+      "Existing runtime paths, public contracts and saved scenes."
+    ]
+  },
+  "algorithm": {
+    "method": "Use an explicit input orthonormal projection basis. Filter declared valid contacts, compute the 2D convex hull deterministically, and evaluate signed minimum perpendicular edge distance for the projected target. If fewer than three unique noncollinear points remain, emit degenerate. Reject malformed rather than silently normalizing the declared basis.",
+    "rationale": "A known-answer geometry check can reject insufficient point sets and characterize a planar footprint without inferring force, friction or real grasp stability."
+  },
+  "io": {
+    "inputs": [
+      "Synthetic 3D contact points with unique IDs, validity, plane origin/basis and target point."
+    ],
+    "outputs": [
+      "Schema-versioned hull IDs, signed half-plane margin in m, usable point count and status inside/boundary/outside/degenerate/rejected."
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "planar-contact-margin/v1 uses right-handed orthonormal basis u/v and 3-vectors in m. Boundary is abs(margin)<=1e-9 m. Report signed minimum support-plane distance, not Euclidean nearest-hull distance. Deterministically use lexicographic lowest ID for exact coincident coordinates. Degenerate or rejected results have null margin."
+    ],
+    "units": [
+      "Meters, dimensionless plane axes."
+    ],
+    "provenance": [
+      "Synthetic fixtures with explicit case identity; implementation readback and expected result recorded separately."
+    ],
+    "permissions": [
+      "Only offline synthetic inputs within the isolated worktree."
+    ]
+  },
+  "steps": [
+    "Freeze JSON reading and validated projection for offline fixtures.",
+    "Implement a dependency-free convex hull and signed margin. Validate duplicate IDs, types and finiteness before geometry.",
+    "Add axis-invariance, degenerate and negative controls. Export diagnostic results plus CLI status.",
+    "Describe later mapping from confirmed contacts and demonstrate classifications on fixtures."
+  ],
+  "edge_cases": [
+    "Duplicate IDs, coincident points, collinear points, invalid sample, malformed basis, out-of-plane projection and boundary inclusion."
+  ],
+  "experiments": [
+    "Known triangle with interior/boundary/outside test points",
+    "Collinear or two-finger projection yields degenerate",
+    "Permutation preserves ID/stable output",
+    "Translate and rotate contacts, plane and target together",
+    "Injected non-finite value and repeated ID are rejected"
+  ],
+  "tests": {
+    "unit": [
+      "Known triangle with interior/boundary/outside test points",
+      "Collinear or two-finger projection yields degenerate",
+      "Permutation preserves ID/stable output",
+      "Translate and rotate contacts, plane and target together",
+      "Injected non-finite value and repeated ID are rejected"
+    ],
+    "integration": [
+      "CLI rerun on all synthetic fixtures with outputs accessible to later Unity grasp work."
+    ],
+    "visual": [
+      "No visual deliverable for synthetic geometry reference."
+    ]
+  },
+  "metrics": [
+    "Each known triangle margin within 1e-9 m. Invariance under proper frame rotation and translation within 1e-9 m.",
+    "All negative controls yield typed refusal; permutation yields byte-identical results."
+  ],
+  "reproduce_commands": [
+    "python -m unittest research.virtual_hand.test_planar_contact_margin -v"
+  ],
+  "artifacts": [
+    "research/virtual_hand/planar_contact_margin.py",
+    "research/virtual_hand/test_planar_contact_margin.py",
+    "research/virtual_hand/fixtures/DS-H09-152-planar-contact.json",
+    "research/virtual_hand/results/DS-H09-152.json",
+    "research/virtual_hand/DS-H09-152.md"
+  ],
+  "deliverables": [
+    "One local implementation commit with test command, exit code, model route/session, fixture and result checksum.",
+    "research/virtual_hand/DS-H09-152.md"
+  ],
+  "acceptance": [
+    "Each known triangle margin within 1e-9 m. Invariance under proper frame rotation and translation within 1e-9 m.",
+    "All negative controls yield typed refusal; permutation yields byte-identical results.",
+    "Targeted tests pass. Evidence states the limits of synthetic validation."
+  ],
+  "downstream_dependencies": [
+    "DS-H09-021 grasp geometry reference",
+    "GLM-H09-022 consideration after full contract gate"
+  ],
+  "rollback": [
+    "Revert only the local task commit or isolate the branch. Keep registered evidence."
+  ],
+  "forbidden_scope": [
+    "No main-worktree changes, push, merge, installation, Unity upgrade, device execution, patient trial, production control routing or claims of hardware capability."
+  ]
+}

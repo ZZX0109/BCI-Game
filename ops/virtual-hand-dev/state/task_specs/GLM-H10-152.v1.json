@@ -1,0 +1,137 @@
+{
+  "id": "GLM-H10-152",
+  "parent_task_id": "GLM-H10-102",
+  "h_module": "H10",
+  "owner": "glm",
+  "phase": "P2-ISOLATED-CAPABILITY",
+  "spec_version": 1,
+  "initial_state": "READY",
+  "priority": "P1",
+  "problem": "Build a runnable Unity lab for measuring sphere/cylinder rotations relative to a moving palm. This checks phase completion and residual orientation error separately from object translation.",
+  "current_code": "Use the pinned Game04 project and existing Runtime/Interaction and PlayMode test assembly. New class for lab only. Retain the H05 rotation semantics and existing production components.",
+  "dependencies": [
+    "GLM-H05-020 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h10-152",
+  "git_baseline": "agent/glm-h10-152@97e0e52b14fb23acc252b1b13c2b3c23e680c6a6, clean at dispatch",
+  "targets": {
+    "files": [
+      "PLANNED:Assets/VirtualHand/Scripts/Runtime/Interaction/Lab/PalmRotationLab.cs",
+      "PLANNED:Assets/VirtualHand/Tests/PlayMode/PalmRotationLabTests.cs",
+      "PLANNED:evidence/GLM-H10-152/trace.json",
+      "PLANNED:evidence/GLM-H10-152/report.md"
+    ],
+    "classes": [
+      "PalmRotationLab"
+    ],
+    "functions": [
+      "BeginTrial",
+      "RecordPose",
+      "CompleteTrial"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Assets/VirtualHand/Scripts/Runtime/Interaction/Lab/PalmRotationLab.cs",
+      "Assets/VirtualHand/Tests/PlayMode/PalmRotationLabTests.cs",
+      "evidence/GLM-H10-152/trace.json",
+      "evidence/GLM-H10-152/report.md"
+    ],
+    "modify": [
+      "New task-owned files only. Unity adds .meta files alongside new assets and scripts."
+    ],
+    "preserve": [
+      "Existing runtime paths, public contracts and saved scenes."
+    ]
+  },
+  "algorithm": {
+    "method": "Capture local orientation with inverse(palm) times object rotation. Evaluate relative endpoint angle using normalized quaternions and geodesic angular distance. Show a target axis and marked object orientation. Log the endpoint and distinguish invalid/reset trials from misses.",
+    "rationale": "A cylinder axis alone cannot prove roll; a combined palm/object orientation test prevents world-motion false completion."
+  },
+  "io": {
+    "inputs": [
+      "Two actual Transform references, target quaternion and indexed synthetic sphere/cylinder motions with visible orientation markers."
+    ],
+    "outputs": [
+      "Residual and movement angles in a local lab view, plus versioned before/after and rejected traces."
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "inhand-palm-motion/v1 JSON {schema,case_id,fixture_kind,samples:[{index,t_s,palm_position_m,palm_rotation_xyzw,object_position_m,object_rotation_xyzw,valid}],result:{status,relative_displacement_m,relative_path_length_m,relative_net_angle_rad}}. Positions are 3-vectors and rotations are xyzw unit quaternions. Time is monotonic seconds. Poses are Unity world with unit scale and no reflected basis. Result scalars are nonnegative. On a rejected trace use status=rejected and null result scalars. Fixture kind is synthetic."
+    ],
+    "units": [
+      "Meters, radians, seconds."
+    ],
+    "provenance": [
+      "Synthetic fixtures with explicit case identity; implementation readback and expected result recorded separately."
+    ],
+    "permissions": [
+      "Only offline synthetic inputs within the isolated worktree."
+    ]
+  },
+  "steps": [
+    "Add lab start/observation/end methods and a simple runnable PlayMode fixture.",
+    "Capture per-sample actual poses; compute rotation relative to the palm.",
+    "Render target and current orientation with an off-axis marker, score the fixture after the final accepted sample.",
+    "Run success and negative cases, export versioned trace and test receipt."
+  ],
+  "edge_cases": [
+    "Non-finite or near-zero quaternion, sign-equivalent endpoint, reset mid-trial, co-rotation, and 180 degree rotation."
+  ],
+  "experiments": [
+    "Stationary palm with 90 degree object rotation",
+    "Palm/object both rotate about the same center without relative movement",
+    "Cylinder rolls around its axis with the off-axis marker changing",
+    "Known 180 degree turn and q/-q equivalence",
+    "Deliberate wrong signed-axis target and one invalid case"
+  ],
+  "tests": {
+    "unit": [
+      "Stationary palm with 90 degree object rotation",
+      "Palm/object both rotate about the same center without relative movement",
+      "Cylinder rolls around its axis with the off-axis marker changing",
+      "Known 180 degree turn and q/-q equivalence",
+      "Deliberate wrong signed-axis target and one invalid case"
+    ],
+    "integration": [
+      "Verify actual Transform and residual readbacks from the lab component with changed target and object pose. Keep synthetic fixture inputs explicit."
+    ],
+    "visual": [
+      "Capture the isolated local PlayMode view showing the palm marker, object and target. The scene fixture is generated by the test harness and should be independently runnable."
+    ]
+  },
+  "metrics": [
+    "Known movement and residual angles within 0.001 rad. Co-rotation below 0.001 rad.",
+    "A wrong orientation, invalid case and co-rotation cannot satisfy a 90 degree target."
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 batchmode PlayMode -testFilter PalmRotationLabTests"
+  ],
+  "artifacts": [
+    "Assets/VirtualHand/Scripts/Runtime/Interaction/Lab/PalmRotationLab.cs",
+    "Assets/VirtualHand/Tests/PlayMode/PalmRotationLabTests.cs",
+    "evidence/GLM-H10-152/trace.json",
+    "evidence/GLM-H10-152/report.md"
+  ],
+  "deliverables": [
+    "One local implementation commit with test command, exit code, model route/session, fixture and result checksum.",
+    "evidence/GLM-H10-152/report.md"
+  ],
+  "acceptance": [
+    "Known movement and residual angles within 0.001 rad. Co-rotation below 0.001 rad.",
+    "A wrong orientation, invalid case and co-rotation cannot satisfy a 90 degree target.",
+    "Targeted tests pass. Evidence states the limits of synthetic validation."
+  ],
+  "downstream_dependencies": [
+    "GLM-H10-102 parent evaluation",
+    "GLM-H10-020 rotation primitive",
+    "DS-H10-151 independent cross-check"
+  ],
+  "rollback": [
+    "Revert only the local task commit or isolate the branch. Keep registered evidence."
+  ],
+  "forbidden_scope": [
+    "No main-worktree changes, push, merge, installation, Unity upgrade, device execution, patient trial, production control routing or claims of hardware capability."
+  ]
+}

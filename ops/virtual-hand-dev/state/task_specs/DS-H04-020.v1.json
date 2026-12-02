@@ -1,0 +1,22 @@
+{
+  "id":"DS-H04-020","h_module":"H04","phase":"R2-3D-RECONSTRUCTION-BENCHMARK","owner":"deepseek","spec_version":1,"priority":"P1",
+  "problem":"Define a licence-safe 3D hand reconstruction benchmark across MANO/manotorch, HaMeR, WiLoR and public datasets without downloading restricted assets.",
+  "current_code":"Resources are inventoried but no executable benchmark schema or decision matrix exists.",
+  "dependencies":["CODEX-H18-020 ACCEPTED","CODEX-H18-021 ACCEPTED"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h04-reconstruction","git_baseline":"main research branch from accepted resource/provider contracts",
+  "targets":{"files":["PLANNED:research/virtual_hand/reconstruction_benchmark.py","PLANNED:research/virtual_hand/test_reconstruction_benchmark.py","PLANNED:research/virtual_hand/DS-H04-020.md"],"classes":["ReconstructionBenchmark"],"functions":["evaluate","align","summarize"]},
+  "change_plan":{"add":["schema/evaluator/synthetic tests/research report"],"modify":["no model code"],"preserve":["licence isolation"]},
+  "algorithm":{"method":"root-relative and Procrustes-aligned MPJPE, angular error, handedness and temporal stability with explicit data/weight status","rationale":"Models cannot be compared by screenshots or incompatible metrics."},
+  "io":{"inputs":["synthetic predicted/ground-truth joints and metadata"],"outputs":["MPJPE, PA-MPJPE, angular/stability metrics and refusal codes"]},
+  "data_contract":{"coordinates":["declared camera/canonical frames"],"units":["mm/m explicit"],"provenance":["prediction versus ground truth"],"permissions":["asset/weight/data licence fields"]},
+  "steps":["metric schema","evaluator","synthetic gold cases","licence matrix","paper-method audit","report/commit"],
+  "edge_cases":["scale ambiguity","handedness flip","missing joints","noncommercial/no-derivatives","MANO asset absent"],
+  "experiments":["synthetic error injections and metric mutation tests"],
+  "tests":{"unit":["alignment and refusal"],"integration":["provider replay schema"],"visual":["none"]},
+  "metrics":["known synthetic errors recovered","restricted assets always refused","deterministic summary"],
+  "reproduce_commands":["python -m unittest research.virtual_hand.test_reconstruction_benchmark -v"],
+  "artifacts":["evaluator","tests","decision matrix","report"],"deliverables":["licence-safe reconstruction baseline"],
+  "acceptance":["actual DeepSeek provider/model recorded","old or new session allowed","primary papers/methods cited","no restricted download","tests pass"],
+  "downstream_dependencies":["pure-vision provider research"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no model/data download","no commercial-use claim","no Unity edit","no push/merge"]
+}

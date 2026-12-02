@@ -1,0 +1,134 @@
+{
+  "id": "GLM-H02-151",
+  "parent_task_id": "GLM-H02-107",
+  "h_module": "H02",
+  "owner": "glm",
+  "phase": "P2-ISOLATED-CAPABILITY",
+  "spec_version": 1,
+  "initial_state": "READY",
+  "priority": "P1",
+  "problem": "Build the Hand Joint Lab as a runnable Unity demo for independent control of each flexion channel and direct observation of the driven native bones.",
+  "current_code": "Read Assets/VirtualHand/Scripts/Runtime/HandRigDriver.cs, Tracking/HandJointRetargeter.cs and the left/right Elena hand prefabs. Reuse the accepted runtime control mapping.",
+  "dependencies": [
+    "GLM-H02-011 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h02-151",
+  "git_baseline": "agent/glm-h02-151@774089a85d8a87cd4411c5154244a8e28e9a4e67; clean at dispatch",
+  "targets": {
+    "files": [
+      "PLANNED:Assets/VirtualHand/Scripts/Runtime/Diagnostics/HandJointLab.cs",
+      "PLANNED:Assets/VirtualHand/Scripts/Editor/HandJointLabSceneBuilder.cs",
+      "PLANNED:Assets/VirtualHand/Scenes/Diagnostics/HandJointLab.unity",
+      "PLANNED:Assets/VirtualHand/Tests/Editor/HandJointLabTests.cs",
+      "PLANNED:evidence/GLM-H02-151/report.md"
+    ],
+    "classes": [
+      "HandJointLab",
+      "HandJointLabSceneBuilder"
+    ],
+    "functions": [
+      "SetFlexionControl",
+      "ReadDrivenJoint",
+      "BuildScene"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Assets/VirtualHand/Scripts/Runtime/Diagnostics/HandJointLab.cs",
+      "Assets/VirtualHand/Scripts/Editor/HandJointLabSceneBuilder.cs",
+      "Assets/VirtualHand/Scenes/Diagnostics/HandJointLab.unity",
+      "Assets/VirtualHand/Tests/Editor/HandJointLabTests.cs",
+      "evidence/GLM-H02-151/report.md"
+    ],
+    "modify": [
+      "New isolated task files only (Unity .meta alongside new files when applicable)"
+    ],
+    "preserve": [
+      "Existing runtime behavior, game assets and public data contracts"
+    ]
+  },
+  "algorithm": {
+    "method": "Use the existing HandRigDriver control entry point, show separate left/right controls for 15 flexion channels, show selected bone path and actual local angle, and add deterministic resets and one-finger sweeps.",
+    "rationale": "Provide a directly executable scoped result before cross-module integration."
+  },
+  "io": {
+    "inputs": [
+      "Normalized manual slider values and unmodified Elena hand prefabs"
+    ],
+    "outputs": [
+      "Demo scene, left/right native bone angles, and PlayMode evidence"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "Manual commands only, bounded normalized 0..1. Report observed rotation in degrees relative to baseline and label it manual. Side and actual bone path shown separately. Preserve current thumb opposition fallback."
+    ],
+    "units": [
+      "Meters/degrees or exact declared micrometers; never silently convert"
+    ],
+    "provenance": [
+      "Asset-derived/manually driven/synthetic evidence must be tagged by source"
+    ],
+    "permissions": [
+      "Isolated source and local synthetic or existing repository assets only"
+    ]
+  },
+  "steps": [
+    "Trace accepted 15-channel mapping and bind the lab to real drivers in the isolated scene.",
+    "Add manual controls, baseline reset and one-finger sweep.",
+    "Record actual driven transforms, isolate left/right updates and save PlayMode evidence.",
+    "Run targeted tests, save actual command, result and route/session evidence, and make one local commit."
+  ],
+  "edge_cases": [
+    "Invalid channel/side, missing mapping or prefab, NaN, reset while sweeping, permitted anatomical coupling"
+  ],
+  "experiments": [
+    "Sweep each control on each hand and assert expected native transform changes, with opposite hand stationary.",
+    "A swapped control binding or a no-op driver mutation must trip the check."
+  ],
+  "tests": {
+    "unit": [
+      "Sweep each control on each hand and assert expected native transform changes, with opposite hand stationary.",
+      "A swapped control binding or a no-op driver mutation must trip the check."
+    ],
+    "integration": [
+      "Run the scoped Unity scene/asset path or the exact observed runtime component."
+    ],
+    "visual": [
+      "Use PlayMode or renderer evidence when the task requires a demo."
+    ]
+  },
+  "metrics": [
+    "30/30 two-hand flexion targets move by more than 2 degrees at a usable command excursion. Changed joints outside the selected channel must be reported and justified by the baseline rig mapping. At most 0.5 deg opposite-hand change in the fixture."
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 EditMode test filter HandJointLabTests (then PlayMode for a demo scene)"
+  ],
+  "artifacts": [
+    "Assets/VirtualHand/Scripts/Runtime/Diagnostics/HandJointLab.cs",
+    "Assets/VirtualHand/Scripts/Editor/HandJointLabSceneBuilder.cs",
+    "Assets/VirtualHand/Scenes/Diagnostics/HandJointLab.unity",
+    "Assets/VirtualHand/Tests/Editor/HandJointLabTests.cs",
+    "evidence/GLM-H02-151/report.md"
+  ],
+  "deliverables": [
+    "One local commit from agent/glm-h02-151 with executable implementation, tests and reproducible evidence",
+    "evidence/GLM-H02-151/report.md"
+  ],
+  "acceptance": [
+    "Actual new-provider/glm-5.3-flash max route and session evidenced.",
+    "30/30 two-hand flexion targets move by more than 2 degrees at a usable command excursion. Changed joints outside the selected channel must be reported and justified by the baseline rig mapping. At most 0.5 deg opposite-hand change in the fixture.",
+    "Only targeted checks during this task, grouped regression at integration checkpoint."
+  ],
+  "downstream_dependencies": [
+    "GLM-H02-107",
+    "GLM-H02-022"
+  ],
+  "rollback": [
+    "Isolate or revert the task commit on its branch without affecting other worktrees."
+  ],
+  "forbidden_scope": [
+    "No main-worktree changes, merge, push, packages, Unity upgrade, hardware work or human trials.",
+    "No physical, clinical or unsupported live-device claims."
+  ]
+}

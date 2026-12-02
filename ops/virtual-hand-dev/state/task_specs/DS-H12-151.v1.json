@@ -1,0 +1,134 @@
+{
+  "id": "DS-H12-151",
+  "parent_task_id": "DS-H12-021",
+  "h_module": "H12",
+  "owner": "deepseek",
+  "phase": "P2-ISOLATED-CAPABILITY",
+  "spec_version": 1,
+  "initial_state": "READY",
+  "priority": "P1",
+  "problem": "Deliver an independent exact keyboard geometry oracle and boundary fixture corpus before any contact event or typing throughput is measured.",
+  "current_code": "Read accepted DS-H12-001 metrics on separating ground truth from key and finger attribution. The classifier has no Unity or HID dependency.",
+  "dependencies": [
+    "DS-H12-001 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h12-151",
+  "git_baseline": "agent/ds-h12-151@ac334de9c641d98c28776247a2ad9395ec5f85ed; clean at dispatch",
+  "targets": {
+    "files": [
+      "PLANNED:research/virtual_hand/virtual_key_geometry_oracle.py",
+      "PLANNED:research/virtual_hand/test_virtual_key_geometry_oracle.py",
+      "PLANNED:research/virtual_hand/fixtures/DS-H12-151-geometry.json",
+      "PLANNED:research/virtual_hand/results/DS-H12-151.json",
+      "PLANNED:research/virtual_hand/DS-H12-151.md"
+    ],
+    "classes": [
+      "VirtualKeyGeometryOracle"
+    ],
+    "functions": [
+      "expected_candidate",
+      "build_geometry_fixture",
+      "verify_geometry_fixture"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "research/virtual_hand/virtual_key_geometry_oracle.py",
+      "research/virtual_hand/test_virtual_key_geometry_oracle.py",
+      "research/virtual_hand/fixtures/DS-H12-151-geometry.json",
+      "research/virtual_hand/results/DS-H12-151.json",
+      "research/virtual_hand/DS-H12-151.md"
+    ],
+    "modify": [
+      "New isolated task files only (Unity .meta alongside new files when applicable)"
+    ],
+    "preserve": [
+      "Existing runtime behavior, game assets and public data contracts"
+    ]
+  },
+  "algorithm": {
+    "method": "Implement integer micrometer half-open rectangle classification and independently authored known-answer boundary cases. Add layout/rounding mutations and separate rendering fixture labels.",
+    "rationale": "Provide a directly executable scoped result before cross-module integration."
+  },
+  "io": {
+    "inputs": [
+      "virtual-keyboard-geometry/v1, explicit integer u/v/n synthetic probes"
+    ],
+    "outputs": [
+      "Expected key candidate or none with immutable fixture digest and mutation results"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "Contract virtual-keyboard-geometry/v1: rows QWERTYUIOP, ASDFGHJKL, ZXCVBNM, bottom-left edges x=19000*c+offsetUM[r], y=19000*r, offsets [0,4750,14250] um, width and height 17000 um. Coordinates board-local (u,v) in plane and signed normal n. Each rectangle owns left/bottom and excludes right/top. Candidate allowed iff abs(n)<=6000 um. Reject nonfinite inputs before conversion. C# meters converted to integer um using midpoint rounding away from zero, then compare exactly. Unity plane maps u to local X, v to local Z, n to local Y. Geometry candidate is distinct from contact, HID, finger identity, and committed keys."
+    ],
+    "units": [
+      "Meters/degrees or exact declared micrometers; never silently convert"
+    ],
+    "provenance": [
+      "Asset-derived/manually driven/synthetic evidence must be tagged by source"
+    ],
+    "permissions": [
+      "Isolated source and local synthetic or existing repository assets only"
+    ]
+  },
+  "steps": [
+    "Implement exact oracle with stable case identifiers and per-probe expectation.",
+    "Cover every key and signed slab boundary. Add shared fixtures in neutral JSON.",
+    "Run perturbation tests and provide a CLI to audit a Unity candidate trace later.",
+    "Run targeted tests, save actual command, result and route/session evidence, and make one local commit."
+  ],
+  "edge_cases": [
+    "Right/top edges, vertex degeneracy, gaps, off-board, signed height and fractional-meter conversion tests separated from integer truth"
+  ],
+  "experiments": [
+    "Hand-authored reference cases and layout order, widened key, slab and inclusive-upper-bound mutations.",
+    "Paths must not manufacture expected results using Unity or a second call to the same classifier."
+  ],
+  "tests": {
+    "unit": [
+      "Hand-authored reference cases and layout order, widened key, slab and inclusive-upper-bound mutations.",
+      "Paths must not manufacture expected results using Unity or a second call to the same classifier."
+    ],
+    "integration": [
+      "Run the dependency-free CLI against included synthetic fixtures."
+    ],
+    "visual": [
+      "No device or patient evidence."
+    ]
+  },
+  "metrics": [
+    "26/26 centers plus at least 104 explicit edge probes and 20 gap/slab probes. Every geometry mutation must change at least one test case."
+  ],
+  "reproduce_commands": [
+    "python -m unittest research.virtual_hand.test_virtual_key_geometry_oracle -v"
+  ],
+  "artifacts": [
+    "research/virtual_hand/virtual_key_geometry_oracle.py",
+    "research/virtual_hand/test_virtual_key_geometry_oracle.py",
+    "research/virtual_hand/fixtures/DS-H12-151-geometry.json",
+    "research/virtual_hand/results/DS-H12-151.json",
+    "research/virtual_hand/DS-H12-151.md"
+  ],
+  "deliverables": [
+    "One local commit from agent/ds-h12-151 with executable implementation, tests and reproducible evidence",
+    "research/virtual_hand/DS-H12-151.md"
+  ],
+  "acceptance": [
+    "Actual tencent-tokenhub/deepseek-v4.1-flash route and session evidenced.",
+    "26/26 centers plus at least 104 explicit edge probes and 20 gap/slab probes. Every geometry mutation must change at least one test case.",
+    "Only targeted checks during this task, grouped regression at integration checkpoint."
+  ],
+  "downstream_dependencies": [
+    "GLM-H12-151 cross-check",
+    "DS-H12-021",
+    "GLM-H12-101"
+  ],
+  "rollback": [
+    "Isolate or revert the task commit on its branch without affecting other worktrees."
+  ],
+  "forbidden_scope": [
+    "No main-worktree changes, merge, push, packages, Unity upgrade, hardware work or human trials.",
+    "No physical, clinical or unsupported live-device claims."
+  ]
+}

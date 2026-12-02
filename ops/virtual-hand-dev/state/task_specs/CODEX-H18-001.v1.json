@@ -1,0 +1,22 @@
+{
+  "id":"CODEX-H18-001","h_module":"H18","phase":"P1-PUBLIC-FRAME-CONTRACT","owner":"codex","spec_version":1,"priority":"P0",
+  "problem":"Freeze and implement one engine-neutral, schema-versioned bimanual joint-frame contract with an executable dependency-free validator.",
+  "current_code":"Unity and research paths have partial representations but no single machine-readable contract that independently records source, active contribution, assistance, timestamps, validity and layout version.",
+  "dependencies":["GLM-H01-001 and DS-H05-001 ACCEPTED; H02 official numeric semantics known"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/codex-h18-contract","git_baseline":"agent/codex-h18-contract@5d18001; isolated clean worktree",
+  "targets":{"files":["PLANNED:contracts/virtual_hand/joint_frame.schema.json","PLANNED:contracts/virtual_hand/README.md","PLANNED:tools/virtual_hand/validate_joint_frame.py","PLANNED:tests/virtual_hand/test_validate_joint_frame.py","PLANNED:tests/virtual_hand/fixtures/*.json"],"classes":["JointFrameValidator"],"functions":["validate_joint_frame","canonical_checksum"]},
+  "change_plan":{"add":["schema, validator, tests, valid/invalid fixtures"],"modify":["no Unity production source"],"preserve":["explicit adapters for engine/device frames","source/assistance/final separation"]},
+  "algorithm":{"method":"draft-2020-12-compatible JSON schema plus stricter standard-library semantic validation and canonical SHA-256","rationale":"Syntax alone cannot validate quaternion norms, monotonic time, parent topology or provenance rules."},
+  "io":{"inputs":["versioned bimanual joint frame JSON"],"outputs":["structured validation issues and deterministic checksum"]},
+  "data_contract":{"coordinates":["tracking-origin-local right-handed; adapters must declare transforms"],"units":["metres, quaternion xyzw, monotonic seconds"],"provenance":["RAW_SENSOR, DEVICE_ESTIMATE, FILTERED, MODEL_PREDICTION, MIRRORED, PRESET, KINEMATIC_INFERENCE, ASSISTANCE_COMMAND, FINAL_OUTPUT"],"permissions":["anonymous session IDs; no patient identifiers"]},
+  "steps":["freeze fields and terminology","write schema","write semantic validator","add adversarial fixtures/tests","run tests and diff checks","single local commit"],
+  "edge_cases":["BeginMarker alias vs real joints","EndMarker non-indexable","wrong 27-slot length","non-finite values","non-unit quaternion","parent cycle","time reversal","array alias not representable","unknown schema/layout","active and assistance conflation"],
+  "experiments":["valid left/right frame","partial validity","legacy layout declaration","tampered checksum","invalid topology/time/provenance"],
+  "tests":{"unit":["all field and semantic rejection paths","canonical hash determinism"],"integration":["DS-H05 fixture adapter compatibility"],"visual":["not applicable"]},
+  "metrics":["100% invalid fixtures rejected for intended reason","valid fixtures accepted","two canonicalizations byte-identical","zero third-party dependency"],
+  "reproduce_commands":["python -m unittest discover -s tests/virtual_hand -v","python tools/virtual_hand/validate_joint_frame.py tests/virtual_hand/fixtures/valid_bimanual_frame.json","git diff --check"],
+  "artifacts":["schema","validator","tests","fixtures","contract README"],"deliverables":["public v1 contract and executable validator","single commit"],
+  "acceptance":["all tests pass","official real-joint IDs 1..26 and sentinels are explicit","measurement/user/assistance/final fields are independent","no Unity source modification"],
+  "downstream_dependencies":["GLM-H18-012","GLM-H03-011","DS-H05-002","replay/logging"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no patient data","no dependency install","no Unity source edit","no push/merge","no hardware or clinical claim"]
+}

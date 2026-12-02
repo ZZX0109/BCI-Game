@@ -1,0 +1,38 @@
+{
+  "id": "GLM-H01-001",
+  "h_module": "H01",
+  "phase": "P0-BASELINE-AUDIT",
+  "owner": "glm",
+  "spec_version": 1,
+  "priority": "P0",
+  "problem": "Audit the actual Game04 bimanual virtual-hand baseline and produce an evidence-backed gap map for independent joint control and real XR hand input before implementation.",
+  "current_code": "Game04 at 2e317d7 has a 20-control HandRigDriver, 27-value TrackedJoint enum, HandTrackingFrame with per-joint validity, and an XRHandsPoseProvider whose update path is explicitly inert pending package/device integration. Packages include OpenXR 1.11.0 and XR Management 4.4.1 but no XR Hands package.",
+  "dependencies": ["NONE: baseline audit may start before the public data contract is frozen"],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-pending-20261128/glm-game04",
+  "git_baseline": "agent/glm-h01-vh72@2e317d75709a1d87b862deb0d220ba71c7ee82de; clean at creation",
+  "targets": {
+    "files": ["Assets/VirtualHand/Scripts/Runtime/HandRigDriver.cs", "Assets/VirtualHand/Scripts/Runtime/Tracking/HandTrackingFrame.cs", "Assets/VirtualHand/Scripts/Runtime/Tracking/HandJointRetargeter.cs", "Assets/VirtualHand/Scripts/Runtime/Tracking/XRHandsPoseProvider.cs", "Assets/VirtualHand/Scripts/Core/HandMotionFrame.cs", "Packages/manifest.json", "Assets/VirtualHand/Resources/Rig/hand_rig_profile.json"],
+    "classes": ["HandRigDriver", "HandTrackingFrame", "HandJointRetargeter", "XRHandsPoseProvider", "HandMotionFrame"],
+    "functions": ["HandRigDriver.SetControls", "HandRigDriver.UpdateControls", "HandJointRetargeter.FillControls", "XRHandsPoseProvider.GetPose", "XRHandsPoseProvider.TryGetWrist"]
+  },
+  "change_plan": {
+    "add": ["evidence/GLM-H01-001-baseline-audit.md", "evidence/GLM-H01-001-symbol-matrix.csv"],
+    "modify": ["No production source changes in this audit task"],
+    "preserve": ["20-control compatibility boundary", "existing keyboard/controller/replay fallbacks", "Unity 2022.3.62f3c1"]
+  },
+  "algorithm": {"method": "static source-to-contract trace plus reproducible edit-mode test inventory", "rationale": "The first implementation must be based on verified symbols and current behavior, not report assumptions."},
+  "io": {"inputs": ["repository source and serialized assets"], "outputs": ["gap matrix with measured/inferred/preset provenance for every wrist and finger channel"]},
+  "data_contract": {"coordinates": ["record current Unity world/local/bone-local frames without normalizing them yet"], "units": ["metres, quaternion, degrees, normalized controls as actually used"], "provenance": ["sensor", "device estimate", "kinematic inference", "preset", "fallback"], "permissions": ["local repository only; no patient data; no external upload"]},
+  "steps": ["Confirm branch, commit and clean state", "Trace each of 20 control channels to bones and source providers", "Trace all 27 tracked joints and validity/fallback behavior", "Verify package/version and the exact inert XR Hands code path", "Inventory existing tests and run only non-mutating available tests", "Write gap map for H02/H06/H08/H12/H13 and propose smallest next implementation task"],
+  "edge_cases": ["left/right mirroring", "missing joints", "tracking loss and stale validity window", "thumb opposition", "MCP/PIP/DIP independence", "abduction/adduction", "wrist-only tracking", "no XR device present"],
+  "experiments": ["N/A for implementation claims; audit may run existing edit-mode tests and must label hardware items UNVERIFIED"],
+  "tests": {"unit": ["list and run applicable existing edit-mode tests without altering ProjectSettings"], "integration": ["compile/test evidence if Unity CLI is already available"], "visual": ["no visual PASS without captured Unity evidence"]},
+  "metrics": ["100% of relevant symbols linked to file and line", "100% of 20 controls classified by joint and provenance", "all unsupported claims marked UNVERIFIED or BLOCKED"],
+  "reproduce_commands": ["git status --porcelain=v2 --branch", "git rev-parse HEAD", "rg -n \"class |struct |SetControls|FillControls|updatedHands|jointValidity\" Assets/VirtualHand/Scripts Packages/manifest.json"],
+  "artifacts": ["evidence/GLM-H01-001-baseline-audit.md", "evidence/GLM-H01-001-symbol-matrix.csv"],
+  "deliverables": ["baseline audit", "symbol/provenance matrix", "verified blockers", "next-task patch plan"],
+  "acceptance": ["No invented symbol or capability", "Every conclusion cites repository path and line", "Real XR tracking is not marked implemented unless callback/device evidence exists", "No production source modification"],
+  "downstream_dependencies": ["GLM-H02-003", "GLM-H06-004", "GLM-H08-005", "GLM-H12-006", "GLM-H13-007"],
+  "rollback": ["Delete only uncommitted audit artifacts from the isolated worktree after Codex review if rejected"],
+  "forbidden_scope": ["no dependency installation", "no Unity upgrade", "no main-worktree edit", "no push or merge", "no patient or device performance claim"]
+}

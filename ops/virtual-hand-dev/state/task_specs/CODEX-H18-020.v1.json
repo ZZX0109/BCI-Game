@@ -1,0 +1,22 @@
+{
+  "id":"CODEX-H18-020","h_module":"H18","phase":"P1-RESOURCE-LICENSE-VERSION-GATE","owner":"codex","spec_version":1,"priority":"P0",
+  "problem":"Freeze a machine-readable resource, version and licence gate before any XR Hands, XRI, MediaPipe, Ultraleap, reconstruction dataset or robot resource is installed or copied.",
+  "current_code":"The reviewed resource inventory exists only as analysis; no executable registry prevents incompatible or non-redistributable assets from entering product branches.",
+  "dependencies":["NONE: official-source inventory already collected; no download is required"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/codex-h18-contract","git_baseline":"agent/codex-h18-contract at the accepted CODEX-H18-001 result",
+  "targets":{"files":["PLANNED:contracts/virtual_hand/resources.json","PLANNED:tools/virtual_hand/check_resources.py","PLANNED:tests/virtual_hand/test_check_resources.py","PLANNED:contracts/virtual_hand/THIRD_PARTY_PLAN.md"],"classes":["ResourceGate"],"functions":["validate_resource","classify_licence"]},
+  "change_plan":{"add":["registry, validator, tests and notices plan"],"modify":["no package manifests"],"preserve":["no install/download boundary"]},
+  "algorithm":{"method":"schema plus fail-closed semantic checks for official URL, pinned release/commit, Unity compatibility, code/model/data licence, redistribution, native runtime and notice obligations","rationale":"The reviewed resources do not share one open-source or compatibility status."},
+  "io":{"inputs":["resource records"],"outputs":["PASS/BLOCKED issues and deterministic registry hash"]},
+  "data_contract":{"coordinates":["not applicable"],"units":["version and commit identifiers"],"provenance":["official publisher/repository evidence"],"permissions":["licence, commercial use, redistribution and privacy fields separate"]},
+  "steps":["encode reviewed inventory","add fail-closed checks","test missing/conflicting records","document allowed use","commit"],
+  "edge_cases":["code licence differs from model/data","rolling main","Unity-only licence","GPL isolation","non-commercial/no-derivatives","hardware runtime terms"],
+  "experiments":["mutation tests remove each mandatory field"],
+  "tests":{"unit":["all resource classes and refusal codes"],"integration":["XR Hands/XRI/MediaPipe/Ultraleap/reconstruction/robot sample records"],"visual":["none"]},
+  "metrics":["zero accepted record with missing licence/version/source","deterministic hash"],
+  "reproduce_commands":["python -m unittest tests.virtual_hand.test_check_resources -v","python tools/virtual_hand/check_resources.py contracts/virtual_hand/resources.json"],
+  "artifacts":["registry","validator","tests","notices plan"],"deliverables":["executable resource gate"],
+  "acceptance":["official source per record","code/model/data rights separate","no package or asset downloaded","all tests pass"],
+  "downstream_dependencies":["GLM-H03-020","GLM-H03-021","GLM-H03-022","DS-H04-020"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no dependency install","no model/data download","no legal conclusion beyond recorded terms","no push/merge"]
+}

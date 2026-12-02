@@ -1,0 +1,16 @@
+{
+  "id":"GLM-H03-011","h_module":"H03","phase":"P1-XR-SOURCE-SEAM","owner":"glm","spec_version":1,"priority":"P0",
+  "problem":"Create an injectable 26-joint source seam and frame producer so real XR Hands can later attach without installing the package or faking hardware validation.",
+  "current_code":"XRHandsPoseProvider has an inert update path and no testable provider seam.","dependencies":["H02 numeric domain 1..26 usable; BeginMarker naming review must not be silently redefined"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h03-source-seam","git_baseline":"agent/glm-h03-source-seam@441de465; isolated clean worktree",
+  "targets":{"files":["Assets/VirtualHand/Scripts/Runtime/Tracking/XRHandsPoseProvider.cs","PLANNED:Assets/VirtualHand/Scripts/Runtime/Tracking/ITrackedJointSource.cs","PLANNED:Assets/VirtualHand/Scripts/Runtime/Tracking/TrackedJointSample.cs","PLANNED:Assets/VirtualHand/Tests/TrackedJointSourceTests.cs"],"classes":["XRHandsPoseProvider","ITrackedJointSource","TrackedJointSample"],"functions":["SetSource","UpdateFromSource","GetPose"]},
+  "change_plan":{"add":["package-free injectable source and fake-source tests"],"modify":["XRHandsPoseProvider seam only"],"preserve":["HandTrackingFrame public fields","no real-provider claim"]},
+  "algorithm":{"method":"explicit official-ID conversion and per-hand timestamped validity frame assembly","rationale":"Separates provider ingestion from package/device ownership."},
+  "io":{"inputs":["left/right joint samples 1..26, timestamps, validity, wrist pose"],"outputs":["HandTrackingFrame snapshots"]},
+  "data_contract":{"coordinates":["source declares tracking-origin-local"],"units":["metres, quaternion, monotonic seconds"],"provenance":["DEVICE_ESTIMATE only when source declares it"],"permissions":["synthetic fake source"]},
+  "steps":["audit consumers","add seam","write fake-source tests","targeted/full tests","report","commit"],"edge_cases":["left/right independence","source stop","missing joint","ID 0/27/out-of-range","Wrist/Palm","stale frame"],
+  "experiments":["26-joint full frame","partial validity","loss and restart"],"tests":{"unit":["fake source conversion and validity"],"integration":["provider frame production without package"],"visual":["not applicable"]},
+  "metrics":["26/26 IDs accepted","0 sentinel accepted","no cross-hand contamination"],"reproduce_commands":["targeted EditMode","full EditMode"],
+  "artifacts":["source/tests","evidence/GLM-H03-011-test-report.md"],"deliverables":["injectable seam","tests","single commit"],
+  "acceptance":["exact GLM route","no package install","tests pass","hardware remains BLOCKED/UNVERIFIED"],"downstream_dependencies":["GLM-H07-013","real XR adapter"],"rollback":["revert isolated commit"],"forbidden_scope":["no XR Hands install","no device claim","no public frame schema rewrite","no push/merge"]
+}

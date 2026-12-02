@@ -1,0 +1,22 @@
+{
+  "id":"GLM-H06-020","h_module":"H06","phase":"P2-WRIST-ARM-CONTINUITY-BASELINE","owner":"glm","spec_version":1,"priority":"P1",
+  "problem":"Audit and implement a package-free wrist/forearm/arm continuity baseline with bone-length and handedness guards for the existing avatar rig.",
+  "current_code":"Existing hand and full-body paths are present, but no isolated executable gate freezes wrist connection, forearm twist, bone length and first-person continuity across both hands.",
+  "dependencies":["GLM-H01-001 ACCEPTED"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h06-wrist-arm","git_baseline":"Game04 isolated branch from accepted H01 baseline",
+  "targets":{"files":["PLANNED:Assets/VirtualHand/Scripts/Runtime/Rig/WristArmContinuity.cs","PLANNED:Assets/VirtualHand/Tests/WristArmContinuityTests.cs","PLANNED:evidence/GLM-H06-020-rig-audit.md"],"classes":["WristArmContinuity"],"functions":["Calibrate","Apply","Validate"]},
+  "change_plan":{"add":["continuity component, tests and rig audit"],"modify":["existing rig only through an opt-in component"],"preserve":["avatar assets and bone hierarchy"]},
+  "algorithm":{"method":"bind-pose calibrated wrist offset with swing-twist decomposition and invariant bone lengths","rationale":"Hand freedom must not detach or distort the arm."},
+  "io":{"inputs":["wrist pose and arm chain transforms"],"outputs":["continuous calibrated arm/wrist transforms and validation issues"]},
+  "data_contract":{"coordinates":["avatar-local and tracking-local transforms explicit"],"units":["m, quaternion"],"provenance":["device/preset transforms retained"],"permissions":["local avatar assets"]},
+  "steps":["audit both rigs","implement opt-in calibration","bone-length/ROM guards","left/right and first-person tests","targeted/full tests","report/commit"],
+  "edge_cases":["left/right mirror","zero-length bone","extreme wrist twist","missing forearm","avatar scale","recalibration"] ,
+  "experiments":["neutral, flexion, pronation/supination and extreme-pose sweeps"],
+  "tests":{"unit":["swing-twist and bone invariants"],"integration":["existing avatar rigs"],"visual":["first-person wrist seam screenshots only if renderer available"]},
+  "metrics":["bone-length drift <=1e-5m","no left/right swap","bounded wrist seam error","no regression"] ,
+  "reproduce_commands":["targeted EditMode WristArmContinuityTests","full EditMode"],
+  "artifacts":["component","tests","rig audit"],"deliverables":["wrist-arm continuity baseline"],
+  "acceptance":["actual GLM route recorded","old or new session allowed","tests pass","no avatar asset overwrite"],
+  "downstream_dependencies":["full-body interaction and rehabilitation paradigms"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no model replacement","no dependency install","no push/merge","no clinical claim"]
+}

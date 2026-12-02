@@ -1,0 +1,140 @@
+{
+  "id": "DS-H06-021",
+  "h_module": "H06",
+  "phase": "R2-WRIST-ELBOW-SHOULDER-COORDINATION",
+  "owner": "deepseek",
+  "spec_version": 1,
+  "priority": "P1",
+  "problem": "Implement a simplified shoulder-elbow-wrist reachability and continuity oracle.",
+  "current_code": "No reproducible oracle compares hand-only, minimum-norm and joint-limit-aware arm completion.",
+  "dependencies": [
+    "DS-H05-022 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h06-021",
+  "git_baseline": "Create or reuse a dedicated isolated research task branch from the latest Codex-accepted dependency head; never edit the dirty main worktree.",
+  "targets": {
+    "files": [
+      "PLANNED:research/virtual_hand/arm_coordination.py",
+      "PLANNED:research/virtual_hand/test_ds_h06_021.py",
+      "PLANNED:research/virtual_hand/DS-H06-021.md",
+      "PLANNED:research/virtual_hand/results/DS-H06-021.json"
+    ],
+    "classes": [
+      "ArmCoordinationOracle"
+    ],
+    "functions": [
+      "solve_chain",
+      "score_continuity",
+      "classify_reachability"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "executable algorithm or oracle, deterministic corpus, tests, scenario matrix and machine-readable results"
+    ],
+    "modify": [
+      "only scoped research and test files named by this specification"
+    ],
+    "preserve": [
+      "frozen H18 semantics, split safety, truth-grade separation and accepted oracle behavior"
+    ]
+  },
+  "algorithm": {
+    "method": "Compare hand-only, minimum-norm and regularized arm-chain strategies across trajectories and loss recovery.",
+    "rationale": "A narrow report or one happy-path oracle is insufficient for algorithm selection and engineering admission."
+  },
+  "io": {
+    "inputs": [
+      "declared synthetic or public-metadata traces with timestamps, labels and provenance"
+    ],
+    "outputs": [
+      "metrics, decisions, refusal reasons, baseline/ablation tables and deterministic result JSON"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "H18 canonical, palm-local or explicitly declared task frame"
+    ],
+    "units": [
+      "SI units, seconds, radians and probabilities where applicable"
+    ],
+    "provenance": [
+      "measured, predicted, inferred, assistance and final output remain distinct"
+    ],
+    "permissions": [
+      "synthetic and locally available public metadata only; no patient data or unapproved download"
+    ]
+  },
+  "steps": [
+    "verify dependencies and establish a clean isolated baseline",
+    "implement the method and at least two meaningful baselines",
+    "build the full scenario matrix and at least three ablation or fault families",
+    "run targeted tests and necessary local integration tests",
+    "emit deterministic machine-readable results and a methods/limitations report",
+    "after 3-to-5 compatible task candidates, participate in one grouped full research regression checkpoint",
+    "create one reviewable local commit and submit exact evidence to Blackboard"
+  ],
+  "edge_cases": [
+    "workspace edge",
+    "cross-midline reach",
+    "two-hand targets",
+    "loss and reacquire",
+    "unreachable pose"
+  ],
+  "experiments": [
+    "deterministic nominal and stress scenario matrix",
+    "at least two meaningful baseline comparisons",
+    "at least three ablations, missingness cases or injected faults"
+  ],
+  "tests": {
+    "unit": [
+      "closed-form, invariant, refusal and mutation tests"
+    ],
+    "integration": [
+      "cross-contract fixture compatibility and local task-chain integration"
+    ],
+    "visual": [
+      "no visual or human performance claim; plots are optional derived evidence only"
+    ]
+  },
+  "metrics": [
+    "wrist pose error",
+    "elbow/shoulder jerk",
+    "continuation jump and bound violations"
+  ],
+  "reproduce_commands": [
+    "python -m unittest research.virtual_hand.test_ds_h06_021 -v",
+    "grouped full research/virtual_hand regression only at the 3-to-5-task checkpoint"
+  ],
+  "artifacts": [
+    "algorithm implementation",
+    "tests and deterministic corpus",
+    "machine-readable result table",
+    "methods, assumptions and limitations report"
+  ],
+  "deliverables": [
+    "one clean local commit, exact changed-file list, commands, exit codes and result counts"
+  ],
+  "acceptance": [
+    "actual tencent-tokenhub/deepseek-v4.1-flash route evidence recorded",
+    "existing or new session is allowed and session age is not an acceptance gate",
+    "implementation, baselines, scenario matrix and ablations are present",
+    "targeted tests pass; grouped full regression is required only at the configured checkpoint",
+    "synthetic results are never presented as device, patient or clinical performance"
+  ],
+  "downstream_dependencies": [
+    "GLM-H06-021",
+    "CODEX-H06-001"
+  ],
+  "rollback": [
+    "keep the task branch isolated and revert only this task commit if Codex rejects admission"
+  ],
+  "forbidden_scope": [
+    "no push or merge",
+    "no dependency installation",
+    "no Unity production edit",
+    "no dirty main-worktree edit",
+    "no patient/device/clinical claim",
+    "no dataset or model download without separate authorization"
+  ]
+}

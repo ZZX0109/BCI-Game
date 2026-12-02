@@ -1,0 +1,22 @@
+{
+  "id":"DS-H09-020","h_module":"H09","phase":"R2-GRASP-CONTACT-EVALUATION","owner":"deepseek","spec_version":1,"priority":"P1",
+  "problem":"Create independent grasp/contact quality metrics for penetration, slip, drop, event identity and stability without claiming real force.",
+  "current_code":"H08 covers contact grammar; no accepted grasp-level evaluation oracle exists.",
+  "dependencies":["DS-H08-001 ACCEPTED","GLM-H08-014 ACCEPTED"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h09-grasp-metrics","git_baseline":"research branch from accepted H08 oracle",
+  "targets":{"files":["PLANNED:research/virtual_hand/grasp_metrics.py","PLANNED:research/virtual_hand/test_grasp_metrics.py","PLANNED:research/virtual_hand/DS-H09-020.md"],"classes":["GraspEvaluator"],"functions":["evaluate","pair_events","summarize"]},
+  "change_plan":{"add":["metrics/oracle/tests/report"],"modify":["no Unity code"],"preserve":["engine collision not real force"]},
+  "algorithm":{"method":"time-aligned event/object trajectories with penetration depth, slip distance, hold duration, drop and identity invariants","rationale":"Grasp success needs more than event counts."},
+  "io":{"inputs":["contact traces and object poses"],"outputs":["grasp episodes and metrics/refusals"]},
+  "data_contract":{"coordinates":["declared object/world frames"],"units":["m, s"],"provenance":["engine simulation truth labelled"],"permissions":["synthetic"]},
+  "steps":["define episodes","implement metrics","adversarial traces","mutation tests","report/commit"],
+  "edge_cases":["two hands","object switch","late Up","loss Cancel","teleport","no force truth"],
+  "experiments":["pick/hold/rotate/release and failure traces"],
+  "tests":{"unit":["metric formulas/refusals"],"integration":["H08 trace grammar"],"visual":["none"]},
+  "metrics":["mutation detection","deterministic episodes","no unsupported force metric"],
+  "reproduce_commands":["python -m unittest research.virtual_hand.test_grasp_metrics -v"],
+  "artifacts":["oracle","tests","report"],"deliverables":["grasp evaluation baseline"],
+  "acceptance":["actual DeepSeek provider/model recorded","old or new session allowed","tests pass","force claims refused"] ,
+  "downstream_dependencies":["GLM physical interaction baseline"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no real-force claim","no Unity edit","no dependency install","no push/merge"]
+}

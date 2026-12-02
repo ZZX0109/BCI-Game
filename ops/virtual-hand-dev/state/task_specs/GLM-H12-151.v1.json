@@ -1,0 +1,135 @@
+{
+  "id": "GLM-H12-151",
+  "parent_task_id": "GLM-H12-101",
+  "h_module": "H12",
+  "owner": "glm",
+  "phase": "P2-ISOLATED-CAPABILITY",
+  "spec_version": 1,
+  "initial_state": "READY",
+  "priority": "P1",
+  "problem": "Create a visibly usable 26-key virtual keyboard geometry lab with deterministic probe highlighting and exportable geometry fixtures.",
+  "current_code": "Use the isolated Game04 Unity project and its existing scenes as examples. Keep existing HID replay and contact authorities separate.",
+  "dependencies": [
+    "GLM-H01-021 ACCEPTED",
+    "DS-H12-001 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h12-151",
+  "git_baseline": "agent/glm-h12-151@ab60ab5e0d9d34104314017a9f50c16cc5f41a6d; clean at dispatch",
+  "targets": {
+    "files": [
+      "PLANNED:Assets/VirtualHand/Scripts/Runtime/Diagnostics/VirtualKeyboardGeometry.cs",
+      "PLANNED:Assets/VirtualHand/Scripts/Editor/VirtualKeyboardLabSceneBuilder.cs",
+      "PLANNED:Assets/VirtualHand/Scenes/Diagnostics/VirtualKeyboardLab.unity",
+      "PLANNED:Assets/VirtualHand/Tests/Editor/VirtualKeyboardGeometryTests.cs",
+      "PLANNED:evidence/GLM-H12-151/report.md"
+    ],
+    "classes": [
+      "VirtualKeyboardGeometry",
+      "VirtualKeyboardLabSceneBuilder"
+    ],
+    "functions": [
+      "BuildScene",
+      "TryGetCandidate",
+      "SetProbe"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Assets/VirtualHand/Scripts/Runtime/Diagnostics/VirtualKeyboardGeometry.cs",
+      "Assets/VirtualHand/Scripts/Editor/VirtualKeyboardLabSceneBuilder.cs",
+      "Assets/VirtualHand/Scenes/Diagnostics/VirtualKeyboardLab.unity",
+      "Assets/VirtualHand/Tests/Editor/VirtualKeyboardGeometryTests.cs",
+      "evidence/GLM-H12-151/report.md"
+    ],
+    "modify": [
+      "New isolated task files only (Unity .meta alongside new files when applicable)"
+    ],
+    "preserve": [
+      "Existing runtime behavior, game assets and public data contracts"
+    ]
+  },
+  "algorithm": {
+    "method": "Generate visible labeled key objects and derive their geometry from the shared integer micrometer table. Inverse-transform world probe points and visualize exactly one candidate or none.",
+    "rationale": "Provide a directly executable scoped result before cross-module integration."
+  },
+  "io": {
+    "inputs": [
+      "World probe point, board transform, frozen virtual-keyboard-geometry/v1 layout"
+    ],
+    "outputs": [
+      "Candidate key or none, rendered lab and board-local classifier evidence"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "Contract virtual-keyboard-geometry/v1: rows QWERTYUIOP, ASDFGHJKL, ZXCVBNM, bottom-left edges x=19000*c+offsetUM[r], y=19000*r, offsets [0,4750,14250] um, width and height 17000 um. Coordinates board-local (u,v) in plane and signed normal n. Each rectangle owns left/bottom and excludes right/top. Candidate allowed iff abs(n)<=6000 um. Reject nonfinite inputs before conversion. C# meters converted to integer um using midpoint rounding away from zero, then compare exactly. Unity plane maps u to local X, v to local Z, n to local Y. Geometry candidate is distinct from contact, HID, finger identity, and committed keys."
+    ],
+    "units": [
+      "Meters/degrees or exact declared micrometers; never silently convert"
+    ],
+    "provenance": [
+      "Asset-derived/manually driven/synthetic evidence must be tagged by source"
+    ],
+    "permissions": [
+      "Isolated source and local synthetic or existing repository assets only"
+    ]
+  },
+  "steps": [
+    "Implement exact half-open typed lookup after normalization.",
+    "Build a demo scene with source-labelled manual probe and automatic highlighting.",
+    "Assert translated/rotated board renders and classifies the same local probe.",
+    "Run targeted tests, save actual command, result and route/session evidence, and make one local commit."
+  ],
+  "edge_cases": [
+    "Half-open edges, gap, off-board, n one um outside, nonfinite probe, unsupported board scaling"
+  ],
+  "experiments": [
+    "All 26 centers, four edges per key, gaps, slab boundary and multiple translated and rotated probes.",
+    "None/expected-value tests are distinct from screenshot evidence. Include one labelled PlayMode screenshot."
+  ],
+  "tests": {
+    "unit": [
+      "All 26 centers, four edges per key, gaps, slab boundary and multiple translated and rotated probes.",
+      "None/expected-value tests are distinct from screenshot evidence. Include one labelled PlayMode screenshot."
+    ],
+    "integration": [
+      "Run the scoped Unity scene/asset path or the exact observed runtime component."
+    ],
+    "visual": [
+      "Use PlayMode or renderer evidence when the task requires a demo."
+    ]
+  },
+  "metrics": [
+    "26/26 centers correct and zero multi-key hits. All analytic edge probes agree with contract and rotated board example. Zero key commits from geometry alone."
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 EditMode test filter VirtualKeyboardGeometryTests (then PlayMode for a demo scene)"
+  ],
+  "artifacts": [
+    "Assets/VirtualHand/Scripts/Runtime/Diagnostics/VirtualKeyboardGeometry.cs",
+    "Assets/VirtualHand/Scripts/Editor/VirtualKeyboardLabSceneBuilder.cs",
+    "Assets/VirtualHand/Scenes/Diagnostics/VirtualKeyboardLab.unity",
+    "Assets/VirtualHand/Tests/Editor/VirtualKeyboardGeometryTests.cs",
+    "evidence/GLM-H12-151/report.md"
+  ],
+  "deliverables": [
+    "One local commit from agent/glm-h12-151 with executable implementation, tests and reproducible evidence",
+    "evidence/GLM-H12-151/report.md"
+  ],
+  "acceptance": [
+    "Actual new-provider/glm-5.3-flash max route and session evidenced.",
+    "26/26 centers correct and zero multi-key hits. All analytic edge probes agree with contract and rotated board example. Zero key commits from geometry alone.",
+    "Only targeted checks during this task, grouped regression at integration checkpoint."
+  ],
+  "downstream_dependencies": [
+    "GLM-H12-101",
+    "DS-H12-151 cross-check when both isolated outputs exist"
+  ],
+  "rollback": [
+    "Isolate or revert the task commit on its branch without affecting other worktrees."
+  ],
+  "forbidden_scope": [
+    "No main-worktree changes, merge, push, packages, Unity upgrade, hardware work or human trials.",
+    "No physical, clinical or unsupported live-device claims."
+  ]
+}

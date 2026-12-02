@@ -1,0 +1,22 @@
+{
+  "id":"DS-H16-020","h_module":"H16","phase":"R2-EMBODIMENT-AGENCY-METRICS","owner":"deepseek","spec_version":1,"priority":"P1",
+  "problem":"Create an independent embodiment and agency mechanism model with executable timing/congruence metrics and falsifiable experiment hypotheses.",
+  "current_code":"Body ownership, agency and visual-motor prediction error are described in research but not encoded as a testable Neuralife protocol.",
+  "dependencies":["CODEX-H18-001 ACCEPTED"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h16-embodiment","git_baseline":"research branch from accepted canonical contract",
+  "targets":{"files":["PLANNED:research/virtual_hand/embodiment_metrics.py","PLANNED:research/virtual_hand/test_embodiment_metrics.py","PLANNED:research/virtual_hand/DS-H16-020.md"],"classes":["EmbodimentProtocol"],"functions":["compute_congruence","score_prediction_error","plan_conditions"]},
+  "change_plan":{"add":["metrics/tests/evidence table/experiment plan"],"modify":["no product code"],"preserve":["ownership, agency and self-location distinct"]},
+  "algorithm":{"method":"time-aligned visual-motor congruence and prediction-error measures with preregistered within-subject conditions","rationale":"Embodiment constructs must not be collapsed into usability."},
+  "io":{"inputs":["motion/feedback timelines and questionnaire records"],"outputs":["latency/congruence/error metrics and condition plan"]},
+  "data_contract":{"coordinates":["declared visual/body frames"],"units":["m, rad, s, scale scores"],"provenance":["subjective versus behavioural measures separate"],"permissions":["synthetic until ethics approval"]},
+  "steps":["primary-source audit","metric implementation","synthetic tests","hypotheses/conditions/statistics","report/commit"],
+  "edge_cases":["clock drift","missing questionnaire","assistance confound","mirror versus true motion","latency manipulation"],
+  "experiments":["congruent/incongruent, synchronous/delayed, active/passive factorial design"],
+  "tests":{"unit":["alignment/refusal/determinism"],"integration":["H18 logs"],"visual":["none"]},
+  "metrics":["constructs reported separately","missing truth refused","effect sizes and uncertainty planned"],
+  "reproduce_commands":["python -m unittest research.virtual_hand.test_embodiment_metrics -v"],
+  "artifacts":["metrics","tests","evidence table","protocol"],"deliverables":["embodiment/agency research package"],
+  "acceptance":["actual DeepSeek provider/model recorded","old or new session allowed","primary evidence traced","tests pass","no human result claim"] ,
+  "downstream_dependencies":["future feedback experiments"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no human experiment","no clinical claim","no world-model conflation","no push/merge"]
+}

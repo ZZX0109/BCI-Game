@@ -1,0 +1,131 @@
+{
+  "id": "GLM-H01-151",
+  "parent_task_id": "GLM-H01-101",
+  "h_module": "H01",
+  "owner": "glm",
+  "phase": "P2-ISOLATED-CAPABILITY",
+  "spec_version": 1,
+  "initial_state": "READY",
+  "priority": "P1",
+  "problem": "Export the existing Elena hands' actual transform and skin bind matrices so the rig mapping and mirrored assets can be audited from a deterministic JSON artifact.",
+  "current_code": "Read Assets/VirtualHand/Prefabs/ElenaFF/ElenaHand_L.prefab and ElenaHand_R.prefab plus FirstPersonHands.prefab and runtime Rig/HandRigAdmissionValidator.cs. Preserve these assets.",
+  "dependencies": [
+    "GLM-H01-021 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h01-151",
+  "git_baseline": "agent/glm-h01-151@ab60ab5e0d9d34104314017a9f50c16cc5f41a6d; clean at dispatch",
+  "targets": {
+    "files": [
+      "PLANNED:Assets/VirtualHand/Scripts/Editor/ElenaBindPoseInventoryExporter.cs",
+      "PLANNED:Assets/VirtualHand/Tests/Editor/ElenaBindPoseInventoryExporterTests.cs",
+      "PLANNED:evidence/GLM-H01-151/bind-pose-inventory.json",
+      "PLANNED:evidence/GLM-H01-151/report.md"
+    ],
+    "classes": [
+      "ElenaBindPoseInventoryExporter"
+    ],
+    "functions": [
+      "ReadPrefab",
+      "ExportInventory"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Assets/VirtualHand/Scripts/Editor/ElenaBindPoseInventoryExporter.cs",
+      "Assets/VirtualHand/Tests/Editor/ElenaBindPoseInventoryExporterTests.cs",
+      "evidence/GLM-H01-151/bind-pose-inventory.json",
+      "evidence/GLM-H01-151/report.md"
+    ],
+    "modify": [
+      "New isolated task files only (Unity .meta alongside new files when applicable)"
+    ],
+    "preserve": [
+      "Existing runtime behavior, game assets and public data contracts"
+    ]
+  },
+  "algorithm": {
+    "method": "Resolve the prefabs through AssetDatabase, walk actual Transform hierarchies, match SkinnedMeshRenderer.bones[i] with sharedMesh.bindposes[i], sort records by side/path, then write invariant JSON.",
+    "rationale": "Provide a directly executable scoped result before cross-module integration."
+  },
+  "io": {
+    "inputs": [
+      "Existing left/right Elena prefabs and referenced imported meshes"
+    ],
+    "outputs": [
+      "Versioned asset inventory and per-renderer conflict diagnostics"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "Contract bind-pose-inventory/v1: JSON {schema,asset,asset_guid,hands:[{side,bones:[{path,parent_path,local_position_m:[x,y,z],local_rotation_xyzw:[x,y,z,w],local_scale:[x,y,z],bind_pose_row_major:[16 numbers] or null}]}]}. Paths relative to prefab/side root; a root's parent_path is null. Records keyed by (asset_guid,side,path), traversal-independent sorted order. Null bind_pose is only allowed for a Transform without a directly matching renderer bone. If multiple renderers disagree on a directly matched bind matrix, report the renderer names as a typed conflict. This is asset evidence, separate from sensor data and live anatomy."
+    ],
+    "units": [
+      "Meters/degrees or exact declared micrometers; never silently convert"
+    ],
+    "provenance": [
+      "Asset-derived/manually driven/synthetic evidence must be tagged by source"
+    ],
+    "permissions": [
+      "Isolated source and local synthetic or existing repository assets only"
+    ]
+  },
+  "steps": [
+    "Check three prefab references and inventory the two independent hand prefabs.",
+    "Capture local transforms and true renderer bind matrices by matched bone index.",
+    "Export stable sorted JSON with source prefab GUIDs and report duplicate paths or incompatible matrices.",
+    "Run targeted tests, save actual command, result and route/session evidence, and make one local commit."
+  ],
+  "edge_cases": [
+    "Missing prefab/mesh/bone, mismatched bindpose count, singular matrix, duplicate hierarchy path and differing shared-bone matrices"
+  ],
+  "experiments": [
+    "Two repeated exports from the same imported assets have identical SHA-256.",
+    "Compare mapped rows to the actual skinned mesh bone arrays, with one missing-bone and one altered-bind fixture."
+  ],
+  "tests": {
+    "unit": [
+      "Two repeated exports from the same imported assets have identical SHA-256.",
+      "Compare mapped rows to the actual skinned mesh bone arrays, with one missing-bone and one altered-bind fixture."
+    ],
+    "integration": [
+      "Run the scoped Unity scene/asset path or the exact observed runtime component."
+    ],
+    "visual": [
+      "Use PlayMode or renderer evidence when the task requires a demo."
+    ]
+  },
+  "metrics": [
+    "Both real hand prefab assets accounted for and 100% of resolvable bind poses traced to renderer indices.",
+    "No asset modification and deterministic output."
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 EditMode test filter ElenaBindPoseInventoryExporterTests (then PlayMode for a demo scene)"
+  ],
+  "artifacts": [
+    "Assets/VirtualHand/Scripts/Editor/ElenaBindPoseInventoryExporter.cs",
+    "Assets/VirtualHand/Tests/Editor/ElenaBindPoseInventoryExporterTests.cs",
+    "evidence/GLM-H01-151/bind-pose-inventory.json",
+    "evidence/GLM-H01-151/report.md"
+  ],
+  "deliverables": [
+    "One local commit from agent/glm-h01-151 with executable implementation, tests and reproducible evidence",
+    "evidence/GLM-H01-151/report.md"
+  ],
+  "acceptance": [
+    "Actual new-provider/glm-5.3-flash max route and session evidenced.",
+    "Both real hand prefab assets accounted for and 100% of resolvable bind poses traced to renderer indices.",
+    "No asset modification and deterministic output.",
+    "Only targeted checks during this task, grouped regression at integration checkpoint."
+  ],
+  "downstream_dependencies": [
+    "GLM-H01-101",
+    "DS-H01-151 cross-check when both isolated outputs exist"
+  ],
+  "rollback": [
+    "Isolate or revert the task commit on its branch without affecting other worktrees."
+  ],
+  "forbidden_scope": [
+    "No main-worktree changes, merge, push, packages, Unity upgrade, hardware work or human trials.",
+    "No physical, clinical or unsupported live-device claims."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id":"DS-H14-020","h_module":"H14","phase":"R2-BCI-EMG-HIGH-DOF-BASELINE","owner":"deepseek","spec_version":1,"priority":"P1",
+  "problem":"Build a reproducible synthetic baseline and experiment protocol for single/multi-finger and bimanual BCI/EMG decoding without overstating present EEG capability.",
+  "current_code":"No accepted decoder baseline connects MI/ME/MA/AO evidence to the canonical hand contract.",
+  "dependencies":["CODEX-H18-001 ACCEPTED","DS-H15-001 ACCEPTED"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h14-bci-emg","git_baseline":"research branch from accepted canonical/synergy contracts",
+  "targets":{"files":["PLANNED:research/virtual_hand/bci_emg_decoder.py","PLANNED:research/virtual_hand/test_bci_emg_decoder.py","PLANNED:research/virtual_hand/DS-H14-020.md"],"classes":["IntentDecoderBaseline"],"functions":["fit","predict","evaluate"]},
+  "change_plan":{"add":["standard-library baseline, synthetic data, tests and experiment protocol"],"modify":["no device code"],"preserve":["prediction versus actual motion distinction"]},
+  "algorithm":{"method":"regularized linear/logistic baselines into low-dimensional synergies with nested cross-validation and abstention","rationale":"Strong simple baselines and leakage guards are required before deep models."},
+  "io":{"inputs":["windowed EEG/EMG-like synthetic features and labels"],"outputs":["intent probabilities/synergy controls/abstention"]},
+  "data_contract":{"coordinates":["canonical control space"],"units":["feature units declared, s"],"provenance":["MODEL_PREDICTION not measured motion"],"permissions":["synthetic only"]},
+  "steps":["literature-method audit","baseline","grouped CV/leakage tests","MI/ME/MA/AO protocol","ablation/statistics plan","report/commit"],
+  "edge_cases":["class imbalance","session leakage","calibration failure","abstention","single versus bimanual labels"],
+  "experiments":["features/model/modality/feedback ablations"],
+  "tests":{"unit":["fit/predict/refusal/determinism"],"integration":["H15 controls and H18 frames"],"visual":["none"]},
+  "metrics":["balanced accuracy/F1/confusion/calibration","participant/session grouped CV","failure denominator retained"],
+  "reproduce_commands":["python -m unittest research.virtual_hand.test_bci_emg_decoder -v"],
+  "artifacts":["baseline","tests","protocol","report"],"deliverables":["BCI/EMG decoder baseline and experiment plan"],
+  "acceptance":["actual DeepSeek provider/model recorded","old or new session allowed","tests pass","no real EEG or clinical claim"] ,
+  "downstream_dependencies":["future dataset/task integration"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no patient data","no clinical claim","no dependency install","no Unity edit","no push/merge"]
+}

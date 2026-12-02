@@ -1,0 +1,22 @@
+{
+  "id":"DS-H17-020","h_module":"H17","phase":"R2-REHABILITATION-PARADIGM-ONTOLOGY","owner":"deepseek","spec_version":1,"priority":"P1",
+  "problem":"Create a machine-readable rehabilitation paradigm ontology and acceptance matrix so virtual-hand development is not overfit to typing.",
+  "current_code":"The report lists many paradigms, but no executable mapping links actions, abilities, feedback, dose, difficulty and truth requirements to H01-H18.",
+  "dependencies":["CODEX-H18-001 ACCEPTED"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h17-paradigms","git_baseline":"research branch from accepted canonical contract",
+  "targets":{"files":["PLANNED:research/virtual_hand/paradigm_ontology.py","PLANNED:research/virtual_hand/test_paradigm_ontology.py","PLANNED:research/virtual_hand/paradigms.json","PLANNED:research/virtual_hand/DS-H17-020.md"],"classes":["ParadigmRegistry"],"functions":["validate","map_capabilities","coverage"]},
+  "change_plan":{"add":["ontology/validator/tests/source matrix"],"modify":["no game code"],"preserve":["research versus product evidence grades"]},
+  "algorithm":{"method":"typed ontology for task action, unilateral/bilateral demand, contact/grasp, feedback, dose, progression, target ability and evidence grade","rationale":"A shared schema enables source-level adaptation across all local paradigms."},
+  "io":{"inputs":["paradigm records"],"outputs":["capability/dependency/coverage matrix and refusals"]},
+  "data_contract":{"coordinates":["task-specific, declared"],"units":["repetitions, minutes, difficulty units"],"provenance":["published, product, inferred and local implementation separate"],"permissions":["public metadata only"]},
+  "steps":["extract paradigms","define schema","validator","coverage tests","evidence/source table","report/commit"],
+  "edge_cases":["typing-only","passive animation","bilateral asymmetry","missing dose","clinical claim without trial"],
+  "experiments":["mutation tests and local-entry coverage"],
+  "tests":{"unit":["schema/refusal/coverage"],"integration":["11 function and 14 physical entries"],"visual":["none"]},
+  "metrics":["all local entries mapped","no unsupported clinical PASS","non-keyboard coverage explicit"],
+  "reproduce_commands":["python -m unittest research.virtual_hand.test_paradigm_ontology -v"],
+  "artifacts":["ontology","registry","tests","matrix/report"],"deliverables":["full-paradigm research task map"],
+  "acceptance":["actual DeepSeek provider/model recorded","old or new session allowed","all local entries represented","sources and inference separate","tests pass"],
+  "downstream_dependencies":["GLM source-level adaptation audit"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no game source edit","no clinical efficacy claim","no dependency install","no push/merge"]
+}

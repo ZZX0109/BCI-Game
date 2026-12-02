@@ -1,0 +1,22 @@
+{
+  "id":"GLM-H03-020","h_module":"H03","phase":"P2-XR-HANDS-ADAPTER","owner":"glm","spec_version":1,"priority":"P1",
+  "problem":"Implement and replay-test a real XR Hands adapter behind the neutral seam after compatibility and licence gates pass.",
+  "current_code":"Only a package-free fake-source seam exists; no real XRHandSubsystem adapter is accepted.",
+  "dependencies":["GLM-H03-011 ACCEPTED","GLM-H18-012 ACCEPTED","CODEX-H18-020 ACCEPTED","CODEX-H18-021 ACCEPTED"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h03-xrhands","git_baseline":"Game04 isolated branch from accepted provider contract",
+  "targets":{"files":["PLANNED:Assets/VirtualHand/Scripts/Runtime/Tracking/XRHandsJointSource.cs","PLANNED:Assets/VirtualHand/Tests/XRHandsJointSourceTests.cs"],"classes":["XRHandsJointSource"],"functions":["Start","ReadHand","Stop"]},
+  "change_plan":{"add":["adapter and replay tests"],"modify":["package manifest only after Codex compatibility approval"],"preserve":["neutral seam"]},
+  "algorithm":{"method":"map XRHandJointID 1..26 poses/flags/lifecycle into declared provider frames","rationale":"Real provider code must remain replaceable and auditable."},
+  "io":{"inputs":["XRHandSubsystem frames"],"outputs":["neutral joint samples"]},
+  "data_contract":{"coordinates":["OpenXR tracking origin declared"],"units":["m, quaternion, s"],"provenance":["DEVICE_ESTIMATE"],"permissions":["Unity package licence receipt"]},
+  "steps":["compatibility proof","adapter","replay fake subsystem","loss lifecycle","targeted/full tests","report","commit"],
+  "edge_cases":["subsystem absent","one hand","tracking flags","restart","origin change","BeginMarker aliases"],
+  "experiments":["recorded/synthetic provider replay"],
+  "tests":{"unit":["ID/flags/lifecycle"],"integration":["neutral seam conformance"],"visual":["hardware only when available, otherwise BLOCKED"]},
+  "metrics":["26 IDs mapped","0 sentinel mapped","loss/restart deterministic"],
+  "reproduce_commands":["targeted EditMode XRHandsJointSourceTests","full EditMode"],
+  "artifacts":["adapter","tests","compatibility report"],"deliverables":["XR Hands adapter"],
+  "acceptance":["actual GLM route recorded","compatibility gate passed","tests pass","hardware status honest"],
+  "downstream_dependencies":["GLM-H13-020"],"rollback":["revert commit and manifest change"],
+  "forbidden_scope":["no unapproved upgrade/install","no hardware claim without device","no push/merge"]
+}

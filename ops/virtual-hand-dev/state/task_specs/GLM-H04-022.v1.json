@@ -1,0 +1,139 @@
+{
+  "id": "GLM-H04-022",
+  "h_module": "H04",
+  "phase": "P2-PALM-LOCAL-CALIBRATION",
+  "owner": "glm",
+  "spec_version": 1,
+  "priority": "P1",
+  "problem": "Implement replayable palm-local origin, scale and handedness calibration without altering the frozen canonical frame.",
+  "current_code": "Pose reconstruction lacks a persisted calibration profile and invariant tests across rigid transforms and mirror cases.",
+  "dependencies": [
+    "GLM-H04-021 ACCEPTED",
+    "GLM-H05-020 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h04-022",
+  "git_baseline": "Create or reuse a dedicated isolated Game04 task branch from the latest Codex-accepted dependency head; never edit the dirty main worktree.",
+  "targets": {
+    "files": [
+      "PLANNED:Assets/VirtualHand/Scripts/Runtime/Tracking/PalmCalibrationProfile.cs",
+      "PLANNED:Assets/VirtualHand/Tests/GLM-H04-022Tests.cs",
+      "PLANNED:evidence/GLM-H04-022.md",
+      "PLANNED:evidence/GLM-H04-022-results.json"
+    ],
+    "classes": [
+      "PalmCalibrationProfile",
+      "PalmCalibrator"
+    ],
+    "functions": [
+      "Calibrate",
+      "Apply",
+      "Validate"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "scoped runtime or validation implementation, deterministic fixtures, tests and machine-readable evidence"
+    ],
+    "modify": [
+      "only files named by this immutable specification after dependency verification"
+    ],
+    "preserve": [
+      "frozen H18 public payload, explicit provenance, generic non-keyboard architecture and existing accepted behavior"
+    ]
+  },
+  "algorithm": {
+    "method": "Estimate declared palm-local rigid transform and scale from valid joints, preserving provenance and refusing underdetermined inputs.",
+    "rationale": "This closes a cross-component development gap that cannot be accepted from a document-only audit."
+  },
+  "io": {
+    "inputs": [
+      "canonical frames, declared source events or deterministic synthetic fixtures relevant to the task"
+    ],
+    "outputs": [
+      "typed decisions or runtime events plus machine-readable evidence and refusal reasons"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "H18 canonical frame or an explicitly declared local/object frame"
+    ],
+    "units": [
+      "SI units and seconds; normalized values only when explicitly named"
+    ],
+    "provenance": [
+      "measurement, prediction, inference, assistance and final output remain separate"
+    ],
+    "permissions": [
+      "synthetic, offline and software-only tests; no patient or unapproved device data"
+    ]
+  },
+  "steps": [
+    "verify every dependency and establish an isolated clean baseline",
+    "implement the scoped production or validation code",
+    "build a scenario matrix with at least two meaningful comparators and three fault or mutation families",
+    "run targeted tests and necessary local integration tests; defer broad regression to a 3-to-5-task integration checkpoint unless a frozen contract changes",
+    "write machine-readable results and an honest method/limitations report",
+    "create one reviewable local commit and submit exact evidence to Blackboard"
+  ],
+  "edge_cases": [
+    "missing palm joint",
+    "collinear landmarks",
+    "left-right mirror",
+    "scale outlier",
+    "session change"
+  ],
+  "experiments": [
+    "deterministic nominal scenario matrix",
+    "two meaningful existing/reference/null comparators",
+    "at least three ablations, mutations or injected faults"
+  ],
+  "tests": {
+    "unit": [
+      "invariant, boundary and mutation tests with non-vacuous assertions"
+    ],
+    "integration": [
+      "real scoped component path; grouped full regression is executed once at the next integration checkpoint"
+    ],
+    "visual": [
+      "PlayMode or rendered evidence only when the task requires it; never claim device or human validation"
+    ]
+  },
+  "metrics": [
+    "rigid transform invariance",
+    "bone lengths preserved",
+    "underdetermined calibration refused"
+  ],
+  "reproduce_commands": [
+    "targeted Unity EditMode tests for GLM-H04-022",
+    "grouped full Unity EditMode regression after 3-to-5 compatible candidates or a frozen-contract change"
+  ],
+  "artifacts": [
+    "implementation",
+    "tests and fixtures",
+    "machine-readable result file",
+    "method and limitation report"
+  ],
+  "deliverables": [
+    "one clean local commit, exact changed-file list, commands, exit codes and result counts"
+  ],
+  "acceptance": [
+    "actual new-provider/glm-5.3-flash route and effort evidence recorded",
+    "existing or new session is allowed and session age is not an acceptance gate",
+    "implementation, scenario matrix, comparators and fault tests are present; grouped regression receipt is required only at the configured checkpoint",
+    "no simulated result presented as device, patient or clinical performance"
+  ],
+  "downstream_dependencies": [
+    "GLM-H05-021",
+    "CODEX-H04-001"
+  ],
+  "rollback": [
+    "keep the task branch isolated and revert only this task commit if Codex rejects admission"
+  ],
+  "forbidden_scope": [
+    "no push or merge",
+    "no dependency install or Unity upgrade",
+    "no dirty main-worktree edit",
+    "no real-device, human or clinical claim",
+    "no task-specific animation or scripted success"
+  ]
+}
