@@ -1,10 +1,10 @@
 # 当前持续执行队列
 
-Blackboard v1380 快照，211 项任务。实时领取依据为 [blackboard.md](blackboard.md)。每个会话同时处理一个主任务，顺序为自身 `IN_PROGRESS → REWORK → READY`；`TODO` 不可自行释放。
+Blackboard v1389 快照，211 项任务。实时领取依据为 [blackboard.md](blackboard.md)。每个会话同时处理一个主任务，顺序为自身 `IN_PROGRESS → REWORK → READY`；`TODO` 不可自行释放。
 
 ## GLM
 
-当前主任务 [GLM-H17-101](state/task_specs/GLM-H17-101.v2.json)（P1，IN_PROGRESS）。
+H17-101、H17-103、H17-104 已提交，等待审查。
 
 返工顺序：
 
@@ -17,7 +17,7 @@ Blackboard v1380 快照，211 项任务。实时领取依据为 [blackboard.md](
 
 READY 储备：
 
-- [GLM-H17-103](state/task_specs/GLM-H17-103.v2.json)、[GLM-H17-104](state/task_specs/GLM-H17-104.v2.json)、[GLM-H17-105](state/task_specs/GLM-H17-105.v2.json)（P1）。
+- [GLM-H17-105](state/task_specs/GLM-H17-105.v2.json)（P1）。
 - [GLM-H16-102](state/task_specs/GLM-H16-102.v1.json)（P2）。
 
 `GLM-H12-104`、`GLM-H18-102` 保持 BLOCKED。GLM 不修改 R19 物理执行层，不创建第二套 Host、Router、Rig、Contact 或物权系统。
@@ -42,11 +42,11 @@ READY 储备： [DS-H10-021](state/task_specs/DS-H10-021.v2.json)（P2）— 接
 - FreeHandSandbox： [EXT-FREE-HAND-SANDBOX](state/task_specs/EXT-FREE-HAND-SANDBOX.v1.json) P0/BLOCKED，等待 Stage 2 与统一集成。
 - READY P0： [CODEX-H18-026](state/task_specs/CODEX-H18-026.v1.json)、[CODEX-H18-028](state/task_specs/CODEX-H18-028.v1.json)。
 - READY P1： [CODEX-H05-002](state/task_specs/CODEX-H05-002.v1.json)、[CODEX-H07-002](state/task_specs/CODEX-H07-002.v1.json)、[CODEX-H09-001](state/task_specs/CODEX-H09-001.v2.json)、[CODEX-H11-001](state/task_specs/CODEX-H11-001.v2.json)、[CODEX-H12-002](state/task_specs/CODEX-H12-002.v1.json)、[CODEX-H18-027](state/task_specs/CODEX-H18-027.v1.json)。
-- BLOCKED： [CODEX-H10-001](state/task_specs/CODEX-H10-001.v3.json) 等 Stage 2；[CODEX-R19-INTEGRATION-001](state/task_specs/CODEX-R19-INTEGRATION-001.v4.json) 等 H08/H09/H10/H11 全部通过；`CODEX-H18-101` 等 H18-026。
+- BLOCKED： [CODEX-H10-001](state/task_specs/CODEX-H10-001.v4.json) 等 Stage 2，加入物理步幂等与固定腕因果对照；[CODEX-R19-INTEGRATION-001](state/task_specs/CODEX-R19-INTEGRATION-001.v4.json) 等 H08/H09/H10/H11 全部通过；`CODEX-H18-101` 等 H18-026。
 
 ## 汇总
 
-- 状态：ACCEPTED 94、BLOCKED 6、CANCELLED 8、IN_PROGRESS 3、READY 13、REWORK 13、TODO 74。
-- READY：GLM 4、DeepSeek 1、Codex 8。未释放的候选及前置门见 [16:13 巡检](evidence/reviews/hb-20261202-1613.md)。
+- 状态：ACCEPTED 94、BLOCKED 6、CANCELLED 8、IN_PROGRESS 2、READY 11、REVIEW_PENDING 3、REWORK 13、TODO 74。
+- READY：GLM 2、DeepSeek 1、Codex 8。未释放的候选及前置门见 [16:13 巡检](evidence/reviews/hb-20261202-1613.md)。
 - 当前统一生产基线为 R18 `4a3b32180585f18728c2e25b9f7431be3dfe665c`。R19 `885f5a78d4a706ed5f7273a0da03e4af5cdc6223` 为隔离候选，H08 通过。
 - 正式周期截止仍为 `2026-12-03 10:51:17 +08`，不自动延长，新增预算 0。

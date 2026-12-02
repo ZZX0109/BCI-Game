@@ -1,0 +1,14 @@
+{
+  "board_sha256": "cb98087436cc5a6bbc14e5521b856de5efd252cef086b60559a3445330ac6926",
+  "committed_at": "2026-12-02T16:49:00+08:00",
+  "created_at": "2026-12-02T16:49:00+08:00",
+  "from_spec_version": 3,
+  "from_version": 1384,
+  "op_id": "hb-1613-h10-chrome-spec-v4",
+  "schema": 1,
+  "spec_path": "state/task_specs/CODEX-H10-001.v4.json",
+  "status": "COMMITTED",
+  "task_id": "CODEX-H10-001",
+  "to_spec_version": 4,
+  "to_version": 1385
+}

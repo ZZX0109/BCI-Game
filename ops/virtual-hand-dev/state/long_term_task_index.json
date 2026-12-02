@@ -2,8 +2,8 @@
   "schema": 2,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 1380,
-    "board_sha256": "cbdb491acadbf3be2410d348962a158c9b54ebdcb489f50e216ef69215a72caa"
+    "board_version": 1389,
+    "board_sha256": "f966e7c36ccdef43f88d8b1c475780ec088b2818bf58e04e408031032ff445b8"
   },
   "task_count": 211,
   "spec_count": 211,
@@ -14,12 +14,13 @@
   },
   "counts_by_state": {
     "ACCEPTED": 94,
-    "READY": 13,
+    "READY": 11,
     "TODO": 74,
     "BLOCKED": 6,
-    "IN_PROGRESS": 3,
+    "IN_PROGRESS": 2,
     "CANCELLED": 8,
-    "REWORK": 13
+    "REWORK": 13,
+    "REVIEW_PENDING": 3
   },
   "records": [
     {
@@ -176,9 +177,9 @@
       "h_module": "H10",
       "priority": "P0",
       "state": "BLOCKED",
-      "task_version": 4,
-      "spec_version": 3,
-      "spec_path": "state/task_specs/CODEX-H10-001.v3.json",
+      "task_version": 5,
+      "spec_version": 4,
+      "spec_path": "state/task_specs/CODEX-H10-001.v4.json",
       "parent_task_id": "NONE",
       "dependencies": [
         "EXT-R19-PHYSICAL-GRASP",
@@ -3474,8 +3475,8 @@
       "owner": "glm",
       "h_module": "H17",
       "priority": "P1",
-      "state": "IN_PROGRESS",
-      "task_version": 4,
+      "state": "REVIEW_PENDING",
+      "task_version": 5,
       "spec_version": 2,
       "spec_path": "state/task_specs/GLM-H17-101.v2.json",
       "parent_task_id": "NONE",
@@ -3510,8 +3511,8 @@
       "owner": "glm",
       "h_module": "H17",
       "priority": "P1",
-      "state": "READY",
-      "task_version": 3,
+      "state": "REVIEW_PENDING",
+      "task_version": 5,
       "spec_version": 2,
       "spec_path": "state/task_specs/GLM-H17-103.v2.json",
       "parent_task_id": "NONE",
@@ -3528,8 +3529,8 @@
       "owner": "glm",
       "h_module": "H17",
       "priority": "P1",
-      "state": "READY",
-      "task_version": 3,
+      "state": "REVIEW_PENDING",
+      "task_version": 5,
       "spec_version": 2,
       "spec_path": "state/task_specs/GLM-H17-104.v2.json",
       "parent_task_id": "NONE",
