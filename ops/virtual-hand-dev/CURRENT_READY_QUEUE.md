@@ -1,6 +1,6 @@
 # 当前持续执行队列
 
-Blackboard v1437，217 项。实时状态以 [Blackboard](blackboard.md) 为准。各会话先续自己的已领取任务，空闲后按优先级领取。优先级相同才先 REWORK 后 READY。保留实际依赖和文件范围。
+Blackboard v1443，217 项。实时状态以 [Blackboard](blackboard.md) 为准。各会话先续自己的已领取任务，空闲后按优先级领取。优先级相同才先 REWORK 后 READY。保留实际依赖和文件范围。
 
 ## GLM
 
@@ -10,10 +10,11 @@ Blackboard v1437，217 项。实时状态以 [Blackboard](blackboard.md) 为准�
 
 | 状态 | 优先级 | 任务 | 未满足的任务依赖 |
 | --- | --- | --- | --- |
+| IN_PROGRESS | P0 | [GLM-H02-107](state/task_specs/GLM-H02-107.v2.json) | — |
 | IN_PROGRESS | P0 | [GLM-H12-101](state/task_specs/GLM-H12-101.v1.json) | — |
-| IN_PROGRESS | P2 | [GLM-H10-102](state/task_specs/GLM-H10-102.v3.json) | — |
-| READY | P0 | [GLM-H02-107](state/task_specs/GLM-H02-107.v2.json) | — |
 | REWORK | P1 | [GLM-H07-103](state/task_specs/GLM-H07-103.v2.json) | — |
+| READY | P2 | [GLM-H17-108](state/task_specs/GLM-H17-108.v2.json) | — |
+| READY | P2 | [GLM-H17-109](state/task_specs/GLM-H17-109.v2.json) | — |
 | REVIEW_PENDING | P0 | [GLM-H01-102](state/task_specs/GLM-H01-102.v2.json) | — |
 | REVIEW_PENDING | P0 | [GLM-H12-102](state/task_specs/GLM-H12-102.v1.json) | — |
 | REVIEW_PENDING | P1 | [GLM-H08-022](state/task_specs/GLM-H08-022.v1.json) | — |
@@ -23,9 +24,10 @@ Blackboard v1437，217 项。实时状态以 [Blackboard](blackboard.md) 为准�
 | REVIEW_PENDING | P1 | [GLM-H17-103](state/task_specs/GLM-H17-103.v2.json) | — |
 | REVIEW_PENDING | P1 | [GLM-H17-104](state/task_specs/GLM-H17-104.v2.json) | — |
 | REVIEW_PENDING | P1 | [GLM-H17-105](state/task_specs/GLM-H17-105.v2.json) | — |
+| REVIEW_PENDING | P2 | [GLM-H10-102](state/task_specs/GLM-H10-102.v3.json) | — |
 | REVIEW_PENDING | P2 | [GLM-H16-102](state/task_specs/GLM-H16-102.v1.json) | — |
 
-GLM READY 1 项，REWORK 1 项，待审 10 项。
+GLM READY 2 项，REWORK 1 项，待审 11 项。
 
 ## DeepSeek
 
@@ -84,5 +86,5 @@ Codex READY 7 项，REWORK 1 项，待审 0 项。
 
 ## 统计与运行边界
 
-- ACCEPTED 95，BLOCKED 7，CANCELLED 8，IN_PROGRESS 3，READY 9，REVIEW_PENDING 12，REWORK 8，TODO 75。
+- ACCEPTED 95，BLOCKED 7，CANCELLED 8，IN_PROGRESS 3，READY 10，REVIEW_PENDING 13，REWORK 8，TODO 73。
 - 截止 2026-12-03 10:51:17 +08，新增预算 0。当前生产基线 R18。统一候选与技术限制见 [本轮验收](evidence/reviews/post-stage2-20261202/review.md)。

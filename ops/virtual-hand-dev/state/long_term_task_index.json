@@ -2,8 +2,8 @@
   "schema": 2,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 1437,
-    "board_sha256": "d7913fc66e0f9ada64c24e5d35e869a4ddfb0732b78c6c6fd082daf3d3709bf9"
+    "board_version": 1443,
+    "board_sha256": "4031b0a4729fc00fd1f4f60f0ce5b1f58362bdc5f30935259ddf1363074a01fe"
   },
   "task_count": 217,
   "spec_count": 217,
@@ -14,13 +14,13 @@
   },
   "counts_by_state": {
     "ACCEPTED": 95,
-    "READY": 9,
-    "TODO": 75,
+    "READY": 10,
+    "TODO": 73,
     "REWORK": 8,
     "BLOCKED": 7,
     "IN_PROGRESS": 3,
     "CANCELLED": 8,
-    "REVIEW_PENDING": 12
+    "REVIEW_PENDING": 13
   },
   "records": [
     {
@@ -2058,8 +2058,8 @@
       "owner": "glm",
       "h_module": "H02",
       "priority": "P0",
-      "state": "READY",
-      "task_version": 3,
+      "state": "IN_PROGRESS",
+      "task_version": 4,
       "spec_version": 2,
       "spec_path": "state/task_specs/GLM-H02-107.v2.json",
       "parent_task_id": "NONE",
@@ -2918,8 +2918,8 @@
       "owner": "glm",
       "h_module": "H10",
       "priority": "P2",
-      "state": "IN_PROGRESS",
-      "task_version": 28,
+      "state": "REVIEW_PENDING",
+      "task_version": 29,
       "spec_version": 3,
       "spec_path": "state/task_specs/GLM-H10-102.v3.json",
       "parent_task_id": "GLM-H10-020",
@@ -3723,11 +3723,11 @@
       "id": "GLM-H17-108",
       "owner": "glm",
       "h_module": "H17",
-      "priority": "P1",
-      "state": "TODO",
-      "task_version": 1,
-      "spec_version": 1,
-      "spec_path": "state/task_specs/GLM-H17-108.v1.json",
+      "priority": "P2",
+      "state": "READY",
+      "task_version": 3,
+      "spec_version": 2,
+      "spec_path": "state/task_specs/GLM-H17-108.v2.json",
       "parent_task_id": "NONE",
       "dependencies": [
         "GLM-H17-020",
@@ -3741,15 +3741,16 @@
       "id": "GLM-H17-109",
       "owner": "glm",
       "h_module": "H17",
-      "priority": "P1",
-      "state": "TODO",
-      "task_version": 1,
-      "spec_version": 1,
-      "spec_path": "state/task_specs/GLM-H17-109.v1.json",
+      "priority": "P2",
+      "state": "READY",
+      "task_version": 3,
+      "spec_version": 2,
+      "spec_path": "state/task_specs/GLM-H17-109.v2.json",
       "parent_task_id": "NONE",
       "dependencies": [
         "GLM-H17-020",
-        "GLM-H09-020"
+        "GLM-H09-020",
+        "EXT-R19-PHYSICAL-GRASP"
       ],
       "unaccepted_dependencies": [],
       "source_freeze_required": true,

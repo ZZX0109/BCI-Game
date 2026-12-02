@@ -1,19 +1,19 @@
 {
-  "board_version": 1437,
-  "board_sha256": "d7913fc66e0f9ada64c24e5d35e869a4ddfb0732b78c6c6fd082daf3d3709bf9",
+  "board_version": 1443,
+  "board_sha256": "4031b0a4729fc00fd1f4f60f0ce5b1f58362bdc5f30935259ddf1363074a01fe",
   "task_count": 217,
   "states": {
     "ACCEPTED": 95,
-    "READY": 9,
-    "TODO": 75,
+    "READY": 10,
+    "TODO": 73,
     "REWORK": 8,
     "BLOCKED": 7,
     "IN_PROGRESS": 3,
     "CANCELLED": 8,
-    "REVIEW_PENDING": 12
+    "REVIEW_PENDING": 13
   },
   "ready_per_role": {
-    "glm": 1,
+    "glm": 2,
     "deepseek": 1,
     "codex": 7
   },
@@ -299,6 +299,48 @@
       "region": "00",
       "snapshot": "snapshots\\blackboard.v1434.20261202T174743.604449.91942fde.md",
       "timestamp": "2026-12-02T17:47:43+08:00"
+    },
+    {
+      "action": "version_task_spec",
+      "actor": "codex",
+      "after_sha256": "8ee3d307e9b145da99872ab09d781aa6780d6371bb2f736c52c119b6d5c0184e",
+      "before_sha256": "31e3db215261ae382a32364e12acedfce6abb2ee615641f89463ccc3e3f0c2d9",
+      "op_id": "post-stage2-20261202-spec-glm-h17-108",
+      "snapshot": "snapshots\\blackboard.v1439.20261202T175351.296635.2f7823a7.md",
+      "task_id": "GLM-H17-108",
+      "timestamp": "2026-12-02T17:53:51+08:00"
+    },
+    {
+      "action": "transition_task",
+      "actor": "codex",
+      "after_sha256": "9175133a22b0d73dee53abbb2700629328a5b1664145bd74b209f904a30c90e0",
+      "before_sha256": "8ee3d307e9b145da99872ab09d781aa6780d6371bb2f736c52c119b6d5c0184e",
+      "op_id": "post-stage2-20261202-ready-glm-h17-108",
+      "snapshot": "snapshots\\blackboard.v1440.20261202T175352.318823.1e890de9.md",
+      "task_id": "GLM-H17-108",
+      "timestamp": "2026-12-02T17:53:52+08:00",
+      "to_state": "READY"
+    },
+    {
+      "action": "version_task_spec",
+      "actor": "codex",
+      "after_sha256": "33361bba10a83ad9545700d4026e112647045f5f490809f722bd465b752380c4",
+      "before_sha256": "9175133a22b0d73dee53abbb2700629328a5b1664145bd74b209f904a30c90e0",
+      "op_id": "post-stage2-20261202-spec-glm-h17-109",
+      "snapshot": "snapshots\\blackboard.v1441.20261202T175353.306155.200bbd39.md",
+      "task_id": "GLM-H17-109",
+      "timestamp": "2026-12-02T17:53:53+08:00"
+    },
+    {
+      "action": "transition_task",
+      "actor": "codex",
+      "after_sha256": "4031b0a4729fc00fd1f4f60f0ce5b1f58362bdc5f30935259ddf1363074a01fe",
+      "before_sha256": "33361bba10a83ad9545700d4026e112647045f5f490809f722bd465b752380c4",
+      "op_id": "post-stage2-20261202-ready-glm-h17-109",
+      "snapshot": "snapshots\\blackboard.v1442.20261202T175354.374259.67b3a652.md",
+      "task_id": "GLM-H17-109",
+      "timestamp": "2026-12-02T17:53:54+08:00",
+      "to_state": "READY"
     }
   ]
 }

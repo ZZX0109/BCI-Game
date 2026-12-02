@@ -1,0 +1,134 @@
+{
+  "id": "GLM-H17-108",
+  "parent_task_id": "NONE",
+  "h_module": "H17",
+  "phase": "LONG-TERM-V112-108",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P2",
+  "initial_state": "TODO",
+  "planning_status": "PROPOSED_SOURCE_FREEZE_REQUIRED",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "让 Unity 接入版推箱子可通过真实的手势入口完成瞄准和合法推进，补姿态来源、手身份、重复/失追拒绝和可重放的应用日志。",
+  "current_code": "Game01-Integration 的 SokobanFullBodyBinding.OnHandUpdate 已转发姿态并将任一 GraspStart 交给 PuzzleGameManager.TryPush，现有保护主要是同渲染帧去重和游戏 Phase。",
+  "dependencies": [
+    "GLM-H17-020 ACCEPTED",
+    "GLM-H09-020 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H17-020；GLM-H09-020",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h17-108",
+  "git_baseline": "agent/glm-h17-108-sokoban-adapter@73528d37a26aacc4f49a1151b78a8d05ca993e0a; clean dedicated Game01-Integration checkout",
+  "targets": {
+    "files": [
+      "Assets/FirstPersonSokoban/Scripts/Integration/SokobanFullBodyBinding.cs",
+      "Assets/Tests/Game01Integration/SokobanHandInputTests.cs and .meta",
+      "evidence/GLM-H17-108/**"
+    ],
+    "classes": [
+      "SokobanFullBodyBinding",
+      "existing IGameHandActionAdapter",
+      "PuzzleGameManager read-only"
+    ],
+    "functions": [
+      "OnHandUpdate",
+      "TryPush"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Unity Game01-Sokoban手部推进/指向及适配器"
+    ],
+    "modify": [
+      "Only inspected, task-owned files frozen before READY"
+    ],
+    "preserve": [
+      "public joint-frame/1.0.0 provenance, authority, measurement and assistance separation",
+      "legacy behavior and unrelated user changes"
+    ]
+  },
+  "algorithm": {
+    "method": "Unity Game01-Sokoban手部推进/指向及适配器",
+    "rationale": "Candidate decomposition from the user-supplied v112 extension; exact implementation must be frozen against current source before execution."
+  },
+  "io": {
+    "inputs": [
+      "versioned joint/source/event data appropriate to the capability; freeze exact types and rates before READY"
+    ],
+    "outputs": [
+      "deterministic implementation or reference result plus evidence; freeze exact schema before READY"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "neuralife.virtual-hand.joint-frame/1.0.0 or an explicitly versioned adapter"
+    ],
+    "units": [
+      "SI units/radians unless the inspected provider contract explicitly states and converts otherwise"
+    ],
+    "provenance": [
+      "raw measurement, device estimate, inference, prediction, mirror, preset, assistance and final output remain distinct"
+    ],
+    "permissions": [
+      "no new hardware, dataset, asset or human use without license/access/authorization evidence"
+    ]
+  },
+  "steps": [
+    "保留现有手臂姿势转发和默认输入。通读虚拟手事件类型与帧有效性，明确哪个合法动作映射为推进。",
+    "在实际入口校验帧有效性、手身份及重复边。若现有帧无真正 epoch/序号，记录实际能力并明确来源不可验证，不自造字段。",
+    "用已许可的真实回放或明确标为软件的测试输入经实际入口驱动向合法箱体、墙阻塞、取消恢复。核对游戏状态变化和结果日志。",
+    "按真实工作区来源接线及复现，保留人工与真机未验收状态。"
+  ],
+  "edge_cases": [
+    "missing/invalid/stale input cancels safely without ghost events",
+    "left/right hand and crossed-hand identity remain explicit",
+    "predicted or assisted motion never becomes measured user motion",
+    "blocked hardware/license/ethics paths remain BLOCKED rather than simulated as passed"
+  ],
+  "experiments": [
+    "baseline vs new method on the same versioned input",
+    "failure injection appropriate to the capability",
+    "ablation only where it answers an implementation decision"
+  ],
+  "tests": {
+    "unit": [
+      "无资格、重复边、对侧、失追及暂停拒绝"
+    ],
+    "integration": [
+      "现有关卡合法推进和非法推进各一条。继续用原控制完成原关卡。"
+    ],
+    "visual": [
+      "合法推进、落空和姿态回位可在真实场景观察"
+    ]
+  },
+  "metrics": [
+    "合法序列只推进 1 次，重复、失追和暂停推进 0 次。实际箱子网格变化和游戏 Phase 联动。"
+  ],
+  "reproduce_commands": [
+    "PLANNED-FREEZE: exact command, tool version, test filter and output path must replace this marker before READY"
+  ],
+  "artifacts": [
+    "evidence/GLM-H17-108-test-report.md",
+    "evidence/GLM-H17-108-results.json"
+  ],
+  "deliverables": [
+    "Unity Game01-Sokoban手部推进/指向及适配器",
+    "原关卡可解；旧控制与新输入回归",
+    "source-freeze record and local commit/test receipts"
+  ],
+  "acceptance": [
+    "触发真实玩法入口，记录手、来源、拒绝码和可复算格局变化。原用法通过回归。",
+    "现只有游戏手势资格时记录该限制。追踪接入和设备任务沿用独立门。"
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "revert the isolated local commit; do not reset, delete user files, or rewrite accepted history"
+  ],
+  "forbidden_scope": [
+    "只编辑隔离的游戏适配与测试。现有关卡/规则、虚拟手权限链、资产和默认输入保持准确。"
+  ]
+}
