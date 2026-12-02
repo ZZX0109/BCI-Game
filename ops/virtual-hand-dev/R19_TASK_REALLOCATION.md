@@ -100,7 +100,7 @@
 ## 5. READY 与依赖关系
 
 - GLM拥有6项立即可执行容量（4 REWORK + 2 READY），因此没有绕过依赖额外释放TODO。
-- DeepSeek拥有1项IN_PROGRESS、2项REVIEW_PENDING和5项READY；五个READY worktree均为干净 `99382ba` 基线。
+- DeepSeek当前无IN_PROGRESS，拥有3项REVIEW_PENDING和5项READY；五个READY worktree均为干净 `99382ba` 基线。
 - Codex拥有10项READY；`CODEX-R19-INTEGRATION-001`保持TODO，直到R19 commit和H08差分门满足。
 - 精确列表及版本见 `CURRENT_READY_QUEUE.md`。
 
