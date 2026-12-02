@@ -1,31 +1,32 @@
 # 当前持续执行队列
 
-Blackboard v1631，218 项任务。本页使用同一张 [实时黑板](blackboard.md)。保留每个会话当前的一项主任务。同优先级先处理可执行返工。
+Blackboard v1638，219 项任务。本页使用同一张 [实时黑板](blackboard.md)。保留每个会话当前的一项主任务。同优先级先处理可执行返工。
 
 ## GLM
 
-保持各会话一个主任务。优先键盘授权票据、H08 生产接触接线及 H07/H12 真实入口。F10 指针已完成软件适配验收；其余附明确反例。
+保持各会话一个主任务。优先键盘授权票据、H08 生产接触接线及 H07/H12 真实入口。GLM-H17-117 修 Qt Pointer 四项真实宿主反例，源已冻结。
 
 | 任务 | 状态 | 优先级 | 未满足任务门 |
 | --- | --- | --- | --- |
-| [GLM-H17-109](state/task_specs/GLM-H17-109.v2.json) | IN_PROGRESS | P2 | — |
+| [GLM-H12-101](state/task_specs/GLM-H12-101.v1.json) | IN_PROGRESS | P0 | — |
 | [GLM-H02-103](state/task_specs/GLM-H02-103.v2.json) | REWORK | P0 | — |
-| [GLM-H12-101](state/task_specs/GLM-H12-101.v1.json) | REWORK | P0 | — |
 | [GLM-H07-103](state/task_specs/GLM-H07-103.v2.json) | REWORK | P1 | — |
 | [GLM-H08-022](state/task_specs/GLM-H08-022.v1.json) | REWORK | P1 | — |
 | [GLM-H12-105](state/task_specs/GLM-H12-105.v2.json) | REWORK | P1 | — |
 | [GLM-H17-102](state/task_specs/GLM-H17-102.v2.json) | REWORK | P1 | — |
 | [GLM-H17-104](state/task_specs/GLM-H17-104.v2.json) | REWORK | P1 | — |
 | [GLM-H17-105](state/task_specs/GLM-H17-105.v2.json) | REWORK | P1 | — |
+| [GLM-H17-117](state/task_specs/GLM-H17-117.v1.json) | READY | P1 | — |
 | [GLM-H16-102](state/task_specs/GLM-H16-102.v1.json) | REWORK | P2 | — |
 | [GLM-H17-116](state/task_specs/GLM-H17-116.v1.json) | REWORK | P2 | — |
 | [GLM-H17-108](state/task_specs/GLM-H17-108.v2.json) | REVIEW_PENDING | P2 | — |
+| [GLM-H17-109](state/task_specs/GLM-H17-109.v2.json) | REVIEW_PENDING | P2 | — |
 
-READY 0，REWORK 10，待审 1，依赖满足的 READY/REWORK 共 10。
+READY 1，REWORK 9，待审 2，依赖满足的 READY/REWORK 共 10。
 
 ## DeepSeek
 
-沿用固定会话。接着完成 H16-101 实际工具来源，H18-101 核对真实原文卡。H12-102 仍可独立领取。
+沿用固定会话。H16-101 核对实际工具来源，H18-101 核实真实全文原卡。H12-102 仍可独立领取。
 
 | 任务 | 状态 | 优先级 | 未满足任务门 |
 | --- | --- | --- | --- |
@@ -43,7 +44,7 @@ READY 1，REWORK 7，待审 0，依赖满足的 READY/REWORK 共 8。
 
 ## Codex
 
-外部 609115b 有轨迹结构增量，Stage 2 v4 仍等待同一步目标门。H15-003 已由独立工作区领取。
+外部 609115b 有轨迹结构增量。Stage 2 v4 等同一步目标门。核对实际 Host 生命周期步号与旧目标失效。H15-003 由独立工作区推进。
 
 | 任务 | 状态 | 优先级 | 未满足任务门 |
 | --- | --- | --- | --- |
@@ -72,6 +73,6 @@ READY 6，REWORK 1，待审 0，依赖满足的 READY/REWORK 共 6。
 
 ## 统计和证据
 
-- ACCEPTED 102，BLOCKED 7，CANCELLED 8，IN_PROGRESS 3，READY 7，REVIEW_PENDING 1，REWORK 18，TODO 72。
-- 本轮新增 READY 0。未释放规格、独立工作区与解除条件见 [22:19 审核](evidence/reviews/hb-20261202-2219.md)。
+- ACCEPTED 102，BLOCKED 7，CANCELLED 8，IN_PROGRESS 3，READY 8，REVIEW_PENDING 2，REWORK 17，TODO 72。
+- 本轮新增 1 项已释放的开发任务 GLM-H17-117。冻结的独立工作区和真实 QML 入口见 [22:19 复核](evidence/automation/cycle01-review-17-20261202-2219-decision.md)。
 - 周期截止 2026-12-03 10:51:17 +08，预算增加 0。

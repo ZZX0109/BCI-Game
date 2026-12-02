@@ -1,0 +1,129 @@
+{
+  "id": "GLM-H17-117",
+  "parent_task_id": "GLM-H17-103",
+  "h_module": "H17",
+  "phase": "H17-QT-POINTER-STREAM-CONTINUITY",
+  "owner": "glm",
+  "spec_version": 1,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "problem": "Qt Pointer 已发布适配器的停留连续性与采样时间校验。把无效坐标和时间产生的虚假 target.hit 封闭在现有适配器。",
+  "current_code": "f65d09a54a9f235294d66a2f07f328bbd0255d4a 的真实 PySide6 pointer/target。NaN、越界点虽然拒绝，未取消已经累积的 dwell，下一合法点触发 target.hit；倒退及非有限时间也实际触发 target.hit。有效控制 1 次命中，标记失追的负对照为 0，已有 viewportGeometry 窄范围验收保留。",
+  "dependencies": [
+    "GLM-H17-103 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261202/glm-h17-117-pointer-continuity",
+  "git_baseline": "agent/glm-h17-117-pointer-continuity@f65d09a54a9f235294d66a2f07f328bbd0255d4a; clean exact worktree required before READY",
+  "targets": {
+    "files": [
+      "tools/virtual_hand/qt_pointer_hand.py",
+      "tests/virtual_hand/test_qt_pointer_hand.py",
+      "evidence/GLM-H17-117/**"
+    ],
+    "classes": [
+      "PointerHandAdapter"
+    ],
+    "functions": [
+      "consume_fingertip",
+      "_check_common",
+      "_commit_order",
+      "_dwell_check",
+      "_cancel_dwell",
+      "replay_pointer"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "同一个 QML 对照组中的无效点、回退时间和重新捕获测试",
+      "可重放输入及 expected/observed QML 事件"
+    ],
+    "modify": [
+      "PointerHandAdapter 现有准入与 dwell 事务"
+    ],
+    "preserve": [
+      "pointer/1.0.0 现有授权、side/epoch/sequence 字段、QML viewportGeometry 和已验收适配器 API",
+      "pursuit 始终只有轨迹，合法 hand swap/追踪丢失/暂停的既有行为"
+    ]
+  },
+  "algorithm": {
+    "method": "在累积 dwell 和提交接受水位前判定当前输入的有限坐标、边界及有限同段因果采样时间。当前输入流中无有效观测的间断取消部分停留；拒绝记录无法推进已接受 sequence 或时间水位。换段按现有权限重新武装，同段时间不得回退。",
+    "rationale": "错误指尖估计或顺序变化不能补足停留样本数，实际宿主事件与适配器受理单独对账。"
+  },
+  "io": {
+    "inputs": [
+      "现有授权回放记录，point [nx,ny] ∈ [0,1]²，time 为秒，side、source_epoch、sequence 和显式有效性。"
+    ],
+    "outputs": [
+      "原 pointer/confirm 载荷，含拒绝、取消原因、接收序列、QML target.hit/target.miss 的验证轨迹。"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "复用正规化点、QML viewportGeometry 及现行逻辑画布"
+    ],
+    "units": [
+      "归一化无量纲，宿主逻辑像素，秒"
+    ],
+    "provenance": [
+      "合成及 replay 独立标注；现有软件输入链不宣称真实设备测量"
+    ],
+    "permissions": [
+      "现有 Python/PySide6 软件回放；不采集人体或硬件数据"
+    ]
+  },
+  "steps": [
+    "读取现有两文件，保留 GLM-H17-103 正向 15 例。",
+    "在既有 PointerHandAdapter 中处理缺测或非法坐标、非有限和回退时间。拒绝不得推进水位。第一合法样本恢复后重新累积停留。",
+    "用真实 Runner 的已存在 target 入口分别回放 NaN、越界点、倒退时间、非有限时间及追踪丢失；加入合法基线和重进后确认。",
+    "复核既有位置误差 ≤1 px 两个画布和 pursuit 0 confirm。提交单独本地 SHA 和任务目录内证据。"
+  ],
+  "edge_cases": [
+    "NaN/Inf、越界、逆序时间、非法高序号和旧 epoch",
+    "拒绝后的低于坏样本但合法 sequence",
+    "连续失追、手侧切换、暂停与换段的取消不重复"
+  ],
+  "experiments": [
+    "软件基线上两点有效触发 1 次；无效坐标/时间和 lost 负对照触发 0 次。恢复后需完整新停留。"
+  ],
+  "tests": {
+    "unit": [
+      "有限/回退检查，拒绝不推进 sequence/time 状态，有效新段重新建立状态。"
+    ],
+    "integration": [
+      "真实 PySide6 入口复现表和原目标/追踪用例，事件计数断言。"
+    ],
+    "visual": [
+      "可选。画布坐标误差标软件回放。"
+    ]
+  },
+  "metrics": [
+    "四种错误分别为 0 target.hit、0 target.miss、0 confirm；两点合法基线 1 target.hit；恢复后第一次完整停留恰好 1 次。",
+    "两个窗口布局坐标误差 ≤1 px；原 pursuit 没有 confirm。"
+  ],
+  "reproduce_commands": [
+    "$env:QT_QPA_PLATFORM='offscreen'; python -B -m unittest -v tests.virtual_hand.test_qt_pointer_hand"
+  ],
+  "artifacts": [
+    "evidence/GLM-H17-117/test-report.md",
+    "evidence/GLM-H17-117/results.json"
+  ],
+  "deliverables": [
+    "现有 Qt 适配器定向代码、真实宿主对照、干净 Git SHA 与 GLM 原生路由回执"
+  ],
+  "acceptance": [
+    "实际使用 new-provider/glm-5.3-flash max。",
+    "原 15 条定向及新增真实 QML 反例全部通过。",
+    "无效帧对实际 QML零额外动作，合法水位及断点恢复可复算。",
+    "保持软件适配作用域，随后通过 GLM 网关提交 REVIEW_PENDING。"
+  ],
+  "downstream_dependencies": [
+    "供 CODEX-H17-002 复用的 Qt 安全回放输入接口；独立设备标定仍依赖已授权 Host 源。"
+  ],
+  "rollback": [
+    "在隔离分支审查或通过定向回退保存历史。"
+  ],
+  "forbidden_scope": [
+    "禁止新增并行映射、权限或执行系统。禁止改 QML 游戏规则、公共契约或同任务外的 Qt 适配器。",
+    "无需另开模型会话、安装依赖、执行真机、推送或合并主干。"
+  ]
+}

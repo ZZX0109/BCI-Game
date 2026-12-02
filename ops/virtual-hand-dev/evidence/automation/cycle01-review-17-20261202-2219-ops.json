@@ -1,0 +1,37 @@
+{
+  "operations": [
+    {
+      "kind": "add-task",
+      "id": "GLM-H17-117",
+      "board_version": 1632,
+      "task_version": 1,
+      "op_id": "hb-2219-pointer-117-add"
+    },
+    {
+      "board_version": 1633,
+      "state": "READY",
+      "task_version": 2,
+      "id": "GLM-H17-117",
+      "kind": "transition-task",
+      "op_id": "hb-2219-pointer-117-ready"
+    },
+    {
+      "kind": "append-message",
+      "id": "MSG-HB-2219-CHROME-EXT-R19-STAGE2-INHAND",
+      "board_version": 1636,
+      "op_id": "hb-2219-chrome-ext-r19-stage2-inhand"
+    },
+    {
+      "kind": "append-message",
+      "id": "MSG-HB-2219-CHROME-GLM-H17-117",
+      "board_version": 1637,
+      "op_id": "hb-2219-chrome-glm-h17-117"
+    },
+    {
+      "kind": "update-region",
+      "region": "00",
+      "board_version": 1638,
+      "op_id": "hb-2219-chrome-region"
+    }
+  ]
+}

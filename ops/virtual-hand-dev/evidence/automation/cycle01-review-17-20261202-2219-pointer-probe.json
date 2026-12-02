@@ -1,0 +1,131 @@
+{
+  "head": "f65d09a54a9f235294d66a2f07f328bbd0255d4a",
+  "host": "PySide6 real QML pointer/target",
+  "injected_origin": "software response replay",
+  "cases": {
+    "baseline_two_valid": {
+      "shots": [
+        "target.hit"
+      ],
+      "pointer_accepted_seq": [
+        1,
+        2
+      ],
+      "confirms": 1,
+      "counts": {
+        "schema": "neuralife.virtual-hand.pointer-hand/1.0.0",
+        "admitted_pointer": 2,
+        "confirms": 1,
+        "dwell_cancels": 0,
+        "refusals": 0,
+        "refusals_by_reason": {}
+      },
+      "refusals": []
+    },
+    "lost_frame_control": {
+      "shots": [],
+      "pointer_accepted_seq": [
+        1,
+        3
+      ],
+      "confirms": 0,
+      "counts": {
+        "schema": "neuralife.virtual-hand.pointer-hand/1.0.0",
+        "admitted_pointer": 2,
+        "confirms": 0,
+        "dwell_cancels": 1,
+        "refusals": 1,
+        "refusals_by_reason": {
+          "tracking-lost": 1
+        }
+      },
+      "refusals": [
+        "tracking-lost"
+      ]
+    },
+    "nan_point_gap": {
+      "shots": [
+        "target.hit"
+      ],
+      "pointer_accepted_seq": [
+        1,
+        3
+      ],
+      "confirms": 1,
+      "counts": {
+        "schema": "neuralife.virtual-hand.pointer-hand/1.0.0",
+        "admitted_pointer": 2,
+        "confirms": 1,
+        "dwell_cancels": 0,
+        "refusals": 1,
+        "refusals_by_reason": {
+          "non-finite-point": 1
+        }
+      },
+      "refusals": [
+        "non-finite-point"
+      ]
+    },
+    "outside_point_gap": {
+      "shots": [
+        "target.hit"
+      ],
+      "pointer_accepted_seq": [
+        1,
+        3
+      ],
+      "confirms": 1,
+      "counts": {
+        "schema": "neuralife.virtual-hand.pointer-hand/1.0.0",
+        "admitted_pointer": 2,
+        "confirms": 1,
+        "dwell_cancels": 0,
+        "refusals": 1,
+        "refusals_by_reason": {
+          "out-of-range-point": 1
+        }
+      },
+      "refusals": [
+        "out-of-range-point"
+      ]
+    },
+    "backward_capture_time": {
+      "shots": [
+        "target.hit"
+      ],
+      "pointer_accepted_seq": [
+        1,
+        2
+      ],
+      "confirms": 1,
+      "counts": {
+        "schema": "neuralife.virtual-hand.pointer-hand/1.0.0",
+        "admitted_pointer": 2,
+        "confirms": 1,
+        "dwell_cancels": 0,
+        "refusals": 0,
+        "refusals_by_reason": {}
+      },
+      "refusals": []
+    },
+    "nonfinite_capture_time": {
+      "shots": [
+        "target.hit"
+      ],
+      "pointer_accepted_seq": [
+        1,
+        2
+      ],
+      "confirms": 1,
+      "counts": {
+        "schema": "neuralife.virtual-hand.pointer-hand/1.0.0",
+        "admitted_pointer": 2,
+        "confirms": 1,
+        "dwell_cancels": 0,
+        "refusals": 0,
+        "refusals_by_reason": {}
+      },
+      "refusals": []
+    }
+  }
+}

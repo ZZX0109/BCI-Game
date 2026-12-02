@@ -2,24 +2,24 @@
   "schema": 2,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 1631,
-    "board_sha256": "b2b5ce4266c4cb04478166d587bd87e6c1da97a399e2ae99d7086f22deb9fc35"
+    "board_version": 1638,
+    "board_sha256": "5d0ee1f0721e498ec06fea700de982f4e8645969fcb7c2bb0ec2ee91c2509870"
   },
-  "task_count": 218,
-  "spec_count": 218,
+  "task_count": 219,
+  "spec_count": 219,
   "counts_by_state": {
     "ACCEPTED": 102,
-    "READY": 7,
+    "READY": 8,
     "TODO": 72,
     "BLOCKED": 7,
-    "REWORK": 18,
+    "REWORK": 17,
     "IN_PROGRESS": 3,
     "CANCELLED": 8,
-    "REVIEW_PENDING": 1
+    "REVIEW_PENDING": 2
   },
   "counts_by_owner": {
     "codex": 42,
-    "glm": 124,
+    "glm": 125,
     "deepseek": 52
   },
   "counts_by_owner_and_state": {
@@ -35,10 +35,11 @@
       "ACCEPTED": 54,
       "TODO": 48,
       "CANCELLED": 7,
-      "REWORK": 10,
+      "REWORK": 9,
       "BLOCKED": 3,
-      "REVIEW_PENDING": 1,
-      "IN_PROGRESS": 1
+      "IN_PROGRESS": 1,
+      "REVIEW_PENDING": 2,
+      "READY": 1
     },
     "deepseek": {
       "ACCEPTED": 36,
@@ -2136,7 +2137,7 @@
       "owner": "glm",
       "module": "H12",
       "priority": "P0",
-      "state": "REWORK",
+      "state": "IN_PROGRESS",
       "parent": "GLM-H12-020",
       "dependencies": [],
       "unaccepted_dependencies": [],
@@ -2541,7 +2542,7 @@
       "owner": "glm",
       "module": "H17",
       "priority": "P2",
-      "state": "IN_PROGRESS",
+      "state": "REVIEW_PENDING",
       "parent": "NONE",
       "dependencies": [
         "GLM-H17-020",
@@ -2893,6 +2894,21 @@
       ],
       "unaccepted_dependencies": [],
       "spec_path": "state/task_specs/GLM-H17-116.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "GLM-H17-117",
+      "owner": "glm",
+      "module": "H17",
+      "priority": "P1",
+      "state": "READY",
+      "parent": "GLM-H17-103",
+      "dependencies": [
+        "GLM-H17-103"
+      ],
+      "unaccepted_dependencies": [],
+      "spec_path": "state/task_specs/GLM-H17-117.v1.json",
       "source_freeze_required": false,
       "source_freeze_record": null
     },

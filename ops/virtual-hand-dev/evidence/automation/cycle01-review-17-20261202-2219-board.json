@@ -1,0 +1,108 @@
+{
+  "board_version": 1638,
+  "board_sha256": "5d0ee1f0721e498ec06fea700de982f4e8645969fcb7c2bb0ec2ee91c2509870",
+  "tasks": 219,
+  "owner_ready": {
+    "glm": 1,
+    "deepseek": 1,
+    "codex": 6
+  },
+  "states": {
+    "ACCEPTED": 102,
+    "READY": 8,
+    "TODO": 72,
+    "BLOCKED": 7,
+    "REWORK": 17,
+    "IN_PROGRESS": 3,
+    "CANCELLED": 8,
+    "REVIEW_PENDING": 2
+  },
+  "role_states": {
+    "glm": {
+      "READY": 1,
+      "REWORK": 9,
+      "REVIEW_PENDING": 2,
+      "IN_PROGRESS": 1
+    },
+    "deepseek": {
+      "READY": 1,
+      "REWORK": 7,
+      "REVIEW_PENDING": 0,
+      "IN_PROGRESS": 1
+    },
+    "codex": {
+      "READY": 6,
+      "REWORK": 1,
+      "REVIEW_PENDING": 0,
+      "IN_PROGRESS": 1
+    }
+  },
+  "eligible_worker_backlog": {
+    "glm": 10,
+    "deepseek": 8,
+    "codex": 6
+  },
+  "remaining_review_pending": [
+    {
+      "id": "GLM-H17-108",
+      "version": 11,
+      "at": "2026-12-02T22:20:57+08:00"
+    },
+    {
+      "id": "GLM-H17-109",
+      "version": 11,
+      "at": "2026-12-02T22:42:32+08:00"
+    }
+  ],
+  "active": [
+    {
+      "id": "CODEX-H15-003",
+      "version": 3,
+      "at": "2026-12-02T22:13:23+08:00"
+    },
+    {
+      "id": "GLM-H12-101",
+      "version": 48,
+      "at": "2026-12-02T22:42:52+08:00"
+    },
+    {
+      "id": "DS-H16-101",
+      "version": 6,
+      "at": "2026-12-02T22:00:08+08:00"
+    }
+  ],
+  "reviewed": {
+    "GLM-H17-103": {
+      "state": "ACCEPTED",
+      "version": 12
+    },
+    "GLM-H17-117": {
+      "state": "READY",
+      "version": 2
+    },
+    "GLM-H17-108": {
+      "state": "REVIEW_PENDING",
+      "version": 11
+    },
+    "GLM-H17-109": {
+      "state": "REVIEW_PENDING",
+      "version": 11
+    },
+    "DS-H18-101": {
+      "state": "REWORK",
+      "version": 8
+    },
+    "EXT-R19-STAGE2-INHAND": {
+      "state": "REWORK",
+      "version": 9
+    },
+    "EXT-FREE-HAND-SANDBOX": {
+      "state": "BLOCKED",
+      "version": 2
+    },
+    "CODEX-H15-003": {
+      "state": "IN_PROGRESS",
+      "version": 3
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # 活跃任务工作区审计
 
-- Blackboard：v1631；活跃任务 29；唯一目录 29。
-- 状态：{'OK_CLEAN': 25, 'OK_DIRTY': 4}。READY违规：无。
+- Blackboard：v1638；活跃任务 30；唯一目录 30。
+- 状态：{'OK_CLEAN': 26, 'OK_DIRTY': 4}。READY违规：无。
 - `OK_DIRTY` 对 IN_PROGRESS 只是观测状态，不代表任务完成；REVIEW_PENDING 应提交后保持干净。
 
 | 任务 | owner | 状态 | 工作区状态 | 分支 | HEAD | dirty | workdir |
@@ -23,12 +23,13 @@
 | DS-H14-101 | deepseek | REWORK | OK_CLEAN | agent/deepseek-h14-101-r19 | 1058a3f1c24d | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h14-101` |
 | DS-H15-023 | deepseek | REWORK | OK_CLEAN | agent/deepseek-h15-023 | 94ff334f4370 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h15-023` |
 | DS-H18-101 | deepseek | REWORK | OK_CLEAN | agent/deepseek-h18-101-r19 | bf89c19e9966 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h18-101` |
-| GLM-H17-109 | glm | IN_PROGRESS | OK_DIRTY | agent/glm-h17-109-claw-adapter | 1673d8cf9b4d | 2 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h17-109` |
+| GLM-H12-101 | glm | IN_PROGRESS | OK_DIRTY | agent/glm-h12-101 | 8641a237f04f | 3 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h12-101` |
+| GLM-H17-117 | glm | READY | OK_CLEAN | agent/glm-h17-117-pointer-continuity | f65d09a54a9f | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261202\glm-h17-117-pointer-continuity` |
 | GLM-H17-108 | glm | REVIEW_PENDING | OK_CLEAN | agent/glm-h17-108-sokoban-adapter | a71222b10bdd | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h17-108` |
+| GLM-H17-109 | glm | REVIEW_PENDING | OK_CLEAN | agent/glm-h17-109-claw-adapter | 4d50a99a43d6 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h17-109` |
 | GLM-H02-103 | glm | REWORK | OK_CLEAN | agent/glm-h02-103-r18 | f5a73bef4281 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h02-103` |
 | GLM-H07-103 | glm | REWORK | OK_CLEAN | agent/glm-h07-103-r19 | 3ded01685061 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h07-103` |
 | GLM-H08-022 | glm | REWORK | OK_CLEAN | agent/glm-h08-022 | 6890bdb14a5b | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-022` |
-| GLM-H12-101 | glm | REWORK | OK_CLEAN | agent/glm-h12-101 | 8641a237f04f | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h12-101` |
 | GLM-H12-105 | glm | REWORK | OK_CLEAN | agent/glm-h12-105-r19 | ff9dc513e4a2 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h12-105` |
 | GLM-H16-102 | glm | REWORK | OK_CLEAN | agent/glm-h16-102 | 9ced5d48f646 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h16-102` |
 | GLM-H17-102 | glm | REWORK | OK_CLEAN | agent/glm-h17-102-r19 | 5917b5458565 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h17-102` |

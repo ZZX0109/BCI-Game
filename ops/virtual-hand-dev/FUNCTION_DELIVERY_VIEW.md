@@ -13,7 +13,7 @@
 | F07 VR 空间交互 | H03/H04/H07/H13、GLM-H07-103、GLM-H08-022 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | 默认场景已连接短独立遮挡样例。原始观测与长回放仍待真实导出。逐指接触桥缺获准 Host 批次与共享 FSM。 |
 | F08 双手装配与复杂工具 | CODEX-H11-001、EXT-R19-STAGE3-BIMANUAL、EXT-R19-STAGE4-TOOLS、EXT-R19-STAGE5-DAILY、GLM-H11-103 | PARTIAL | PARTIAL | BLOCKED | UNVERIFIED | UNVERIFIED | N/A | R19 双向交接通过，装配与可动结构依赖同一自由场。GLM 适配训练任务与反馈 |
 | F09 多模态感知及智能控制 | DS-H14-023、DS-H15-023、CODEX-H15-002/003、EXT-R19-STAGE6-DEXTERITY | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | 现有贡献拆分与限位模块部分验收。确认 Composer 实际消费，核验来源、限位、拒绝与反事实 |
-| F10 康复任务和游戏适配 | H16/H17、GLM-H11-103、GLM-H17-101/102/103/104/105/115 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | 汉诺塔既有定向回放及 pointer/target、pointer/pursuit 软件适配已验收。独立验证 1000×700 和 1280×720 目标误差均为 0 px。其他 Qt 游戏继续各自真实入口返工。 |
+| F10 康复任务和游戏适配 | H16/H17、GLM-H11-103、GLM-H17-101/102/103/104/105/115/117 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | 汉诺塔既有定向回放及 pointer/target、pointer/pursuit 软件适配已验收。独立验证 1000×700 和 1280×720 目标误差均为 0 px。GLM-H17-117 已冻结四条真实 QML 停留连续性及时间反例。设备标定独立验收。其他 Qt 游戏继续各自真实入口返工。 |
 | F11 真实设备及系统部署 | H03/H04/H07/H13/H18 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | 经核验的来源、路由、协议和部署材料作为软件证据。真机需另有设备、权限、版本和实际运行回执 |
 
 生产 R18 `4a3b32180585f18728c2e25b9f7431be3dfe665c`。R19 隔离物理 `885f5a78d4a706ed5f7273a0da03e4af5cdc6223`。统一审查候选 `fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6`，正式通过版本待门禁关闭。关联 [功能与任务索引](state/functional_task_mapping.csv)、[阶段原始审查](evidence/reviews/post-stage2-20261202/review.md) 和 [20:20 复核](evidence/reviews/hb-20261202-2020.md)。 最新外部隔离提交与十项裁决见 [22:19 复核](evidence/reviews/hb-20261202-2219.md)。
