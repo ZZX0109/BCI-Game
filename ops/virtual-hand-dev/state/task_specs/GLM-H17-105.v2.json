@@ -1,0 +1,148 @@
+{
+  "id": "GLM-H17-105",
+  "parent_task_id": "NONE",
+  "h_module": "H17",
+  "phase": "LONG-TERM-V112-105",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "PROPOSED_SOURCE_FREEZE_REQUIRED",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "Qt Traffic 分离选择、手部执行和反应时间的交互回放",
+  "current_code": "工作区源码已核验，现有可复用入口如下。contracts/virtual_hand/local_paradigms.json 的 qt-traffic；traffic/Main.qml 的 onAction、pressDirection、releaseDirection 与实际移动段日志；tools/fake_host.py 的 Runner.action、step 和 FakeGame.events。",
+  "dependencies": [
+    "GLM-H17-020 ACCEPTED",
+    "GLM-H08-021 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H17-020；GLM-H08-021",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h17-105",
+  "git_baseline": "BCI-Game / agent/glm-h17-105-r19 / f2bf95cc0273c043409f8df16918ae058bab8f82。由 Codex 已创建并确认干净的独立 worktree。",
+  "targets": {
+    "files": [
+      "tools/virtual_hand/qt_traffic_hand.py",
+      "tests/virtual_hand/test_qt_traffic_hand.py",
+      "evidence/GLM-H17-105.md",
+      "evidence/GLM-H17-105-results.json"
+    ],
+    "classes": [
+      "TrafficHandAdapter"
+    ],
+    "functions": [
+      "consume_choice",
+      "consume_direction",
+      "replay_trial"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "tools/virtual_hand/qt_traffic_hand.py",
+      "tests/virtual_hand/test_qt_traffic_hand.py",
+      "evidence/GLM-H17-105.md",
+      "evidence/GLM-H17-105-results.json"
+    ],
+    "modify": [
+      "仅新增本规格列出的任务文件及对应资源元文件。"
+    ],
+    "preserve": [
+      "保持 traffic/、tools/fake_host.py、现有动作名和游戏规则原样。",
+      "软件回放计时限于测试时钟，不声称人体反应时或真机性能。"
+    ]
+  },
+  "algorithm": {
+    "method": "把已有游戏提示、明确的选择事件和已授权手部动作分账，复用现有 confirm、left、right 入口与模拟时钟回放过街轨迹。",
+    "rationale": "作为独立可运行交付，核验真实软件调用入口，保存可复算的数据证据。"
+  },
+  "io": {
+    "inputs": [
+      "提示来源和出现时刻、选择及确认身份、权威手部动作的序列/时间/授权标志"
+    ],
+    "outputs": [
+      "真实 Qt 游戏所收到的现有动作边沿",
+      "提示→选择、选择→执行、实际游戏动作与移动段各自的记录和耗时"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "明确声明世界、局部或宿主画布坐标及变换。"
+    ],
+    "units": [
+      "录制时钟为秒，Unity 长度以米计，Qt 画布位置以像素计。"
+    ],
+    "provenance": [
+      "追踪观察、预测、辅助、授权事件和软件回放分别记录，保留手侧、时间、epoch、序列。"
+    ],
+    "permissions": [
+      "仅使用本机仓库、既有运行时和授权回放，外设与人体实验需另行授权。"
+    ]
+  },
+  "steps": [
+    "用固定时间基准保存提示时间、选择时间与实际执行时间。不从游戏结果反推选择。",
+    "以现有 press/release 操作驱动真实 traffic；动作先过有效性、权限、去重、暂停和停止检查。",
+    "使用 PySide6 fake host 复跑合法方向、取消、持续输入和停用；记录原状态机的事件和位移。",
+    "提供可复算的三段计时及拒绝原因。无某一时标则保留缺失，禁用统计占位零值。"
+  ],
+  "edge_cases": [
+    "明确提示、选择、动作对应",
+    "缺提示或暂停不产生伪反应时间",
+    "左右方向及释放",
+    "重复或未授权事件不移动",
+    "原宿主回放保持一致"
+  ],
+  "experiments": [
+    "尝试真实软件入口的合法、边界及失败回放，保存可复算的固定 fixture 与结果。"
+  ],
+  "tests": {
+    "unit": [
+      "明确提示、选择、动作对应",
+      "缺提示或暂停不产生伪反应时间",
+      "左右方向及释放",
+      "重复或未授权事件不移动",
+      "原宿主回放保持一致"
+    ],
+    "integration": [
+      "从实际场景或 QML 模块入口执行独立版本固定的回放并核对输出。"
+    ],
+    "visual": [
+      "提交可验证的场景、测试指令或可运行回放入口。"
+    ]
+  },
+  "metrics": [
+    "固定时钟轨迹的提示至选择和选择至执行能按同一时间轴逐条复算",
+    "暂停、失效或重复样本额外动作数为 0",
+    "合法样本在 QML 产生与原宿主控制一致的移动段"
+  ],
+  "reproduce_commands": [
+    "已安装 PySide6 6.12.0，python -B -m unittest tests.virtual_hand.test_qt_traffic_hand，运行 tools.fake_host 的真实关卡。"
+  ],
+  "artifacts": [
+    "evidence/GLM-H17-105.md",
+    "evidence/GLM-H17-105-results.json",
+    "固定输入及可复算输出，测试退出码与精确源码 SHA。"
+  ],
+  "deliverables": [
+    "一笔干净的独立任务提交，列出新增文件、基线、提交、模型实际路由及测试统计。"
+  ],
+  "acceptance": [
+    "实际使用 new-provider/glm-5.3-flash max，提供会话回执。",
+    "主要场景和至少一组故障案例从真实软件入口完成验证。",
+    "固定时钟轨迹的提示至选择和选择至执行能按同一时间轴逐条复算",
+    "暂停、失效或重复样本额外动作数为 0",
+    "合法样本在 QML 产生与原宿主控制一致的移动段",
+    "完成后通过 GLM 网关提交 REVIEW_PENDING，由 Codex 审核。"
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "保持隔离分支，生产集成由 Codex裁决。"
+  ],
+  "forbidden_scope": [
+    "保持 traffic/、tools/fake_host.py、现有动作名和游戏规则原样。",
+    "软件回放计时限于测试时钟，不声称人体反应时或真机性能。",
+    "禁止 push、merge、依赖安装、Unity 升级、正式宿主发布、扩增物理抓握或产生临床结论。"
+  ]
+}

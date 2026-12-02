@@ -1,0 +1,160 @@
+{
+  "id": "GLM-H12-105",
+  "parent_task_id": "NONE",
+  "h_module": "H12",
+  "phase": "LONG-TERM-V112-105",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "PROPOSED_SOURCE_FREEZE_REQUIRED",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "Unity VirtualPianoLab，十指和弦、重复敲击与逐键反馈",
+  "current_code": "工作区源码已核验，现有可复用入口如下。Assets/VirtualHand/Scripts/Runtime/Interaction/FingerContactEvent.cs 的 Hand、Finger、ObjectId、Time、Sequence、TruthSource；Assets/VirtualHand/Scripts/Runtime/Integration/VirtualHandHost.cs 的 DrainFingerContactEvents；Assets/VirtualHand/Scripts/Editor/VirtualKeyboardLabSceneBuilder.cs 的隔离诊断场景做法。",
+  "dependencies": [
+    "GLM-H08-021 ACCEPTED",
+    "GLM-H11-020 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H08-021；GLM-H11-020",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h12-105",
+  "git_baseline": "UnityGame-for-BCI / agent/glm-h12-105-r19 / 4a3b32180585f18728c2e25b9f7431be3dfe665c。由 Codex 已创建并确认干净的独立 worktree。",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Experiments/Piano/PianoContactPlayer.cs",
+      "Assets/VirtualHand/Experiments/Piano/VirtualPianoLabDriver.cs",
+      "Assets/VirtualHand/Experiments/Piano/Editor/VirtualPianoLabBuilder.cs",
+      "Assets/VirtualHand/Experiments/Piano/VirtualPianoLab.unity",
+      "Assets/VirtualHand/Tests/GLMH12105Tests.cs",
+      "evidence/GLM-H12-105.md",
+      "evidence/GLM-H12-105-results.json"
+    ],
+    "classes": [
+      "PianoContactPlayer",
+      "VirtualPianoLabDriver",
+      "VirtualPianoLabBuilder"
+    ],
+    "functions": [
+      "ConsumeAuthorizedEvents",
+      "ReleaseHand",
+      "ExportTrace"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Assets/VirtualHand/Experiments/Piano/PianoContactPlayer.cs",
+      "Assets/VirtualHand/Experiments/Piano/VirtualPianoLabDriver.cs",
+      "Assets/VirtualHand/Experiments/Piano/Editor/VirtualPianoLabBuilder.cs",
+      "Assets/VirtualHand/Experiments/Piano/VirtualPianoLab.unity",
+      "Assets/VirtualHand/Tests/GLMH12105Tests.cs",
+      "evidence/GLM-H12-105.md",
+      "evidence/GLM-H12-105-results.json",
+      "新增 Unity 资源对应 .meta，不修改既有资源或 asmdef。"
+    ],
+    "modify": [
+      "仅新增本规格列出的任务文件及对应资源元文件。"
+    ],
+    "preserve": [
+      "保持现有 Host、Router、接触 FSM、键盘 ingress 和所有 R19 物理/抓握文件。",
+      "音频仅为场景软件反馈，保持接触权限与音频状态独立。"
+    ]
+  },
+  "algorithm": {
+    "method": "隔离场景消费既有权威触点批次。把唯一目标 ID 映射到钢琴音名，以每个手指接触 episode 记账并生成逐键视觉和本地合成音反馈。",
+    "rationale": "作为独立可运行交付，核验真实软件调用入口，保存可复算的数据证据。"
+  },
+  "io": {
+    "inputs": [
+      "指明来源和时间的 FingerContactEvent 批次，包含已授权 Down、Held、Up、Cancel",
+      "实验场景内唯一 ObjectId 到音名映射和明确的时钟"
+    ],
+    "outputs": [
+      "可运行的 VirtualPianoLab，逐键亮灭和音色回放",
+      "NoteOn/NoteOff/Cancel 轨迹，带实际手侧、指位、来源、触点序列、时钟及每次和弦的时间差"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "明确声明世界、局部或宿主画布坐标及变换。"
+    ],
+    "units": [
+      "录制时钟为秒，Unity 长度以米计，Qt 画布位置以像素计。"
+    ],
+    "provenance": [
+      "追踪观察、预测、辅助、授权事件和软件回放分别记录，保留手侧、时间、epoch、序列。"
+    ],
+    "permissions": [
+      "仅使用本机仓库、既有运行时和授权回放，外设与人体实验需另行授权。"
+    ]
+  },
+  "steps": [
+    "新增独立钢琴场景，键盘几何有唯一目标 ID 并提供清晰的可视反馈。由场景入口一次读取既有授权事件，不抢占别的消费者。",
+    "用现有接触事件实现发音生命周期，同一音的并发持有需要正确释放；每个指位保持独立记录。",
+    "跑跨双手三音和弦、连续同音、双指同音和单手失追的确定性回放，保存输出轨迹及带时间的摘要。",
+    "仅在实验场景接触批次或明确标注的合成 replay 驱动，导出 PlayMode/定向断言和端到端的场景 run ID。"
+  ],
+  "edge_cases": [
+    "双手参与的三音和弦",
+    "持续 Held 不产生重复攻击",
+    "同一指抬起重按产生第二次 发音起点",
+    "两指同音一个释放不提前静音",
+    "失追 Cancel 只释放对应手",
+    "预测或无权限输入静默"
+  ],
+  "experiments": [
+    "尝试真实软件入口的合法、边界及失败回放，保存可复算的固定 fixture 与结果。"
+  ],
+  "tests": {
+    "unit": [
+      "双手参与的三音和弦",
+      "持续 Held 不产生重复攻击",
+      "同一指抬起重按产生第二次 发音起点",
+      "两指同音一个释放不提前静音",
+      "失追 Cancel 只释放对应手",
+      "预测或无权限输入静默"
+    ],
+    "integration": [
+      "从实际场景或 QML 模块入口执行独立版本固定的回放并核对输出。"
+    ],
+    "visual": [
+      "提交可验证的场景、测试指令或可运行回放入口。"
+    ]
+  },
+  "metrics": [
+    "跨双手和弦命中 3/3 音并保留三路手指标识",
+    "合法发音和终态可逐条配对，重复、迟到或未授权事件产生 0 个假音符",
+    "可复算每个音符的起止、每组和弦的相对时差及重复敲击间隔"
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 batchmode EditMode -testFilter Neuralife.VirtualHand.Tests.GLMH12105Tests，并保存 VirtualPianoLab PlayMode 场景与逐键回放记录。"
+  ],
+  "artifacts": [
+    "evidence/GLM-H12-105.md",
+    "evidence/GLM-H12-105-results.json",
+    "固定输入及可复算输出，测试退出码与精确源码 SHA。"
+  ],
+  "deliverables": [
+    "一笔干净的独立任务提交，列出新增文件、基线、提交、模型实际路由及测试统计。"
+  ],
+  "acceptance": [
+    "实际使用 new-provider/glm-5.3-flash max，提供会话回执。",
+    "主要场景和至少一组故障案例从真实软件入口完成验证。",
+    "跨双手和弦命中 3/3 音并保留三路手指标识",
+    "合法发音和终态可逐条配对，重复、迟到或未授权事件产生 0 个假音符",
+    "可复算每个音符的起止、每组和弦的相对时差及重复敲击间隔",
+    "完成后通过 GLM 网关提交 REVIEW_PENDING，由 Codex 审核。"
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "保持隔离分支，生产集成由 Codex裁决。"
+  ],
+  "forbidden_scope": [
+    "保持现有 Host、Router、接触 FSM、键盘 ingress 和所有 R19 物理/抓握文件。",
+    "音频仅为场景软件反馈，保持接触权限与音频状态独立。",
+    "禁止 push、merge、依赖安装、Unity 升级、正式宿主发布、扩增物理抓握或产生临床结论。"
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "GLM-H17-103",
+  "parent_task_id": "NONE",
+  "h_module": "H17",
+  "phase": "LONG-TERM-V112-103",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "PROPOSED_SOURCE_FREEZE_REQUIRED",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "Qt Pointer 指尖指向、停留与目标选择的端到端回放",
+  "current_code": "工作区源码已核验，现有可复用入口如下。contracts/virtual_hand/local_paradigms.json 的 qt-pointer；pointer/Main.qml 的 forwardPointer、onPointer、onAction；target/Main.qml 的 requestShot，pursuit/Main.qml 的 handlePointer 与 tools/fake_host.py。",
+  "dependencies": [
+    "GLM-H17-020 ACCEPTED",
+    "GLM-H08-021 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H17-020；GLM-H08-021",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h17-103",
+  "git_baseline": "BCI-Game / agent/glm-h17-103-r19 / f2bf95cc0273c043409f8df16918ae058bab8f82。由 Codex 已创建并确认干净的独立 worktree。",
+  "targets": {
+    "files": [
+      "tools/virtual_hand/qt_pointer_hand.py",
+      "tests/virtual_hand/test_qt_pointer_hand.py",
+      "evidence/GLM-H17-103.md",
+      "evidence/GLM-H17-103-results.json"
+    ],
+    "classes": [
+      "PointerHandAdapter"
+    ],
+    "functions": [
+      "consume_fingertip",
+      "replay_pointer"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "tools/virtual_hand/qt_pointer_hand.py",
+      "tests/virtual_hand/test_qt_pointer_hand.py",
+      "evidence/GLM-H17-103.md",
+      "evidence/GLM-H17-103-results.json"
+    ],
+    "modify": [
+      "仅新增本规格列出的任务文件及对应资源元文件。"
+    ],
+    "preserve": [
+      "保持 pointer/、target/、pursuit/ 和 tools/fake_host.py 原样。",
+      "使用 opt-in 软件回放适配器。真实指尖追踪与 Windows 宿主生产准入均独立报告。"
+    ]
+  },
+  "algorithm": {
+    "method": "从显式标定后的归一化指尖位置转换为现有宿主画布坐标，以同目标连续有效停留触发 confirm，复用真实 target 与 pursuit 两条入口。",
+    "rationale": "作为独立可运行交付，核验真实软件调用入口，保存可复算的数据证据。"
+  },
+  "io": {
+    "inputs": [
+      "归一化指尖点、有效位、手侧、epoch、时间、序列、靶区标识、画布大小、授权"
+    ],
+    "outputs": [
+      "现有 Runner.pointer 和 Runner.action 的可复算坐标及边沿",
+      "from/to 时间、悬停、取消、确认和 QML 结果的关联记录"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "明确声明世界、局部或宿主画布坐标及变换。"
+    ],
+    "units": [
+      "录制时钟为秒，Unity 长度以米计，Qt 画布位置以像素计。"
+    ],
+    "provenance": [
+      "追踪观察、预测、辅助、授权事件和软件回放分别记录，保留手侧、时间、epoch、序列。"
+    ],
+    "permissions": [
+      "仅使用本机仓库、既有运行时和授权回放，外设与人体实验需另行授权。"
+    ]
+  },
+  "steps": [
+    "将指尖归一化位置映射到可从真实 Runner 读取的画布坐标，拒绝无效、非有限和换段旧位置。",
+    "在同一个目标里连续有效停留时只产生一次确认，退出目标、换段和暂停取消。pursuit 只接收轨迹，不注入确认。",
+    "使用加载真实 pointer→target 或 pointer→pursuit 的 PySide6 fake host 检查事件推进。",
+    "用固定靶区和时钟输出首末点、停留与取消，旧鼠标/键盘路径保持可用。"
+  ],
+  "edge_cases": [
+    "目标内停留一次确认",
+    "边界进出取消",
+    "两次独立停留始终分开",
+    "pursuit 连续指向",
+    "换源、非有限值及无授权为零输出"
+  ],
+  "experiments": [
+    "尝试真实软件入口的合法、边界及失败回放，保存可复算的固定 fixture 与结果。"
+  ],
+  "tests": {
+    "unit": [
+      "目标内停留一次确认",
+      "边界进出取消",
+      "两次独立停留始终分开",
+      "pursuit 连续指向",
+      "换源、非有限值及无授权为零输出"
+    ],
+    "integration": [
+      "从实际场景或 QML 模块入口执行独立版本固定的回放并核对输出。"
+    ],
+    "visual": [
+      "提交可验证的场景、测试指令或可运行回放入口。"
+    ]
+  },
+  "metrics": [
+    "至少两个画布大小内的坐标误差在 1 px 以内",
+    "成功停留和 Qt 动作一一对应，继续停留和取消后多余 confirm 为 0",
+    "target 与 pursuit 两个子入口都使用真实 QML 测试装载"
+  ],
+  "reproduce_commands": [
+    "已安装 PySide6 6.12.0，python -B -m unittest tests.virtual_hand.test_qt_pointer_hand，运行 tools.fake_host 的 target 与 pursuit 回放。"
+  ],
+  "artifacts": [
+    "evidence/GLM-H17-103.md",
+    "evidence/GLM-H17-103-results.json",
+    "固定输入及可复算输出，测试退出码与精确源码 SHA。"
+  ],
+  "deliverables": [
+    "一笔干净的独立任务提交，列出新增文件、基线、提交、模型实际路由及测试统计。"
+  ],
+  "acceptance": [
+    "实际使用 new-provider/glm-5.3-flash max，提供会话回执。",
+    "主要场景和至少一组故障案例从真实软件入口完成验证。",
+    "至少两个画布大小内的坐标误差在 1 px 以内",
+    "成功停留和 Qt 动作一一对应，继续停留和取消后多余 confirm 为 0",
+    "target 与 pursuit 两个子入口都使用真实 QML 测试装载",
+    "完成后通过 GLM 网关提交 REVIEW_PENDING，由 Codex 审核。"
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "保持隔离分支，生产集成由 Codex裁决。"
+  ],
+  "forbidden_scope": [
+    "保持 pointer/、target/、pursuit/ 和 tools/fake_host.py 原样。",
+    "使用 opt-in 软件回放适配器。真实指尖追踪与 Windows 宿主生产准入均独立报告。",
+    "禁止 push、merge、依赖安装、Unity 升级、正式宿主发布、扩增物理抓握或产生临床结论。"
+  ]
+}

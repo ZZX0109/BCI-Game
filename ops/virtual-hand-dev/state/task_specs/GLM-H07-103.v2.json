@@ -1,0 +1,154 @@
+{
+  "id": "GLM-H07-103",
+  "parent_task_id": "NONE",
+  "h_module": "H07",
+  "phase": "LONG-TERM-V112-103",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "PROPOSED_SOURCE_FREEZE_REQUIRED",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "Unity TrackingLab，回放双手交叉遮挡、高速切换和长序列",
+  "current_code": "工作区源码已核验，现有可复用入口如下。Assets/VirtualHand/Scripts/Runtime/Tracking/TrackingStabilityFilter.cs 的 ProcessWithRotations 和逐关节输出；Assets/VirtualHand/Scripts/H07/glm-h07-102.cs 的 GLMH07102Runtime.Report、Submit 和 Drain；GLM-H07-101 已验收滤波基线 f802824 作为外部对照证据。",
+  "dependencies": [
+    "GLM-H07-101 ACCEPTED",
+    "GLM-H07-102 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H07-101；GLM-H07-102",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h07-103",
+  "git_baseline": "UnityGame-for-BCI / agent/glm-h07-103-r19 / bc70d488d04fc4f8ce989e0f85c7097ea985db71。由 Codex 已创建并确认干净的独立 worktree。",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Experiments/Tracking/TrackingLabDriver.cs",
+      "Assets/VirtualHand/Experiments/Tracking/Editor/TrackingLabBuilder.cs",
+      "Assets/VirtualHand/Experiments/Tracking/TrackingLab.unity",
+      "Assets/VirtualHand/Tests/GLMH07103Tests.cs",
+      "evidence/GLM-H07-103.md",
+      "evidence/GLM-H07-103-results.json"
+    ],
+    "classes": [
+      "TrackingLabDriver",
+      "TrackingLabBuilder"
+    ],
+    "functions": [
+      "PlayScenario",
+      "ExportTrace"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Assets/VirtualHand/Experiments/Tracking/TrackingLabDriver.cs",
+      "Assets/VirtualHand/Experiments/Tracking/Editor/TrackingLabBuilder.cs",
+      "Assets/VirtualHand/Experiments/Tracking/TrackingLab.unity",
+      "Assets/VirtualHand/Tests/GLMH07103Tests.cs",
+      "evidence/GLM-H07-103.md",
+      "evidence/GLM-H07-103-results.json",
+      "新增 Unity 资源对应 .meta，不修改既有资源或 asmdef。"
+    ],
+    "modify": [
+      "仅新增本规格列出的任务文件及对应资源元文件。"
+    ],
+    "preserve": [
+      "现有 Filter、Host、Router、骨架和公共帧契约原样保留。实验不写入生产路由。",
+      "H07-101 隔离实现不进入 R18 生产加载链。"
+    ]
+  },
+  "algorithm": {
+    "method": "按原始时间顺序驱动每侧现有滤波器和 H07-102 监督器，画出真值、输入、滤波输出及状态。场景只采集数据和展示结果。",
+    "rationale": "作为独立可运行交付，核验真实软件调用入口，保存可复算的数据证据。"
+  },
+  "io": {
+    "inputs": [
+      "两手独立的合成回放关节位置、旋转、有效位、时间、序列与来源代号",
+      "可注入交叉遮挡、高速往返、钟间隙及恢复的 fixture"
+    ],
+    "outputs": [
+      "TrackingLab 场景双手轨迹和失追恢复可视化",
+      "逐侧逐帧可复算记录及场景级误差、滞后、掉帧、恢复时长"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "明确声明世界、局部或宿主画布坐标及变换。"
+    ],
+    "units": [
+      "录制时钟为秒，Unity 长度以米计，Qt 画布位置以像素计。"
+    ],
+    "provenance": [
+      "追踪观察、预测、辅助、授权事件和软件回放分别记录，保留手侧、时间、epoch、序列。"
+    ],
+    "permissions": [
+      "仅使用本机仓库、既有运行时和授权回放，外设与人体实验需另行授权。"
+    ]
+  },
+  "steps": [
+    "从既有滤波器和监督器读取位置和恢复状态，保留同场景 Raw 与 Filtered 对照。",
+    "场景包含静态基准、交叉遮挡、高速换向、至少 3000 帧双手长回放。设置左右手不同的遮挡窗口。",
+    "逐侧输出观测和真值，记录被拒绝样本、恢复窗口和首次恢复输出。缺真值指标标为不可计算。",
+    "保存可重放 fixture 和带单位的 JSON 结果，定向检查台架打开、运行和导出。"
+  ],
+  "edge_cases": [
+    "左手遮挡期间右手连续有效",
+    "交叉时左右身份不串线",
+    "延迟和负 dt 可区分",
+    "恢复时旧段不重放",
+    "两手长时间回放记录完整"
+  ],
+  "experiments": [
+    "尝试真实软件入口的合法、边界及失败回放，保存可复算的固定 fixture 与结果。"
+  ],
+  "tests": {
+    "unit": [
+      "左手遮挡期间右手连续有效",
+      "交叉时左右身份不串线",
+      "延迟和负 dt 可区分",
+      "恢复时旧段不重放",
+      "两手长时间回放记录完整"
+    ],
+    "integration": [
+      "从实际场景或 QML 模块入口执行独立版本固定的回放并核对输出。"
+    ],
+    "visual": [
+      "提交可验证的场景、测试指令或可运行回放入口。"
+    ]
+  },
+  "metrics": [
+    "固定 fixture 下 0 次左右串线、0 个被拒绝帧进入有效输出",
+    "每侧有效、拒绝、缺失三类样本数之和等于输入帧数",
+    "至少 3000 帧长回放的轨迹、误差和恢复时间可从记录复算"
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 batchmode EditMode -testFilter Neuralife.VirtualHand.Tests.GLMH07103Tests，并保存一次 TrackingLab 软件回放结果。"
+  ],
+  "artifacts": [
+    "evidence/GLM-H07-103.md",
+    "evidence/GLM-H07-103-results.json",
+    "固定输入及可复算输出，测试退出码与精确源码 SHA。"
+  ],
+  "deliverables": [
+    "一笔干净的独立任务提交，列出新增文件、基线、提交、模型实际路由及测试统计。"
+  ],
+  "acceptance": [
+    "实际使用 new-provider/glm-5.3-flash max，提供会话回执。",
+    "主要场景和至少一组故障案例从真实软件入口完成验证。",
+    "固定 fixture 下 0 次左右串线、0 个被拒绝帧进入有效输出",
+    "每侧有效、拒绝、缺失三类样本数之和等于输入帧数",
+    "至少 3000 帧长回放的轨迹、误差和恢复时间可从记录复算",
+    "完成后通过 GLM 网关提交 REVIEW_PENDING，由 Codex 审核。"
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "保持隔离分支，生产集成由 Codex裁决。"
+  ],
+  "forbidden_scope": [
+    "现有 Filter、Host、Router、骨架和公共帧契约原样保留。实验不写入生产路由。",
+    "H07-101 隔离实现不进入 R18 生产加载链。",
+    "禁止 push、merge、依赖安装、Unity 升级、正式宿主发布、扩增物理抓握或产生临床结论。"
+  ]
+}

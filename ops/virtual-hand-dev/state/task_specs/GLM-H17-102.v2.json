@@ -1,0 +1,143 @@
+{
+  "id": "GLM-H17-102",
+  "parent_task_id": "NONE",
+  "h_module": "H17",
+  "phase": "LONG-TERM-V112-102",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "PROPOSED_SOURCE_FREEZE_REQUIRED",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "Qt Sokoban 虚拟手方向适配和真实关卡回放",
+  "current_code": "工作区源码已核验，现有可复用入口如下。contracts/virtual_hand/local_paradigms.json 的 qt-sokoban 入口；sokoban/Main.qml 的 Connections.onAction、tryMove 与 sokoban.action_applied；tools/fake_host.py 的 Runner.action 和游戏事件载荷。",
+  "dependencies": [
+    "GLM-H17-020 ACCEPTED",
+    "GLM-H09-020 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H17-020；GLM-H09-020",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h17-102",
+  "git_baseline": "BCI-Game / agent/glm-h17-102-r19 / f2bf95cc0273c043409f8df16918ae058bab8f82。由 Codex 已创建并确认干净的独立 worktree。",
+  "targets": {
+    "files": [
+      "tools/virtual_hand/qt_sokoban_hand.py",
+      "tests/virtual_hand/test_qt_sokoban_hand.py",
+      "evidence/GLM-H17-102.md",
+      "evidence/GLM-H17-102-results.json"
+    ],
+    "classes": [
+      "SokobanHandAdapter"
+    ],
+    "functions": [
+      "consume_direction",
+      "replay_level"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "tools/virtual_hand/qt_sokoban_hand.py",
+      "tests/virtual_hand/test_qt_sokoban_hand.py",
+      "evidence/GLM-H17-102.md",
+      "evidence/GLM-H17-102-results.json"
+    ],
+    "modify": [
+      "仅新增本规格列出的任务文件及对应资源元文件。"
+    ],
+    "preserve": [
+      "保持 sokoban/ 与 tools/fake_host.py 原样，保持 Qt 宿主 API。",
+      "源码和证据仅在隔离适配器内，真实 Windows 宿主集成需后续准入。"
+    ]
+  },
+  "algorithm": {
+    "method": "将有效、有时间戳的手部平面方向意图映射到现有宿主上、下、左、右动作，使用死区、方向迟滞和显式边沿，复用游戏本身的推进和碰撞规则。",
+    "rationale": "作为独立可运行交付，核验真实软件调用入口，保存可复算的数据证据。"
+  },
+  "io": {
+    "inputs": [
+      "声明为合成或回放的二维方向、手侧、时钟、epoch、序列、有效位、授权和停用状态"
+    ],
+    "outputs": [
+      "经现有 Runner.action 进入真实游戏的方向边沿",
+      "逐动作请求、准入、拒绝、游戏移动/推箱/墙阻断三类结果和来源"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "明确声明世界、局部或宿主画布坐标及变换。"
+    ],
+    "units": [
+      "录制时钟为秒，Unity 长度以米计，Qt 画布位置以像素计。"
+    ],
+    "provenance": [
+      "追踪观察、预测、辅助、授权事件和软件回放分别记录，保留手侧、时间、epoch、序列。"
+    ],
+    "permissions": [
+      "仅使用本机仓库、既有运行时和授权回放，外设与人体实验需另行授权。"
+    ]
+  },
+  "steps": [
+    "为输入增加可复算的轴映射、死区及迟滞参数，丢失、暂停和换段时清空边沿状态。",
+    "在 PySide6 fake host 的 BCI 分支挂接 opt-in adapter，原游戏入口与本地输入保持现状。",
+    "用同一真实关卡的宿主基线与虚拟手回放比较位置、推箱次数和结束条件。",
+    "输出确定性逐事件对账 JSON，分别统计原输入、已授权的方向意图以及游戏实际执行结果。"
+  ],
+  "edge_cases": [
+    "真实关卡中的方向移动、推箱成功和墙阻断",
+    "同一动作序号重复、手抖进入死区",
+    "换段、失效或暂停后不重放旧方向",
+    "原键盘与 BCI 入口回归"
+  ],
+  "experiments": [
+    "尝试真实软件入口的合法、边界及失败回放，保存可复算的固定 fixture 与结果。"
+  ],
+  "tests": {
+    "unit": [
+      "真实关卡中的方向移动、推箱成功和墙阻断",
+      "同一动作序号重复、手抖进入死区",
+      "换段、失效或暂停后不重放旧方向",
+      "原键盘与 BCI 入口回归"
+    ],
+    "integration": [
+      "从实际场景或 QML 模块入口执行独立版本固定的回放并核对输出。"
+    ],
+    "visual": [
+      "提交可验证的场景、测试指令或可运行回放入口。"
+    ]
+  },
+  "metrics": [
+    "一条明确关卡轨迹的每个移动和推箱结果与直接宿主输入对齐",
+    "重复、丢失、未授权或暂停输入引起的额外移动数为 0"
+  ],
+  "reproduce_commands": [
+    "已安装 PySide6 6.12.0，python -B -m unittest tests.virtual_hand.test_qt_sokoban_hand，运行 tools.fake_host 下的真实 QML 关卡。"
+  ],
+  "artifacts": [
+    "evidence/GLM-H17-102.md",
+    "evidence/GLM-H17-102-results.json",
+    "固定输入及可复算输出，测试退出码与精确源码 SHA。"
+  ],
+  "deliverables": [
+    "一笔干净的独立任务提交，列出新增文件、基线、提交、模型实际路由及测试统计。"
+  ],
+  "acceptance": [
+    "实际使用 new-provider/glm-5.3-flash max，提供会话回执。",
+    "主要场景和至少一组故障案例从真实软件入口完成验证。",
+    "一条明确关卡轨迹的每个移动和推箱结果与直接宿主输入对齐",
+    "重复、丢失、未授权或暂停输入引起的额外移动数为 0",
+    "完成后通过 GLM 网关提交 REVIEW_PENDING，由 Codex 审核。"
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "保持隔离分支，生产集成由 Codex裁决。"
+  ],
+  "forbidden_scope": [
+    "保持 sokoban/ 与 tools/fake_host.py 原样，保持 Qt 宿主 API。",
+    "源码和证据仅在隔离适配器内，真实 Windows 宿主集成需后续准入。",
+    "禁止 push、merge、依赖安装、Unity 升级、正式宿主发布、扩增物理抓握或产生临床结论。"
+  ]
+}
