@@ -1,0 +1,19 @@
+{
+  "board_version": 1468,
+  "board_sha256": "6d1a7a7c4bc4ad04ed96f412207b6a9a6a62c879c90ee38279bbd334733adc6e",
+  "tasks": 217,
+  "owner_ready": {
+    "glm": 0,
+    "deepseek": 1,
+    "codex": 7
+  },
+  "states": {
+    "ACCEPTED": 96,
+    "READY": 8,
+    "TODO": 73,
+    "REWORK": 21,
+    "BLOCKED": 7,
+    "IN_PROGRESS": 4,
+    "CANCELLED": 8
+  }
+}

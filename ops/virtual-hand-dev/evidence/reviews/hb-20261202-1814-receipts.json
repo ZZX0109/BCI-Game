@@ -1,0 +1,153 @@
+{
+  "targeted_unity": [
+    {
+      "task": "glm-h10-102",
+      "sha": "580f0858c4f06025866418ae49cd226a01d1c8ee",
+      "exit": 0,
+      "total": "30",
+      "passed": "30",
+      "failed": "0",
+      "xml_sha256": "8CF92129C1E60C979555582FA8A1827E63454E36A46E07600335CE5E256B62CF",
+      "completed_at": "2026-12-02T18:17:16.0805721+08:00"
+    },
+    {
+      "task": "glm-h01-102",
+      "sha": "6f1e2915fd9eca7fbb2c4adf6a5e8acabee57a5d",
+      "exit": 0,
+      "total": "9",
+      "passed": "9",
+      "failed": "0",
+      "xml_sha256": "73CD2B4E5A43A4855662087C0DAD788BD1A87A9B56A8E61B0493F9BBAB3A50E4",
+      "completed_at": "2026-12-02T18:17:45.8341569+08:00"
+    },
+    {
+      "task": "glm-h16-102",
+      "sha": "0d69ab837bcd6d87b1eacadb64e03e3af13ba1c6",
+      "exit": 0,
+      "total": "8",
+      "passed": "8",
+      "failed": "0",
+      "xml_sha256": "E7B22237F906791E2A2A9E87721A28D5755CE3CD7C141D6A807AA7A93F208DC7",
+      "completed_at": "2026-12-02T18:18:13.7371013+08:00"
+    },
+    {
+      "task": "glm-h12-102",
+      "sha": "6e06a0886d2ab73d172a6b93ea5e72f41705567f",
+      "exit": 0,
+      "total": "27",
+      "passed": "27",
+      "failed": "0",
+      "xml_sha256": "EAAD780D9D8CE406562D450FB59AA86060AE2FDDFDC56AF6B4A9A1C21771EBBD",
+      "completed_at": "2026-12-02T18:17:15.9202649+08:00"
+    },
+    {
+      "task": "glm-h02-107",
+      "sha": "59b553d86d8bbf0bf3b767006b5fc8dc0320f0cb",
+      "exit": 0,
+      "total": "18",
+      "passed": "18",
+      "failed": "0",
+      "xml_sha256": "1D798A6A800D132827DF6CC127A02E9A956CDE6A24CD7A6AF1EBBA05DF59C17F",
+      "completed_at": "2026-12-02T18:17:46.9222796+08:00"
+    },
+    {
+      "task": "glm-h17-108",
+      "sha": "3b0960539a827b48863e1858e66e286ff8747e9a",
+      "exit": 0,
+      "total": "11",
+      "passed": "11",
+      "failed": "0",
+      "xml_sha256": "89C22C3F4694E9CD5286443808850959119C707507EA6D54484204C637C5A0BE",
+      "completed_at": "2026-12-02T18:18:13.6094937+08:00"
+    },
+    {
+      "task": "glm-h08-022",
+      "sha": "75016cba0d535bc255cf828e3471be3cbff7bae3",
+      "exit": 0,
+      "total": "25",
+      "passed": "25",
+      "failed": "0",
+      "xml_sha256": "D8B75A4412FBED36568500A4A77FAC714BBCFF092DA0ABC74A242E3C4E2E684C",
+      "completed_at": "2026-12-02T18:17:14.5909975+08:00"
+    },
+    {
+      "task": "glm-h12-105",
+      "sha": "1891b18b0217ed4dc9ec56be5e7c65ed6b29b24f",
+      "exit": 0,
+      "total": "10",
+      "passed": "10",
+      "failed": "0",
+      "xml_sha256": "185FE7DAC671179260EA1FF4E2095977804AACA3753030A8B7FDA6F0084F81F9",
+      "completed_at": "2026-12-02T18:17:43.8913154+08:00"
+    }
+  ],
+  "windows": {
+    "LastRunTime": "2026-12-02T18:25:04+08:00",
+    "LastTaskResult": 0,
+    "NextRunTime": "2026-12-02T18:30:03+08:00"
+  },
+  "central": {
+    "status": "RUNNING",
+    "last_tick_at": "2026-12-02T18:25:05+08:00",
+    "formal_cycle_started_at": "2026-11-30T10:51:17+08:00",
+    "formal_cycle_deadline": "2026-12-03T10:51:17+08:00",
+    "usage": {
+      "cost": 0,
+      "duration_seconds": 0,
+      "runs_completed": 0,
+      "tokens_in": 0,
+      "tokens_out": 0
+    },
+    "loop": {
+      "ended_at": "2026-12-02T18:25:05+08:00",
+      "heartbeat_at": "2026-12-02T18:25:05+08:00",
+      "mode": "one_shot",
+      "pid": null,
+      "session_id": "3ff0d2f6d69e41e98efb7b9c343749c0"
+    }
+  },
+  "latest_handoffs": [
+    {
+      "run_id": "deepseek-research-review@2026-12-02T16:51:17+08:00",
+      "role": "deepseek",
+      "status": "HANDOFF_READY"
+    },
+    {
+      "run_id": "glm-engineering@2026-12-02T16:51:17+08:00",
+      "role": "glm",
+      "status": "HANDOFF_READY"
+    },
+    {
+      "run_id": "codex-full-review-chrome@2026-12-02T16:51:17+08:00",
+      "role": "codex",
+      "status": "HANDOFF_READY"
+    },
+    {
+      "run_id": "codex-light-review@2026-12-02T17:51:17+08:00",
+      "role": "codex",
+      "status": "HANDOFF_READY"
+    },
+    {
+      "run_id": "glm-engineering@2026-12-02T17:51:17+08:00",
+      "role": "glm",
+      "status": "HANDOFF_READY"
+    },
+    {
+      "run_id": "deepseek-research-review@2026-12-02T18:21:17+08:00",
+      "role": "deepseek",
+      "status": "HANDOFF_READY"
+    }
+  ],
+  "unity_publication": {
+    "state": "BLOCKED_COMPILE",
+    "baseline": "d2f74a96f2166cec8c11cf79015f6d83a189f967",
+    "isolated_source_commit": "580f0858c4f06025866418ae49cd226a01d1c8ee",
+    "compile_exit": 1,
+    "missing_dependency": "Neuralife.VirtualHand.Interaction.Grasp.GraspTransition"
+  },
+  "chrome": {
+    "due": true,
+    "state": "BLOCKED_PUBLICATION",
+    "new_send": false
+  }
+}

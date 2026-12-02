@@ -1,0 +1,114 @@
+{
+  "GLM-H08-022": {
+    "version": 13,
+    "sha": "75016cba0d535bc255cf828e3471be3cbff7bae3",
+    "tests": "25/25",
+    "state": "REWORK",
+    "finding": "FrameContactAdapter invokes the logger when injected, but no production constructor or Host call site exists in this SHA. A still-valid distal tip with a missing required joint takes continue at eligibility refusal and leaves an open FSM episode alive. Add a real Host consumer and terminal on eligibility loss."
+  },
+  "GLM-H01-102": {
+    "version": 5,
+    "sha": "6f1e2915fd9eca7fbb2c4adf6a5e8acabee57a5d",
+    "tests": "9/9",
+    "state": "REWORK",
+    "finding": "Useful finding: both actual prefabs reference the same right-named profile. The new standalone ElenaRigProfileValidatorExporter.cs is outside the exact v2 source set. Fold the exporter into the frozen Editor validator or propose the new path for review, with a replayable hash showing the same report and the shared-profile provenance."
+  },
+  "GLM-H02-107": {
+    "version": 5,
+    "sha": "59b553d86d8bbf0bf3b767006b5fc8dc0320f0cb",
+    "tests": "18/18",
+    "state": "REWORK",
+    "finding": "Independent flexion and centered-channel tests pass. HandJointLabObservationExporter.cs is outside the frozen v2 source set. Move the evidence export into the allowed test source or get the file approved before re-submission. Retain sign and 2x20 bone observations."
+  },
+  "GLM-H10-102": {
+    "version": 29,
+    "sha": "580f0858c4f06025866418ae49cd226a01d1c8ee",
+    "tests": "30/30",
+    "state": "ACCEPTED",
+    "finding": "Scoped independent palm-relative software observation under v3. The default entry establishes the first legal non-neutral observation with zero net and arc, and an invalid first sample cannot poison the baseline. Supplied initial pose and signed swing/twist behavior remain covered."
+  },
+  "GLM-H12-101": {
+    "version": 37,
+    "sha": "019759399dcd14b7568cfade7a219f8f318f9aaf",
+    "tests": "13/13 worker XML",
+    "state": "REWORK",
+    "finding": "Scene source is serializable but Submit has no non-test producer and Timestamp never advances. TryGetJoints ignores side and keeps the same sample even after Stop; IsEnabled only gates a link-owned epoch. Join the existing real Host's once-consumed authorization, identity and freshness with one producer. Preserve the existing editor lock."
+  },
+  "GLM-H12-102": {
+    "version": 40,
+    "sha": "6e06a0886d2ab73d172a6b93ea5e72f41705567f",
+    "tests": "27/27",
+    "state": "REWORK",
+    "finding": "Per-thumb early Up is fixed and tested. Bulk ReleaseAll emits earliest invalid times for letter holds and clears both maps, omits thumb terminals from its returned ledger. AbortAll forwards Up only for thumbs and clears ordinary letter holds without closing their ingress. Validate causality uniformly and close/log all ten channels."
+  },
+  "GLM-H12-105": {
+    "version": 8,
+    "sha": "1891b18b0217ed4dc9ec56be5e7c65ed6b29b24f",
+    "tests": "10/10",
+    "state": "REWORK",
+    "finding": "The MonoBehaviour, key feedback and dedicated test asmdef exist, but ConsumeAuthorizedBatch has no production caller. Only EditMode direct invocation is present. Wire the scene to one real authorized batch and demonstrate three independent fingers and blocked false onsets in PlayMode."
+  },
+  "GLM-H16-102": {
+    "version": 4,
+    "sha": "0d69ab837bcd6d87b1eacadb64e03e3af13ba1c6",
+    "tests": "8/8",
+    "state": "REWORK",
+    "finding": "AssistanceCommand and FinalOutput both reference result.Decision.PostCommand. Returned records and public arrays let callers rewrite history. Mirror branch can emit a cue after RequestStop, bypassing the governor; separate cue source from scheduled time. Reuse actual assistance and immutable cue/command lineage."
+  },
+  "GLM-H17-101": {
+    "version": 5,
+    "sha": "0b36bf4f2117d001351c52a8bc8789d9dcdf4860",
+    "tests": "9/9",
+    "state": "REWORK",
+    "finding": "Direct probe produces a confirm with pinch=1.5. Same-hand authorized closed sample in epoch 8 inherits closed state from epoch 7 and never arms. Reject invalid inputs and freeze per-epoch edge state. Verify both actual legal and illegal QML paths."
+  },
+  "GLM-H17-102": {
+    "version": 8,
+    "sha": "4cb2c0d92848fa250c347ab7efb1efffba4f51fa",
+    "tests": "15/15",
+    "state": "REWORK",
+    "finding": "The new analog decoder admits axes=(NaN,0) with timestamp=NaN as a left action, and admits a regressed epoch. The direct-host comparator takes already-decoded directions. Route validated schema-2 inputs through actual gate and keep it in the two frozen adapter/test paths."
+  },
+  "GLM-H17-103": {
+    "version": 5,
+    "sha": "7bb88b2aad997b64f881eebb0ee92e2dd7978913",
+    "tests": "13/13",
+    "state": "REWORK",
+    "finding": "Left, left, right at one target yields confirm; left, left, invalid, left also yields confirm across lost tracking. Bind dwell to same hand/epoch and cancel on gap. The report's actual scene residual is about 15 px versus the 1 px acceptance threshold."
+  },
+  "GLM-H17-104": {
+    "version": 5,
+    "sha": "e143bb068a994c51627e01419f66434e6c421caf",
+    "tests": "8/8",
+    "state": "REWORK",
+    "finding": "Same held pose reports a second confirm on the next sample after a new epoch; missing authorized and paused=True still emits Confirm. Fail closed, reset epoch once, and show actual QML success and refusal."
+  },
+  "GLM-H17-105": {
+    "version": 5,
+    "sha": "22a1edfc2e8d97d358a84b597317051676901639",
+    "tests": "6/6",
+    "state": "REWORK",
+    "finding": "Missing authorization grants choice and press. Times 2.0 prompt, 1.0 selection, 0.5 press give -1.0 and -0.5 seconds. Validate finite causal timestamps per fresh trial and refuse absent authority."
+  },
+  "GLM-H17-108": {
+    "version": 5,
+    "sha": "3b0960539a827b48863e1858e66e286ff8747e9a",
+    "tests": "11/11",
+    "state": "REWORK",
+    "finding": "Typed gate is in OnHandUpdate, but mirrored input skips the tracking-origin check and AnyValid alone does not reject display-only data. The only binding test adds a component and never drives TryPush on a scene with a box. Add typed mirrored/false provenance refusal and one actual legal and wall-blocked play path."
+  },
+  "DS-H10-021": {
+    "version": 5,
+    "sha": "76f14e4dc75584f5451b3c682d14b96a07e25830",
+    "tests": "37/37",
+    "state": "REWORK",
+    "finding": "Planner, two baselines and failure tests reproduced. The report cites spec v1 and the corpus is synthetic. Current v2 requires reading a versioned accepted R19 sample with exact SHA, source and truth level. Add the stage-one committed REPLAY sample as observation only."
+  },
+  "DS-H15-023": {
+    "version": 19,
+    "sha": "94ff334f43700bc959fa62379693f0f54ef50bbd",
+    "tests": "65/65",
+    "state": "REWORK",
+    "finding": "Rank-one held-out PCA/NMF/AR are now distinct and ROM projection works. The code computes derivatives from pre-projection data and takes no velocity or acceleration limits. A single joint at 0/0.01/0.02 s, values +0.9/-0.9/+0.9, yields 180 rad/s and 36000 rad/s², marked constrained. Enforce each declared dynamic cap and report pre/post on its own clock."
+  }
+}
