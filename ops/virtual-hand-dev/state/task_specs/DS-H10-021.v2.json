@@ -1,0 +1,127 @@
+{
+  "id": "DS-H10-021",
+  "parent_task_id": "NONE",
+  "h_module": "H10",
+  "phase": "R3-CONTACT-MODE-REGRASP-PLANNER",
+  "owner": "deepseek",
+  "spec_version": 2,
+  "priority": "P2",
+  "initial_state": "TODO",
+  "problem": "基于接触模式图的掌内旋转、平移、换指和重抓规划",
+  "current_code": "已验收 inhand_metrics.py 和抓握几何代理。R19 执行器接受授权的握持和交接并导出掌局部位姿。CODEX-R19-INTEGRATION-001 独立验收仍待进行。",
+  "dependencies": [
+    "DS-H10-020 ACCEPTED",
+    "DS-H09-021 ACCEPTED",
+    "EXT-R19-PHYSICAL-GRASP ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h10-021",
+  "git_baseline": "agent/deepseek-h10-021-r19 @ 570c62701d660955cf65393b4568792bd0a1ccb2，Codex 已核对干净基线。",
+  "targets": {
+    "files": [
+      "research/virtual_hand/regrasp_planner.py",
+      "research/virtual_hand/test_ds_h10_021.py",
+      "research/virtual_hand/DS-H10-021.md",
+      "research/virtual_hand/results/DS-H10-021.json"
+    ],
+    "classes": [
+      "RegraspPlanner",
+      "ContactModeGraph"
+    ],
+    "functions": [
+      "plan",
+      "expand",
+      "score_path"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "research/virtual_hand/regrasp_planner.py",
+      "research/virtual_hand/test_ds_h10_021.py",
+      "research/virtual_hand/DS-H10-021.md",
+      "research/virtual_hand/results/DS-H10-021.json"
+    ],
+    "modify": [
+      "新增专用 Python 规划器、测试和证据。依赖模块与 Unity 代码只读。"
+    ],
+    "preserve": [
+      "既有 contact/authority 与来源语义。端到端物理集成另行验收。"
+    ]
+  },
+  "algorithm": {
+    "method": "在离散姿态桶、物体和接触指集合组成的有界图上做 A*，用可行性、碰撞/越界拒绝和可解释切换代价检验旋转、平移、替换与重抓。比较直插值和禁用重抓两个基线。",
+    "rationale": "提交独立、可复算的规划候选，给工程团队明确行为和失败条件。"
+  },
+  "io": {
+    "inputs": [
+      "任务自带的合成目标几何、接触模式和候选边。",
+      "R19 提交 7f20dc4b0a6f21b429d3d7a3f2ec8a5825788f7a 的 evidence/R19/traces/RightSphereRotation.ndjson、FinePinch.ndjson 及对应 executor 流。完整文件由 evidence/R19/SHA256SUMS.txt 绑定。",
+      "只读 DS-H09-021@6e013a5c0a244ed4e4451e5bd037a34dcc9d357a 的 grasp_geometry_oracle.py 作为稳定性代理。"
+    ],
+    "outputs": [
+      "各基线的路径、切换次数、可达性、姿态残差、明确失败理由和确定性 JSON。",
+      "R19 样本对接结果按语义轴单列，仿真姿态只用作读回样本。"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "R19 neuralife.physical-grasp-lab/1.0.0 与 neuralife.physical_grasp.v1 固定读回字典。只在 has_binding_snapshot=true 且 validity 通过时使用 palm_relative_position_m 和 palm_relative_rotation_xyzw，q 保持 xyzw。按 object_id、source_epoch 分段，timestamp_s 为轨迹时钟。"
+    ],
+    "units": [
+      "m、s、rad。angular_error_deg 来源字段转换后仍保留原单位记录。"
+    ],
+    "provenance": [
+      "R19 的 REPLAY 与 UNITY_SIMULATION 保留；合成目标和输出规划命令独立标注。"
+    ],
+    "permissions": [
+      "本机合成与已有版本固定 R19 软件轨迹。"
+    ]
+  },
+  "steps": [
+    "核对版本和来源；实测样式的低可信或缺失段返回 typed refusal。",
+    "实现有限图、A* 和同输入的两种基线。",
+    "覆盖跨时钟、漂移、接触切换和无法闭合等边界，给出门禁参数。",
+    "用冻结 R19 commit 验证数据读取和样本数，输出适配映射、已知限制和结果哈希。"
+  ],
+  "edge_cases": [
+    "不可达目标、有序接触丢失、物体变化、手侧错配、跨段跳变、不完备姿态以及空执行器流。"
+  ],
+  "experiments": [
+    "两基线、至少三个故障/消融家族，同一输入与确定性 tie break。"
+  ],
+  "tests": {
+    "unit": [
+      "可达路径、不可达、时钟/ID错配拒绝、成本和轨迹重放可复算。"
+    ],
+    "integration": [
+      "版本化 R19 样本读回、DS-H10-020 指标对照。"
+    ],
+    "visual": [
+      "离线结果，图像可选。"
+    ]
+  },
+  "metrics": [
+    "给出路径代价、终点误差、接触切换数和置信限制，各组有明确分母。"
+  ],
+  "reproduce_commands": [
+    "python -B -X dev -W error::ResourceWarning -m unittest research.virtual_hand.test_ds_h10_021"
+  ],
+  "artifacts": [
+    "research/virtual_hand/DS-H10-021.md",
+    "research/virtual_hand/results/DS-H10-021.json"
+  ],
+  "deliverables": [
+    "提交算法、测试、固定数据证据、分阶段结果、退出码和移植说明。"
+  ],
+  "acceptance": [
+    "固定 DeepSeek 会话实际路由可核对；两基线、三故障可复算；R19 版本化样本按来源/真值等级一致读取。"
+  ],
+  "downstream_dependencies": [
+    "CODEX-H10-001 与后续工程移植候选。"
+  ],
+  "rollback": [
+    "隔离分支保留历史。拒收时仅使用可审计的本地回退。"
+  ],
+  "forbidden_scope": [
+    "禁止修改 Unity、跳过 R19 正式集成门、安装依赖、下载样本、push 或 merge。"
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "CODEX-H18-029",
+  "parent_task_id": "NONE",
+  "h_module": "H18",
+  "phase": "GATE-ADMISSION-CORRECTION",
+  "owner": "codex",
+  "spec_version": 1,
+  "priority": "P0",
+  "initial_state": "TODO",
+  "problem": "修正资料准入、跨语言哈希和 HID 真值校验的三个误放行",
+  "current_code": "复现实例见 evidence/reviews/hb-20261202-1517.md。`feature/unpinned` 可报 ALLOW_REVIEWED；没有导出可申报 VERIFIED；17 条合成 HID 可申报 DEVICE_CAPTURED。",
+  "dependencies": [
+    "CODEX-H18-020 ACCEPTED",
+    "CODEX-H18-022 ACCEPTED",
+    "CODEX-H12-003 ACCEPTED",
+    "开发执行前核实 gpt-5.6-sol medium 路由；手工执行授权独立判断。"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/codex-h18-029",
+  "git_baseline": "agent/codex-h18-029 @ 9973d8281cbd6efbb88eff98f3202834dbf34c9f，Codex 已核对干净基线。",
+  "targets": {
+    "files": [
+      "tools/virtual_hand/check_resources.py",
+      "tools/virtual_hand/check_canonical_vectors.py",
+      "tools/virtual_hand/verify_hid_truth.py",
+      "tests/virtual_hand/test_check_resources.py",
+      "tests/virtual_hand/test_canonical_vectors.py",
+      "tests/virtual_hand/test_codex_h12_003.py",
+      "evidence/CODEX-H18-029.md",
+      "evidence/CODEX-H18-029-results.json"
+    ],
+    "classes": [
+      "ResourceGate",
+      "CanonicalVectorGate",
+      "HidTruthVerifier"
+    ],
+    "functions": [
+      "validate",
+      "verify_vectors",
+      "compare_exports"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "tools/virtual_hand/check_resources.py",
+      "tools/virtual_hand/check_canonical_vectors.py",
+      "tools/virtual_hand/verify_hid_truth.py",
+      "tests/virtual_hand/test_check_resources.py",
+      "tests/virtual_hand/test_canonical_vectors.py",
+      "tests/virtual_hand/test_codex_h12_003.py",
+      "evidence/CODEX-H18-029.md",
+      "evidence/CODEX-H18-029-results.json"
+    ],
+    "modify": [
+      "仅修改列出的准入校验器及针对性测试。"
+    ],
+    "preserve": [
+      "真实来源和合成级别原始语义；历史 ACCEPTED 记录；既有生成帧语法。"
+    ]
+  },
+  "algorithm": {
+    "method": "解析并验证 pin 类型与来源；外部实现仅按匹配身份的完整导出逐字节核对；HID 校验将形态、测量来源及绑定的原始文件哈希分开。",
+    "rationale": "拒绝由可自报字段提升发布、跨引擎或设备资格。"
+  },
+  "io": {
+    "inputs": [
+      "既有冻结合成证据和三个定向反例。"
+    ],
+    "outputs": [
+      "可审计拒绝码、明确缺失状态、通过的定向与组合测试。"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "复用现有编码和时间契约。"
+    ],
+    "units": [
+      "保持每种契约原单位。"
+    ],
+    "provenance": [
+      "合成、外部实现导出、可复算设备证据各自保留来源。"
+    ],
+    "permissions": [
+      "仅使用冻结软件夹具、已授权读取并脱敏的后续证据。"
+    ]
+  },
+  "steps": [
+    "先锁定三个反例和拒绝语义。",
+    "逐项修复并复用既有 CLI 和标准库。",
+    "定向复跑后一次兼容组合回归；记录机读结果和准确本地提交。"
+  ],
+  "edge_cases": [
+    "非版本语法参照、缺输出或 ID 不一致的外部导出、合成层宣称硬件、仅自报 digest。"
+  ],
+  "experiments": [
+    "三个回归反例加既有正例。"
+  ],
+  "tests": {
+    "unit": [
+      "三个反例均拒绝；有效合成 fixture 仍可离线复跑。"
+    ],
+    "integration": [
+      "从同一组隔离提交运行现有虚拟手契约和 gate 测试。"
+    ],
+    "visual": [
+      "纯软件验证。"
+    ]
+  },
+  "metrics": [
+    "零次无支持外部/设备/资源准入升级。"
+  ],
+  "reproduce_commands": [
+    "python -B -m unittest tests.virtual_hand.test_check_resources tests.virtual_hand.test_canonical_vectors tests.virtual_hand.test_codex_h12_003",
+    "python -B -m unittest discover -s tests/virtual_hand -p test_*.py"
+  ],
+  "artifacts": [
+    "evidence/CODEX-H18-029.md",
+    "evidence/CODEX-H18-029-results.json"
+  ],
+  "deliverables": [
+    "可审计代码、定向结果和一次组合回归，本地提交。"
+  ],
+  "acceptance": [
+    "不允许由 JSON 中单个声明字段绕过实际证据；历史正例继续通过；回归报告标准化。"
+  ],
+  "downstream_dependencies": [
+    "GLM-H18-102 跨引擎生产桥接",
+    "GLM-H12-104 实体 HID 资格",
+    "外部包和运行时激活审查"
+  ],
+  "rollback": [
+    "隔离分支保留历史。拒收时仅使用可审计的本地回退。"
+  ],
+  "forbidden_scope": [
+    "禁止改写已接受记录、安装、设备采集、外发日志、push、merge。"
+  ]
+}

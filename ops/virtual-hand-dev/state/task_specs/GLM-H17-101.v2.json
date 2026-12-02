@@ -1,0 +1,122 @@
+{
+  "id": "GLM-H17-101",
+  "parent_task_id": "NONE",
+  "h_module": "H17",
+  "phase": "LONG-TERM-V112-101",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "problem": "Qt 汉诺塔双手分工、取盘和放置适配",
+  "current_code": "hanoi/Main.qml 的 Connections.onAction 处理 left/right/confirm，dispatchHostAction 继续进入 moveFocus、tryConfirm。tools/fake_host.py 的 Runner.action 可从 BCI 软件宿主复现。实际加载至 preview。",
+  "dependencies": [
+    "GLM-H17-020 ACCEPTED",
+    "GLM-H09-020 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h17-101",
+  "git_baseline": "agent/glm-h17-101-r19 @ f2bf95cc0273c043409f8df16918ae058bab8f82，Codex 已核对干净基线。",
+  "targets": {
+    "files": [
+      "tools/virtual_hand/qt_hanoi_hand.py",
+      "tests/virtual_hand/test_qt_hanoi_hand.py",
+      "evidence/GLM-H17-101-test-report.md",
+      "evidence/GLM-H17-101-results.json"
+    ],
+    "classes": [
+      "HanoiHandAdapter"
+    ],
+    "functions": [
+      "consume_intent",
+      "replay_round"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "tools/virtual_hand/qt_hanoi_hand.py",
+      "tests/virtual_hand/test_qt_hanoi_hand.py",
+      "evidence/GLM-H17-101-test-report.md",
+      "evidence/GLM-H17-101-results.json"
+    ],
+    "modify": [
+      "仅新增规格所列适配器、测试和证据。现有 QML、宿主和包清单均保持原样。"
+    ],
+    "preserve": [
+      "hanoi/Main.qml、TaskDefinition.qml、tools/fake_host.py 与现有本地输入行为。"
+    ]
+  },
+  "algorithm": {
+    "method": "显式分配移动焦点手和确认手。平面轴方向通过死区及迟滞产生 left/right 边沿，确认手用带阈值的捏合上升沿产生 confirm。经同一个 Runner.action 进入 QML，事件从游戏回读。",
+    "rationale": "宿主现有的确认动作同时服务预览、取盘与放置。分开记录意图和游戏真值可以复算误触及拒绝。"
+  },
+  "io": {
+    "inputs": [
+      "以工具定义的版本化记录输入声明手侧、时间（秒）、来源、source epoch、sequence、有效位和用户权限。只允许合成和授权回放进入本轮测试。"
+    ],
+    "outputs": [
+      "逐事件记录来源、角色、授权、一致结果和游戏状态；导出正确取放、放回、拒放和完成结果。"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "适配器使用声明的手局部控制量和规范化二维轴。映射至宿主动作时记录方向。"
+    ],
+    "units": [
+      "秒、无量纲轴、宿主棋盘或平面单位。"
+    ],
+    "provenance": [
+      "用户意图、允许事件、宿主实际施行与辅助结果分别保留。"
+    ],
+    "permissions": [
+      "使用已安装 PySide6 和模拟宿主；正式 Windows 宿主、真机和人体采集另行授权。"
+    ]
+  },
+  "steps": [
+    "用真假两套冻结序列覆盖同一三盘回合。固定角色并记录角色变化及取消。",
+    "先从直接 GamepadLite 来源回放，再用双手适配器回放。比较每步柱栈、手持盘、合法步、空柱、非法放置和完成事件。",
+    "回放重复、过期、失追、双手互换和暂停，记录各拒绝原因。"
+  ],
+  "edge_cases": [
+    "同次捏合只确认一次，另一手动作不得偷用确认。",
+    "非法放置、大盘压小盘、选空柱、放回原柱和完成后输入分别验证。",
+    "恢复当前回合时保留宿主规则，清除适配器边沿。"
+  ],
+  "experiments": [
+    "同一三盘 7 步解和非法动作的直接输入／双手适配 A/B，软件仿真。"
+  ],
+  "tests": {
+    "unit": [
+      "死区、迟滞、持续捏合、重复序列、错手、失追、暂停及恢复。"
+    ],
+    "integration": [
+      "实际 BCI 模拟宿主中验证各条取放记录，并复跑原 local 输入通路。"
+    ],
+    "visual": [
+      "固定输入记录与可复跑 QML 软件入口。"
+    ]
+  },
+  "metrics": [
+    "三盘 7 步，终局柱栈与直接动作逐步一致；合法、非法和反复动作计数各自闭合；无授权或过期输入额外动作 0。"
+  ],
+  "reproduce_commands": [
+    "QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software python -B -m unittest tests.virtual_hand.test_qt_hanoi_hand"
+  ],
+  "artifacts": [
+    "evidence/GLM-H17-101-test-report.md",
+    "evidence/GLM-H17-101-results.json"
+  ],
+  "deliverables": [
+    "隔离提交、实际模型会话与指定源码 SHA、真实 QML 回放日志与退出码。"
+  ],
+  "acceptance": [
+    "实际 GLM 路由与提交可核实；双手角色和输入分账通过；QML 回放达到指标；原游戏文件未变。"
+  ],
+  "downstream_dependencies": [
+    "GLM-H17-021 及全范式覆盖检查。"
+  ],
+  "rollback": [
+    "隔离分支保留历史。拒收时仅使用可审计的本地回退。"
+  ],
+  "forbidden_scope": [
+    "禁止 push、merge、安装依赖、修改正式宿主、改动现有 QML 或进行设备和人体实验。"
+  ]
+}
