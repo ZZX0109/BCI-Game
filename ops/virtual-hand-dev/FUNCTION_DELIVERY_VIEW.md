@@ -4,16 +4,16 @@
 
 | 功能 | 关联任务 | 独立实现 | 软件测试 | 统一集成 | 自由交互 | 人工验收 | 真机验证 | 当前门禁 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| F01 高自由度运动与人体骨架 | GLM-H01-151、GLM-H01-102、GLM-H02-011/021/107/151、GLM-H05-020 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | Elena 左右各 20 通道及实际绑定复算已验收，同一资产来源明确。现有场景 30 屈伸路径及双侧 10 个有符号观测通过。新增 DIP 缺测推断进入 READY。 |
+| F01 高自由度运动与人体骨架 | GLM-H01-151、GLM-H01-102、GLM-H02-011/021/107/151、GLM-H05-020 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | Elena 左右各 20 通道及实际绑定复算已验收，同一资产来源明确。现有场景 30 屈伸路径及双侧 10 个有符号观测通过。DIP 缺测推断保留独立反例与骨骼覆盖返工。 |
 | F02 自由物理抓握 | EXT-R19-PHYSICAL-GRASP、CODEX-H08-003、CODEX-H09-001、CODEX-H11-001 | PASS（R19 隔离） | PASS（隔离候选 H09） | BLOCKED | PARTIAL | UNVERIFIED | N/A | 抓握、搬运、放开和双向交接有软件物理证据。H08/H11 在隔离 R19 通过，H09 在 fb6cae52 候选两次 12/12。统一接入等待 Stage 2 和单 SHA 复跑。 |
-| F03 主动掌内操作 | EXT-R19-STAGE2-INHAND、GLM-H10-102、DS-H10-021、CODEX-H10-001 | PARTIAL | PARTIAL（Unity 37/37；同一步门失败） | BLOCKED | UNVERIFIED | UNVERIFIED | N/A | fb6cae52 四流完整，软件证据含 16.23 mm 圆柱平移、0.536 rad 球体旋转、换指、重抓和失效恢复。同一物理步目标累加缺口使 Stage 2 返工。 |
+| F03 主动掌内操作 | EXT-R19-STAGE2-INHAND、GLM-H10-102、DS-H10-021、CODEX-H10-001 | PARTIAL | PARTIAL（新 SHA 14 场景轨迹通过；同一步门未闭合） | BLOCKED | UNVERIFIED | UNVERIFIED | N/A | fb6cae52 四流完整，软件证据含 16.23 mm 圆柱平移、0.536 rad 球体旋转、换指、重抓和失效恢复。609115b 新增四流证据，执行器 blob 相同，同一物理步目标累加缺口继续返工。 |
 | F04 统一自由交互环境 | EXT-FREE-HAND-SANDBOX、CODEX-H15-003、CODEX-R19-INTEGRATION-001 | UNVERIFIED | UNVERIFIED | BLOCKED | UNVERIFIED | UNVERIFIED | UNVERIFIED | P0，复用用户现有外部执行者。待统一 SHA 与实际授权输入接线。终验使用未预先编排的合法输入、位姿与顺序 |
-| F05 十指虚拟键盘 | GLM-H12-101/102/103/104/151、DS-H12-101/102、CODEX-H12-002 | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | H12-102 独立十路仲裁器 30/30 已验收。H12-101 仍需真实双手接线、独立票据及授权链。虚拟/视觉/HID、Python 候选与生产终态分别验证。 |
-| F06 虚拟钢琴 | GLM-H12-105、GLM-H12-022 | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | N/A | 新桥定向 12/12。TickHandFrame 是测试专用调用，场景探针尚无授权指尖输入。保持独立琴键算法，接入统一 Host 后验收和弦、复按与反馈。 |
-| F07 VR 空间交互 | H03/H04/H07/H13、GLM-H07-103、GLM-H08-022 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | 独立遮挡试验实现，默认场景仍需接线，拒绝帧不得更新滤波器。接触适配共享 FSM 注入通过，缺实际 Host 批次。 |
+| F05 十指虚拟键盘 | GLM-H12-101/102/103/104/151、DS-H12-101/102、CODEX-H12-002 | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | H12-102 独立十路仲裁器 30/30 已验收。H12-101 修复票据碰撞，仍需要真实双手接线及旧票据防重放。虚拟/视觉/HID、Python 候选与生产终态分别验证。 |
+| F06 虚拟钢琴 | GLM-H12-105、GLM-H12-022 | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | N/A | 实场景 Host 定向 15/15，当前探针仍需接既有获准 Elena 指尖及共享 FSM。保持独立琴键算法，接入统一 Host 后验收和弦、复按与反馈。 |
+| F07 VR 空间交互 | H03/H04/H07/H13、GLM-H07-103、GLM-H08-022 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | 默认场景已连接短独立遮挡样例。原始观测与长回放仍待真实导出。逐指接触桥缺获准 Host 批次与共享 FSM。 |
 | F08 双手装配与复杂工具 | CODEX-H11-001、EXT-R19-STAGE3-BIMANUAL、EXT-R19-STAGE4-TOOLS、EXT-R19-STAGE5-DAILY、GLM-H11-103 | PARTIAL | PARTIAL | BLOCKED | UNVERIFIED | UNVERIFIED | N/A | R19 双向交接通过，装配与可动结构依赖同一自由场。GLM 适配训练任务与反馈 |
 | F09 多模态感知及智能控制 | DS-H14-023、DS-H15-023、CODEX-H15-002/003、EXT-R19-STAGE6-DEXTERITY | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | 现有贡献拆分与限位模块部分验收。确认 Composer 实际消费，核验来源、限位、拒绝与反事实 |
-| F10 康复任务和游戏适配 | H16/H17、GLM-H11-103、GLM-H17-101/102/103/104/105/115 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | 汉诺塔已发布固定回放。真实 QML 补测发现坏帧推进水位及新段持续闭合提前确认，H17-116 已派发。其他游戏继续各自真实入口返工。 |
+| F10 康复任务和游戏适配 | H16/H17、GLM-H11-103、GLM-H17-101/102/103/104/105/115 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | 汉诺塔既有定向回放及 pointer/target、pointer/pursuit 软件适配已验收。独立验证 1000×700 和 1280×720 目标误差均为 0 px。其他 Qt 游戏继续各自真实入口返工。 |
 | F11 真实设备及系统部署 | H03/H04/H07/H13/H18 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | 经核验的来源、路由、协议和部署材料作为软件证据。真机需另有设备、权限、版本和实际运行回执 |
 
-生产 R18 `4a3b32180585f18728c2e25b9f7431be3dfe665c`。R19 隔离物理 `885f5a78d4a706ed5f7273a0da03e4af5cdc6223`。统一审查候选 `fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6`，正式通过版本待门禁关闭。关联 [功能与任务索引](state/functional_task_mapping.csv)、[阶段原始审查](evidence/reviews/post-stage2-20261202/review.md) 和 [20:20 复核](evidence/reviews/hb-20261202-2020.md)。
+生产 R18 `4a3b32180585f18728c2e25b9f7431be3dfe665c`。R19 隔离物理 `885f5a78d4a706ed5f7273a0da03e4af5cdc6223`。统一审查候选 `fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6`，正式通过版本待门禁关闭。关联 [功能与任务索引](state/functional_task_mapping.csv)、[阶段原始审查](evidence/reviews/post-stage2-20261202/review.md) 和 [20:20 复核](evidence/reviews/hb-20261202-2020.md)。 最新外部隔离提交与十项裁决见 [22:19 复核](evidence/reviews/hb-20261202-2219.md)。

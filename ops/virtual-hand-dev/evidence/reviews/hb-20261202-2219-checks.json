@@ -1,0 +1,404 @@
+{
+  "trigger": "neuralife-60-120-chrome@2026-12-02T14:19:18.036Z",
+  "pinned_board": 1607,
+  "release_role": "software_adapter",
+  "scope": {
+    "production_unity": "4a3b32180585f18728c2e25b9f7431be3dfe665c",
+    "r19": "885f5a78d4a706ed5f7273a0da03e4af5cdc6223",
+    "tracked_candidate": "fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6",
+    "latest_external": "609115bf5e736ed4c1bb374303a0d481959432da",
+    "stage2_dirty_paths_at_entry": 45
+  },
+  "decisions": [
+    {
+      "id": "GLM-H08-022",
+      "rev": 22,
+      "sha": "6890bdb14a5b27ee5756c295c3c5bd7cf248308c",
+      "tests": 31,
+      "decision": "REWORK",
+      "why": "TickFromHost 仅由组件自身 FixedUpdate 调起。EnsureArmed 创建新接触 FSM，碰撞缓冲合成观测。提交未显示已序列化生产场景或 VirtualHandHost 在被授权帧上调用这一入口。",
+      "fix": "只从现有生产 Host 的已授权批次消费，复用共享接触实例。报告来源资格、该真实入口的 Down/Held/Up/Cancel，以及失追和换段的拒绝证据。",
+      "to": "glm"
+    },
+    {
+      "id": "GLM-H07-103",
+      "rev": 14,
+      "sha": "3ded016850615500f53d7e07be6bf848ae8ff3f3",
+      "tests": 11,
+      "decision": "REWORK",
+      "why": "默认场景已启动独立遮挡样例，被拒帧从滤波更新剔除。当前默认样例只含短序列，ExportTrace 仍只导出 truth 与 filtered，没有输入 raw 行；3000 帧名单、交叉与高速换向未在同一可重放路径闭合。",
+      "fix": "通过默认真实场景导出每侧 raw / filtered / truth 与丢失原因，覆盖左右异步遮挡、交叉、高速换向及 ≥3000 帧。保留已修的拒绝先于滤波。",
+      "to": "glm"
+    },
+    {
+      "id": "GLM-H12-101",
+      "rev": 46,
+      "sha": "8641a237f04f183ec32ac9d77649902a88353590",
+      "tests": 21,
+      "decision": "REWORK",
+      "why": "票据精确元组消除了原碰撞。R14_EvictedTicket_MayReQualify_WhileLiveOnesStayConsumed 明确容许逐出后重放。唯一非测试 Submit 来自 auto-drill 合成点，Host 缺该票据所绑定的当前每手已授权来源。",
+      "fix": "在消费前核对生产来源和每手单调水位，以有界内存拒绝旧票据重放；通过统一 Host 真实软件源接至少双拇指和多指。合成 Drill 保持独立来源。",
+      "to": "glm"
+    },
+    {
+      "id": "GLM-H12-105",
+      "rev": 17,
+      "sha": "ff9dc513e4a2a012941907fb28ec710ee7cab0f2",
+      "tests": 15,
+      "decision": "REWORK",
+      "why": "场景和测试现已走 VirtualHandHost，测试能验证探针升降。场景生成静态悬空探针，桥仍自行实例化两套 FSM 且为碰撞样本写 Valid=true，尚未消费获准 Elena 指尖。",
+      "fix": "保留 Host 场景与测试时钟，用统一状态机和已授权的实际 Elena 指尖接入；逐指验证真实位移、无权静默、释键和双手和弦。",
+      "to": "glm"
+    },
+    {
+      "id": "GLM-H16-102",
+      "rev": 10,
+      "sha": "9ced5d48f646e23159a314811abfb6733d6b3d05",
+      "tests": 12,
+      "decision": "REWORK",
+      "why": "辅助独立源和 StepTrial 的防御性返回通过定向测试。公开 Records => _records 仍把可变记录和内层数组直接交给调用方，绕过 CopyRecord。",
+      "fix": "让所有 Records 读取返回不可变视图或深拷贝，直接改字段/数组后的历史 JSON 和反事实不变。复用现有 CopyRecord。",
+      "to": "glm"
+    },
+    {
+      "id": "GLM-H17-102",
+      "rev": 14,
+      "sha": "5917b54585655a9138835acdb1a04bb2c7d589dd",
+      "tests": 13,
+      "decision": "REWORK",
+      "why": "真实 QML 的 paused/disowned/lost 零动作测试通过。仓内仍保留 sokoban_admission.py，主模块两次定义 _counters，且直接对照仅重放 adapter 吐出的 admitted，无法独立校验有效意图被吞掉。测试 atexit 还清空模块字典。",
+      "fix": "冻结唯一准入实现，删已确认不再有消费者的重叠定义；从预先定义的按步关卡输入独立构造直接宿主对照，核对箱子与角色终态。通过具体 Runner 清理资源，移除全局模块字典清空。",
+      "to": "glm"
+    },
+    {
+      "id": "GLM-H17-103",
+      "rev": 11,
+      "sha": "fd4f6181bc5539c92610c811588cfc0d17c8b9a1",
+      "tests": 15,
+      "decision": "ACCEPTED",
+      "why": "精确提交和发布树各 15/15。独立加载 1000×700 与 1280×720 的真实 target，目标残差均 0 px；pursuit、不重复停留确认、取消和换手有真实 QML 定向回放。",
+      "fix": "按已核验的两个 Python 文件纳入 BCI 协作分支。后续真实手源接线与设备标定单独记账。",
+      "to": "glm"
+    },
+    {
+      "id": "GLM-H17-104",
+      "rev": 11,
+      "sha": "ad22232dc4ce53fa0c74df7ae6eca5682a07ea54",
+      "tests": 13,
+      "decision": "REWORK",
+      "why": "新 epoch 首帧已有 pinch 通道时不再误确认。独立复现 epoch5 闭合、epoch6 首帧仅 axes、随后仍闭合时 seq3 误发 confirm。",
+      "fix": "换段初始化按握态通道而非任意 axes 包完成。新 epoch 首个合法 pinch 只建立状态，持续闭合保持无确认，打开再闭合才重新武装。",
+      "to": "glm"
+    },
+    {
+      "id": "GLM-H17-105",
+      "rev": 11,
+      "sha": "bb6481defd14595d7498dbf4c1cf1b4a621fd600",
+      "tests": 11,
+      "decision": "REWORK",
+      "why": "已拒绝选择前 press 和无穷时间。独立重放 choice2.1 → press3 → release2.5 仍入 transcript，prompt=NaN 也允许出动作。",
+      "fix": "以有效 prompt 开始统合每次获准 action 的有限因果时间，release/stop/query 的统计沿同一事件时基。额外保留回卷不能产生真实游戏动作的反例。",
+      "to": "glm"
+    },
+    {
+      "id": "DS-H18-101",
+      "rev": 7,
+      "sha": "bf89c19e99665037dec843dc1a4f20205e07e603",
+      "tests": 45,
+      "decision": "REWORK",
+      "why": "重复数据库行已拒绝且 OPEN 输出可用。只传声称 retrieved 的合成卡仍计 30/30，network_access_used=false；提交未附可复核的实际 R3 原文定位、样本与指标。",
+      "fix": "沿固定 DHS 会话复用既有研究索引，绑定允许取得的 30 张真实全文证据卡、数据库 ID、页/表及样本指标。未知来源/分区保留 OPEN。区分自报 grade 和独立复核级别。",
+      "to": "deepseek"
+    }
+  ],
+  "window_probes": [
+    {
+      "canvas": [
+        1000,
+        700
+      ],
+      "residualPx": 0
+    },
+    {
+      "canvas": [
+        1280,
+        720
+      ],
+      "residualPx": 0
+    }
+  ],
+  "regression_probes": {
+    "claw_axes_first": [
+      [
+        "confirm",
+        true
+      ],
+      [],
+      [
+        "confirm",
+        true
+      ],
+      [],
+      [
+        "confirm",
+        true
+      ]
+    ],
+    "traffic_time_regress": {
+      "accepted_action_sequence": [
+        "choice@2.1",
+        "press@3",
+        "release@2.5"
+      ],
+      "non_finite_prompt_accepted": true
+    },
+    "research_claim": {
+      "self_declared_evidence_grade": "retrieved",
+      "network_access_used": false,
+      "verified_reported": 30,
+      "declared_synthetic_source": true
+    }
+  },
+  "publication_blockers": {
+    "unity_stage2": "same physics step ownership/target gate",
+    "deepseek_r3": "actual full-text evidence cards"
+  },
+  "unity_receipts": [
+    {
+      "id": "GLM-H07-103",
+      "sha": "3ded016850615500f53d7e07be6bf848ae8ff3f3",
+      "filter": "GLMH07103Tests",
+      "exit": 0,
+      "process_end": "completed",
+      "completed": "2026-12-02T22:22:14.0498114+08:00",
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "xmlSha256": "e363e660d71b9569b71f7d2cecd27fd729d802d09d63938cf289d4a33d0cf707"
+    },
+    {
+      "id": "GLM-H08-022",
+      "sha": "6890bdb14a5b27ee5756c295c3c5bd7cf248308c",
+      "filter": "GLMH08022Tests",
+      "exit": 0,
+      "process_end": "completed",
+      "completed": "2026-12-02T22:22:19.5144017+08:00",
+      "total": 31,
+      "passed": 31,
+      "failed": 0,
+      "xmlSha256": "d60b578b358029e0bd4d6dad115c29e18f393e9b6216161b5a4cfb870eca876d"
+    },
+    {
+      "id": "GLM-H12-101",
+      "sha": "8641a237f04f183ec32ac9d77649902a88353590",
+      "filter": "KeyboardLabSceneWiringTests",
+      "exit": 0,
+      "process_end": "completed",
+      "completed": "2026-12-02T22:23:26.244396+08:00",
+      "total": 21,
+      "passed": 21,
+      "failed": 0,
+      "xmlSha256": "37def56200c74efb1075ca1ef571c4190762790f690982f17cfa9c7f8d5e6515"
+    },
+    {
+      "id": "GLM-H12-105",
+      "sha": "ff9dc513e4a2a012941907fb28ec710ee7cab0f2",
+      "filter": "GLMH12105Tests",
+      "exit": 0,
+      "process_end": "completed",
+      "completed": "2026-12-02T22:24:22.3118348+08:00",
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "xmlSha256": "5ab349fc489db3c572863aab4f0376bf98e25e11e74149090a27535e08eb5edb"
+    },
+    {
+      "id": "GLM-H16-102",
+      "sha": "9ced5d48f646e23159a314811abfb6733d6b3d05",
+      "filter": "GLMH16102Tests",
+      "exit": 0,
+      "process_end": "completed",
+      "completed": "2026-12-02T22:23:18.3140071+08:00",
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "xmlSha256": "f55b23d2403f269d8deac783edf68e305b1a87840b9567ea32b8c5b5eca863c9"
+    }
+  ],
+  "python_receipts": [
+    {
+      "id": "GLM-H17-102",
+      "sha": "5917b54585655a9138835acdb1a04bb2c7d589dd",
+      "test": "tests.virtual_hand.test_qt_sokoban_hand",
+      "exit": 0,
+      "tests": 13,
+      "digest": "01c26f1f6d6b7f61dbe30490e13344dfc3d5b20baf93fe7bf04fd5cb55c7518f",
+      "footer": [
+        "Ran 13 tests in 1.177s",
+        "",
+        "OK"
+      ],
+      "scoped_cases": [
+        "test_r4_lost_frames_produce_zero_host_actions (tests.virtual_hand.test_qt_sokoban_hand.R4ZeroActionProof.test_r4_lost_frames_produce_zero_host_actions)",
+        "test_r4_paused_and_disowned_produce_zero_host_actions (tests.virtual_hand.test_qt_sokoban_hand.R4ZeroActionProof.test_r4_paused_and_disowned_produce_zero_host_actions)",
+        "test_move_push_wallblock_match_direct_host (tests.virtual_hand.test_qt_sokoban_hand.TestDirectHostComparison.test_move_push_wallblock_match_direct_host)",
+        "test_push_event_matches_direct_host (tests.virtual_hand.test_qt_sokoban_hand.TestDirectHostComparison.test_push_event_matches_direct_host)",
+        "test_epoch_regression_refused_by_decoder (tests.virtual_hand.test_qt_sokoban_hand.TestR3GateValidation.test_epoch_regression_refused_by_decoder)",
+        "test_nan_axes_rejected_at_construction (tests.virtual_hand.test_qt_sokoban_hand.TestR3GateValidation.test_nan_axes_rejected_at_construction)",
+        "test_nan_timestamp_rejected_at_construction (tests.virtual_hand.test_qt_sokoban_hand.TestR3GateValidation.test_nan_timestamp_rejected_at_construction)"
+      ]
+    },
+    {
+      "id": "GLM-H17-103",
+      "sha": "fd4f6181bc5539c92610c811588cfc0d17c8b9a1",
+      "test": "tests.virtual_hand.test_qt_pointer_hand",
+      "exit": 0,
+      "tests": 15,
+      "digest": "0be8eb50ab35aceffcc75e17a7ee3e6a718b74a8608173fc586fa7b7f502fa93",
+      "footer": [
+        "Ran 15 tests in 0.614s",
+        "",
+        "OK"
+      ],
+      "scoped_cases": [
+        "test_non_finite_and_out_of_range_refused (tests.virtual_hand.test_qt_pointer_hand.GateTests.test_non_finite_and_out_of_range_refused)",
+        "test_stale_epoch_and_sequence_refused (tests.virtual_hand.test_qt_pointer_hand.GateTests.test_stale_epoch_and_sequence_refused)",
+        "test_unauthorized_and_tracking_lost_refused (tests.virtual_hand.test_qt_pointer_hand.GateTests.test_unauthorized_and_tracking_lost_refused)",
+        "test_pursuit_receives_trajectory_without_confirms (tests.virtual_hand.test_qt_pointer_hand.RealHostReplayTests.test_pursuit_receives_trajectory_without_confirms)",
+        "test_target_dwell_confirm_hits_shot (tests.virtual_hand.test_qt_pointer_hand.RealHostReplayTests.test_target_dwell_confirm_hits_shot)"
+      ]
+    },
+    {
+      "id": "GLM-H17-104",
+      "sha": "ad22232dc4ce53fa0c74df7ae6eca5682a07ea54",
+      "test": "tests.virtual_hand.test_qt_claw_hand",
+      "exit": 0,
+      "tests": 13,
+      "digest": "9853dd5a61f82c493df27e0ae68f57c6384b4243480ab4340bcac15d4519757a",
+      "footer": [
+        "Ran 13 tests in 1.218s",
+        "",
+        "OK"
+      ],
+      "scoped_cases": [
+        "test_sustained_pinch_never_refires (tests.virtual_hand.test_qt_claw_hand.AdapterUnitTests.test_sustained_pinch_never_refires)",
+        "hb-20261202-2020 counterexample: sustained 0.9 with (5,1),(6,2),"
+      ]
+    },
+    {
+      "id": "GLM-H17-105",
+      "sha": "bb6481defd14595d7498dbf4c1cf1b4a621fd600",
+      "test": "tests.virtual_hand.test_qt_traffic_hand",
+      "exit": 0,
+      "tests": 11,
+      "digest": "07b0edf3f17a0a550986c92202ae494bc15c59321cb3e4c577b316c6ef3966ec",
+      "footer": [
+        "Ran 11 tests in 1.017s",
+        "",
+        "OK"
+      ],
+      "scoped_cases": [
+        "test_duplicate_choice_first_stays_authoritative (tests.virtual_hand.test_qt_traffic_hand.GateTests.test_duplicate_choice_first_stays_authoritative)",
+        "test_duplicates_and_unauthorized_do_not_move (tests.virtual_hand.test_qt_traffic_hand.GateTests.test_duplicates_and_unauthorized_do_not_move)",
+        "test_pause_and_stop_produce_zero_actions (tests.virtual_hand.test_qt_traffic_hand.GateTests.test_pause_and_stop_produce_zero_actions)",
+        "test_causal_stamps_produce_positive_ledger (tests.virtual_hand.test_qt_traffic_hand.TestR2CausalTimestamps.test_causal_stamps_produce_positive_ledger)",
+        "test_missing_authorization_refused_for_choice_and_press (tests.virtual_hand.test_qt_traffic_hand.TestR2CausalTimestamps.test_missing_authorization_refused_for_choice_and_press)",
+        "test_negative_reaction_times_are_refused (tests.virtual_hand.test_qt_traffic_hand.TestR2CausalTimestamps.test_negative_reaction_times_are_refused)"
+      ]
+    },
+    {
+      "id": "DS-H18-101",
+      "sha": "bf89c19e99665037dec843dc1a4f20205e07e603",
+      "test": "research.virtual_hand.test_ds_h18_101",
+      "exit": 0,
+      "tests": 45,
+      "digest": "95fcd68aabf667822062b6885eacebdeeca5f5ac5a571afd8689e5497eaa8bda",
+      "footer": [
+        "Ran 45 tests in 0.031s",
+        "",
+        "OK"
+      ],
+      "scoped_cases": [
+        "test_a_fully_sourced_corpus_has_no_open_items (research.virtual_hand.test_ds_h18_101.DuplicateRowAndOpenListTests.test_a_fully_sourced_corpus_has_no_open_items)",
+        "test_a_retrieved_grade_still_needs_a_source (research.virtual_hand.test_ds_h18_101.DuplicateRowAndOpenListTests.test_a_retrieved_grade_still_needs_a_source)",
+        "test_the_open_list_names_an_unsourced_quartile (research.virtual_hand.test_ds_h18_101.DuplicateRowAndOpenListTests.test_the_open_list_names_an_unsourced_quartile)",
+        "test_a_quartile_without_a_source_is_reported_open (research.virtual_hand.test_ds_h18_101.OpenQuartileTests.test_a_quartile_without_a_source_is_reported_open)",
+        "test_a_sourced_quartile_is_reported_as_declared (research.virtual_hand.test_ds_h18_101.OpenQuartileTests.test_a_sourced_quartile_is_reported_as_declared)",
+        "test_a_verified_claim_on_an_unsourced_quartile_is_refused (research.virtual_hand.test_ds_h18_101.OpenQuartileTests.test_a_verified_claim_on_an_unsourced_quartile_is_refused)",
+        "test_thirty_sourced_cards_verify (research.virtual_hand.test_ds_h18_101.ReconciliationTests.test_thirty_sourced_cards_verify)",
+        "test_a_retrieved_grade_needs_a_source (research.virtual_hand.test_ds_h18_101.ScopeTests.test_a_retrieved_grade_needs_a_source)"
+      ]
+    }
+  ],
+  "pointer_release_receipt": {
+    "base": "4c78cbdacfc5d7d989d9cca8f69f14746de9f0c5",
+    "source": "fd4f6181bc5539c92610c811588cfc0d17c8b9a1",
+    "staged_tree": "dc02926ac6530fda505ec1e1bae06f9bc97ccc53",
+    "exit": 0,
+    "tests": 15,
+    "log_sha256": "96ee1e46461f4f2457709b4533f452b04912e2042537cc35e4f6bafffddbbe0f",
+    "files": [
+      "tools/virtual_hand/qt_pointer_hand.py",
+      "tests/virtual_hand/test_qt_pointer_hand.py"
+    ]
+  },
+  "stage2_receipt": {
+    "stage2_sha": "609115bf5e736ed4c1bb374303a0d481959432da",
+    "admitted_candidate": "fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6",
+    "hashes": {
+      "manifest": 99,
+      "raw": 95,
+      "crlf_checkout": [
+        "evidence/R19-stage2/editmode-stage2-final.xml",
+        "evidence/R19-stage2/playmode-r19-physics-regression.xml",
+        "evidence/R19-stage2/playmode-r19-scene-regression.xml",
+        "evidence/R19-stage2/playmode-stage2-final.xml"
+      ],
+      "unmatched": []
+    },
+    "test_receipts": [
+      {
+        "file": "evidence/R19-stage2/editmode-stage2-final.xml",
+        "reported_total": 26,
+        "reported_passed": 26,
+        "blob_sha256": "0888d1e81e4df09c9ba1ab69cbbdd49a6b2a397e5b908e1a32b2f1b83ad020a8"
+      },
+      {
+        "file": "evidence/R19-stage2/playmode-r19-physics-regression.xml",
+        "reported_total": 7,
+        "reported_passed": 7,
+        "blob_sha256": "f0418204d51a4487556877a0c418c89cc497a8d6a0b81481e31471d4b37c72dc"
+      },
+      {
+        "file": "evidence/R19-stage2/playmode-r19-scene-regression.xml",
+        "reported_total": 2,
+        "reported_passed": 2,
+        "blob_sha256": "82e6510832d66545568f67a4cc11aff7e5f79b5b5d2e313556118a9720793793"
+      },
+      {
+        "file": "evidence/R19-stage2/playmode-stage2-final.xml",
+        "reported_total": 12,
+        "reported_passed": 12,
+        "blob_sha256": "ba5e84b0858a93711ed56e0851db5e785eac1f3560dc3ac08bafaf1a9cecb487"
+      }
+    ],
+    "unchanged_code": [
+      {
+        "path": "Assets/VirtualHand/Scripts/Runtime/Interaction/Grasp/Physics/PhysicalGraspExecutor.cs",
+        "blob": "b4a7c2b89c0b82ed97a2689e436cdd1ee028b900",
+        "same_as_fb6": true
+      },
+      {
+        "path": "Assets/VirtualHand/Tests/R19/PhysicalGraspExecutorTests.cs",
+        "blob": "46cfd28810cbbfce197d21ca31efad08feb4fc5a",
+        "same_as_fb6": true
+      }
+    ],
+    "local_trace_verify": {
+      "exit": 0,
+      "scenarios": 14,
+      "streams": 56,
+      "stdout": "STAGE2_TRACE_VERIFICATION_PASS scenarios=14"
+    }
+  }
+}
