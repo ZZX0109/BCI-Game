@@ -1,6 +1,6 @@
 # 当前持续执行队列
 
-源：`blackboard.md` v1216；209项任务。状态以Blackboard为唯一事实源，本文件只提供可读快照。
+源：`blackboard.md` v1218；209项任务。状态以Blackboard为唯一事实源，本文件只提供可读快照。
 
 每个执行模型一次只执行一个主任务。领取顺序为 `IN_PROGRESS → REWORK → READY`；REVIEW_PENDING等待Codex，不应被执行模型反复重跑。
 
@@ -74,3 +74,4 @@
 - 数据或设备缺失必须BLOCK，不得用合成结果冒充真实复跑。
 - 外部R19未提交的diff不得进入集成；共享Host/Router/contact/ownership文件由Codex唯一裁决。
 - 周期截止仍为2026-12-03 10:51:17 +08，新增预算0 CNY。
+- 25项活跃任务的24个声明工作区均已实际存在；READY工作区全部clean。详见 `ACTIVE_WORKSPACES.md`。

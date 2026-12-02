@@ -1,6 +1,6 @@
 # R19 多模型任务重分配与执行记录
 
-证据时间：2026-12-02 13:35 +08；Blackboard `v1216`。本文件是管理视图，任务状态仍以 `blackboard.md` 为唯一事实源。
+证据时间：2026-12-02 13:44 +08；Blackboard `v1218`。本文件是管理视图，任务状态仍以 `blackboard.md` 为唯一事实源。
 
 ## 1. 最新统计
 
@@ -119,14 +119,19 @@
 
 - 注册任务：Blackboard `v1194→v1196`。
 - R19 READY/IN_PROGRESS、7项去重取消、5项DS READY、1项Codex READY：`v1196→v1211`。
-- 总计划区清理与两条角色消息：`v1211→v1214`。
+- 总计划区清理、角色消息与R19进度：`v1211→v1216`。
+- 254条终态任务历史OPEN消息经新增Codex原子控制操作标记 `SUPERSEDED`：`v1216→v1217`；没有冒用GLM/DeepSeek身份ACK。
+- 机器索引同步、24个实际工作区审计和真实调度说明写回总计划：`v1217→v1218`。
 - 每一步均生成 `snapshots/blackboard.v*.md`、`logs/blackboard-audit.jsonl` 和 `state/blackboard_transactions/*.json`（注册操作）。
 - Blackboard status：`human_projection_consistent=true`、`strict_auth=PROVISIONED`。
 - 正式周期和预算未变：截止 `2026-12-03 10:51:17 +08`，新增预算0 CNY。
+- `state/long_term_task_index.json`、`long_term_pool_audit.json`、`long_term_dependency_edges.csv` 已由确定性生成器从v1218重建：209项spec、缺失依赖0、依赖环0。
+- `ACTIVE_WORKSPACES.md`/`state/active_workspace_audit.json`：25个活跃任务、24个实际worktree、23 clean、2个IN_PROGRESS dirty、READY违规0；此前缺失的6个Codex READY worktree已从已发布管理基线补建。
+- 两个关键控制操作的原始追加式日志摘录见 `evidence/automation/r19-control-operations-20261202.md`。
 
 ## 8. 尚未闭合
 
 - R19实际模型、会话ID、commit和远端状态仍 `UNVERIFIED`。
 - R19已出现独立执行器、实验Builder和测试源码，初步静态搜索未发现第二套Host/Router/contact/coordinator类；但仍无可接纳提交、实际 `.unity` 场景和测试回执，当前只能登记为开发中，不能声称功能完成。
-- `state/long_term_task_index.json` 是旧v112生成器的不可手改派生物；本次没有绕过“禁止直接编辑机器状态”。新增任务通过原子控制器进入Blackboard和不可变spec，长期人类索引追加R19映射；后续需提供增量索引生成器再重建该派生JSON。
+- 中央Windows调度是每5分钟一次性巡检并产生HANDOFF_READY，不等于真实模型调用；真实调用代理缺口仍由 `CODEX-H18-026` 跟踪。完整证据见 `evidence/automation/r19-scheduler-state-20261202.md`。
 - 真机、人体、临床、真实握力及产品性能均未验证。
