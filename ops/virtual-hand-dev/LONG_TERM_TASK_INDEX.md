@@ -1,4 +1,12 @@
-# v112扩展长期任务索引
+# Neuralife 长期任务索引
+
+当前机器事实源：`state/long_term_task_index.json`（schema 2，Blackboard v1222）。该索引覆盖全部209项任务及209份不可变规格；缺失规格0、缺失依赖0、依赖环0。当前状态为ACCEPTED 87、READY 17、REWORK 4、REVIEW_PENDING 2、IN_PROGRESS 2、BLOCKED 1、CANCELLED 8、TODO 88。
+
+R19新增 `EXT-R19-PHYSICAL-GRASP` 与 `CODEX-R19-INTEGRATION-001`；七项被外部物理专项完全覆盖的旧GLM任务保留历史并标记CANCELLED。当前可执行顺序见 `CURRENT_READY_QUEUE.md`，R19映射见 `R19_TASK_REALLOCATION.md`，全部依赖边见 `state/long_term_dependency_edges.csv`。
+
+下列正文保留原v112扩展的86项远期候选人类可读清单；它不是当前完整状态投影，也不得覆盖上述209项机器索引。
+
+## v112扩展候选（历史保留）
 
 - 来源 SHA-256：`1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784`
 - 新增候选：86（GLM 75 / DeepSeek 7 / Codex 4）

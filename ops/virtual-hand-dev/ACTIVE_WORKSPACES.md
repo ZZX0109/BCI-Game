@@ -1,12 +1,12 @@
 # 活跃任务工作区审计
 
-- Blackboard：v1218；活跃任务 25；唯一目录 24。
+- Blackboard：v1222；活跃任务 25；唯一目录 24。
 - 状态：{'OK_CLEAN': 23, 'OK_DIRTY': 2}。READY违规：无。
 - `OK_DIRTY` 对 IN_PROGRESS 只是观测状态，不代表任务完成；REVIEW_PENDING 应提交后保持干净。
 
 | 任务 | owner | 状态 | 工作区状态 | 分支 | HEAD | dirty | workdir |
 |---|---|---|---|---|---|---:|---|
-| EXT-R19-PHYSICAL-GRASP | codex | IN_PROGRESS | OK_DIRTY | codex/virtual-hand-physical-grasp-r19 | 4a3b32180585 | 11 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261202\codex-physical-grasp-r19` |
+| EXT-R19-PHYSICAL-GRASP | codex | IN_PROGRESS | OK_DIRTY | codex/virtual-hand-physical-grasp-r19 | 4a3b32180585 | 12 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261202\codex-physical-grasp-r19` |
 | CODEX-H05-002 | codex | READY | OK_CLEAN | agent/codex-h05-parity | e62b9079645b | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h05-parity` |
 | CODEX-H07-002 | codex | READY | OK_CLEAN | agent/codex-h07-002-r19 | 0532913caaee | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h07-002` |
 | CODEX-H08-003 | codex | READY | OK_CLEAN | agent/codex-h08-differential | e62b9079645b | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h08-differential` |

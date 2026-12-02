@@ -2,8 +2,8 @@
   "schema": 2,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 1218,
-    "board_sha256": "6dfe0ebb293a929a95ddf097ed588f4a1541a1ce6506d964faeedfe99a41fe10"
+    "board_version": 1222,
+    "board_sha256": "b6a79a9b9aa9c0c7498a1d3434eca5e1df4a2b3d05762cf7ef1bafddcb6280b8"
   },
   "task_count": 209,
   "spec_count": 209,

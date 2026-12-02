@@ -1,6 +1,6 @@
 # R19 多模型任务重分配与执行记录
 
-证据时间：2026-12-02 13:44 +08；Blackboard `v1218`。本文件是管理视图，任务状态仍以 `blackboard.md` 为唯一事实源。
+证据时间：2026-12-02 13:51 +08；Blackboard `v1222`。本文是管理视图，任务状态仍以 `blackboard.md` 为唯一事实源。
 
 ## 1. 最新统计
 
@@ -31,7 +31,7 @@
 | Codex | 当前桌面会话的后端 provider/model 未写入本地文件，故记 `UNVERIFIED` | 执行任务池重分配、控制器变更、冻结和集成门 | Blackboard v1194→v1214 交易、快照和本文件 |
 | ZCode / GLM | 要求路由 `new-provider/glm-5.3-flash`；本次没有新的模型调用回执 | 无 IN_PROGRESS；4项 REWORK、2项 READY | Blackboard任务证据与 `MSG-R19-GLM-REALLOCATION-20261202`；不能把配置当作本次调用 |
 | DeepSeek Harness | 活跃证据为 `tencent-tokenhub/deepseek-v4.1-flash`、固定会话 `session-955fad9e-4b6e-4bc1-888c-950e24002e28` | `DS-H14-023` IN_PROGRESS；2项待审；5项新READY | DS-H14-023 task v3、两项提交证据、5个新worktree |
-| 用户直派 R19 | `USER_DIRECT_EXTERNAL`；provider/model/session `UNVERIFIED` | IN_PROGRESS；3个已修改文件及新增物理执行/实验/测试目录，仍无R19 commit/remote receipt | 已看到PhysicalGraspExecutor、Lab Builder和EditMode/PlayMode测试源码；尚无场景/测试回执，不得冒充GLM/DeepSeek |
+| 用户直派 R19 | `USER_DIRECT_EXTERNAL`；provider/model/session `UNVERIFIED` | IN_PROGRESS；4个已修改文件及新增物理执行/实验/测试目录，仍无R19 commit/remote receipt | 已生成PhysicalGraspLab场景并看到Executor、Driver/Builder及EditMode/PlayMode测试源码；尚无测试运行回执，不得冒充GLM/DeepSeek |
 
 ## 3. R19 与原任务映射
 
@@ -125,13 +125,13 @@
 - 每一步均生成 `snapshots/blackboard.v*.md`、`logs/blackboard-audit.jsonl` 和 `state/blackboard_transactions/*.json`（注册操作）。
 - Blackboard status：`human_projection_consistent=true`、`strict_auth=PROVISIONED`。
 - 正式周期和预算未变：截止 `2026-12-03 10:51:17 +08`，新增预算0 CNY。
-- `state/long_term_task_index.json`、`long_term_pool_audit.json`、`long_term_dependency_edges.csv` 已由确定性生成器从v1218重建：209项spec、缺失依赖0、依赖环0。
+- `state/long_term_task_index.json`、`long_term_pool_audit.json`、`long_term_dependency_edges.csv` 已由确定性生成器从v1222重建：209项spec、缺失依赖0、依赖环0。
 - `ACTIVE_WORKSPACES.md`/`state/active_workspace_audit.json`：25个活跃任务、24个实际worktree、23 clean、2个IN_PROGRESS dirty、READY违规0；此前缺失的6个Codex READY worktree已从已发布管理基线补建。
 - 两个关键控制操作的原始追加式日志摘录见 `evidence/automation/r19-control-operations-20261202.md`。
 
 ## 8. 尚未闭合
 
 - R19实际模型、会话ID、commit和远端状态仍 `UNVERIFIED`。
-- R19已出现独立执行器、实验Builder和测试源码，初步静态搜索未发现第二套Host/Router/contact/coordinator类；但仍无可接纳提交、实际 `.unity` 场景和测试回执，当前只能登记为开发中，不能声称功能完成。
+- R19已出现独立执行器、实验Driver/Builder、`PhysicalGraspLab.unity` 和测试源码，初步静态搜索未发现第二套Host/Router/contact/coordinator类；但仍无可接纳提交、远端发布回执和测试运行回执，当前只能登记为开发中，不能声称功能完成。
 - 中央Windows调度是每5分钟一次性巡检并产生HANDOFF_READY，不等于真实模型调用；真实调用代理缺口仍由 `CODEX-H18-026` 跟踪。完整证据见 `evidence/automation/r19-scheduler-state-20261202.md`。
 - 真机、人体、临床、真实握力及产品性能均未验证。

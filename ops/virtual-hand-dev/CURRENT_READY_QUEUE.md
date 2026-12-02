@@ -1,6 +1,6 @@
 # 当前持续执行队列
 
-源：`blackboard.md` v1218；209项任务。状态以Blackboard为唯一事实源，本文件只提供可读快照。
+源：`blackboard.md` v1222；209项任务。状态以Blackboard为唯一事实源，本文件只提供可读快照。
 
 每个执行模型一次只执行一个主任务。领取顺序为 `IN_PROGRESS → REWORK → READY`；REVIEW_PENDING等待Codex，不应被执行模型反复重跑。
 
@@ -8,7 +8,7 @@
 
 | 负责人/执行方 | 状态 | 任务 | 优先级 | 任务版本 | 说明 |
 |---|---|---|---|---:|---|
-| 用户直派外部模型（Codex代管） | IN_PROGRESS | EXT-R19-PHYSICAL-GRASP | P0 | 3 | provider/model/session未核实；已有执行器/实验/测试源码但全部未提交，无R19 commit |
+| 用户直派外部模型（Codex代管） | IN_PROGRESS | EXT-R19-PHYSICAL-GRASP | P0 | 3 | provider/model/session未核实；已生成PhysicalGraspLab及执行器/测试源码但全部未提交，无R19 commit或测试回执 |
 | DeepSeek | IN_PROGRESS | DS-H14-023 | P2 | 3 | 当前唯一DeepSeek主任务 |
 | DeepSeek | REVIEW_PENDING | DS-H15-023 | P1 | 16 | 等Codex独立验收 |
 | DeepSeek | REVIEW_PENDING | DS-H10-020 | P2 | 7 | 等Codex独立验收 |
