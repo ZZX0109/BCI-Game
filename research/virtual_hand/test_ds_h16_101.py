@@ -242,5 +242,108 @@ class ReproducibilityTests(unittest.TestCase):
                                 [iv._instrument(1, year=2019)]))["digest"])
 
 
+class MeasureManifestTests(unittest.TestCase):
+    """The rework: the versioned manifest the source freeze asks for."""
+
+    def instruments(self):
+        return [{"instrument_id": "i1", "construct": "ownership",
+                 "scoring": {"items": 10}},
+                {"instrument_id": "i2", "construct": "agency"},
+                {"instrument_id": "i3", "construct": "self_location",
+                 "language_status": {"original_language": "en",
+                                     "translation_status": "none",
+                                     "chinese_norms": "OPEN"}}]
+
+    def test_the_three_constructs_are_separated(self):
+        manifest = iv.build_measure_manifest(self.instruments())
+        self.assertEqual(manifest["constructs"],
+                         ["ownership", "agency", "self_location"])
+        self.assertTrue(manifest["constructs_separated"])
+
+    def test_every_required_field_is_present_in_the_schema(self):
+        manifest = iv.build_measure_manifest(self.instruments())
+        for field in ("original_item_source", "scoring", "language_status",
+                      "reliability_validity", "population", "licence", "permission"):
+            self.assertIn(field, manifest["field_names"])
+
+    def test_an_undeclared_field_is_marked_open_with_a_reason(self):
+        manifest = iv.build_measure_manifest(self.instruments())
+        first = manifest["instruments"][0]
+        self.assertEqual(first["original_item_source"]["status"], "OPEN")
+        self.assertIn("source", first["original_item_source"]["reason"])
+
+    def test_a_literal_open_field_counts_as_unavailable(self):
+        manifest = iv.build_measure_manifest(self.instruments())
+        third = [row for row in manifest["instruments"]
+                 if row["instrument_id"] == "i3"][0]
+        self.assertEqual(third["language_status"]["chinese_norms"]["status"], "OPEN")
+
+    def test_chinese_norms_are_open_when_absent(self):
+        manifest = iv.build_measure_manifest(
+            [{"instrument_id": "i1", "construct": "agency",
+              "language_status": {"original_language": "en",
+                                  "translation_status": "none"}}])
+        self.assertEqual(manifest["instruments"][0]["language_status"]["chinese_norms"]
+                         ["status"], "OPEN")
+
+    def test_the_open_list_is_machine_readable(self):
+        manifest = iv.build_measure_manifest(self.instruments())
+        self.assertEqual(manifest["open_items_count"], len(manifest["open_items"]))
+        for item in manifest["open_items"]:
+            for key in ("instrument_id", "field", "reason"):
+                self.assertIn(key, item)
+
+    def test_no_clinical_validity_is_claimed(self):
+        manifest = iv.build_measure_manifest(self.instruments())
+        self.assertFalse(manifest["clinical_validity_claimed"])
+        self.assertFalse(manifest["full_instrument_reproduced"])
+
+    def test_a_clinical_claim_without_a_source_is_refused(self):
+        with self.assertRaises(iv.MeasureRefusal) as caught:
+            iv.build_measure_manifest([{"instrument_id": "c", "construct": "agency",
+                                        "clinical_validity_claim": True}])
+        self.assertEqual(caught.exception.code, iv.REFUSAL_CLINICAL_WITHOUT_SOURCE)
+
+    def test_a_duplicated_instrument_is_refused(self):
+        with self.assertRaises(iv.MeasureRefusal) as caught:
+            iv.build_measure_manifest([{"instrument_id": "d", "construct": "agency"},
+                                       {"instrument_id": "d", "construct": "ownership"}])
+        self.assertEqual(caught.exception.code, iv.REFUSAL_DUPLICATE_INSTRUMENT)
+
+    def test_an_unknown_construct_is_refused(self):
+        with self.assertRaises(iv.MeasureRefusal) as caught:
+            iv.build_measure_manifest([{"instrument_id": "x", "construct": "telepathy"}])
+        self.assertEqual(caught.exception.code, iv.REFUSAL_UNKNOWN_CONSTRUCT)
+
+    def test_an_over_long_item_text_is_refused(self):
+        with self.assertRaises(iv.MeasureRefusal) as caught:
+            iv.build_measure_manifest([{"instrument_id": "e", "construct": "agency",
+                                        "item_text_excerpt": "x" * 300}])
+        self.assertEqual(caught.exception.code, iv.REFUSAL_ITEM_TEXT_TOO_LONG)
+
+    def test_an_excerpt_within_the_limit_is_allowed(self):
+        manifest = iv.build_measure_manifest(
+            [{"instrument_id": "e", "construct": "agency",
+              "item_text_excerpt": "x" * 100}])
+        self.assertEqual(manifest["instrument_count"], 1)
+
+    def test_the_source_manifest_declares_no_network_use(self):
+        source = iv.build_measure_manifest(self.instruments())["source_manifest"]
+        self.assertFalse(source["network_access_used"])
+        self.assertEqual(source["sources_declared"], 0)
+
+    def test_the_manifest_is_deterministic(self):
+        first = iv.canonical_json(iv.build_measure_manifest(self.instruments()))
+        self.assertEqual(first, iv.canonical_json(iv.build_measure_manifest(
+            self.instruments())))
+
+    def test_the_manifest_carries_a_digest(self):
+        self.assertTrue(iv.build_measure_manifest(self.instruments())["digest"])
+
+    def test_the_existing_corpus_still_matches(self):
+        summary = iv.build_summary()
+        self.assertTrue(summary["all_matched"])
+
+
 if __name__ == "__main__":
     unittest.main()

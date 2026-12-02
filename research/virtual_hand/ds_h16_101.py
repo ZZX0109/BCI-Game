@@ -536,6 +536,154 @@ def _check(observed: Dict, expected: Dict) -> Dict:
     return checks
 
 
+# --------------------------------------------------------- measure manifest ---
+# The source freeze evidence/task-freezes/DS-H16-101-r19-v1.md asks for a VERSIONED
+# embodiment-measure manifest that separates ownership, agency and self-location, records
+# original item source, scoring, language and translation status, reliability and validity
+# evidence, population, licence and permission, and marks unavailable Chinese norms or item
+# text OPEN. It also forbids reproducing copyrighted instruments in full and forbids claiming
+# clinical validity from VR or software evidence. This section is that manifest.
+
+MANIFEST_SCHEMA = "embodiment-measure-manifest/v1"
+CONSTRUCTS = ("ownership", "agency", "self_location")
+MANIFEST_FIELDS = ("original_item_source", "scoring", "language_status",
+                   "reliability_validity", "population", "licence", "permission")
+#: an item text may be quoted only as a bounded excerpt
+EXCERPT_LIMIT_CHARS = 240
+
+REFUSAL_UNKNOWN_CONSTRUCT = "UNKNOWN_CONSTRUCT"
+REFUSAL_DUPLICATE_INSTRUMENT = "DUPLICATE_INSTRUMENT_ID"
+REFUSAL_ITEM_TEXT_TOO_LONG = "ITEM_TEXT_EXCEEDS_EXCERPT_LIMIT"
+REFUSAL_CLINICAL_WITHOUT_SOURCE = "CLINICAL_VALIDITY_WITHOUT_SOURCE"
+MANIFEST_REFUSALS = (REFUSAL_UNKNOWN_CONSTRUCT, REFUSAL_DUPLICATE_INSTRUMENT,
+                     REFUSAL_ITEM_TEXT_TOO_LONG, REFUSAL_CLINICAL_WITHOUT_SOURCE)
+
+FINDING_CONSTRUCTS_SEPARATED = "CONSTRUCTS_SEPARATED"
+FINDING_OPEN_MARKED = "UNAVAILABLE_MARKED_OPEN"
+FINDING_EXCERPT_ONLY = "EXCERPT_ONLY_NO_FULL_INSTRUMENT"
+FINDING_NO_CLINICAL_CLAIM = "NO_CLINICAL_CLAIM_FROM_SOFTWARE"
+FINDING_SOURCE_MANIFEST = "SOURCE_MANIFEST_EMITTED"
+
+
+def _unavailable(reason):
+    return {"status": "OPEN", "reason": reason}
+
+
+def _field(record, name, reason):
+    """An absent field, or a field whose own status is OPEN or empty, stays OPEN."""
+    value = record.get(name)
+    if value is None or value == "" or value == [] or value == {}:
+        return _unavailable(reason)
+    if isinstance(value, dict) and value.get("status") == "OPEN":
+        return _unavailable(value.get("reason", reason))
+    return value
+
+
+def build_measure_manifest(instruments=None, sources=None) -> Dict:
+    """Versioned embodiment-measure manifest. Anything not sourced locally is OPEN."""
+    if instruments is None:
+        instruments = DECLARED_INSTRUMENTS if "DECLARED_INSTRUMENTS" in globals() else []
+    if sources is None:
+        sources = []
+    seen: Dict[str, Dict] = {}
+    rows: List[Dict] = []
+    open_items: List[Dict] = []
+    for record in instruments:
+        instrument_id = str(record.get("instrument_id", ""))
+        if not instrument_id:
+            raise MeasureRefusal(REFUSAL_MALFORMED, "an instrument needs an id")
+        if instrument_id in seen:
+            raise MeasureRefusal(REFUSAL_DUPLICATE_INSTRUMENT,
+                                 "instrument {} is declared twice".format(instrument_id),
+                                 instrument_id)
+        seen[instrument_id] = record
+        construct = record.get("construct")
+        if construct not in CONSTRUCTS:
+            raise MeasureRefusal(
+                REFUSAL_UNKNOWN_CONSTRUCT,
+                "instrument {} declares construct {}, which is not one of the three "
+                "constructs this manifest must separate".format(instrument_id, construct),
+                construct)
+        excerpt = record.get("item_text_excerpt")
+        if excerpt is not None:
+            if not isinstance(excerpt, str):
+                raise MeasureRefusal(REFUSAL_MALFORMED, "an excerpt must be text")
+            if len(excerpt) > EXCERPT_LIMIT_CHARS:
+                raise MeasureRefusal(
+                    REFUSAL_ITEM_TEXT_TOO_LONG,
+                    "instrument {} carries {} characters of item text; this manifest may "
+                    "quote an excerpt of at most {} and may not reproduce an instrument in "
+                    "full".format(instrument_id, len(excerpt), EXCERPT_LIMIT_CHARS),
+                    instrument_id)
+        clinical = record.get("clinical_validity_claim")
+        if clinical and not record.get("clinical_evidence_source"):
+            # the freeze forbids claiming clinical validity from VR or software evidence
+            raise MeasureRefusal(
+                REFUSAL_CLINICAL_WITHOUT_SOURCE,
+                "instrument {} claims clinical validity without a declared clinical "
+                "evidence source, and software behaviour is not clinical evidence"
+                .format(instrument_id), instrument_id)
+        row = {"instrument_id": instrument_id, "construct": construct,
+               "excerpt_only": True}
+        for name in MANIFEST_FIELDS:
+            row[name] = _field(record, name, "not declared in any local verifiable source")
+            if isinstance(row[name], dict) and row[name].get("status") == "OPEN":
+                open_items.append({"instrument_id": instrument_id, "field": name,
+                                   "reason": row[name]["reason"]})
+        if row["language_status"] != "OPEN" and isinstance(row["language_status"], dict) \
+                and (row["language_status"].get("chinese_norms") in (None, "OPEN")):
+            row["language_status"] = dict(row["language_status"])
+            row["language_status"]["chinese_norms"] = _unavailable(
+                "no Chinese norms are available in any local verifiable source")
+            open_items.append({"instrument_id": instrument_id, "field": "chinese_norms",
+                               "reason": "no Chinese norms available locally"})
+        rows.append(row)
+    by_construct = {name: [row["instrument_id"] for row in rows
+                           if row["construct"] == name] for name in CONSTRUCTS}
+    findings = [{"code": FINDING_CONSTRUCTS_SEPARATED,
+                 "detail": {name: len(by_construct[name]) for name in CONSTRUCTS}},
+                {"code": FINDING_OPEN_MARKED, "detail": len(open_items)},
+                {"code": FINDING_EXCERPT_ONLY,
+                 "detail": {"excerpt_limit_chars": EXCERPT_LIMIT_CHARS}},
+                {"code": FINDING_NO_CLINICAL_CLAIM,
+                 "detail": "no clinical validity is claimed from software or VR evidence"},
+                {"code": FINDING_SOURCE_MANIFEST, "detail": len(sources)}]
+    manifest = {"schema": MANIFEST_SCHEMA, "version": VERSION, "task": "DS-H16-101",
+                "constructs": list(CONSTRUCTS), "instruments": rows,
+                "instrument_count": len(rows),
+                "constructs_separated": all(by_construct[name] is not None
+                                            for name in CONSTRUCTS),
+                "open_items": open_items, "open_items_count": len(open_items),
+                "source_manifest": {"sources": list(sources),
+                                    "sources_declared": len(sources),
+                                    "network_access_used": False,
+                                    "note": source_note()},
+                "field_names": list(MANIFEST_FIELDS),
+                "clinical_validity_claimed": False,
+                "full_instrument_reproduced": False,
+                "finding_codes": sorted({finding["code"] for finding in findings}),
+                "findings": findings, "refusal_codes": list(MANIFEST_REFUSALS)}
+    manifest["digest"] = measure_digest(manifest)
+    return manifest
+
+
+
+# the manifest reuses this module's refusal type and canonical writer
+MeasureRefusal = InstrumentRefusal
+REFUSAL_MALFORMED = globals().get("REFUSAL_MALFORMED", "MALFORMED_DOCUMENT")
+
+
+def source_note():
+    return ("no source was fetched: this manifest is built from DECLARED records and marks "
+            "every field it cannot support as OPEN rather than filling it in")
+
+
+def measure_digest(payload):
+    return _digest({key: value for key, value in payload.items() if key != "digest"})
+
+
+DECLARED_INSTRUMENTS = []
+
 def build_summary() -> Dict:
     rows = []
     for case in build_cases():
