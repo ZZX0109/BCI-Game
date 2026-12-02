@@ -1,0 +1,14 @@
+{
+  "board_sha256": "86743407304a86a5bd7c7667828f9de636aea184e613b276c8af1f7fde08d55a",
+  "committed_at": "2026-12-02T17:39:01+08:00",
+  "created_at": "2026-12-02T17:39:01+08:00",
+  "from_spec_version": 1,
+  "from_version": 1414,
+  "op_id": "post-stage2-20261202-spec-glm-h01-102",
+  "schema": 1,
+  "spec_path": "state/task_specs/GLM-H01-102.v2.json",
+  "status": "COMMITTED",
+  "task_id": "GLM-H01-102",
+  "to_spec_version": 2,
+  "to_version": 1415
+}

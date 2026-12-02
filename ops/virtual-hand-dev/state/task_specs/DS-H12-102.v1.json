@@ -1,0 +1,126 @@
+{
+  "id": "DS-H12-102",
+  "parent_task_id": "DS-H12-101",
+  "h_module": "H12",
+  "owner": "deepseek",
+  "phase": "P2-UNITY-KEYBOARD-TRACE-PARITY",
+  "spec_version": 1,
+  "initial_state": "TODO",
+  "priority": "P0",
+  "problem": "把 Unity 十指键盘的已提交软件 trace 读入独立 Python 真值层，逐事件比较身份、来源、按压/终态与文本。给当前键盘回归使用。",
+  "current_code": "BCI-Game 186bbc7 中已有 typing_truth_replay.py 与 interaction_metrics.py。Unity 6e06a0886d2ab73d172a6b93ea5e72f41705567f 有候选 TenFingerInputArbiter、KeyboardContactIngress 和固定输入测试，可消费为实现对照，候选输出不是真值。",
+  "dependencies": [
+    "DS-H12-001 ACCEPTED",
+    "DS-H12-021 ACCEPTED",
+    "GLM-H12-151 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h12-102",
+  "git_baseline": "agent/deepseek-h12-102-unity-parity@186bbc7234f6b33128f14fb4bb8d94c42ca4eebe; verified clean",
+  "targets": {
+    "files": [
+      "research/virtual_hand/unity_keyboard_trace_parity.py",
+      "research/virtual_hand/test_unity_keyboard_trace_parity.py",
+      "research/virtual_hand/fixtures/h12_keyboard_parity/**",
+      "research/virtual_hand/DS-H12-102.md"
+    ],
+    "classes": [
+      "Unity-keyboard trace reader and event parity CLI"
+    ],
+    "functions": [
+      "normalize Unity controlled replay",
+      "compare to independent event/text expectations"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "typed trace adapter, immutable bilingual event order fixtures and difference report"
+    ],
+    "modify": [
+      "task-owned Python only"
+    ],
+    "preserve": [
+      "existing typing_truth_replay, interaction_metrics, unshared test truth and accepted Unity baseline"
+    ]
+  },
+  "algorithm": {
+    "method": "Keep sample source, hand, digit, epoch, sequence and key identity per row. Compare raw authorized edges plus emitted text on the same frozen controlled input against independent Python expected edges.",
+    "rationale": "The DS classifiers and metrics already exist. Unity replay conversion identifies concrete causal mismatches the current keyboard integration can act on."
+  },
+  "io": {
+    "inputs": [
+      "Unity pinned commit 6e06a08; TenFingerInputArbiterTests sample commands with manually derived expected outcomes and declared clocks",
+      "Existing typing_truth_replay schema plus separately labelled HID controls"
+    ],
+    "outputs": [
+      "per-case mismatch with first differing edge and ID; per-digit/terminal matrix and text counts"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "Use board-local coordinates only when the source fixture has them. Contact identity still requires digit, key and epoch."
+    ],
+    "units": [
+      "Seconds under each declared clock; canonical ordering uses event identity and source sequence."
+    ],
+    "provenance": [
+      "Asset-derived/manually driven/synthetic evidence must be tagged by source"
+    ],
+    "permissions": [
+      "Isolated source and local synthetic or existing repository assets only"
+    ]
+  },
+  "steps": [
+    "Pin Unity source and fixture input hashes. Represent raw contact, software-admitted events, emitted text and HID in separate lanes.",
+    "Use at least six cases covering both thumbs and four other digits, two-hand chords, repeats, inverse terminal order and epoch reset. Invoke the existing evaluation code.",
+    "Add mutation tests deleting/exchanging a terminal or digit, early Up, duplicate and stale epoch. Show the actual mismatch rather than rewriting expected output to mirror Unity.",
+    "Deliver exact producer mapping and command for GLM H12-101/102 consumers."
+  ],
+  "edge_cases": [
+    "Right/top edges, vertex degeneracy, gaps, off-board, signed height and fractional-meter conversion tests separated from integer truth"
+  ],
+  "experiments": [
+    "Hand-authored reference cases and layout order, widened key, slab and inclusive-upper-bound mutations.",
+    "Paths must not manufacture expected results using Unity or a second call to the same classifier."
+  ],
+  "tests": {
+    "unit": [
+      "fixed-edge, terminal/session correlation and malformed inputs"
+    ],
+    "integration": [
+      "replay exact keyboard fixture from the pinned Unity tests"
+    ],
+    "visual": [
+      "Optional keyboard video links are illustrations. Scoring uses fixed ordered input and event records."
+    ]
+  },
+  "metrics": [
+    "6 or more traces with pinned fixture hashes. Gesture truth, VIRTUAL_CONTACT output and HID truth remain separate.",
+    "All seeded identity, terminal and epoch mutations detected and explained."
+  ],
+  "reproduce_commands": [
+    "python -B -m unittest research.virtual_hand.test_unity_keyboard_trace_parity -v",
+    "python -B -m research.virtual_hand.unity_keyboard_trace_parity --help"
+  ],
+  "artifacts": [
+    "unit results, exact case schema, parity output and mapping"
+  ],
+  "deliverables": [
+    "task-scoped clean commit, reproducible test commands and GLM integration notes"
+  ],
+  "acceptance": [
+    "At least six identical Unity/Python controlled inputs, each independently expected. Both thumbs remain separate; raw-to-terminal order and no ghost after cancel tracked.",
+    "Report mismatch by event ID, source, first failure, explicit denominators and fit for GLM. Synthetic fixtures and software replay labelled as such. No HID-to-digit inference."
+  ],
+  "downstream_dependencies": [
+    "GLM-H12-101",
+    "GLM-H12-102",
+    "CODEX-H12-002"
+  ],
+  "rollback": [
+    "Isolate or revert the task commit on its branch without affecting other worktrees."
+  ],
+  "forbidden_scope": [
+    "Python-only candidate differential. Existing Unity runtime and own other worker worktrees are read-only.",
+    "Continue fixed DeepSeek session and approved route. No new cycle budget."
+  ]
+}

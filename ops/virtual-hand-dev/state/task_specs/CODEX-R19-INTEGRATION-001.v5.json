@@ -1,0 +1,154 @@
+{
+  "id": "CODEX-R19-INTEGRATION-001",
+  "parent_task_id": "EXT-R19-STAGE2-INHAND",
+  "h_module": "H18",
+  "phase": "R19-STAGE2-UNIFIED-INTEGRATION-ADMISSION-V4",
+  "owner": "codex",
+  "spec_version": 5,
+  "priority": "P0",
+  "problem": "Create one unified integration candidate from accepted R18, R19 physical grasp and stage-two active in-hand manipulation only after independent H08/H09/H10/H11 gates pass.",
+  "current_code": "R18 4a3b32180585f18728c2e25b9f7431be3dfe665c remains the production baseline. Local isolated candidate is codex/virtual-hand-integration-candidate-20261202@885f5a78d4a706ed5f7273a0da03e4af5cdc6223. H08 and H11 pass for repaired R19. H09 found a reproducible acquisition-window breach in newly generated 885f5a7 PlayMode evidence. Stage 2 is tracked separately and requires a clean eligible submission.",
+  "dependencies": [
+    "EXT-R19-PHYSICAL-GRASP ACCEPTED",
+    "EXT-R19-STAGE2-INHAND ACCEPTED",
+    "CODEX-H08-003 ACCEPTED",
+    "CODEX-H09-001 ACCEPTED",
+    "CODEX-H10-001 ACCEPTED",
+    "CODEX-H11-001 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261202/codex-virtual-hand-integration-candidate",
+  "git_baseline": "R18 4a3b32180585f18728c2e25b9f7431be3dfe665c -> R19 software candidate 885f5a78d4a706ed5f7273a0da03e4af5cdc6223; add only independently admitted Stage 2 and re-evaluate one final SHA.",
+  "targets": {
+    "files": [
+      "admitted R19 and stage-two task-owned files",
+      "minimal reviewed shared patches",
+      "evidence/R19-stage2-integration/**"
+    ],
+    "classes": [
+      "CodexR19Stage2AdmissionManifest",
+      "existing production authority components as read-only dependencies"
+    ],
+    "functions": [
+      "verify_ownership",
+      "apply_admitted_commits",
+      "run_end_to_end_gates",
+      "publish_candidate_receipt"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "integration manifest, conflict decisions, actual call graph and grouped end-to-end receipts"
+    ],
+    "modify": [
+      "only minimal shared seams proven necessary by review"
+    ],
+    "preserve": [
+      "one writer, contact FSM, object owner and physical executor",
+      "R18/R19/stage-two original scenes and evidence",
+      "keyboard, piano, VR and high-DOF modules"
+    ]
+  },
+  "algorithm": {
+    "method": "Commit-level admission with exact ancestry, public-file ownership, call-graph, independent functional gates and grouped regression checks.",
+    "rationale": "A unified baseline is a verified Git SHA and executable path, not an aggregation of reports or dirty worktrees."
+  },
+  "io": {
+    "inputs": [
+      "accepted R19 and stage-two commits plus H08/H09/H10/H11 receipts"
+    ],
+    "outputs": [
+      "one unified candidate commit SHA or an explicit REWORK/REJECT decision"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "declared world, wrist/palm-local, object-local and joint-local frames"
+    ],
+    "units": [
+      "metres, seconds and radians"
+    ],
+    "provenance": [
+      "MANUAL, REPLAY, DEVICE, INFERENCE, ASSISTANCE and engine simulation remain distinct"
+    ],
+    "permissions": [
+      "local isolated integration and an existing authorized candidate branch only; no main merge"
+    ]
+  },
+  "steps": [
+    "verify clean exact dependency commits and evidence hashes",
+    "Anchor H09/H11 on the exact repaired R19 input 885f5a78d4a706ed5f7273a0da03e4af5cdc6223 or the separately admitted successor. Rerun H08/H09/H10/H11 on the final combined head.",
+    "review every shared-file diff against the public ownership manifest",
+    "create the isolated integration worktree from the accepted R18 lineage",
+    "apply task-owned commits and separately adjudicate minimal shared patches",
+    "run H08/H09/H10/H11 gates and targeted R19/stage-two scenes",
+    "run shared control/contact/ownership/keyboard/piano/high-DOF regression selected by changed files",
+    "record the final candidate SHA or evidence-backed rework decision"
+  ],
+  "edge_cases": [
+    "mixed-scope commit",
+    "dirty evidence",
+    "duplicate authority",
+    "keyboard/piano conflict",
+    "stage-two scene runs while production path is disconnected",
+    "provenance relabelling"
+  ],
+  "experiments": [
+    "R18 replay default versus R19 physical path",
+    "active-finger versus wrist/preset manipulation",
+    "release/cancel/loss/two-way handoff",
+    "unseen manipulation sequence"
+  ],
+  "tests": {
+    "unit": [
+      "authority, contact, ownership, constraint and motion-source invariants"
+    ],
+    "integration": [
+      "actual R19/stage-two call graph and all independent gates"
+    ],
+    "visual": [
+      "integrated scene capture when rendering is available, backed by machine evidence"
+    ]
+  },
+  "metrics": [
+    "zero duplicate authority components",
+    "zero unreviewed shared conflicts",
+    "all selected tests have exact receipts",
+    "final candidate SHA and tree are clean and reproducible"
+  ],
+  "reproduce_commands": [
+    "commit ancestry and changed-file checks",
+    "R19/stage-two targeted EditMode/PlayMode filters",
+    "Codex grouped regression"
+  ],
+  "artifacts": [
+    "admission manifest",
+    "test results",
+    "conflict decisions",
+    "review report",
+    "exact integration SHA"
+  ],
+  "deliverables": [
+    "accepted unified candidate commit or evidence-backed rework decision"
+  ],
+  "acceptance": [
+    "Every declared task dependency is ACCEPTED at an exact reviewable commit.",
+    "One isolated Unity candidate SHA passes H08 contact differential, H09 physical grasp, H10 in-hand attribution and H11 ownership tests against freshly generated evidence. Both mass/friction profiles acquire before the declared motion measurement and independently close.",
+    "Unique input writer, contact state machine, grasp ownership and physics executor. Original R18 and R19 experimental scenes and historical evidence remain available.",
+    "Record candidate and accepted SHAs separately. Verify the actual worktree, targeted and grouped Unity results, acceptance report and release baseline before advancing the production pointer."
+  ],
+  "downstream_dependencies": [
+    "EXT-FREE-HAND-SANDBOX",
+    "future production-scene admission",
+    "third-stage bimanual assembly"
+  ],
+  "rollback": [
+    "drop the isolated candidate or revert only admitted external commits"
+  ],
+  "forbidden_scope": [
+    "no automatic main merge",
+    "no dirty-main integration",
+    "no dependency install or Unity upgrade",
+    "no acceptance from reports alone",
+    "no loss of earlier scenes or evidence"
+  ]
+}

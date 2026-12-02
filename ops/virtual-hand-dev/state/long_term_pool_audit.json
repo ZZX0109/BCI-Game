@@ -2,56 +2,58 @@
   "schema": 2,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 1389,
-    "board_sha256": "f966e7c36ccdef43f88d8b1c475780ec088b2818bf58e04e408031032ff445b8"
+    "board_version": 1437,
+    "board_sha256": "d7913fc66e0f9ada64c24e5d35e869a4ddfb0732b78c6c6fd082daf3d3709bf9"
   },
-  "task_count": 211,
-  "spec_count": 211,
+  "task_count": 217,
+  "spec_count": 217,
   "counts_by_state": {
-    "ACCEPTED": 94,
-    "READY": 11,
-    "TODO": 74,
-    "BLOCKED": 6,
-    "IN_PROGRESS": 2,
+    "ACCEPTED": 95,
+    "READY": 9,
+    "TODO": 75,
+    "REWORK": 8,
+    "BLOCKED": 7,
+    "IN_PROGRESS": 3,
     "CANCELLED": 8,
-    "REWORK": 13,
-    "REVIEW_PENDING": 3
+    "REVIEW_PENDING": 12
   },
   "counts_by_owner": {
-    "codex": 37,
+    "codex": 42,
     "glm": 123,
-    "deepseek": 51
+    "deepseek": 52
   },
   "counts_by_owner_and_state": {
     "codex": {
-      "ACCEPTED": 10,
-      "READY": 8,
-      "TODO": 14,
+      "ACCEPTED": 11,
+      "READY": 7,
+      "TODO": 18,
+      "REWORK": 1,
       "BLOCKED": 4,
       "IN_PROGRESS": 1
     },
     "glm": {
       "ACCEPTED": 48,
-      "TODO": 54,
+      "TODO": 51,
       "CANCELLED": 7,
-      "REWORK": 7,
-      "BLOCKED": 2,
-      "READY": 2,
-      "REVIEW_PENDING": 3
+      "REVIEW_PENDING": 10,
+      "BLOCKED": 3,
+      "READY": 1,
+      "REWORK": 1,
+      "IN_PROGRESS": 2
     },
     "deepseek": {
       "ACCEPTED": 36,
       "CANCELLED": 1,
       "TODO": 6,
-      "READY": 1,
+      "REVIEW_PENDING": 2,
       "REWORK": 6,
-      "IN_PROGRESS": 1
+      "READY": 1
     }
   },
   "missing_specs": [],
   "missing_dependency_ids": [],
   "dependency_cycles": [],
-  "planned_freeze_count": 78,
+  "planned_freeze_count": 83,
   "planned_freeze_ids": [
     "CODEX-H18-101",
     "CODEX-H18-102",
@@ -64,6 +66,10 @@
     "DS-H16-101",
     "DS-H18-101",
     "DS-H18-102",
+    "EXT-R19-STAGE3-BIMANUAL",
+    "EXT-R19-STAGE4-TOOLS",
+    "EXT-R19-STAGE5-DAILY",
+    "EXT-R19-STAGE6-DEXTERITY",
     "GLM-H01-101",
     "GLM-H01-102",
     "GLM-H01-103",
@@ -114,6 +120,7 @@
     "GLM-H15-101",
     "GLM-H15-102",
     "GLM-H16-101",
+    "GLM-H16-102",
     "GLM-H16-103",
     "GLM-H17-106",
     "GLM-H17-107",
@@ -132,10 +139,8 @@
     "GLM-H18-105",
     "GLM-H18-106"
   ],
-  "resolved_source_freeze_count": 1,
-  "resolved_source_freeze_ids": [
-    "GLM-H16-102"
-  ],
+  "resolved_source_freeze_count": 0,
+  "resolved_source_freeze_ids": [],
   "tasks": [
     {
       "id": "CODEX-H02-001",
@@ -380,7 +385,7 @@
       "owner": "codex",
       "module": "H09",
       "priority": "P1",
-      "state": "READY",
+      "state": "REWORK",
       "parent": "NONE",
       "dependencies": [
         "EXT-R19-PHYSICAL-GRASP",
@@ -418,7 +423,7 @@
       "owner": "codex",
       "module": "H11",
       "priority": "P1",
-      "state": "READY",
+      "state": "ACCEPTED",
       "parent": "NONE",
       "dependencies": [
         "EXT-R19-PHYSICAL-GRASP",
@@ -461,8 +466,7 @@
       ],
       "unaccepted_dependencies": [
         "GLM-H12-020",
-        "CODEX-H12-002",
-        "CODEX-H11-001"
+        "CODEX-H12-002"
       ],
       "spec_path": "state/task_specs/CODEX-H12-004.v1.json",
       "source_freeze_required": false,
@@ -714,10 +718,9 @@
       "unaccepted_dependencies": [
         "EXT-R19-STAGE2-INHAND",
         "CODEX-H09-001",
-        "CODEX-H10-001",
-        "CODEX-H11-001"
+        "CODEX-H10-001"
       ],
-      "spec_path": "state/task_specs/CODEX-R19-INTEGRATION-001.v4.json",
+      "spec_path": "state/task_specs/CODEX-R19-INTEGRATION-001.v5.json",
       "source_freeze_required": false,
       "source_freeze_record": null
     },
@@ -730,13 +733,15 @@
       "parent": "EXT-R19-STAGE2-INHAND",
       "dependencies": [
         "EXT-R19-STAGE2-INHAND",
-        "CODEX-R19-INTEGRATION-001"
+        "CODEX-R19-INTEGRATION-001",
+        "CODEX-H15-003"
       ],
       "unaccepted_dependencies": [
         "EXT-R19-STAGE2-INHAND",
-        "CODEX-R19-INTEGRATION-001"
+        "CODEX-R19-INTEGRATION-001",
+        "CODEX-H15-003"
       ],
-      "spec_path": "state/task_specs/EXT-FREE-HAND-SANDBOX.v1.json",
+      "spec_path": "state/task_specs/EXT-FREE-HAND-SANDBOX.v2.json",
       "source_freeze_required": false,
       "source_freeze_record": null
     },
@@ -754,6 +759,91 @@
       "unaccepted_dependencies": [],
       "spec_path": "state/task_specs/EXT-R19-STAGE2-INHAND.v2.json",
       "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "CODEX-H15-003",
+      "owner": "codex",
+      "module": "H15",
+      "priority": "P0",
+      "state": "READY",
+      "parent": "EXT-FREE-HAND-SANDBOX",
+      "dependencies": [
+        "CODEX-H15-002",
+        "GLM-H15-020",
+        "CODEX-H02-001"
+      ],
+      "unaccepted_dependencies": [],
+      "spec_path": "state/task_specs/CODEX-H15-003.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "EXT-R19-STAGE3-BIMANUAL",
+      "owner": "codex",
+      "module": "H11",
+      "priority": "P1",
+      "state": "TODO",
+      "parent": "EXT-FREE-HAND-SANDBOX",
+      "dependencies": [
+        "EXT-FREE-HAND-SANDBOX"
+      ],
+      "unaccepted_dependencies": [
+        "EXT-FREE-HAND-SANDBOX"
+      ],
+      "spec_path": "state/task_specs/EXT-R19-STAGE3-BIMANUAL.v1.json",
+      "source_freeze_required": true,
+      "source_freeze_record": null
+    },
+    {
+      "id": "EXT-R19-STAGE4-TOOLS",
+      "owner": "codex",
+      "module": "H09",
+      "priority": "P1",
+      "state": "TODO",
+      "parent": "EXT-R19-STAGE3-BIMANUAL",
+      "dependencies": [
+        "EXT-R19-STAGE3-BIMANUAL"
+      ],
+      "unaccepted_dependencies": [
+        "EXT-R19-STAGE3-BIMANUAL"
+      ],
+      "spec_path": "state/task_specs/EXT-R19-STAGE4-TOOLS.v1.json",
+      "source_freeze_required": true,
+      "source_freeze_record": null
+    },
+    {
+      "id": "EXT-R19-STAGE5-DAILY",
+      "owner": "codex",
+      "module": "H17",
+      "priority": "P1",
+      "state": "TODO",
+      "parent": "EXT-R19-STAGE4-TOOLS",
+      "dependencies": [
+        "EXT-R19-STAGE4-TOOLS"
+      ],
+      "unaccepted_dependencies": [
+        "EXT-R19-STAGE4-TOOLS"
+      ],
+      "spec_path": "state/task_specs/EXT-R19-STAGE5-DAILY.v1.json",
+      "source_freeze_required": true,
+      "source_freeze_record": null
+    },
+    {
+      "id": "EXT-R19-STAGE6-DEXTERITY",
+      "owner": "codex",
+      "module": "H10",
+      "priority": "P1",
+      "state": "TODO",
+      "parent": "EXT-R19-STAGE5-DAILY",
+      "dependencies": [
+        "EXT-R19-STAGE5-DAILY"
+      ],
+      "unaccepted_dependencies": [
+        "EXT-R19-STAGE5-DAILY"
+      ],
+      "spec_path": "state/task_specs/EXT-R19-STAGE6-DEXTERITY.v1.json",
+      "source_freeze_required": true,
       "source_freeze_record": null
     },
     {
@@ -1249,7 +1339,7 @@
       "owner": "glm",
       "module": "H08",
       "priority": "P1",
-      "state": "REWORK",
+      "state": "REVIEW_PENDING",
       "parent": "NONE",
       "dependencies": [
         "GLM-H08-021",
@@ -1440,11 +1530,13 @@
       "owner": "glm",
       "module": "H01",
       "priority": "P0",
-      "state": "TODO",
+      "state": "BLOCKED",
       "parent": "GLM-H01-021",
-      "dependencies": [],
+      "dependencies": [
+        "GLM-H01-151"
+      ],
       "unaccepted_dependencies": [],
-      "spec_path": "state/task_specs/GLM-H01-101.v1.json",
+      "spec_path": "state/task_specs/GLM-H01-101.v2.json",
       "source_freeze_required": true,
       "source_freeze_record": null
     },
@@ -1453,16 +1545,15 @@
       "owner": "glm",
       "module": "H01",
       "priority": "P0",
-      "state": "TODO",
+      "state": "REVIEW_PENDING",
       "parent": "NONE",
       "dependencies": [
-        "GLM-H01-101",
+        "GLM-H01-151",
+        "GLM-H02-011",
         "CODEX-H02-001"
       ],
-      "unaccepted_dependencies": [
-        "GLM-H01-101"
-      ],
-      "spec_path": "state/task_specs/GLM-H01-102.v1.json",
+      "unaccepted_dependencies": [],
+      "spec_path": "state/task_specs/GLM-H01-102.v2.json",
       "source_freeze_required": true,
       "source_freeze_record": null
     },
@@ -1605,11 +1696,15 @@
       "owner": "glm",
       "module": "H02",
       "priority": "P0",
-      "state": "TODO",
+      "state": "READY",
       "parent": "NONE",
-      "dependencies": [],
+      "dependencies": [
+        "GLM-H02-151",
+        "GLM-H02-011",
+        "GLM-H01-151"
+      ],
       "unaccepted_dependencies": [],
-      "spec_path": "state/task_specs/GLM-H02-107.v1.json",
+      "spec_path": "state/task_specs/GLM-H02-107.v2.json",
       "source_freeze_required": true,
       "source_freeze_record": null
     },
@@ -1983,11 +2078,11 @@
       "owner": "glm",
       "module": "H10",
       "priority": "P2",
-      "state": "REWORK",
+      "state": "IN_PROGRESS",
       "parent": "GLM-H10-020",
       "dependencies": [],
       "unaccepted_dependencies": [],
-      "spec_path": "state/task_specs/GLM-H10-102.v1.json",
+      "spec_path": "state/task_specs/GLM-H10-102.v3.json",
       "source_freeze_required": true,
       "source_freeze_record": null
     },
@@ -2045,13 +2140,13 @@
       "state": "TODO",
       "parent": "NONE",
       "dependencies": [
-        "GLM-H11-101",
-        "CODEX-R19-INTEGRATION-001"
+        "EXT-R19-STAGE3-BIMANUAL",
+        "GLM-H11-101"
       ],
       "unaccepted_dependencies": [
-        "CODEX-R19-INTEGRATION-001"
+        "EXT-R19-STAGE3-BIMANUAL"
       ],
-      "spec_path": "state/task_specs/GLM-H11-103.v2.json",
+      "spec_path": "state/task_specs/GLM-H11-103.v3.json",
       "source_freeze_required": true,
       "source_freeze_record": null
     },
@@ -2060,7 +2155,7 @@
       "owner": "glm",
       "module": "H12",
       "priority": "P0",
-      "state": "REWORK",
+      "state": "IN_PROGRESS",
       "parent": "GLM-H12-020",
       "dependencies": [],
       "unaccepted_dependencies": [],
@@ -2073,7 +2168,7 @@
       "owner": "glm",
       "module": "H12",
       "priority": "P0",
-      "state": "REWORK",
+      "state": "REVIEW_PENDING",
       "parent": "GLM-H12-020",
       "dependencies": [
         "GLM-H11-020"
@@ -2123,7 +2218,7 @@
       "owner": "glm",
       "module": "H12",
       "priority": "P1",
-      "state": "REWORK",
+      "state": "REVIEW_PENDING",
       "parent": "NONE",
       "dependencies": [
         "GLM-H08-021",
@@ -2300,7 +2395,7 @@
       "owner": "glm",
       "module": "H16",
       "priority": "P2",
-      "state": "READY",
+      "state": "REVIEW_PENDING",
       "parent": "NONE",
       "dependencies": [
         "GLM-H16-101",
@@ -2308,8 +2403,8 @@
       ],
       "unaccepted_dependencies": [],
       "spec_path": "state/task_specs/GLM-H16-102.v1.json",
-      "source_freeze_required": false,
-      "source_freeze_record": "evidence/task-freezes/GLM-H16-102-v1.md"
+      "source_freeze_required": true,
+      "source_freeze_record": null
     },
     {
       "id": "GLM-H16-103",
@@ -2350,7 +2445,7 @@
       "owner": "glm",
       "module": "H17",
       "priority": "P1",
-      "state": "REWORK",
+      "state": "REVIEW_PENDING",
       "parent": "NONE",
       "dependencies": [
         "GLM-H17-020",
@@ -2398,7 +2493,7 @@
       "owner": "glm",
       "module": "H17",
       "priority": "P1",
-      "state": "READY",
+      "state": "REVIEW_PENDING",
       "parent": "NONE",
       "dependencies": [
         "GLM-H17-020",
@@ -2575,14 +2670,14 @@
       "state": "TODO",
       "parent": "NONE",
       "dependencies": [
-        "CODEX-R19-INTEGRATION-001",
+        "EXT-R19-STAGE5-DAILY",
         "GLM-H11-103"
       ],
       "unaccepted_dependencies": [
-        "CODEX-R19-INTEGRATION-001",
+        "EXT-R19-STAGE5-DAILY",
         "GLM-H11-103"
       ],
-      "spec_path": "state/task_specs/GLM-H17-115.v2.json",
+      "spec_path": "state/task_specs/GLM-H17-115.v3.json",
       "source_freeze_required": true,
       "source_freeze_record": null
     },
@@ -3261,7 +3356,7 @@
       "owner": "deepseek",
       "module": "H10",
       "priority": "P2",
-      "state": "READY",
+      "state": "REVIEW_PENDING",
       "parent": "NONE",
       "dependencies": [
         "DS-H10-020",
@@ -3373,7 +3468,7 @@
       "owner": "deepseek",
       "module": "H15",
       "priority": "P1",
-      "state": "IN_PROGRESS",
+      "state": "REVIEW_PENDING",
       "parent": "NONE",
       "dependencies": [
         "DS-H15-001",
@@ -3601,6 +3696,23 @@
       ],
       "unaccepted_dependencies": [],
       "spec_path": "state/task_specs/DS-H10-151.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "DS-H12-102",
+      "owner": "deepseek",
+      "module": "H12",
+      "priority": "P0",
+      "state": "READY",
+      "parent": "DS-H12-101",
+      "dependencies": [
+        "DS-H12-001",
+        "DS-H12-021",
+        "GLM-H12-151"
+      ],
+      "unaccepted_dependencies": [],
+      "spec_path": "state/task_specs/DS-H12-102.v1.json",
       "source_freeze_required": false,
       "source_freeze_record": null
     }

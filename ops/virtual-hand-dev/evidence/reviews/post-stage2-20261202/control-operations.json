@@ -1,0 +1,304 @@
+{
+  "board_version": 1437,
+  "board_sha256": "d7913fc66e0f9ada64c24e5d35e869a4ddfb0732b78c6c6fd082daf3d3709bf9",
+  "task_count": 217,
+  "states": {
+    "ACCEPTED": 95,
+    "READY": 9,
+    "TODO": 75,
+    "REWORK": 8,
+    "BLOCKED": 7,
+    "IN_PROGRESS": 3,
+    "CANCELLED": 8,
+    "REVIEW_PENDING": 12
+  },
+  "ready_per_role": {
+    "glm": 1,
+    "deepseek": 1,
+    "codex": 7
+  },
+  "operations": [
+    {
+      "action": "transition_task",
+      "actor": "codex",
+      "after_sha256": "d86239e9490158d0ab4e5b3d29c827b46ba2fa4a97f9ce759551d2ea406d4ffb",
+      "before_sha256": "a13a88ce2f4d0470ed6e1d5636ef3603d8153d27f70c28a641b734c234a90e3c",
+      "op_id": "codex-stage2-audit-h09-claim-20261202",
+      "snapshot": "snapshots\\blackboard.v1400.20261202T172609.519666.ff323d1c.md",
+      "task_id": "CODEX-H09-001",
+      "timestamp": "2026-12-02T17:26:09+08:00",
+      "to_state": "IN_PROGRESS"
+    },
+    {
+      "action": "transition_task",
+      "actor": "codex",
+      "after_sha256": "e8402028da1c08eee6d768b3d9fd568a6f0d71a47f8b3be3f31dfc31c39de146",
+      "before_sha256": "d86239e9490158d0ab4e5b3d29c827b46ba2fa4a97f9ce759551d2ea406d4ffb",
+      "op_id": "codex-stage2-audit-h09-submit-20261202",
+      "snapshot": "snapshots\\blackboard.v1401.20261202T172859.992867.efc5f931.md",
+      "task_id": "CODEX-H09-001",
+      "timestamp": "2026-12-02T17:29:00+08:00",
+      "to_state": "REVIEW_PENDING"
+    },
+    {
+      "action": "transition_task",
+      "actor": "codex",
+      "after_sha256": "a11cbd582d8625fd1120d6ad774e7fae75f9f91ef807f415165185bec279015c",
+      "before_sha256": "e8402028da1c08eee6d768b3d9fd568a6f0d71a47f8b3be3f31dfc31c39de146",
+      "op_id": "codex-stage2-audit-h09-rework-20261202",
+      "snapshot": "snapshots\\blackboard.v1402.20261202T172900.994104.33c90a67.md",
+      "task_id": "CODEX-H09-001",
+      "timestamp": "2026-12-02T17:29:01+08:00",
+      "to_state": "REWORK"
+    },
+    {
+      "action": "transition_task",
+      "actor": "codex",
+      "after_sha256": "9f96530c754100917dacdca7aaf4d05866fe55b296ee4826f39cb963000c3a1e",
+      "before_sha256": "a11cbd582d8625fd1120d6ad774e7fae75f9f91ef807f415165185bec279015c",
+      "op_id": "codex-stage2-audit-h11-claim-20261202",
+      "snapshot": "snapshots\\blackboard.v1403.20261202T172901.982832.60025be8.md",
+      "task_id": "CODEX-H11-001",
+      "timestamp": "2026-12-02T17:29:01+08:00",
+      "to_state": "IN_PROGRESS"
+    },
+    {
+      "action": "transition_task",
+      "actor": "codex",
+      "after_sha256": "d3a9894813db8afeec24128f6a7a869f2586b88c6be9a7330df1b4ae2749997b",
+      "before_sha256": "9f96530c754100917dacdca7aaf4d05866fe55b296ee4826f39cb963000c3a1e",
+      "op_id": "codex-stage2-audit-h11-submit-20261202",
+      "snapshot": "snapshots\\blackboard.v1404.20261202T173117.354249.354de6ed.md",
+      "task_id": "CODEX-H11-001",
+      "timestamp": "2026-12-02T17:31:17+08:00",
+      "to_state": "REVIEW_PENDING"
+    },
+    {
+      "action": "transition_task",
+      "actor": "codex",
+      "after_sha256": "9daae306c92c71edc1dfaa508f7fd717d3eb38530438c1ff7e4e91daf2ec966a",
+      "before_sha256": "d3a9894813db8afeec24128f6a7a869f2586b88c6be9a7330df1b4ae2749997b",
+      "op_id": "codex-stage2-audit-h11-accept-20261202",
+      "snapshot": "snapshots\\blackboard.v1405.20261202T173118.427655.8c61404f.md",
+      "task_id": "CODEX-H11-001",
+      "timestamp": "2026-12-02T17:31:18+08:00",
+      "to_state": "ACCEPTED"
+    },
+    {
+      "action": "register_batch",
+      "actor": "codex",
+      "after_sha256": "44688c1eafd0170c2a5028d96c204e2227b0e20a33990e12b0a7da8d004a329a",
+      "before_sha256": "f2766047b2d5628d265c9c104c3a98ce9868fbec4b4db982730df5c10a7d3b14",
+      "op_id": "post-stage2-20261202-register",
+      "snapshot": "snapshots\\blackboard.v1410.20261202T173857.521118.d722d039.md",
+      "task_count": 6,
+      "timestamp": "2026-12-02T17:38:57+08:00"
+    },
+    {
+      "action": "version_task_spec",
+      "actor": "codex",
+      "after_sha256": "59f196e908be1759552c08c5402bb4a131f2b2f8121029f3e6106fafcdf7f4da",
+      "before_sha256": "44688c1eafd0170c2a5028d96c204e2227b0e20a33990e12b0a7da8d004a329a",
+      "op_id": "post-stage2-20261202-spec-codex-r19-integration-001",
+      "snapshot": "snapshots\\blackboard.v1411.20261202T173858.436529.4208472a.md",
+      "task_id": "CODEX-R19-INTEGRATION-001",
+      "timestamp": "2026-12-02T17:38:58+08:00"
+    },
+    {
+      "action": "version_task_spec",
+      "actor": "codex",
+      "after_sha256": "d0123d5876802a2e9234f00a19649c8fa008f36f8c4cd2e98c61e15c0605fc3d",
+      "before_sha256": "59f196e908be1759552c08c5402bb4a131f2b2f8121029f3e6106fafcdf7f4da",
+      "op_id": "post-stage2-20261202-spec-ext-free-hand-sandbox",
+      "snapshot": "snapshots\\blackboard.v1412.20261202T173859.337687.0ffc54ea.md",
+      "task_id": "EXT-FREE-HAND-SANDBOX",
+      "timestamp": "2026-12-02T17:38:59+08:00"
+    },
+    {
+      "action": "version_task_spec",
+      "actor": "codex",
+      "after_sha256": "2871f23af1151ace7f1abf44aa77831b3459e00c3b322329ebb5b0daf36a9d49",
+      "before_sha256": "d0123d5876802a2e9234f00a19649c8fa008f36f8c4cd2e98c61e15c0605fc3d",
+      "op_id": "post-stage2-20261202-spec-glm-h01-101",
+      "snapshot": "snapshots\\blackboard.v1413.20261202T173900.205039.d6604750.md",
+      "task_id": "GLM-H01-101",
+      "timestamp": "2026-12-02T17:39:00+08:00"
+    },
+    {
+      "action": "version_task_spec",
+      "actor": "codex",
+      "after_sha256": "86743407304a86a5bd7c7667828f9de636aea184e613b276c8af1f7fde08d55a",
+      "before_sha256": "2871f23af1151ace7f1abf44aa77831b3459e00c3b322329ebb5b0daf36a9d49",
+      "op_id": "post-stage2-20261202-spec-glm-h01-102",
+      "snapshot": "snapshots\\blackboard.v1414.20261202T173901.109730.77fee635.md",
+      "task_id": "GLM-H01-102",
+      "timestamp": "2026-12-02T17:39:01+08:00"
+    },
+    {
+      "action": "version_task_spec",
+      "actor": "codex",
+      "after_sha256": "8bbc5ee9c88621898f35b2543fc10a7566620db02303a1c9bb1946d14bbe3f79",
+      "before_sha256": "86743407304a86a5bd7c7667828f9de636aea184e613b276c8af1f7fde08d55a",
+      "op_id": "post-stage2-20261202-spec-glm-h02-107",
+      "snapshot": "snapshots\\blackboard.v1415.20261202T173902.013647.75a4d8c2.md",
+      "task_id": "GLM-H02-107",
+      "timestamp": "2026-12-02T17:39:02+08:00"
+    },
+    {
+      "action": "version_task_spec",
+      "actor": "codex",
+      "after_sha256": "80ab8322459443b37cc7996e0854d9893421bf18354131146b3b1c359cd6f288",
+      "before_sha256": "8bbc5ee9c88621898f35b2543fc10a7566620db02303a1c9bb1946d14bbe3f79",
+      "op_id": "post-stage2-20261202-spec-glm-h10-102",
+      "snapshot": "snapshots\\blackboard.v1416.20261202T173902.894577.8a92dcf7.md",
+      "task_id": "GLM-H10-102",
+      "timestamp": "2026-12-02T17:39:02+08:00"
+    },
+    {
+      "action": "version_task_spec",
+      "actor": "codex",
+      "after_sha256": "2610c7097b9aa969d6bb8f4a27a29773f000c76c8724b552e9f36e9cf655e52b",
+      "before_sha256": "80ab8322459443b37cc7996e0854d9893421bf18354131146b3b1c359cd6f288",
+      "op_id": "post-stage2-20261202-spec-glm-h11-103",
+      "snapshot": "snapshots\\blackboard.v1417.20261202T173903.770886.1624827d.md",
+      "task_id": "GLM-H11-103",
+      "timestamp": "2026-12-02T17:39:03+08:00"
+    },
+    {
+      "action": "version_task_spec",
+      "actor": "codex",
+      "after_sha256": "417c52f80e9c7deba4814c69335f6fc7767a1f34834e4cefb10083f7b16c7ede",
+      "before_sha256": "2610c7097b9aa969d6bb8f4a27a29773f000c76c8724b552e9f36e9cf655e52b",
+      "op_id": "post-stage2-20261202-spec-glm-h17-115",
+      "snapshot": "snapshots\\blackboard.v1418.20261202T173904.695587.0296f0ad.md",
+      "task_id": "GLM-H17-115",
+      "timestamp": "2026-12-02T17:39:04+08:00"
+    },
+    {
+      "action": "transition_task",
+      "actor": "codex",
+      "after_sha256": "9582a2cedf595ce27adfb5587996a720c14b959ab5683a86fb4c3c5db5a4f591",
+      "before_sha256": "417c52f80e9c7deba4814c69335f6fc7767a1f34834e4cefb10083f7b16c7ede",
+      "op_id": "post-stage2-20261202-blocked-glm-h01-101",
+      "snapshot": "snapshots\\blackboard.v1419.20261202T173905.569583.bf569ccf.md",
+      "task_id": "GLM-H01-101",
+      "timestamp": "2026-12-02T17:39:05+08:00",
+      "to_state": "BLOCKED"
+    },
+    {
+      "action": "transition_task",
+      "actor": "codex",
+      "after_sha256": "eec72f4b9412f61b1be13d77fd4ba172c2784c30e26719bc9e2e3f8c44d20137",
+      "before_sha256": "9582a2cedf595ce27adfb5587996a720c14b959ab5683a86fb4c3c5db5a4f591",
+      "op_id": "post-stage2-20261202-ready-glm-h01-102",
+      "snapshot": "snapshots\\blackboard.v1420.20261202T173906.440291.0e153290.md",
+      "task_id": "GLM-H01-102",
+      "timestamp": "2026-12-02T17:39:06+08:00",
+      "to_state": "READY"
+    },
+    {
+      "action": "transition_task",
+      "actor": "codex",
+      "after_sha256": "e471e918372224d5be4cb023789c75154f71df452d45f25d3a9a3a052f5dc5a0",
+      "before_sha256": "eec72f4b9412f61b1be13d77fd4ba172c2784c30e26719bc9e2e3f8c44d20137",
+      "op_id": "post-stage2-20261202-ready-glm-h02-107",
+      "snapshot": "snapshots\\blackboard.v1421.20261202T173907.323755.11d02e2e.md",
+      "task_id": "GLM-H02-107",
+      "timestamp": "2026-12-02T17:39:07+08:00",
+      "to_state": "READY"
+    },
+    {
+      "action": "transition_task",
+      "actor": "codex",
+      "after_sha256": "7e04885155cda3afbdd6d344ee779fd9784f08d825c56dbc01bac7ec92725b8b",
+      "before_sha256": "e471e918372224d5be4cb023789c75154f71df452d45f25d3a9a3a052f5dc5a0",
+      "op_id": "post-stage2-20261202-ready-ds-h12-102",
+      "snapshot": "snapshots\\blackboard.v1422.20261202T173908.231197.9dd06a01.md",
+      "task_id": "DS-H12-102",
+      "timestamp": "2026-12-02T17:39:08+08:00",
+      "to_state": "READY"
+    },
+    {
+      "action": "transition_task",
+      "actor": "codex",
+      "after_sha256": "52608340f28d80032042f9be0f5077fccc953940f444d62861a95e349642e7c4",
+      "before_sha256": "7e04885155cda3afbdd6d344ee779fd9784f08d825c56dbc01bac7ec92725b8b",
+      "op_id": "post-stage2-20261202-ready-codex-h15-003",
+      "snapshot": "snapshots\\blackboard.v1423.20261202T173909.116423.4db433c3.md",
+      "task_id": "CODEX-H15-003",
+      "timestamp": "2026-12-02T17:39:09+08:00",
+      "to_state": "READY"
+    },
+    {
+      "action": "transition_task",
+      "actor": "codex",
+      "after_sha256": "41fb83ddc31d8424344be9e99c26e5bbcd3c8e373843378526ff5f85d41ec80d",
+      "before_sha256": "9ed05ef2bb7fe41933cc6257d8adb2931e33464a92af13f50a7f84a8ca608936",
+      "op_id": "post-stage2-20261202-rework-glm-h10-102",
+      "snapshot": "snapshots\\blackboard.v1428.20261202T174702.176497.5a254bf8.md",
+      "task_id": "GLM-H10-102",
+      "timestamp": "2026-12-02T17:47:02+08:00",
+      "to_state": "REWORK"
+    },
+    {
+      "action": "version_task_spec",
+      "actor": "codex",
+      "after_sha256": "cbb65c9dcbed5cf0add0ea196461ec9d6554e802ae29b82534cc4f311939f9f7",
+      "before_sha256": "41fb83ddc31d8424344be9e99c26e5bbcd3c8e373843378526ff5f85d41ec80d",
+      "op_id": "post-stage2-20261202-spec-glm-h10-102-v3",
+      "snapshot": "snapshots\\blackboard.v1429.20261202T174703.122155.0463d84d.md",
+      "task_id": "GLM-H10-102",
+      "timestamp": "2026-12-02T17:47:03+08:00"
+    },
+    {
+      "action": "append_message",
+      "actor": "codex",
+      "after_sha256": "bf2d1117c7760cad325af727325ca8b1b8ee24afbe1173c977131994914579f7",
+      "before_sha256": "cbb65c9dcbed5cf0add0ea196461ec9d6554e802ae29b82534cc4f311939f9f7",
+      "message_id": "MSG-STAGE2-20261202-AUDIT",
+      "op_id": "post-stage2-20261202-stage2-review-note",
+      "snapshot": "snapshots\\blackboard.v1430.20261202T174704.105018.5162ce37.md",
+      "timestamp": "2026-12-02T17:47:04+08:00"
+    },
+    {
+      "action": "append_message",
+      "actor": "codex",
+      "after_sha256": "9b46994517e5e3cdb41f8b22a42e8844029045dd11a324018e6bb4aa7ebf33a4",
+      "before_sha256": "bf2d1117c7760cad325af727325ca8b1b8ee24afbe1173c977131994914579f7",
+      "message_id": "MSG-GLM-POST-STAGE2-QUEUE",
+      "op_id": "post-stage2-20261202-glm-queue-note",
+      "snapshot": "snapshots\\blackboard.v1431.20261202T174704.989434.0701108f.md",
+      "timestamp": "2026-12-02T17:47:04+08:00"
+    },
+    {
+      "action": "append_message",
+      "actor": "codex",
+      "after_sha256": "2ff32b95ead840190b184b2718b8c207e1127bc47ae20c840ba7675354d2dd20",
+      "before_sha256": "9b46994517e5e3cdb41f8b22a42e8844029045dd11a324018e6bb4aa7ebf33a4",
+      "message_id": "MSG-DS-POST-STAGE2-QUEUE",
+      "op_id": "post-stage2-20261202-ds-queue-note",
+      "snapshot": "snapshots\\blackboard.v1432.20261202T174705.835457.cb907470.md",
+      "timestamp": "2026-12-02T17:47:05+08:00"
+    },
+    {
+      "action": "append_message",
+      "actor": "codex",
+      "after_sha256": "87f7012178b09f3bd551bf15fc8794a70dab81bd6b3f48702d4962d156c8fa6c",
+      "before_sha256": "2ff32b95ead840190b184b2718b8c207e1127bc47ae20c840ba7675354d2dd20",
+      "message_id": "MSG-GLM-H10-102-R7-DEFAULT-SEED",
+      "op_id": "post-stage2-20261202-glm-h10-review-note",
+      "snapshot": "snapshots\\blackboard.v1433.20261202T174706.702849.497e95d1.md",
+      "timestamp": "2026-12-02T17:47:06+08:00"
+    },
+    {
+      "action": "update_region",
+      "actor": "codex",
+      "after_sha256": "a91a78e4bd36cb48e9303d9e3f22bcf2d49c55e5397d5b3f9b9ff5b928d0c91c",
+      "before_sha256": "87f7012178b09f3bd551bf15fc8794a70dab81bd6b3f48702d4962d156c8fa6c",
+      "op_id": "post-stage2-20261202-region00",
+      "region": "00",
+      "snapshot": "snapshots\\blackboard.v1434.20261202T174743.604449.91942fde.md",
+      "timestamp": "2026-12-02T17:47:43+08:00"
+    }
+  ]
+}

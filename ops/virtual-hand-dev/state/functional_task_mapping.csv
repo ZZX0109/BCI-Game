@@ -1,0 +1,218 @@
+﻿board_version,task_id,h_module,function_ids,owner,business_owner,task_state,spec_version,mapped_replacement_or_input,disposition,dependencies,unmet_dependencies,spec_path
+1437,CODEX-H02-001,H02,F01,codex,Codex,ACCEPTED,1,,reuse accepted scope,DS-H02-002,,state/task_specs/CODEX-H02-001.v1.json
+1437,CODEX-H04-001,H04,F01; F07; F11,codex,Codex,TODO,1,,retain and honor dependencies,GLM-H04-021; DS-H04-020; CODEX-H18-001,DS-H04-020,state/task_specs/CODEX-H04-001.v1.json
+1437,CODEX-H05-002,H05,F01; F07,codex,Codex,READY,1,,retain and honor dependencies,DS-H05-002,,state/task_specs/CODEX-H05-002.v1.json
+1437,CODEX-H06-001,H06,F01,codex,Codex,TODO,1,,retain and honor dependencies,GLM-H06-020; DS-H05-001,,state/task_specs/CODEX-H06-001.v1.json
+1437,CODEX-H07-002,H07,F07; F11,codex,Codex,READY,1,,retain and honor dependencies,GLM-H07-013; DS-H07-001; DS-H07-021,,state/task_specs/CODEX-H07-002.v1.json
+1437,CODEX-H08-002,H08,F02; F05; F07,codex,Codex,ACCEPTED,1,,reuse accepted scope,GLM-H08-014; DS-H08-001,,state/task_specs/CODEX-H08-002.v1.json
+1437,CODEX-H08-003,H08,F02; F05; F07,codex,Codex,ACCEPTED,1,,reuse accepted scope,GLM-H08-021; DS-H08-001; CODEX-H18-001,,state/task_specs/CODEX-H08-003.v1.json
+1437,CODEX-H09-001,H09,F02; F08,codex,Codex,REWORK,2,,retain and honor dependencies,EXT-R19-PHYSICAL-GRASP; DS-H09-020; CODEX-H08-003,,state/task_specs/CODEX-H09-001.v2.json
+1437,CODEX-H10-001,H10,F03; F08,codex,Codex,BLOCKED,4,,retain and honor dependencies,EXT-R19-PHYSICAL-GRASP; EXT-R19-STAGE2-INHAND; DS-H10-020; CODEX-H09-001,EXT-R19-STAGE2-INHAND; CODEX-H09-001,state/task_specs/CODEX-H10-001.v4.json
+1437,CODEX-H11-001,H11,F08,codex,Codex,ACCEPTED,2,,reuse accepted scope,EXT-R19-PHYSICAL-GRASP; DS-H11-020; CODEX-H08-003,,state/task_specs/CODEX-H11-001.v2.json
+1437,CODEX-H12-002,H12,F05,codex,Codex,READY,1,,retain and honor dependencies,DS-H12-001,,state/task_specs/CODEX-H12-002.v1.json
+1437,CODEX-H12-003,H12,F05,codex,Codex,ACCEPTED,1,,reuse accepted scope,CODEX-H18-001; DS-H12-001,,state/task_specs/CODEX-H12-003.v1.json
+1437,CODEX-H12-004,H12,F05,codex,Codex,TODO,1,,retain and honor dependencies,GLM-H12-020; CODEX-H12-002; CODEX-H12-003; CODEX-H11-001,GLM-H12-020; CODEX-H12-002,state/task_specs/CODEX-H12-004.v1.json
+1437,CODEX-H13-001,H13,F07; F11,codex,Codex,TODO,1,,retain and honor dependencies,GLM-H13-020; DS-H13-021; CODEX-H18-020,GLM-H13-020,state/task_specs/CODEX-H13-001.v1.json
+1437,CODEX-H14-001,H14,F09,codex,Codex,TODO,1,,retain and honor dependencies,GLM-H14-021; DS-H14-020; DS-H14-021; CODEX-H18-023,CODEX-H18-023,state/task_specs/CODEX-H14-001.v1.json
+1437,CODEX-H15-002,H15,F09,codex,Codex,ACCEPTED,1,,reuse accepted scope,DS-H15-001; CODEX-H18-001,,state/task_specs/CODEX-H15-002.v1.json
+1437,CODEX-H15-003,H15,F04; F09,codex,Codex,READY,1,,retain and honor dependencies,CODEX-H15-002; GLM-H15-020; CODEX-H02-001,,state/task_specs/CODEX-H15-003.v1.json
+1437,CODEX-H16-001,H16,F09; F10,codex,Codex,TODO,1,,retain and honor dependencies,DS-H16-020; DS-H12-001,,state/task_specs/CODEX-H16-001.v1.json
+1437,CODEX-H17-001,H17,F10,codex,Codex,TODO,1,,retain and honor dependencies,GLM-H17-020; DS-H17-020,,state/task_specs/CODEX-H17-001.v1.json
+1437,CODEX-H17-002,H17,F10,codex,Codex,TODO,1,,retain and honor dependencies,CODEX-H17-001; DS-H17-020,CODEX-H17-001,state/task_specs/CODEX-H17-002.v1.json
+1437,CODEX-H18-001,H18,F11,codex,Codex,ACCEPTED,1,,reuse accepted scope,GLM-H01-001; DS-H05-001,,state/task_specs/CODEX-H18-001.v1.json
+1437,CODEX-H18-020,H18,F11,codex,Codex,ACCEPTED,1,,reuse accepted scope,,,state/task_specs/CODEX-H18-020.v1.json
+1437,CODEX-H18-021,H18,F11,codex,Codex,TODO,1,,retain and honor dependencies,CODEX-H18-001; CODEX-H02-001; CODEX-H18-020,,state/task_specs/CODEX-H18-021.v1.json
+1437,CODEX-H18-022,H18,F11,codex,Codex,ACCEPTED,1,,reuse accepted scope,CODEX-H18-001,,state/task_specs/CODEX-H18-022.v1.json
+1437,CODEX-H18-023,H18,F11,codex,Codex,TODO,1,,retain and honor dependencies,CODEX-H18-001; DS-H08-001; GLM-H08-021; CODEX-H08-003,,state/task_specs/CODEX-H18-023.v1.json
+1437,CODEX-H18-024,H18,F11,codex,Codex,TODO,1,,retain and honor dependencies,DS-H18-022; CODEX-H18-023; GLM-H18-012,CODEX-H18-023,state/task_specs/CODEX-H18-024.v1.json
+1437,CODEX-H18-026,H18,F11,codex,Codex,READY,1,,retain and honor dependencies,,,state/task_specs/CODEX-H18-026.v1.json
+1437,CODEX-H18-027,H18,F11,codex,Codex,READY,1,,retain and honor dependencies,,,state/task_specs/CODEX-H18-027.v1.json
+1437,CODEX-H18-028,H18,F11,codex,Codex,READY,1,,retain and honor dependencies,,,state/task_specs/CODEX-H18-028.v1.json
+1437,CODEX-H18-101,H18,F11,codex,Codex,BLOCKED,1,,retain and honor dependencies,CODEX-H18-026,CODEX-H18-026,state/task_specs/CODEX-H18-101.v1.json
+1437,CODEX-H18-102,H18,F11,codex,Codex,TODO,1,,retain and honor dependencies,,,state/task_specs/CODEX-H18-102.v1.json
+1437,CODEX-H18-103,H18,F11,codex,Codex,TODO,1,,retain and honor dependencies,,,state/task_specs/CODEX-H18-103.v1.json
+1437,CODEX-H18-104,H18,F11,codex,Codex,TODO,1,,retain and honor dependencies,,,state/task_specs/CODEX-H18-104.v1.json
+1437,CODEX-INTEGRATION-001,H18,F11,codex,Codex,ACCEPTED,1,,reuse accepted scope,,,state/task_specs/CODEX-INTEGRATION-001.v1.json
+1437,CODEX-R19-INTEGRATION-001,H18,F02; F03; F04; F08,codex,Codex,BLOCKED,5,,retain and honor dependencies,EXT-R19-PHYSICAL-GRASP; EXT-R19-STAGE2-INHAND; CODEX-H08-003; CODEX-H09-001; CODEX-H10-001; CODEX-H11-001,EXT-R19-STAGE2-INHAND; CODEX-H09-001; CODEX-H10-001,state/task_specs/CODEX-R19-INTEGRATION-001.v5.json
+1437,DS-H01-020,H01,F01,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H05-001; CODEX-H18-001,,state/task_specs/DS-H01-020.v1.json
+1437,DS-H01-151,H01,F01,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H01-020,,state/task_specs/DS-H01-151.v1.json
+1437,DS-H02-002,H02,F01,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,GLM-H02-003,GLM-H02-003,state/task_specs/DS-H02-002.v1.json
+1437,DS-H02-021,H02,F01,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H05-001,,state/task_specs/DS-H02-021.v1.json
+1437,DS-H02-022,H02,F01,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H02-021,,state/task_specs/DS-H02-022.v1.json
+1437,DS-H03-020,H03,F07; F11,deepseek,DeepSeek,TODO,1,,retain and honor dependencies,CODEX-H18-021,CODEX-H18-021,state/task_specs/DS-H03-020.v1.json
+1437,DS-H04-020,H04,F01; F07; F11,deepseek,DeepSeek,TODO,1,,retain and honor dependencies,CODEX-H18-020; CODEX-H18-021,CODEX-H18-021,state/task_specs/DS-H04-020.v1.json
+1437,DS-H04-021,H04,F01; F07; F11,deepseek,DeepSeek,TODO,1,,retain and honor dependencies,DS-H04-020; DS-H07-001,DS-H04-020,state/task_specs/DS-H04-021.v1.json
+1437,DS-H04-101,H04,F01; F07; F11,deepseek,DeepSeek,TODO,1,,retain and honor dependencies,CODEX-H18-020; DS-H04-020,DS-H04-020,state/task_specs/DS-H04-101.v1.json
+1437,DS-H05-001,H05,F01; F07,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,,,state/task_specs/DS-H05-001.v1.json
+1437,DS-H05-002,H05,F01; F07,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H05-001,,state/task_specs/DS-H05-002.v1.json
+1437,DS-H05-022,H05,F01; F07,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H05-001; CODEX-H18-001,,state/task_specs/DS-H05-022.v1.json
+1437,DS-H06-021,H06,F01,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H05-022,,state/task_specs/DS-H06-021.v1.json
+1437,DS-H07-001,H07,F07; F11,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H05-001,,state/task_specs/DS-H07-001.v1.json
+1437,DS-H07-020,H07,F07; F11,deepseek,DeepSeek,CANCELLED,1,DS-H07-021,research replacement remains accepted,,,state/task_specs/DS-H07-020.v1.json
+1437,DS-H07-021,H07,F07; F11,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H07-001,,state/task_specs/DS-H07-021.v1.json
+1437,DS-H07-022,H07,F07; F11,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H07-001; DS-H07-021,,state/task_specs/DS-H07-022.v1.json
+1437,DS-H07-101,H07,F07; F11,deepseek,DeepSeek,REWORK,1,,retain and honor dependencies,DS-H07-022,,state/task_specs/DS-H07-101.v1.json
+1437,DS-H08-001,H08,F02; F05; F07,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,GLM-H08-014,,state/task_specs/DS-H08-001.v1.json
+1437,DS-H08-022,H08,F02; F05; F07,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H08-001; CODEX-H18-001,,state/task_specs/DS-H08-022.v1.json
+1437,DS-H09-020,H09,F02; F08,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H08-001; GLM-H08-014,,state/task_specs/DS-H09-020.v1.json
+1437,DS-H09-021,H09,F02; F08,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H09-020,,state/task_specs/DS-H09-021.v1.json
+1437,DS-H09-152,H09,F02; F08,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H08-001,,state/task_specs/DS-H09-152.v1.json
+1437,DS-H10-020,H10,F03; F08,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H09-020; DS-H05-001,,state/task_specs/DS-H10-020.v1.json
+1437,DS-H10-021,H10,F03; F08,deepseek,DeepSeek,REVIEW_PENDING,2,,retain and honor dependencies,DS-H10-020; DS-H09-021; EXT-R19-PHYSICAL-GRASP,,state/task_specs/DS-H10-021.v2.json
+1437,DS-H10-151,H10,F03; F08,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H05-002,,state/task_specs/DS-H10-151.v1.json
+1437,DS-H11-020,H11,F08,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H08-001; DS-H15-001,,state/task_specs/DS-H11-020.v1.json
+1437,DS-H11-021,H11,F08,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H11-020; DS-H18-022,,state/task_specs/DS-H11-021.v1.json
+1437,DS-H12-001,H12,F05,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,,,state/task_specs/DS-H12-001.v1.json
+1437,DS-H12-021,H12,F05,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H12-001; DS-H08-022; DS-H11-020,,state/task_specs/DS-H12-021.v1.json
+1437,DS-H12-101,H12,F05,deepseek,DeepSeek,REWORK,1,,retain and honor dependencies,DS-H08-022; DS-H12-001,,state/task_specs/DS-H12-101.v1.json
+1437,DS-H12-102,H12,F05,deepseek,DeepSeek,READY,1,,retain and honor dependencies,DS-H12-001; DS-H12-021; GLM-H12-151,,state/task_specs/DS-H12-102.v1.json
+1437,DS-H12-151,H12,F05,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H12-001,,state/task_specs/DS-H12-151.v1.json
+1437,DS-H13-021,H13,F07; F11,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H12-001; CODEX-H18-001,,state/task_specs/DS-H13-021.v1.json
+1437,DS-H13-022,H13,F07; F11,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H13-021,,state/task_specs/DS-H13-022.v1.json
+1437,DS-H14-020,H14,F09,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,CODEX-H18-001; DS-H15-001,,state/task_specs/DS-H14-020.v1.json
+1437,DS-H14-021,H14,F09,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H12-001; CODEX-H18-001,,state/task_specs/DS-H14-021.v1.json
+1437,DS-H14-022,H14,F09,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H14-021,,state/task_specs/DS-H14-022.v1.json
+1437,DS-H14-023,H14,F09,deepseek,DeepSeek,REWORK,1,,retain and honor dependencies,DS-H14-022; DS-H18-022,,state/task_specs/DS-H14-023.v1.json
+1437,DS-H14-101,H14,F09,deepseek,DeepSeek,REWORK,1,,retain and honor dependencies,DS-H14-022,,state/task_specs/DS-H14-101.v1.json
+1437,DS-H15-001,H15,F09,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H05-001,,state/task_specs/DS-H15-001.v1.json
+1437,DS-H15-022,H15,F09,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H15-001; DS-H08-022,,state/task_specs/DS-H15-022.v1.json
+1437,DS-H15-023,H15,F09,deepseek,DeepSeek,REVIEW_PENDING,1,,retain and honor dependencies,DS-H15-001; DS-H02-022,,state/task_specs/DS-H15-023.v1.json
+1437,DS-H16-020,H16,F09; F10,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,CODEX-H18-001,,state/task_specs/DS-H16-020.v1.json
+1437,DS-H16-021,H16,F09; F10,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H16-020; DS-H18-022,,state/task_specs/DS-H16-021.v1.json
+1437,DS-H16-101,H16,F09; F10,deepseek,DeepSeek,REWORK,1,,retain and honor dependencies,DS-H16-020,,state/task_specs/DS-H16-101.v1.json
+1437,DS-H17-020,H17,F10,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,CODEX-H18-001,,state/task_specs/DS-H17-020.v1.json
+1437,DS-H17-021,H17,F10,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,DS-H17-020; DS-H09-020; DS-H12-001,,state/task_specs/DS-H17-021.v1.json
+1437,DS-H18-022,H18,F11,deepseek,DeepSeek,ACCEPTED,1,,reuse accepted scope,CODEX-H18-001; DS-H12-001,,state/task_specs/DS-H18-022.v1.json
+1437,DS-H18-023,H18,F11,deepseek,DeepSeek,TODO,1,,retain and honor dependencies,DS-H18-022; DS-H08-022; CODEX-H18-023,CODEX-H18-023,state/task_specs/DS-H18-023.v1.json
+1437,DS-H18-101,H18,F11,deepseek,DeepSeek,REWORK,1,,retain and honor dependencies,,,state/task_specs/DS-H18-101.v1.json
+1437,DS-H18-102,H18,F11,deepseek,DeepSeek,TODO,1,,retain and honor dependencies,DS-H05-022; CODEX-H18-020,,state/task_specs/DS-H18-102.v1.json
+1437,EXT-FREE-HAND-SANDBOX,H18,F04,codex,Existing user-directed external session / Codex registry,BLOCKED,2,,retain and honor dependencies,EXT-R19-STAGE2-INHAND; CODEX-R19-INTEGRATION-001; CODEX-H15-003,EXT-R19-STAGE2-INHAND; CODEX-R19-INTEGRATION-001; CODEX-H15-003,state/task_specs/EXT-FREE-HAND-SANDBOX.v2.json
+1437,EXT-R19-PHYSICAL-GRASP,H09,F02; F08,codex,Existing user-directed external session / Codex registry,ACCEPTED,1,,reuse accepted scope,GLM-H08-021; GLM-H09-020; GLM-H09-101; GLM-H09-102; GLM-H09-151; GLM-H10-101; GLM-H10-103; GLM-H10-151; GLM-H10-152; GLM-H11-020; GLM-H11-101,,state/task_specs/EXT-R19-PHYSICAL-GRASP.v1.json
+1437,EXT-R19-STAGE2-INHAND,H10,F03,codex,Existing user-directed external session / Codex registry,IN_PROGRESS,2,,retain and honor dependencies,EXT-R19-PHYSICAL-GRASP; CODEX-H08-003,,state/task_specs/EXT-R19-STAGE2-INHAND.v2.json
+1437,EXT-R19-STAGE3-BIMANUAL,H11,F04; F08,codex,Existing user-directed external session / Codex registry,TODO,1,,retain and honor dependencies,EXT-FREE-HAND-SANDBOX,EXT-FREE-HAND-SANDBOX,state/task_specs/EXT-R19-STAGE3-BIMANUAL.v1.json
+1437,EXT-R19-STAGE4-TOOLS,H09,F04; F08,codex,Existing user-directed external session / Codex registry,TODO,1,,retain and honor dependencies,EXT-R19-STAGE3-BIMANUAL,EXT-R19-STAGE3-BIMANUAL,state/task_specs/EXT-R19-STAGE4-TOOLS.v1.json
+1437,EXT-R19-STAGE5-DAILY,H17,F04; F08; F10,codex,Existing user-directed external session / Codex registry,TODO,1,,retain and honor dependencies,EXT-R19-STAGE4-TOOLS,EXT-R19-STAGE4-TOOLS,state/task_specs/EXT-R19-STAGE5-DAILY.v1.json
+1437,EXT-R19-STAGE6-DEXTERITY,H10,F03; F04; F09,codex,Existing user-directed external session / Codex registry,TODO,1,,retain and honor dependencies,EXT-R19-STAGE5-DAILY,EXT-R19-STAGE5-DAILY,state/task_specs/EXT-R19-STAGE6-DEXTERITY.v1.json
+1437,GLM-H01-001,H01,F01,glm,GLM,ACCEPTED,1,,reuse accepted scope,,,state/task_specs/GLM-H01-001.v1.json
+1437,GLM-H01-021,H01,F01,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H01-001,,state/task_specs/GLM-H01-021.v1.json
+1437,GLM-H01-022,H01,F01,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H01-001,,state/task_specs/GLM-H01-022.v1.json
+1437,GLM-H01-101,H01,F01,glm,GLM,BLOCKED,2,GLM-H01-151,Elena accepted; other asset blocked pending licence,GLM-H01-151,,state/task_specs/GLM-H01-101.v2.json
+1437,GLM-H01-102,H01,F01,glm,GLM,REVIEW_PENDING,2,GLM-H01-151,keep bilateral profile validation only,GLM-H01-151; GLM-H02-011; CODEX-H02-001,,state/task_specs/GLM-H01-102.v2.json
+1437,GLM-H01-103,H01,F01,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H01-102,GLM-H01-102,state/task_specs/GLM-H01-103.v1.json
+1437,GLM-H01-104,H01,F01,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H04-022,,state/task_specs/GLM-H01-104.v1.json
+1437,GLM-H01-151,H01,F01,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H01-021,,state/task_specs/GLM-H01-151.v1.json
+1437,GLM-H02-003,H02,F01,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H01-001,,state/task_specs/GLM-H02-003.v1.json
+1437,GLM-H02-011,H02,F01,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H02-003; DS-H05-001,,state/task_specs/GLM-H02-011.v1.json
+1437,GLM-H02-021,H02,F01,glm,GLM,ACCEPTED,1,,reuse accepted scope,CODEX-H18-001; CODEX-H02-001,,state/task_specs/GLM-H02-021.v1.json
+1437,GLM-H02-022,H02,F01,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H02-021; GLM-H05-020,,state/task_specs/GLM-H02-022.v1.json
+1437,GLM-H02-101,H02,F01,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H01-102,GLM-H01-102,state/task_specs/GLM-H02-101.v1.json
+1437,GLM-H02-102,H02,F01,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H01-102,GLM-H01-102,state/task_specs/GLM-H02-102.v1.json
+1437,GLM-H02-103,H02,F01,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H01-102,GLM-H01-102,state/task_specs/GLM-H02-103.v1.json
+1437,GLM-H02-104,H02,F01,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H01-102,GLM-H01-102,state/task_specs/GLM-H02-104.v1.json
+1437,GLM-H02-105,H02,F01,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H02-021; GLM-H01-102,GLM-H01-102,state/task_specs/GLM-H02-105.v1.json
+1437,GLM-H02-106,H02,F01,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H02-022; DS-H01-020,,state/task_specs/GLM-H02-106.v1.json
+1437,GLM-H02-107,H02,F01,glm,GLM,READY,2,GLM-H02-151,keep centered-channel and signed bone observation only,GLM-H02-151; GLM-H02-011; GLM-H01-151,,state/task_specs/GLM-H02-107.v2.json
+1437,GLM-H02-151,H02,F01,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H02-011,,state/task_specs/GLM-H02-151.v1.json
+1437,GLM-H03-011,H03,F07; F11,glm,GLM,ACCEPTED,1,,reuse accepted scope,,,state/task_specs/GLM-H03-011.v1.json
+1437,GLM-H03-020,H03,F07; F11,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H03-011; GLM-H18-012; CODEX-H18-020; CODEX-H18-021,CODEX-H18-021,state/task_specs/GLM-H03-020.v1.json
+1437,GLM-H03-021,H03,F07; F11,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H03-011; CODEX-H18-020; CODEX-H18-021,CODEX-H18-021,state/task_specs/GLM-H03-021.v1.json
+1437,GLM-H03-022,H03,F07; F11,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H03-011; CODEX-H18-020; CODEX-H18-021,CODEX-H18-021,state/task_specs/GLM-H03-022.v1.json
+1437,GLM-H03-023,H03,F07; F11,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H03-011; CODEX-H18-001,,state/task_specs/GLM-H03-023.v1.json
+1437,GLM-H03-101,H03,F07; F11,glm,GLM,TODO,1,,retain and honor dependencies,CODEX-H18-020,,state/task_specs/GLM-H03-101.v1.json
+1437,GLM-H03-102,H03,F07; F11,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H03-101,GLM-H03-101,state/task_specs/GLM-H03-102.v1.json
+1437,GLM-H03-103,H03,F07; F11,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H03-023; GLM-H03-101,GLM-H03-101,state/task_specs/GLM-H03-103.v1.json
+1437,GLM-H04-021,H04,F01; F07; F11,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H18-012; DS-H07-001,,state/task_specs/GLM-H04-021.v1.json
+1437,GLM-H04-022,H04,F01; F07; F11,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H04-021; GLM-H05-020,,state/task_specs/GLM-H04-022.v1.json
+1437,GLM-H04-101,H04,F01; F07; F11,glm,GLM,TODO,1,,retain and honor dependencies,DS-H04-020; GLM-H03-021; CODEX-H18-020,DS-H04-020; GLM-H03-021,state/task_specs/GLM-H04-101.v1.json
+1437,GLM-H04-102,H04,F01; F07; F11,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H04-021; DS-H04-021,DS-H04-021,state/task_specs/GLM-H04-102.v1.json
+1437,GLM-H05-020,H05,F01; F07,glm,GLM,ACCEPTED,1,,reuse accepted scope,DS-H05-002; CODEX-H18-001; CODEX-H02-001,,state/task_specs/GLM-H05-020.v1.json
+1437,GLM-H05-101,H05,F01; F07,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H01-102; DS-H05-002,GLM-H01-102,state/task_specs/GLM-H05-101.v1.json
+1437,GLM-H05-102,H05,F01; F07,glm,GLM,TODO,1,,retain and honor dependencies,DS-H05-022; GLM-H05-101,GLM-H05-101,state/task_specs/GLM-H05-102.v1.json
+1437,GLM-H05-103,H05,F01; F07,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H05-101; GLM-H01-104,GLM-H05-101,state/task_specs/GLM-H05-103.v1.json
+1437,GLM-H06-020,H06,F01,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H01-001,,state/task_specs/GLM-H06-020.v1.json
+1437,GLM-H06-021,H06,F01,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H01-001,,state/task_specs/GLM-H06-021.v1.json
+1437,GLM-H06-101,H06,F01,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H01-102,GLM-H01-102,state/task_specs/GLM-H06-101.v1.json
+1437,GLM-H06-102,H06,F01,glm,GLM,ACCEPTED,1,,reuse accepted scope,DS-H06-021,,state/task_specs/GLM-H06-102.v1.json
+1437,GLM-H06-103,H06,F01,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H06-101; GLM-H06-102,GLM-H06-101,state/task_specs/GLM-H06-103.v1.json
+1437,GLM-H06-104,H06,F01,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H01-022; GLM-H06-101,GLM-H06-101,state/task_specs/GLM-H06-104.v1.json
+1437,GLM-H07-013,H07,F07; F11,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H03-011; DS-H07-001; DS-H07-021,,state/task_specs/GLM-H07-013.v1.json
+1437,GLM-H07-022,H07,F07; F11,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H18-012; DS-H07-021,,state/task_specs/GLM-H07-022.v1.json
+1437,GLM-H07-101,H07,F07; F11,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H07-013; DS-H07-022,,state/task_specs/GLM-H07-101.v1.json
+1437,GLM-H07-102,H07,F07; F11,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H07-013; GLM-H08-014,,state/task_specs/GLM-H07-102.v1.json
+1437,GLM-H07-103,H07,F07; F11,glm,GLM,REWORK,2,,retain and honor dependencies,GLM-H07-101; GLM-H07-102,,state/task_specs/GLM-H07-103.v2.json
+1437,GLM-H08-014,H08,F02; F05; F07,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H01-001,,state/task_specs/GLM-H08-014.v1.json
+1437,GLM-H08-021,H08,F02; F05; F07,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H08-014; GLM-H18-012; GLM-H04-021; DS-H08-001,,state/task_specs/GLM-H08-021.v1.json
+1437,GLM-H08-022,H08,F02; F05; F07,glm,GLM,REVIEW_PENDING,1,,retain and honor dependencies,GLM-H08-021; DS-H08-022; GLM-H18-024,,state/task_specs/GLM-H08-022.v1.json
+1437,GLM-H08-023,H08,F02; F05; F07,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H08-014; DS-H08-001; CODEX-H08-002,CODEX-H08-002,state/task_specs/GLM-H08-023.v1.json
+1437,GLM-H08-101,H08,F02; F05; F07,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H05-101,GLM-H05-101,state/task_specs/GLM-H08-101.v1.json
+1437,GLM-H08-102,H08,F02; F05; F07,glm,GLM,ACCEPTED,1,,reuse accepted scope,DS-H08-022,,state/task_specs/GLM-H08-102.v1.json
+1437,GLM-H08-103,H08,F02; F05; F07,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H08-101; GLM-H08-102,GLM-H08-101,state/task_specs/GLM-H08-103.v1.json
+1437,GLM-H09-020,H09,F02; F08,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H08-014; GLM-H03-011; DS-H09-020,,state/task_specs/GLM-H09-020.v1.json
+1437,GLM-H09-021,H09,F02; F08,glm,GLM,CANCELLED,1,EXT-R19-PHYSICAL-GRASP,generic execution,GLM-H08-021; DS-H09-020,,state/task_specs/GLM-H09-021.v1.json
+1437,GLM-H09-022,H09,F02; F08,glm,GLM,CANCELLED,1,EXT-R19-PHYSICAL-GRASP; EXT-R19-STAGE6-DEXTERITY,confirmed modes and future additional modes,GLM-H09-021; DS-H09-021,GLM-H09-021,state/task_specs/GLM-H09-022.v1.json
+1437,GLM-H09-101,H09,F02; F08,glm,GLM,ACCEPTED,1,,reuse accepted scope,,,state/task_specs/GLM-H09-101.v1.json
+1437,GLM-H09-102,H09,F02; F08,glm,GLM,ACCEPTED,1,,reuse accepted scope,DS-H09-021,,state/task_specs/GLM-H09-102.v1.json
+1437,GLM-H09-103,H09,F02; F08,glm,GLM,CANCELLED,1,EXT-R19-PHYSICAL-GRASP; EXT-R19-STAGE4-TOOLS,confirmed modes and future tools,GLM-H09-101; GLM-H09-102,,state/task_specs/GLM-H09-103.v1.json
+1437,GLM-H09-151,H09,F02; F08,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H01-021,,state/task_specs/GLM-H09-151.v1.json
+1437,GLM-H10-020,H10,F03; F08,glm,GLM,CANCELLED,1,EXT-R19-STAGE2-INHAND,active manipulation execution,GLM-H09-021; DS-H10-020,GLM-H09-021,state/task_specs/GLM-H10-020.v1.json
+1437,GLM-H10-021,H10,F03; F08,glm,GLM,CANCELLED,1,EXT-R19-STAGE2-INHAND,physical manipulation sequencing,GLM-H09-022; DS-H10-021,GLM-H09-022; DS-H10-021,state/task_specs/GLM-H10-021.v1.json
+1437,GLM-H10-101,H10,F03; F08,glm,GLM,ACCEPTED,1,,reuse accepted scope,,,state/task_specs/GLM-H10-101.v1.json
+1437,GLM-H10-102,H10,F03; F08,glm,GLM,IN_PROGRESS,3,EXT-R19-STAGE2-INHAND,keep independent observation; external execution,,,state/task_specs/GLM-H10-102.v3.json
+1437,GLM-H10-103,H10,F03; F08,glm,GLM,ACCEPTED,1,,reuse accepted scope,,,state/task_specs/GLM-H10-103.v1.json
+1437,GLM-H10-151,H10,F03; F08,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H05-020,,state/task_specs/GLM-H10-151.v1.json
+1437,GLM-H10-152,H10,F03; F08,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H05-020,,state/task_specs/GLM-H10-152.v1.json
+1437,GLM-H11-020,H11,F08,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H03-011; GLM-H08-014; DS-H11-020,,state/task_specs/GLM-H11-020.v1.json
+1437,GLM-H11-021,H11,F08,glm,GLM,CANCELLED,1,EXT-R19-PHYSICAL-GRASP,ownership and transfer,GLM-H11-020; GLM-H09-021; DS-H11-021,GLM-H09-021,state/task_specs/GLM-H11-021.v1.json
+1437,GLM-H11-101,H11,F08,glm,GLM,ACCEPTED,1,,reuse accepted scope,DS-H11-021,,state/task_specs/GLM-H11-101.v1.json
+1437,GLM-H11-102,H11,F08,glm,GLM,CANCELLED,1,EXT-R19-PHYSICAL-GRASP,bimanual transport,GLM-H11-020; GLM-H11-021,GLM-H11-021,state/task_specs/GLM-H11-102.v1.json
+1437,GLM-H11-103,H11,F08,glm,GLM,TODO,3,EXT-R19-STAGE3-BIMANUAL,keep rehab task layer; external assembly,EXT-R19-STAGE3-BIMANUAL; GLM-H11-101,EXT-R19-STAGE3-BIMANUAL,state/task_specs/GLM-H11-103.v3.json
+1437,GLM-H12-020,H12,F05,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H11-020; GLM-H13-020; DS-H12-001; CODEX-H12-002,GLM-H13-020; CODEX-H12-002,state/task_specs/GLM-H12-020.v1.json
+1437,GLM-H12-021,H12,F05,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H18-012; DS-H12-001,,state/task_specs/GLM-H12-021.v1.json
+1437,GLM-H12-022,H12,F05,glm,GLM,TODO,2,,retain and honor dependencies,GLM-H08-022; GLM-H12-021; CODEX-H08-003,GLM-H08-022,state/task_specs/GLM-H12-022.v2.json
+1437,GLM-H12-101,H12,F05,glm,GLM,IN_PROGRESS,1,,retain and honor dependencies,,,state/task_specs/GLM-H12-101.v1.json
+1437,GLM-H12-102,H12,F05,glm,GLM,REVIEW_PENDING,1,,retain and honor dependencies,GLM-H11-020,,state/task_specs/GLM-H12-102.v1.json
+1437,GLM-H12-103,H12,F05,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H12-101; GLM-H12-102,GLM-H12-101; GLM-H12-102,state/task_specs/GLM-H12-103.v1.json
+1437,GLM-H12-104,H12,F05,glm,GLM,BLOCKED,1,,retain and honor dependencies,GLM-H12-021; CODEX-H12-003,,state/task_specs/GLM-H12-104.v1.json
+1437,GLM-H12-105,H12,F06,glm,GLM,REVIEW_PENDING,2,,retain and honor dependencies,GLM-H08-021; GLM-H11-020,,state/task_specs/GLM-H12-105.v2.json
+1437,GLM-H12-151,H12,F05,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H01-021; DS-H12-001,,state/task_specs/GLM-H12-151.v1.json
+1437,GLM-H13-020,H13,F07; F11,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H03-020; GLM-H08-014; CODEX-H18-020,GLM-H03-020,state/task_specs/GLM-H13-020.v1.json
+1437,GLM-H13-021,H13,F07; F11,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H03-011; CODEX-H18-001,,state/task_specs/GLM-H13-021.v1.json
+1437,GLM-H13-101,H13,F07; F11,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H12-020; GLM-H13-021,GLM-H12-020,state/task_specs/GLM-H13-101.v1.json
+1437,GLM-H13-102,H13,F07; F11,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H13-101; GLM-H08-102; DS-H12-101,GLM-H13-101; DS-H12-101,state/task_specs/GLM-H13-102.v1.json
+1437,GLM-H13-103,H13,F07; F11,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H03-102; GLM-H13-102,GLM-H03-102; GLM-H13-102,state/task_specs/GLM-H13-103.v1.json
+1437,GLM-H13-104,H13,F07; F11,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H13-020; GLM-H13-021,GLM-H13-020,state/task_specs/GLM-H13-104.v1.json
+1437,GLM-H14-021,H14,F09,glm,GLM,ACCEPTED,1,,reuse accepted scope,CODEX-H18-001; DS-H14-021,,state/task_specs/GLM-H14-021.v1.json
+1437,GLM-H14-101,H14,F09,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H14-021; DS-H14-101,DS-H14-101,state/task_specs/GLM-H14-101.v1.json
+1437,GLM-H14-102,H14,F09,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H18-012; DS-H14-023,DS-H14-023,state/task_specs/GLM-H14-102.v1.json
+1437,GLM-H15-020,H15,F09,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H02-022; GLM-H14-021; DS-H15-022,,state/task_specs/GLM-H15-020.v1.json
+1437,GLM-H15-101,H15,F09,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H15-020; CODEX-H15-002,,state/task_specs/GLM-H15-101.v1.json
+1437,GLM-H15-102,H15,F09,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H15-101; DS-H15-023,DS-H15-023,state/task_specs/GLM-H15-102.v1.json
+1437,GLM-H16-021,H16,F09; F10,glm,GLM,ACCEPTED,1,,reuse accepted scope,CODEX-H18-001,,state/task_specs/GLM-H16-021.v1.json
+1437,GLM-H16-101,H16,F09; F10,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H16-021; DS-H16-020,,state/task_specs/GLM-H16-101.v1.json
+1437,GLM-H16-102,H16,F09; F10,glm,GLM,REVIEW_PENDING,1,,retain and honor dependencies,GLM-H16-101; GLM-H15-101,,state/task_specs/GLM-H16-102.v1.json
+1437,GLM-H16-103,H16,F09; F10,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H16-021; CODEX-H16-001,CODEX-H16-001,state/task_specs/GLM-H16-103.v1.json
+1437,GLM-H17-020,H17,F10,glm,GLM,ACCEPTED,1,,reuse accepted scope,,,state/task_specs/GLM-H17-020.v1.json
+1437,GLM-H17-021,H17,F10,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H17-020; GLM-H08-022; GLM-H15-020,GLM-H08-022,state/task_specs/GLM-H17-021.v1.json
+1437,GLM-H17-101,H17,F10,glm,GLM,REVIEW_PENDING,2,,retain and honor dependencies,GLM-H17-020; GLM-H09-020,,state/task_specs/GLM-H17-101.v2.json
+1437,GLM-H17-102,H17,F10,glm,GLM,REVIEW_PENDING,2,,retain and honor dependencies,GLM-H17-020; GLM-H09-020,,state/task_specs/GLM-H17-102.v2.json
+1437,GLM-H17-103,H17,F10,glm,GLM,REVIEW_PENDING,2,,retain and honor dependencies,GLM-H17-020; GLM-H08-021,,state/task_specs/GLM-H17-103.v2.json
+1437,GLM-H17-104,H17,F10,glm,GLM,REVIEW_PENDING,2,,retain and honor dependencies,GLM-H17-020; GLM-H09-020,,state/task_specs/GLM-H17-104.v2.json
+1437,GLM-H17-105,H17,F10,glm,GLM,REVIEW_PENDING,2,,retain and honor dependencies,GLM-H17-020; GLM-H08-021,,state/task_specs/GLM-H17-105.v2.json
+1437,GLM-H17-106,H17,F10,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H17-020; GLM-H11-103,GLM-H11-103,state/task_specs/GLM-H17-106.v1.json
+1437,GLM-H17-107,H17,F10,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H17-020; GLM-H12-105,GLM-H12-105,state/task_specs/GLM-H17-107.v1.json
+1437,GLM-H17-108,H17,F10,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H17-020; GLM-H09-020,,state/task_specs/GLM-H17-108.v1.json
+1437,GLM-H17-109,H17,F10,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H17-020; GLM-H09-020,,state/task_specs/GLM-H17-109.v1.json
+1437,GLM-H17-110,H17,F10,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H17-020; GLM-H06-103,GLM-H06-103,state/task_specs/GLM-H17-110.v1.json
+1437,GLM-H17-111,H17,F10,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H17-108,GLM-H17-108,state/task_specs/GLM-H17-111.v1.json
+1437,GLM-H17-112,H17,F10,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H17-110,GLM-H17-110,state/task_specs/GLM-H17-112.v1.json
+1437,GLM-H17-113,H17,F10,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H17-110,GLM-H17-110,state/task_specs/GLM-H17-113.v1.json
+1437,GLM-H17-114,H17,F10,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H02-107; GLM-H08-103; GLM-H12-101,GLM-H02-107; GLM-H08-103; GLM-H12-101,state/task_specs/GLM-H17-114.v1.json
+1437,GLM-H17-115,H17,F10,glm,GLM,TODO,3,EXT-R19-STAGE5-DAILY,keep rehab task layer; external tools and objects,EXT-R19-STAGE5-DAILY; GLM-H11-103,EXT-R19-STAGE5-DAILY; GLM-H11-103,state/task_specs/GLM-H17-115.v3.json
+1437,GLM-H18-012,H18,F11,glm,GLM,ACCEPTED,1,,reuse accepted scope,,,state/task_specs/GLM-H18-012.v1.json
+1437,GLM-H18-024,H18,F11,glm,GLM,ACCEPTED,1,,reuse accepted scope,GLM-H03-011; CODEX-H18-001,,state/task_specs/GLM-H18-024.v1.json
+1437,GLM-H18-101,H18,F11,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H18-012; CODEX-H18-023,CODEX-H18-023,state/task_specs/GLM-H18-101.v1.json
+1437,GLM-H18-102,H18,F11,glm,GLM,BLOCKED,1,,retain and honor dependencies,CODEX-H18-022; GLM-H18-024,,state/task_specs/GLM-H18-102.v1.json
+1437,GLM-H18-103,H18,F11,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H03-101; CODEX-H18-020,GLM-H03-101,state/task_specs/GLM-H18-103.v1.json
+1437,GLM-H18-104,H18,F11,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H18-101; CODEX-H18-024,GLM-H18-101; CODEX-H18-024,state/task_specs/GLM-H18-104.v1.json
+1437,GLM-H18-105,H18,F11,glm,GLM,TODO,2,,retain and honor dependencies,CODEX-R19-INTEGRATION-001; CODEX-H18-023,CODEX-R19-INTEGRATION-001; CODEX-H18-023,state/task_specs/GLM-H18-105.v2.json
+1437,GLM-H18-106,H18,F11,glm,GLM,TODO,1,,retain and honor dependencies,GLM-H05-102; DS-H18-102; CODEX-H18-020,GLM-H05-102; DS-H18-102,state/task_specs/GLM-H18-106.v1.json

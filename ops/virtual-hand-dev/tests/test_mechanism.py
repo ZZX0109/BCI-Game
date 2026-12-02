@@ -13,6 +13,7 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
 
 OPS = Path(__file__).resolve().parents[1]
@@ -1212,6 +1213,24 @@ $receipt | ConvertTo-Json -Compress -Depth 5
         (self.root / "blackboard.md").write_text(f"<!-- REGION:02 START -->\n{body}\n<!-- REGION:02 END -->\n", encoding="utf-8")
         selected, _ = worker.select_task({"role":"glm", "job_id":"glm-engineering", "task_id":None})
         self.assertEqual(selected["id"], "GLM-C-001")
+
+    def test_priority_before_rework_rank_and_external_dependencies(self):
+        specs = [
+            {"id": "GLM-H02-101", "owner": "glm", "priority": "P0", "dependencies": []},
+            {"id": "GLM-H11-103", "owner": "glm", "priority": "P0",
+             "dependencies": ["EXT-R19-STAGE3-BIMANUAL ACCEPTED"]},
+            {"id": "GLM-H17-105", "owner": "glm", "priority": "P2", "dependencies": []},
+        ]
+        board_tasks = {}
+        for spec, state in zip(specs, ("READY", "READY", "REWORK")):
+            relative = Path("state/task_specs") / f"{spec['id']}.v1.json"
+            (self.root / relative).write_text(json.dumps(spec), encoding="utf-8")
+            board_tasks[spec["id"]] = {"state": state, "spec_path": relative.as_posix()}
+        board_tasks["EXT-R19-STAGE3-BIMANUAL"] = {"state": "IN_PROGRESS"}
+        self.assertFalse(worker.dependencies_satisfied(specs[1], board_tasks))
+        with mock.patch.object(worker, "board_snapshot", return_value={"tasks": board_tasks}):
+            selected, _ = worker.select_task({"role": "glm", "task_id": None})
+        self.assertEqual(selected["id"], "GLM-H02-101")
 
     def test_automatic_codex_review_does_not_implicitly_take_development_task(self):
         task, path = worker.select_task({"role":"codex", "job_id":"codex-light-review", "task_id":None})

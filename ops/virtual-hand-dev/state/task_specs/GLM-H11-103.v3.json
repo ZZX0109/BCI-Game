@@ -1,0 +1,129 @@
+{
+  "id": "GLM-H11-103",
+  "parent_task_id": "NONE",
+  "h_module": "H11",
+  "phase": "LONG-TERM-V112-103-R19",
+  "owner": "glm",
+  "spec_version": 3,
+  "priority": "P2",
+  "problem": "适配实际双手装配到康复训练流程。独立模型负责共用装配动作和 R19 操作系统，GLM 负责关卡任务目标、训练节奏、提示、成功/失败与可复算测量。",
+  "current_code": "EXT-R19-STAGE3-BIMANUAL 将统一自由场中的插接、配合和装配执行交付为公共消费者。GLM 沿用原任务 ID 收窄剩余应用工作。",
+  "dependencies": [
+    "EXT-R19-STAGE3-BIMANUAL ACCEPTED",
+    "GLM-H11-101 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261202/glm-h11-103-r19",
+  "git_baseline": "PLANNED-FREEZE: create from the accepted R19 integration commit and record clean branch@commit before READY.",
+  "targets": {
+    "files": [
+      "PLANNED-FREEZE: 在已验收装配接口上选择应用侧任务控制器、关卡及证据"
+    ],
+    "classes": [
+      "训练流程消费者，冻结后命名"
+    ],
+    "functions": [
+      "配置训练目标和阶段",
+      "消费授权装配事件",
+      "输入失败/重试与统计"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "complete opening, assembly and insertion scenarios"
+    ],
+    "modify": [
+      "only source-frozen task-owned scenario files"
+    ],
+    "preserve": [
+      "R19 executor, existing owner/contact/control authority and unrelated user changes"
+    ]
+  },
+  "algorithm": {
+    "method": "Compose accepted R19 grasp/handoff primitives into explicit multi-step task state machines.",
+    "rationale": "Complex tools must consume the unique physics layer instead of the cancelled GLM-H09-103 runtime."
+  },
+  "io": {
+    "inputs": [
+      "accepted R19 grasp, handoff and trajectory events"
+    ],
+    "outputs": [
+      "task states, failure reasons, retry events and reproducible traces"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "R19 declared object, palm and world frames"
+    ],
+    "units": [
+      "SI units and radians"
+    ],
+    "provenance": [
+      "measurement, engine state, inference and assistance remain separate"
+    ],
+    "permissions": [
+      "software-only until asset and device gates pass"
+    ]
+  },
+  "steps": [
+    "freeze exact R19 interfaces",
+    "create isolated worktree",
+    "implement complete task slices",
+    "test failure and retry",
+    "submit one commit and receipts"
+  ],
+  "edge_cases": [
+    "loss during insertion",
+    "wrong object",
+    "handoff reversal",
+    "jam",
+    "retry after cancel"
+  ],
+  "experiments": [
+    "opening",
+    "assembly and insertion",
+    "role switch with injected failure"
+  ],
+  "tests": {
+    "unit": [
+      "task transition, failure and retry invariants"
+    ],
+    "integration": [
+      "actual R19 production call path"
+    ],
+    "visual": [
+      "scene capture labeled software simulation"
+    ]
+  },
+  "metrics": [
+    "complete task success denominator",
+    "zero ghost ownership",
+    "typed failure and retry coverage"
+  ],
+  "reproduce_commands": [
+    "PLANNED-FREEZE: exact Unity filters after source inspection"
+  ],
+  "artifacts": [
+    "scenario source",
+    "tests",
+    "trace",
+    "method report"
+  ],
+  "deliverables": [
+    "opening, assembly, insertion and role-switch scenes with receipts"
+  ],
+  "acceptance": [
+    "每个任务至少含可复算的成功和失败回放。原有物权、接触及装配机制为唯一执行来源。"
+  ],
+  "downstream_dependencies": [
+    "GLM-H17-115"
+  ],
+  "rollback": [
+    "revert only the isolated task commit"
+  ],
+  "forbidden_scope": [
+    "no duplicate physics or ownership runtime",
+    "no push or merge",
+    "no dependency install",
+    "no human or clinical claim"
+  ]
+}

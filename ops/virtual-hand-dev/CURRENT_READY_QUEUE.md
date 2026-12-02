@@ -1,52 +1,88 @@
 # 当前持续执行队列
 
-Blackboard v1389 快照，211 项任务。实时领取依据为 [blackboard.md](blackboard.md)。每个会话同时处理一个主任务，顺序为自身 `IN_PROGRESS → REWORK → READY`；`TODO` 不可自行释放。
+Blackboard v1437，217 项。实时状态以 [Blackboard](blackboard.md) 为准。各会话先续自己的已领取任务，空闲后按优先级领取。优先级相同才先 REWORK 后 READY。保留实际依赖和文件范围。
 
 ## GLM
 
-H17-101、H17-103、H17-104 已提交，等待审查。
+- 高优先级为十指键盘正式链路、骨骼配置与关节轴角、追踪接触、钢琴和 VR。H17 应用使用已支持的能力和真实游戏事件。
+- H12-101 生产 Host 接线与 H12-102 逐指策略分开审查。KeyboardContactIngress、KeyboardLab 共享文件由 Codex 顺序准入。
+- H10-102 v3 保留独立旋转观测。现有成握、物权、掌内或工具物理层由外部专项执行。
 
-返工顺序：
+| 状态 | 优先级 | 任务 | 未满足的任务依赖 |
+| --- | --- | --- | --- |
+| IN_PROGRESS | P0 | [GLM-H12-101](state/task_specs/GLM-H12-101.v1.json) | — |
+| IN_PROGRESS | P2 | [GLM-H10-102](state/task_specs/GLM-H10-102.v3.json) | — |
+| READY | P0 | [GLM-H02-107](state/task_specs/GLM-H02-107.v2.json) | — |
+| REWORK | P1 | [GLM-H07-103](state/task_specs/GLM-H07-103.v2.json) | — |
+| REVIEW_PENDING | P0 | [GLM-H01-102](state/task_specs/GLM-H01-102.v2.json) | — |
+| REVIEW_PENDING | P0 | [GLM-H12-102](state/task_specs/GLM-H12-102.v1.json) | — |
+| REVIEW_PENDING | P1 | [GLM-H08-022](state/task_specs/GLM-H08-022.v1.json) | — |
+| REVIEW_PENDING | P1 | [GLM-H12-105](state/task_specs/GLM-H12-105.v2.json) | — |
+| REVIEW_PENDING | P1 | [GLM-H17-101](state/task_specs/GLM-H17-101.v2.json) | — |
+| REVIEW_PENDING | P1 | [GLM-H17-102](state/task_specs/GLM-H17-102.v2.json) | — |
+| REVIEW_PENDING | P1 | [GLM-H17-103](state/task_specs/GLM-H17-103.v2.json) | — |
+| REVIEW_PENDING | P1 | [GLM-H17-104](state/task_specs/GLM-H17-104.v2.json) | — |
+| REVIEW_PENDING | P1 | [GLM-H17-105](state/task_specs/GLM-H17-105.v2.json) | — |
+| REVIEW_PENDING | P2 | [GLM-H16-102](state/task_specs/GLM-H16-102.v1.json) | — |
 
-1. [GLM-H12-101](state/task_specs/GLM-H12-101.v1.json)、[GLM-H12-102](state/task_specs/GLM-H12-102.v1.json)（P0）补真实 Host 的接触入口、拒绝逆序拇指终态，并清理取消后所有通道。
-2. [GLM-H12-105](state/task_specs/GLM-H12-105.v2.json)（P1）补可执行钢琴场景、事件入口、视觉/音频及 PlayMode。
-3. [GLM-H08-022](state/task_specs/GLM-H08-022.v1.json)（P1）在正常 Host 路径绑定必要关节和帧身份，闭合事件保留 Down 身份。
-4. [GLM-H07-103](state/task_specs/GLM-H07-103.v2.json)（P1）补 TrackingLab 场景、长轨迹和可复算的恢复/串扰统计。
-5. [GLM-H17-102](state/task_specs/GLM-H17-102.v2.json)（P1）补 Sokoban 带来源和时序的适配器回放。
-6. [GLM-H10-102](state/task_specs/GLM-H10-102.v1.json)（P2）补实际初始姿态和摆动/扭转分离。
-
-READY 储备：
-
-- [GLM-H17-105](state/task_specs/GLM-H17-105.v2.json)（P1）。
-- [GLM-H16-102](state/task_specs/GLM-H16-102.v1.json)（P2）。
-
-`GLM-H12-104`、`GLM-H18-102` 保持 BLOCKED。GLM 不修改 R19 物理执行层，不创建第二套 Host、Router、Rig、Contact 或物权系统。
+GLM READY 1 项，REWORK 1 项，待审 10 项。
 
 ## DeepSeek
 
-当前主任务：[DS-H15-023](state/task_specs/DS-H15-023.v1.json)（P1，IN_PROGRESS）— 显式低秩、多算法留出、逐关节时序约束和重复时间戳拒绝；固定会话已在 v1360 合法领取。
+- 沿用现有固定会话。H12-101 触键算法与 H12-102 C#/Python 对拍是首要任务。运动重建、遮挡及融合继续使用可追溯语料。
+- DS-H10-021 接触模式计划软件的结果待复核，后续用已接受的 Stage 2 轨迹复算。共享控制保持使用者、辅助与最终输出独立。
 
-优先返工：
+| 状态 | 优先级 | 任务 | 未满足的任务依赖 |
+| --- | --- | --- | --- |
+| REWORK | P0 | [DS-H12-101](state/task_specs/DS-H12-101.v1.json) | — |
+| READY | P0 | [DS-H12-102](state/task_specs/DS-H12-102.v1.json) | — |
+| REWORK | P1 | [DS-H07-101](state/task_specs/DS-H07-101.v1.json) | — |
+| REWORK | P1 | [DS-H14-101](state/task_specs/DS-H14-101.v1.json) | — |
+| REWORK | P1 | [DS-H18-101](state/task_specs/DS-H18-101.v1.json) | — |
+| REWORK | P2 | [DS-H14-023](state/task_specs/DS-H14-023.v1.json) | — |
+| REWORK | P2 | [DS-H16-101](state/task_specs/DS-H16-101.v1.json) | — |
+| REVIEW_PENDING | P1 | [DS-H15-023](state/task_specs/DS-H15-023.v1.json) | — |
+| REVIEW_PENDING | P2 | [DS-H10-021](state/task_specs/DS-H10-021.v2.json) | — |
 
-1. [DS-H12-101](state/task_specs/DS-H12-101.v1.json)（P0）— 有界键体、来源资格、终止记账和独立混淆分母。
-2. [DS-H07-101](state/task_specs/DS-H07-101.v1.json)（P1）— 每轴状态/协方差、gap lineage 与有效真值。
-3. [DS-H14-101](state/task_specs/DS-H14-101.v1.json)（P1）— 真实固定数据绑定及严格跨被试分组。
-4. [DS-H18-101](state/task_specs/DS-H18-101.v1.json)（P1）— 拒绝重复/冲突 ID，补 30 条真实文献核对。
-5. [DS-H14-023](state/task_specs/DS-H14-023.v1.json)、[DS-H16-101](state/task_specs/DS-H16-101.v1.json)（P2）。
+DeepSeek READY 1 项，REWORK 6 项，待审 2 项。
 
-READY 储备： [DS-H10-021](state/task_specs/DS-H10-021.v2.json)（P2）— 接触模式图、掌内平移/旋转、换指和重抓规划。可先基于 R19 已验收数据开发算法和固定语料；对主动掌内效果的最终结论必须等待 `EXT-R19-STAGE2-INHAND` 真实轨迹。
+## Codex
 
-## Codex 与外部专项
+- 先关闭 H09 轻物体晚抓握，结合 Stage 2 固定 SHA 运行 H10。H11 已验收 R19 软件交接。优先 CODEX-H15-003 授权生产入口。
+- 统一准入只在同一 SHA 上四门通过后生效。外部原会话和后续阶段由 Codex 登记和审核。
 
-- 外部现有会话： [EXT-R19-STAGE2-INHAND](state/task_specs/EXT-R19-STAGE2-INHAND.v2.json) P0/IN_PROGRESS；不重复启动。当前无可验收 Stage 2 SHA。
-- FreeHandSandbox： [EXT-FREE-HAND-SANDBOX](state/task_specs/EXT-FREE-HAND-SANDBOX.v1.json) P0/BLOCKED，等待 Stage 2 与统一集成。
-- READY P0： [CODEX-H18-026](state/task_specs/CODEX-H18-026.v1.json)、[CODEX-H18-028](state/task_specs/CODEX-H18-028.v1.json)。
-- READY P1： [CODEX-H05-002](state/task_specs/CODEX-H05-002.v1.json)、[CODEX-H07-002](state/task_specs/CODEX-H07-002.v1.json)、[CODEX-H09-001](state/task_specs/CODEX-H09-001.v2.json)、[CODEX-H11-001](state/task_specs/CODEX-H11-001.v2.json)、[CODEX-H12-002](state/task_specs/CODEX-H12-002.v1.json)、[CODEX-H18-027](state/task_specs/CODEX-H18-027.v1.json)。
-- BLOCKED： [CODEX-H10-001](state/task_specs/CODEX-H10-001.v4.json) 等 Stage 2，加入物理步幂等与固定腕因果对照；[CODEX-R19-INTEGRATION-001](state/task_specs/CODEX-R19-INTEGRATION-001.v4.json) 等 H08/H09/H10/H11 全部通过；`CODEX-H18-101` 等 H18-026。
+| 状态 | 优先级 | 任务 | 未满足的任务依赖 |
+| --- | --- | --- | --- |
+| READY | P0 | [CODEX-H15-003](state/task_specs/CODEX-H15-003.v1.json) | — |
+| READY | P0 | [CODEX-H18-026](state/task_specs/CODEX-H18-026.v1.json) | — |
+| READY | P0 | [CODEX-H18-028](state/task_specs/CODEX-H18-028.v1.json) | — |
+| REWORK | P1 | [CODEX-H09-001](state/task_specs/CODEX-H09-001.v2.json) | — |
+| READY | P1 | [CODEX-H05-002](state/task_specs/CODEX-H05-002.v1.json) | — |
+| READY | P1 | [CODEX-H07-002](state/task_specs/CODEX-H07-002.v1.json) | — |
+| READY | P1 | [CODEX-H12-002](state/task_specs/CODEX-H12-002.v1.json) | — |
+| READY | P1 | [CODEX-H18-027](state/task_specs/CODEX-H18-027.v1.json) | — |
 
-## 汇总
+Codex READY 7 项，REWORK 1 项，待审 0 项。
 
-- 状态：ACCEPTED 94、BLOCKED 6、CANCELLED 8、IN_PROGRESS 2、READY 11、REVIEW_PENDING 3、REWORK 13、TODO 74。
-- READY：GLM 2、DeepSeek 1、Codex 8。未释放的候选及前置门见 [16:13 巡检](evidence/reviews/hb-20261202-1613.md)。
-- 当前统一生产基线为 R18 `4a3b32180585f18728c2e25b9f7431be3dfe665c`。R19 `885f5a78d4a706ed5f7273a0da03e4af5cdc6223` 为隔离候选，H08 通过。
-- 正式周期截止仍为 `2026-12-03 10:51:17 +08`，不自动延长，新增预算 0。
+## 外部专项与关键门禁
+
+| 任务 | 状态 | 当前门禁 |
+| --- | --- | --- |
+| [EXT-R19-STAGE2-INHAND](state/task_specs/EXT-R19-STAGE2-INHAND.v2.json) | IN_PROGRESS | 开发工作区 11/11。等包含同物理步幂等的干净提交。 |
+| [CODEX-H10-001](state/task_specs/CODEX-H10-001.v4.json) | BLOCKED | 依赖 Stage 2 干净证据和 H09，通过后独立验证归因。 |
+| [CODEX-R19-INTEGRATION-001](state/task_specs/CODEX-R19-INTEGRATION-001.v5.json) | BLOCKED | 在实际候选 SHA 复跑 H08/H09/H10/H11。 |
+| [EXT-FREE-HAND-SANDBOX](state/task_specs/EXT-FREE-HAND-SANDBOX.v2.json) | BLOCKED | P0。等统一集成、授权入口和同一执行会话。 |
+| [EXT-R19-STAGE3-BIMANUAL](state/task_specs/EXT-R19-STAGE3-BIMANUAL.v1.json) | TODO | 等 Sandbox。 |
+| [EXT-R19-STAGE4-TOOLS](state/task_specs/EXT-R19-STAGE4-TOOLS.v1.json) | TODO | 等 Stage 3。 |
+| [EXT-R19-STAGE5-DAILY](state/task_specs/EXT-R19-STAGE5-DAILY.v1.json) | TODO | 等 Stage 4。 |
+| [EXT-R19-STAGE6-DEXTERITY](state/task_specs/EXT-R19-STAGE6-DEXTERITY.v1.json) | TODO | 等 Stage 5 和授权模型。 |
+| [GLM-H12-103](state/task_specs/GLM-H12-103.v1.json) | TODO | 等键盘实际入口与十指身份验收。 |
+| [GLM-H12-104](state/task_specs/GLM-H12-104.v1.json) | BLOCKED | 保留 HID 真值和采集门。 |
+| [GLM-H11-103](state/task_specs/GLM-H11-103.v3.json) | TODO | 等独立装配执行，保留康复训练适配。 |
+| [GLM-H17-115](state/task_specs/GLM-H17-115.v3.json) | TODO | 等实际日常操作与训练应用验证。 |
+| [GLM-H01-101](state/task_specs/GLM-H01-101.v2.json) | BLOCKED | Elena 覆盖历史保留。第二真实资产与许可待冻结。 |
+
+## 统计与运行边界
+
+- ACCEPTED 95，BLOCKED 7，CANCELLED 8，IN_PROGRESS 3，READY 9，REVIEW_PENDING 12，REWORK 8，TODO 75。
+- 截止 2026-12-03 10:51:17 +08，新增预算 0。当前生产基线 R18。统一候选与技术限制见 [本轮验收](evidence/reviews/post-stage2-20261202/review.md)。

@@ -33,7 +33,7 @@ BLACKBOARD = ROOT / "blackboard.md"
 ROLE_TOKEN_VAULT = ROOT / "state" / "role_tokens.dpapi.json"
 TASK_RE = re.compile(r"<!-- TASK (\{.*?\}) -->")
 MESSAGE_RE = re.compile(r"<!-- MESSAGE (\{.*?\}) -->")
-TASK_ID_RE = re.compile(r"\b(?:CODEX|GLM|DS)-[A-Z0-9]+-\d+\b")
+TASK_ID_RE = re.compile(r"\b(?:CODEX|GLM|DS|EXT)(?:-[A-Z0-9]+)+\b")
 ELIGIBLE_TASK_STATES = {"IN_PROGRESS", "REWORK", "READY"}
 TERMINAL_WORKER_STATES = {"REVIEW_PENDING", "BLOCKED", "FAILED"}
 STATE_RANK = {"IN_PROGRESS": 0, "REWORK": 1, "READY": 2}
@@ -194,10 +194,11 @@ def select_task(run: dict[str, Any]) -> tuple[dict[str, Any] | None, Path | None
         state = board_task.get("state")
         if (task.get("owner") == run.get("role") and state in ELIGIBLE_TASK_STATES
                 and dependencies_satisfied(task, states)):
-            candidates.append((STATE_RANK[state], str(task.get("priority", "P9")), str(task.get("id")), task, path))
+            candidates.append((state != "IN_PROGRESS", str(task.get("priority", "P9")),
+                               STATE_RANK[state], str(task.get("id")), task, path))
     if not candidates:
         return None, None
-    _, _, _, task, path = sorted(candidates)[0]
+    _, _, _, _, task, path = min(candidates, key=lambda candidate: candidate[:4])
     return task, path
 
 

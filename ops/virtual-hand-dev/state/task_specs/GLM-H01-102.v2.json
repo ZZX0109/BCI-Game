@@ -1,0 +1,136 @@
+{
+  "id": "GLM-H01-102",
+  "parent_task_id": "NONE",
+  "h_module": "H01",
+  "phase": "LONG-TERM-V112-102",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P0",
+  "initial_state": "TODO",
+  "planning_status": "PROPOSED_SOURCE_FREEZE_REQUIRED",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "在已有双手映射配置上补 Editor 校验。逐侧确认 ElenaNativeRigProfile 的 binding、骨路径、开合局部四元数及已导出的轴向，报告实际左右差异和不确定轴。",
+  "current_code": "R18 4a3b32180585f18728c2e25b9f7431be3dfe665c 已包含 ElenaHand_L/R、ElenaNativeRigProfile 和 Elena_Rig_Mapping.csv；已有控制路径保持原类型。",
+  "dependencies": [
+    "GLM-H01-151 ACCEPTED",
+    "GLM-H02-011 ACCEPTED",
+    "CODEX-H02-001 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H01-101；CODEX-H02-001",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h01-102",
+  "git_baseline": "agent/glm-h01-102-r18@4a3b32180585f18728c2e25b9f7431be3dfe665c; clean verification before READY",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Editor/ElenaRigProfileValidator.cs and .meta",
+      "Assets/VirtualHand/Scripts/Editor/Tests/ElenaRigProfileValidatorTests.cs and .meta",
+      "evidence/GLM-H01-102/**"
+    ],
+    "classes": [
+      "ElenaRigProfileValidator",
+      "ElenaRigProfileValidatorTests"
+    ],
+    "functions": [
+      "Read each prefab and its actually referenced profile",
+      "Resolve paths and emit bilateral binding/axis evidence"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "实现左右手独立骨骼映射及轴向校正配置"
+    ],
+    "modify": [
+      "Only inspected, task-owned files frozen before READY"
+    ],
+    "preserve": [
+      "public joint-frame/1.0.0 provenance, authority, measurement and assistance separation",
+      "legacy behavior and unrelated user changes"
+    ]
+  },
+  "algorithm": {
+    "method": "实现左右手独立骨骼映射及轴向校正配置",
+    "rationale": "Candidate decomposition from the user-supplied v112 extension; exact implementation must be frozen against current source before execution."
+  },
+  "io": {
+    "inputs": [
+      "versioned joint/source/event data appropriate to the capability; freeze exact types and rates before READY"
+    ],
+    "outputs": [
+      "deterministic implementation or reference result plus evidence; freeze exact schema before READY"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "neuralife.virtual-hand.joint-frame/1.0.0 or an explicitly versioned adapter"
+    ],
+    "units": [
+      "SI units/radians unless the inspected provider contract explicitly states and converts otherwise"
+    ],
+    "provenance": [
+      "raw measurement, device estimate, inference, prediction, mirror, preset, assistance and final output remain distinct"
+    ],
+    "permissions": [
+      "no new hardware, dataset, asset or human use without license/access/authorization evidence"
+    ]
+  },
+  "steps": [
+    "从实际 prefab 引用读取左右 profile，核对资产 GUID 及骨路径，保留每个通道关联多骨的记录。",
+    "用现有 openLocal/closedLocal 计算 q/-q 一致的局部旋转轴和角度；零差与缺映射显式标为无可辨识轴。",
+    "输出按侧、通道及路径排序的诊断，报告歧义和坐标约定。输入或绑定损坏应判 FAIL，缺数据应判 UNOBSERVABLE。",
+    "用实际两资产及缺路径、重复绑定、相反四元数、零角度和空阵列定向验证。"
+  ],
+  "edge_cases": [
+    "missing/invalid/stale input cancels safely without ghost events",
+    "left/right hand and crossed-hand identity remain explicit",
+    "predicted or assisted motion never becomes measured user motion",
+    "blocked hardware/license/ethics paths remain BLOCKED rather than simulated as passed"
+  ],
+  "experiments": [
+    "baseline vs new method on the same versioned input",
+    "failure injection appropriate to the capability",
+    "ablation only where it answers an implementation decision"
+  ],
+  "tests": {
+    "unit": [
+      "每关节正负方向测试；左右手无串位；缺失骨骼可诊断"
+    ],
+    "integration": [
+      "task-owned input-to-output path with deterministic replay and source/authority assertions"
+    ],
+    "visual": [
+      "capture only when geometry/interaction is visible; label desktop, replay, simulator and real device separately"
+    ]
+  },
+  "metrics": [
+    "每关节正负方向测试；左右手无串位；缺失骨骼可诊断",
+    "all event counts use explicit denominators; zero ghost/duplicate terminal events"
+  ],
+  "reproduce_commands": [
+    "PLANNED-FREEZE: exact command, tool version, test filter and output path must replace this marker before READY"
+  ],
+  "artifacts": [
+    "evidence/GLM-H01-102-test-report.md",
+    "evidence/GLM-H01-102-results.json"
+  ],
+  "deliverables": [
+    "实现左右手独立骨骼映射及轴向校正配置",
+    "每关节正负方向测试；左右手无串位；缺失骨骼可诊断",
+    "source-freeze record and local commit/test receipts"
+  ],
+  "acceptance": [
+    "两份实际 prefab 的 20 通道绑定逐条对齐并报告非一对一情况。各侧资产、轴角和骨路径可复算。",
+    "重复运行字节一致。坏 binding 有明确错误，零差行不会伪造轴。未修改 prefab、资产、Rig 或公共契约。"
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "revert the isolated local commit; do not reset, delete user files, or rewrite accepted history"
+  ],
+  "forbidden_scope": [
+    "Editor 只读资产和配置。生产 Rig/Router/Host 仅供核对。",
+    "现有骨架导出结果和验收记录作为输入证据。"
+  ]
+}

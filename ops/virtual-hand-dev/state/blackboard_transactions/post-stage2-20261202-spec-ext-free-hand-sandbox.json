@@ -1,0 +1,14 @@
+{
+  "board_sha256": "d0123d5876802a2e9234f00a19649c8fa008f36f8c4cd2e98c61e15c0605fc3d",
+  "committed_at": "2026-12-02T17:38:59+08:00",
+  "created_at": "2026-12-02T17:38:59+08:00",
+  "from_spec_version": 1,
+  "from_version": 1412,
+  "op_id": "post-stage2-20261202-spec-ext-free-hand-sandbox",
+  "schema": 1,
+  "spec_path": "state/task_specs/EXT-FREE-HAND-SANDBOX.v2.json",
+  "status": "COMMITTED",
+  "task_id": "EXT-FREE-HAND-SANDBOX",
+  "to_spec_version": 2,
+  "to_version": 1413
+}
