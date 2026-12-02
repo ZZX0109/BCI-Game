@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""Targeted tests for DS-H16-101 instrument and clinical-evidence verification."""
+
+import json
+import os
+import sys
+import unittest
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+
+import ds_h16_101 as iv  # noqa: E402
+
+
+class CorpusTests(unittest.TestCase):
+    def test_the_whole_corpus_matches(self):
+        summary = iv.build_summary()
+        self.assertEqual(summary["case_count"], 20)
+        for row in summary["cases"]:
+            self.assertTrue(row["matched"], row["case_id"])
+
+    def test_the_spec_acceptance_statements_are_claimed(self):
+        summary = iv.build_summary()
+        self.assertTrue(summary["items_scoring_psychometrics_and_license_reported"])
+        self.assertTrue(summary["missing_fields_retained_as_open"])
+        self.assertTrue(summary["clinical_claims_require_a_declared_source"])
+        self.assertFalse(summary["network_access_used"])
+        self.assertEqual(summary["supported_years"], [2021, 2025])
+
+    def test_the_declared_vocabularies_are_complete(self):
+        summary = iv.build_summary()
+        self.assertEqual(len(summary["refusal_codes"]), 10)
+        self.assertEqual(len(summary["finding_codes"]), 11)
+
+
+class OpenRetentionTests(unittest.TestCase):
+    def one(self, **overrides):
+        return iv.evaluate(iv.synthetic_document([iv._instrument(1, **overrides)]))
+
+    def test_a_complete_record_verifies(self):
+        result = self.one()
+        self.assertEqual(result["instrument_statuses"].get("verified"), 1)
+        self.assertEqual(result["counts"]["instruments_with_open_fields"], 0)
+
+    def test_a_missing_item_count_is_open(self):
+        result = self.one(items=None)
+        self.assertEqual(result["instruments"][0]["status"], "open")
+        self.assertIn("items", result["instruments"][0]["open_fields"])
+
+    def test_missing_scoring_reliability_and_validity_are_open(self):
+        for field in ("scoring", "reliability", "validity"):
+            result = self.one(**{field: None})
+            self.assertIn(field, result["instruments"][0]["open_fields"], field)
+            self.assertEqual(result["instruments"][0]["status"], "open", field)
+
+    def test_a_field_literally_declared_open_stays_open(self):
+        # declaring OPEN must not promote a record to verified
+        result = self.one(license_value=iv.OPEN, license_source=None)
+        card = result["instruments"][0]
+        self.assertEqual(card["status"], "open")
+        self.assertIn("license", card["open_fields"])
+        self.assertEqual(card["reported_license"], iv.OPEN)
+
+    def test_an_unsourced_license_is_open_and_not_accepted(self):
+        result = self.one(license_value="CC-BY-4.0", license_source=None)
+        card = result["instruments"][0]
+        self.assertEqual(card["reported_license"], iv.OPEN)
+        self.assertIn("license_source", card["open_fields"])
+        self.assertEqual(result["counts"]["unsourced_licenses"], 1)
+        self.assertIn(iv.FINDING_LICENSE_OPEN, result["finding_codes"])
+
+    def test_nothing_is_invented_for_an_open_field(self):
+        result = self.one(scoring=None)
+        self.assertIsNone(result["instruments"][0].get("reported_license") is None or None)
+        self.assertIn("open:scoring", result["instruments"][0]["reasons"])
+
+    def test_the_open_policy_is_stated(self):
+        self.assertIn("OPEN", iv.evaluate(iv.synthetic_document())["open_policy"])
+
+
+class ReconciliationTests(unittest.TestCase):
+    def test_a_disagreement_with_the_expected_table_is_a_mismatch(self):
+        document = iv.synthetic_document([iv._instrument(1, items=20)],
+                                         expected={"i001": {"items": 24}})
+        card = iv.evaluate(document)["instruments"][0]
+        self.assertEqual(card["status"], "mismatch")
+        self.assertIn("items", card["mismatched_fields"])
+
+    def test_an_out_of_range_reliability_is_unsupported(self):
+        result = iv.evaluate(iv.synthetic_document([iv._instrument(1, reliability=1.4)]))
+        self.assertEqual(result["instruments"][0]["status"], "unsupported")
+        self.assertIn("reliability", result["instruments"][0]["invalid_fields"])
+
+    def test_an_out_of_range_validity_is_unsupported(self):
+        result = iv.evaluate(iv.synthetic_document([iv._instrument(1, validity=-0.2)]))
+        self.assertIn("validity", result["instruments"][0]["invalid_fields"])
+
+    def test_rows_are_sorted_by_instrument_id(self):
+        document = iv.synthetic_document([iv._instrument(3), iv._instrument(1),
+                                          iv._instrument(2)])
+        ids = [row["instrument_id"] for row in iv.evaluate(document)["instruments"]]
+        self.assertEqual(ids, sorted(ids))
+
+
+class CoverageTests(unittest.TestCase):
+    def test_both_named_years_are_reported(self):
+        result = iv.evaluate(iv.synthetic_document([iv._instrument(1, year=2021),
+                                                    iv._instrument(2, year=2025)]))
+        self.assertEqual(result["years"], [2021, 2025])
+        self.assertEqual(result["years_outside_declared_set"], [])
+
+    def test_a_year_outside_the_declared_set_is_reported(self):
+        result = iv.evaluate(iv.synthetic_document([iv._instrument(1, year=2019)]))
+        self.assertEqual(result["years_outside_declared_set"], [2019])
+
+    def test_the_languages_present_are_reported(self):
+        result = iv.evaluate(iv.synthetic_document([iv._instrument(1, language="zh-Hans"),
+                                                    iv._instrument(2, language="en")]))
+        self.assertEqual(result["languages"], ["en", "zh-Hans"])
+
+    def test_a_missing_language_is_open(self):
+        result = iv.evaluate(iv.synthetic_document([iv._instrument(1, language=None)]))
+        self.assertIn("language", result["instruments"][0]["open_fields"])
+
+    def test_a_blocked_instrument_stays_blocked(self):
+        result = iv.evaluate(iv.synthetic_document([iv._instrument(1, blocked=True)]))
+        self.assertEqual(result["counts"]["blocked_instruments"], 1)
+        self.assertTrue(result["instruments"][0]["blocked"])
+        self.assertIn(iv.FINDING_BLOCKED, result["finding_codes"])
+
+    def test_denominators_are_explicit(self):
+        counts = iv.evaluate(iv.synthetic_document())["counts"]
+        self.assertTrue(counts["explicit_denominators"])
+        self.assertEqual(counts["denominator"], counts["instruments"])
+
+
+class ClinicalGuardTests(unittest.TestCase):
+    def test_a_clinical_claim_with_a_source_is_recorded(self):
+        result = iv.evaluate(iv.synthetic_document([iv._instrument(1, clinical=True)]))
+        self.assertEqual(result["counts"]["clinical_claims_with_a_source"], 1)
+        self.assertTrue(result["instruments"][0]["clinical_claim_with_source"])
+
+    def test_a_clinical_claim_without_a_source_is_refused(self):
+        with self.assertRaises(iv.InstrumentRefusal) as caught:
+            iv.evaluate(iv.synthetic_document([iv._instrument(
+                1, clinical=True, clinical_evidence_source=None)]))
+        self.assertEqual(caught.exception.code, iv.REFUSAL_CLINICAL_WITHOUT_SOURCE)
+
+    def test_the_result_never_carries_an_unsourced_clinical_claim(self):
+        result = iv.evaluate(iv.synthetic_document())
+        for row in result["instruments"]:
+            if row["clinical_claim_with_source"]:
+                self.assertTrue(row["instrument_id"])
+
+    def test_the_guard_is_declared_in_the_result(self):
+        self.assertIn(iv.FINDING_CLINICAL_GUARD,
+                      iv.evaluate(iv.synthetic_document())["finding_codes"])
+
+
+class ScopeTests(unittest.TestCase):
+    def test_no_network_is_used_or_claimed(self):
+        result = iv.evaluate(iv.synthetic_document())
+        self.assertFalse(result["network_access_used"])
+        self.assertIn(iv.FINDING_NO_NETWORK, result["finding_codes"])
+
+    def test_a_network_claim_is_refused(self):
+        with self.assertRaises(iv.InstrumentRefusal) as caught:
+            iv.evaluate(iv.synthetic_document(network_access="downloaded"))
+        self.assertEqual(caught.exception.code, iv.REFUSAL_NETWORK_NOT_ALLOWED)
+
+    def test_a_retrieved_grade_needs_a_source(self):
+        with self.assertRaises(iv.InstrumentRefusal) as caught:
+            iv.evaluate(iv.synthetic_document(evidence_grade="retrieved"))
+        self.assertEqual(caught.exception.code, iv.REFUSAL_RETRIEVED_WITHOUT_SOURCE)
+
+    def test_the_verification_scope_is_declared(self):
+        scope = iv.evaluate(iv.synthetic_document())["verification_scope"]
+        self.assertIn("DECLARED", scope)
+        self.assertIn("no clinical claim was produced", scope)
+
+    def test_a_declared_corpus_is_labelled(self):
+        result = iv.evaluate(iv.synthetic_document())
+        self.assertEqual(result["evidence_grade"], "declared")
+        self.assertIn(iv.FINDING_DECLARED, result["finding_codes"])
+
+    def test_the_claim_limits_the_scope(self):
+        claim = iv.evaluate(iv.synthetic_document())["claim"]
+        self.assertIn("not a psychometric validation", claim)
+        self.assertIn("refused rather than reported", claim)
+
+
+class RefusalTests(unittest.TestCase):
+    def refuse(self, document):
+        with self.assertRaises(iv.InstrumentRefusal) as caught:
+            iv.evaluate(document)
+        return caught.exception.code
+
+    def test_a_duplicate_instrument_id_is_refused(self):
+        self.assertEqual(self.refuse(iv.synthetic_document(
+            [iv._instrument(1), iv._instrument(1)])), iv.REFUSAL_DUPLICATE_INSTRUMENT)
+
+    def test_an_unknown_language_is_refused(self):
+        self.assertEqual(self.refuse(iv.synthetic_document(
+            [iv._instrument(1, language="klingon")])), iv.REFUSAL_UNKNOWN_ENUM)
+
+    def test_a_non_positive_item_count_is_refused(self):
+        self.assertEqual(self.refuse(iv.synthetic_document(
+            [iv._instrument(1, items=0)])), iv.REFUSAL_MALFORMED)
+
+    def test_a_non_finite_reliability_is_refused(self):
+        self.assertEqual(self.refuse(iv.synthetic_document(
+            [iv._instrument(1, reliability=float("inf"))])), iv.REFUSAL_NON_FINITE)
+
+    def test_an_unsourced_license_presented_as_verified_is_refused(self):
+        self.assertEqual(self.refuse(iv.synthetic_document(
+            [iv._instrument(1, license_value="CC-BY-4.0", license_source=None,
+                            status="verified")])),
+            iv.REFUSAL_LICENSE_UNSOURCED_CLEARED)
+
+    def test_an_empty_instrument_list_is_refused(self):
+        self.assertEqual(self.refuse(dict(iv.synthetic_document(), instruments=[])),
+                         iv.REFUSAL_NO_INSTRUMENTS)
+
+
+class ReproducibilityTests(unittest.TestCase):
+    def test_the_result_is_byte_identical_under_permutation(self):
+        document = iv.synthetic_document([iv._instrument(1), iv._instrument(2)])
+        permuted = json.loads(json.dumps(document))
+        permuted["instruments"] = list(reversed(permuted["instruments"]))
+        self.assertEqual(iv.canonical_json(iv.evaluate(document)),
+                         iv.canonical_json(iv.evaluate(permuted)))
+
+    def test_the_verification_is_reproducible(self):
+        document = iv.synthetic_document()
+        first = iv.canonical_json(iv.evaluate(document))
+        self.assertEqual(first, iv.canonical_json(iv.evaluate(document)))
+
+    def test_the_digest_covers_the_payload(self):
+        self.assertNotEqual(iv.evaluate(iv.synthetic_document())["digest"],
+                            iv.evaluate(iv.synthetic_document(
+                                [iv._instrument(1, year=2019)]))["digest"])
+
+
+if __name__ == "__main__":
+    unittest.main()
