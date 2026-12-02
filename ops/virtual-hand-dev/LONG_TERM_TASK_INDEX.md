@@ -179,3 +179,14 @@
 | CODEX-H18-102 | codex | P0 | NONE | Blackboard区域权限、状态一致性、DS独立消息及并发写入复验 |
 | CODEX-H18-103 | codex | P0 | NONE | Chrome高思考交互实际闭环、指定模型路由及下一任务派发 |
 | CODEX-H18-104 | codex | P0 | NONE | 全量任务依赖消环、父子统计与真实能力验收规范修订 |
+
+## R19 增量索引 · 2026-12-02
+
+> v112原86项索引保持不可变历史。本节只登记R19新增控制面任务与对旧任务的替代关系；实时状态以Blackboard为准。
+
+| ID | 控制面 owner | 优先级 | 父任务 | 当前范围 | 依赖/关系 |
+|---|---|---|---|---|---|
+| EXT-R19-PHYSICAL-GRASP | codex（代管外部执行者） | P0 | NONE | 唯一Rigidbody抓握、搬运、旋转、释放/掉落、交接、失追撤销及PhysicalGraspLab | R18@4a3b321和已验收H08–H11基础；实际模型/会话UNVERIFIED |
+| CODEX-R19-INTEGRATION-001 | codex | P0 | EXT-R19-PHYSICAL-GRASP | commit准入、共享文件裁决、端到端和回归验收 | EXT-R19 REVIEW_PENDING/ACCEPTED、CODEX-H08-003 ACCEPTED |
+
+替代关系：EXT-R19取代但不“完成”`GLM-H09-021/022/103`、`GLM-H10-020/021`、`GLM-H11-021/102`；这些历史项已CANCELLED。`CODEX-H09-001/H10-001/H11-001`保留为细分验收门。完整映射见 `R19_TASK_REALLOCATION.md`，功能视图见 `FUNCTION_DELIVERY_VIEW.md`。

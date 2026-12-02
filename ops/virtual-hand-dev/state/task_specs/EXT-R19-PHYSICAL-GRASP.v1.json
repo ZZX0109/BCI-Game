@@ -1,0 +1,190 @@
+{
+  "id": "EXT-R19-PHYSICAL-GRASP",
+  "parent_task_id": "NONE",
+  "h_module": "H09",
+  "phase": "R19-ISOLATED-PHYSICAL-GRASP",
+  "owner": "codex",
+  "spec_version": 1,
+  "priority": "P0",
+  "initial_state": "TODO",
+  "problem": "Deliver an isolated Unity software-physics grasp, carry, wrist-rotation, release/drop and bimanual-handover loop without creating a second hand writer, contact state machine or ownership authority.",
+  "current_code": "User-dispatched external worktree exists at codex/virtual-hand-physical-grasp-r19 from 4a3b32180585f18728c2e25b9f7431be3dfe665c. At registration it has uncommitted changes in ContactGraspLabDriver.cs, ContactGraspLabBuilder.cs and GraspPreviewCommand.cs; no R19 commit or remote branch has been verified. Executor provider/model/session are UNVERIFIED and must not be attributed to GLM or DeepSeek.",
+  "dependencies": [
+    "R18 integration baseline 4a3b32180585f18728c2e25b9f7431be3dfe665c verified locally",
+    "GLM-H08-021 ACCEPTED",
+    "GLM-H09-020 ACCEPTED",
+    "GLM-H09-101 ACCEPTED",
+    "GLM-H09-102 ACCEPTED",
+    "GLM-H09-151 ACCEPTED",
+    "GLM-H10-101 ACCEPTED",
+    "GLM-H10-103 ACCEPTED",
+    "GLM-H10-151 ACCEPTED",
+    "GLM-H10-152 ACCEPTED",
+    "GLM-H11-020 ACCEPTED",
+    "GLM-H11-101 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261202/codex-physical-grasp-r19",
+  "git_baseline": "branch codex/virtual-hand-physical-grasp-r19 at 4a3b32180585f18728c2e25b9f7431be3dfe665c; user-dispatched external executor; Codex admits only committed, reviewable diffs",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Runtime/Interaction/Grasp/Physics/**",
+      "Assets/VirtualHand/Experiments/PhysicalGraspLab/**",
+      "Assets/VirtualHand/Experiments/PhysicalGraspLab/PhysicalGraspLab.unity",
+      "Assets/VirtualHand/Tests/**/*PhysicalGrasp*Tests.cs",
+      "Assets/VirtualHand/Experiments/ContactGrasp/ContactGraspLabDriver.cs",
+      "Assets/VirtualHand/Experiments/ContactGrasp/Editor/ContactGraspLabBuilder.cs",
+      "Assets/VirtualHand/Scripts/Runtime/Interaction/Grasp/Preview/GraspPreviewCommand.cs",
+      "evidence/R19/**"
+    ],
+    "classes": [
+      "task-owned physical constraint executor",
+      "task-owned grasp constraint lifecycle",
+      "PhysicalGraspLab scene driver"
+    ],
+    "functions": [
+      "consume authorized grasp commands",
+      "create/update/release Unity physics constraints",
+      "export deterministic object and hand trajectory evidence"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "isolated Rigidbody/Collider constraint execution and lifecycle",
+      "pinch, tripod and power-grasp software-physics scenarios",
+      "carry, rotate, release/drop, tracking-loss cancel and bimanual handover scenarios",
+      "PhysicalGraspLab and machine-readable trajectory export"
+    ],
+    "modify": [
+      "only task-owned physical execution and lab files; any shared interface change requires Codex review before admission"
+    ],
+    "preserve": [
+      "HandInputRouter and VirtualHandHost as the unique control path",
+      "FingerContactStateMachine as the unique contact state machine",
+      "BimanualGraspCoordinator as the unique ownership authority",
+      "R18 replay scenes remain non-physical by default"
+    ]
+  },
+  "algorithm": {
+    "method": "Map already-authorized grasp and handover commands to an isolated Unity constraint lifecycle, while keeping ownership and contact truth in the accepted R18 components.",
+    "rationale": "R18 closes software replay and authorization but not the Rigidbody execution loop. R19 owns that missing layer once, avoiding duplicate GLM implementation."
+  },
+  "io": {
+    "inputs": [
+      "authorized contact/grasp transitions with object identity and source epoch",
+      "accepted hand/palm poses and existing grasp preview/constraint commands",
+      "Rigidbody and Collider references in the isolated lab"
+    ],
+    "outputs": [
+      "constraint lifecycle and object ownership-preserving physical motion",
+      "grasp/carry/rotate/release/drop/handover state transitions",
+      "versioned trajectory, penetration, slip, drop and cancellation evidence"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "Unity world and declared palm/object-local frames; every exported pose names its frame"
+    ],
+    "units": [
+      "metres, seconds, radians, Unity force/torque units only where explicitly measured"
+    ],
+    "provenance": [
+      "software-physics engine state is distinct from real-device measurement, predicted display and human grip force"
+    ],
+    "permissions": [
+      "software-only isolated simulation; no production-default enablement, hardware, participant or clinical claim"
+    ]
+  },
+  "steps": [
+    "Preserve the R18 single-writer, contact and ownership boundaries and document any needed interface delta.",
+    "Implement the task-owned physical constraint lifecycle and refusal/cancellation paths.",
+    "Build PhysicalGraspLab with pinch, tripod, power, carry, rotate, release/drop and handover scenarios.",
+    "Export deterministic input, transition and object trajectory evidence with source epoch and object identity.",
+    "Run targeted EditMode/PlayMode tests, record screenshots or video when available, create one or more reviewable local commits and submit exact changed files.",
+    "Codex independently reviews, integrates and runs the necessary cross-module regression before any production admission."
+  ],
+  "edge_cases": [
+    "tracking loss or source-epoch change releases the physical constraint without ghost ownership",
+    "receiver loses contact before handover completion",
+    "normal release and abnormal cancel remain distinguishable",
+    "object ID switch never transfers an existing constraint implicitly",
+    "simultaneous two-hand loss produces one terminal outcome",
+    "predicted, held-display or mirrored poses never gain independent grasp authority"
+  ],
+  "experiments": [
+    "same authorized trace with physics disabled versus isolated physics enabled",
+    "pinch, tripod and power grasps over at least two primitive shapes",
+    "carry and wrist rotation followed by normal release and forced tracking-loss cancellation",
+    "left-to-right and right-to-left handover with receiver failure injection"
+  ],
+  "tests": {
+    "unit": [
+      "constraint create/update/release idempotence, object identity and source-epoch invalidation"
+    ],
+    "integration": [
+      "authorized R18 command to Rigidbody motion to release/drop/handover evidence in PhysicalGraspLab"
+    ],
+    "visual": [
+      "lab screenshot or video when available, explicitly labelled as Unity software simulation"
+    ]
+  },
+  "metrics": [
+    "zero duplicate active constraints per object and zero second ownership authority",
+    "one terminal constraint outcome per episode",
+    "penetration, slip, drop, pose/rotation error and handover completion with explicit denominators",
+    "tracking-loss cancellation latency in the same declared clock domain"
+  ],
+  "reproduce_commands": [
+    "Unity batchmode targeted EditMode filter for R19 physical-grasp tests",
+    "Unity batchmode targeted PlayMode filter for PhysicalGraspLab",
+    "Codex-selected integration regression after committed delivery"
+  ],
+  "artifacts": [
+    "committed Unity runtime and PhysicalGraspLab scene",
+    "evidence/R19/test-results.xml",
+    "evidence/R19/trajectory.json",
+    "evidence/R19/integration-report.md",
+    "optional evidence/R19 visual capture"
+  ],
+  "deliverables": [
+    "exact commit SHA and changed-file list",
+    "call graph showing reuse of R18 Host/Router/contact/coordinator components",
+    "working isolated scene and actual input/output evidence",
+    "known limitations and Codex integration instructions"
+  ],
+  "acceptance": [
+    "executor provider/model/session recorded if it becomes verifiable; otherwise remains UNVERIFIED",
+    "no forbidden shared module is duplicated or silently replaced",
+    "committed code compiles and targeted EditMode/PlayMode scenarios pass with exit codes",
+    "grasp, carry, rotate, release/drop, handover and tracking-loss cancel run through one isolated end-to-end path",
+    "Codex independently admits the diff; software simulation is not reported as real hardware or human validation"
+  ],
+  "downstream_dependencies": [
+    "CODEX-H09-001 integration gate via documented dependency substitution",
+    "CODEX-H10-001 integration gate via documented dependency substitution",
+    "CODEX-H11-001 integration gate via documented dependency substitution",
+    "CODEX-R19-INTEGRATION-001"
+  ],
+  "rollback": [
+    "Keep the independent worktree isolated; reject or revert only R19 commits and leave the R18 baseline and replay defaults unchanged."
+  ],
+  "forbidden_scope": [
+    "no second HandInputRouter, VirtualHandHost writer, FingerContactStateMachine or ownership coordinator",
+    "no direct modification of all production scenes or default physical permission enablement",
+    "no push, merge, dependency installation or Unity upgrade by the external executor",
+    "no uncommitted diff admitted to integration",
+    "no simulated physics state presented as measured human force, device truth or clinical evidence"
+  ],
+  "authorization": {
+    "source": "User direct dispatch documented in the 2026-12-02 task reallocation instruction",
+    "executor_role": "USER_DIRECT_EXTERNAL",
+    "provider_model": "UNVERIFIED",
+    "session_id": "UNVERIFIED",
+    "codex_responsibility": "registry, file ownership, review, integration and final acceptance only"
+  },
+  "cycle_boundary": {
+    "started_at": "2026-11-30T10:51:17+08:00",
+    "deadline": "2026-12-03T10:51:17+08:00",
+    "additional_budget_cny": 0,
+    "extension_authorized": false
+  }
+}

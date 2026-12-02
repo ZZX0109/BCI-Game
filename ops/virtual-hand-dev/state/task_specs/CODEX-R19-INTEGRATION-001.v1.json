@@ -1,0 +1,144 @@
+{
+  "id": "CODEX-R19-INTEGRATION-001",
+  "parent_task_id": "EXT-R19-PHYSICAL-GRASP",
+  "h_module": "H18",
+  "phase": "R19-UNIFIED-INTEGRATION-ADMISSION",
+  "owner": "codex",
+  "spec_version": 1,
+  "priority": "P0",
+  "initial_state": "TODO",
+  "problem": "Admit the external R19 physical-grasp delivery into one unified integration candidate without overwriting R18 authority boundaries or concurrent keyboard work.",
+  "current_code": "R18 integration is locally verified at 4a3b32180585f18728c2e25b9f7431be3dfe665c. R19 is still an uncommitted external worktree and is not eligible for admission.",
+  "dependencies": [
+    "EXT-R19-PHYSICAL-GRASP REVIEW_PENDING or ACCEPTED",
+    "CODEX-H08-003 ACCEPTED",
+    "R19 changed-file ownership and executor identity evidence reviewed",
+    "keyboard and Host/Router concurrent diffs either frozen or conflict-adjudicated"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261202/codex-cycle01-r19-integration",
+  "git_baseline": "Create only after R19 has a clean reviewable commit; base from the latest Codex-accepted R18 integration lineage, never from the dirty main checkout.",
+  "targets": {
+    "files": [
+      "R19 committed task-owned physics and PhysicalGraspLab files",
+      "minimal reviewed shared-interface patches only",
+      "evidence/R19-integration/**"
+    ],
+    "classes": [
+      "Codex R19 admission manifest",
+      "existing R18 authority components as read-only integration dependencies"
+    ],
+    "functions": [
+      "verify ownership and call graph",
+      "apply minimal reviewed commits",
+      "run end-to-end and regression gates"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "integration manifest, conflict decision, end-to-end receipt and limitations"
+    ],
+    "modify": [
+      "only the minimal shared seam proven necessary by R19 review"
+    ],
+    "preserve": [
+      "single control writer, contact state machine and object owner",
+      "R18 replay defaults and unrelated keyboard/high-DOF work",
+      "all user changes outside the isolated integration worktree"
+    ]
+  },
+  "algorithm": {
+    "method": "Commit-level admission with file-ownership checks, call-graph verification, targeted physical-lab tests and grouped regression.",
+    "rationale": "A separate Codex gate prevents an external feature branch from becoming production merely because its isolated scene runs."
+  },
+  "io": {
+    "inputs": [
+      "clean R19 commit, changed-file manifest, Unity test receipts and trajectory evidence"
+    ],
+    "outputs": [
+      "one unified integration commit or explicit rejection/rework decision"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "R18/R19 declared Unity world, palm-local and object-local frames"
+    ],
+    "units": [
+      "metres, seconds and radians with no implicit conversions"
+    ],
+    "provenance": [
+      "software simulation, replay, device measurement and assistance remain distinct"
+    ],
+    "permissions": [
+      "local isolated integration only until explicit publication authority"
+    ]
+  },
+  "steps": [
+    "Verify R19 identity, branch, clean commit, base and changed-file ownership.",
+    "Review every shared-file delta and reject duplicate ownership/contact/control implementations.",
+    "Create the isolated integration worktree only after the source gate passes.",
+    "Apply the minimal R19 commits and resolve conflicts without overwriting keyboard or Host/Router work.",
+    "Run targeted PhysicalGraspLab, contact/ownership and grouped Unity regression tests.",
+    "Record an ACCEPT, REWORK or REJECT decision with exact evidence and limitations."
+  ],
+  "edge_cases": [
+    "R19 arrives with uncommitted or mixed-scope files",
+    "shared interface changed by keyboard work after R19 base",
+    "R19 creates a second ownership or contact path",
+    "targeted tests pass while the production call path remains disconnected"
+  ],
+  "experiments": [
+    "R18 replay default versus R19 isolated physical path",
+    "normal release, cancel, tracking loss and two-way handover",
+    "regression of contact, keyboard and high-DOF paths touched by shared seams"
+  ],
+  "tests": {
+    "unit": [
+      "authority and constraint-lifecycle invariants"
+    ],
+    "integration": [
+      "actual PhysicalGraspLab call graph and grouped Unity regression"
+    ],
+    "visual": [
+      "capture the integrated lab when the environment supports rendering"
+    ]
+  },
+  "metrics": [
+    "zero duplicate authority implementations",
+    "zero unreviewed shared-file conflicts",
+    "one terminal episode outcome and deterministic trajectory schema",
+    "all selected regressions report command, exit code and counts"
+  ],
+  "reproduce_commands": [
+    "git diff --name-status and commit ancestry checks",
+    "Unity targeted EditMode/PlayMode R19 filters",
+    "Codex-selected grouped regression from the integration worktree"
+  ],
+  "artifacts": [
+    "evidence/R19-integration/admission-manifest.json",
+    "evidence/R19-integration/test-results.xml",
+    "evidence/R19-integration/review.md"
+  ],
+  "deliverables": [
+    "accepted integration commit or evidence-backed rework decision",
+    "production call graph, test receipts and unresolved limitations"
+  ],
+  "acceptance": [
+    "R19 has a clean exact commit and provenance",
+    "single-writer/contact/ownership boundaries remain intact",
+    "PhysicalGraspLab runs end to end and necessary regression passes",
+    "no software simulation is promoted to hardware, human or clinical evidence"
+  ],
+  "downstream_dependencies": [
+    "future production-scene admission",
+    "F03/F04/F09 functional package maturity updates"
+  ],
+  "rollback": [
+    "Drop the isolated integration candidate or revert only admitted R19 commits; keep R18 and unrelated branches intact."
+  ],
+  "forbidden_scope": [
+    "no automatic merge to main",
+    "no dirty-main integration",
+    "no dependency installation or Unity upgrade",
+    "no acceptance from reports alone without actual runtime path evidence"
+  ]
+}

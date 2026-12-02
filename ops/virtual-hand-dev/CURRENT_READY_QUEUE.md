@@ -1,39 +1,76 @@
 # 当前持续执行队列
 
-源：blackboard.md v1189；12 项 READY。
-READY 表示依赖、工作树和验收边界已冻结；blackboard.md 是唯一共享事实源。每个执行模型按优先级先处理 REWORK，再从 READY 领取一个主任务。
+源：`blackboard.md` v1216；209项任务。状态以Blackboard为唯一事实源，本文件只提供可读快照。
 
-## READY
+每个执行模型一次只执行一个主任务。领取顺序为 `IN_PROGRESS → REWORK → READY`；REVIEW_PENDING等待Codex，不应被执行模型反复重跑。
 
-| 顺序 | 负责人 | 任务 ID | 优先级 | 任务版本 | 阶段 |
+## 当前执行与待审
+
+| 负责人/执行方 | 状态 | 任务 | 优先级 | 任务版本 | 说明 |
+|---|---|---|---|---:|---|
+| 用户直派外部模型（Codex代管） | IN_PROGRESS | EXT-R19-PHYSICAL-GRASP | P0 | 3 | provider/model/session未核实；已有执行器/实验/测试源码但全部未提交，无R19 commit |
+| DeepSeek | IN_PROGRESS | DS-H14-023 | P2 | 3 | 当前唯一DeepSeek主任务 |
+| DeepSeek | REVIEW_PENDING | DS-H15-023 | P1 | 16 | 等Codex独立验收 |
+| DeepSeek | REVIEW_PENDING | DS-H10-020 | P2 | 7 | 等Codex独立验收 |
+
+## GLM 可执行队列（6项）
+
+| 顺序 | 状态 | 任务 | 优先级 | 任务版本 | 当前完整功能目标 |
 |---:|---|---|---|---:|---|
-| 1 | codex | CODEX-H12-003 | P0 | 2 | P4-HID-TRUTH-REPLAY-CONTRACT |
-| 2 | codex | CODEX-H18-020 | P0 | 2 | P1-RESOURCE-LICENSE-VERSION-GATE |
-| 3 | codex | CODEX-H18-022 | P0 | 2 | P1-CROSS-ENGINE-CANONICAL-HASH-GATE |
-| 4 | codex | CODEX-H18-026 | P0 | 2 | M1-NATIVE-EXECUTION-RECEIPT-GATE |
-| 5 | codex | CODEX-H18-028 | P0 | 2 | M1-WORKTREE-COMMIT-ADMISSION-MANIFEST |
-| 6 | codex | CODEX-H05-002 | P1 | 2 | P2-CROSS-LANGUAGE-PARITY |
-| 7 | codex | CODEX-H07-002 | P1 | 2 | P2-TRACKING-STABILITY-DIFFERENTIAL-GATE |
-| 8 | codex | CODEX-H12-002 | P1 | 2 | P2-UNIFIED-ACCEPTANCE-RUNNER |
-| 9 | codex | CODEX-H18-027 | P1 | 2 | M1-DEADLINE-RECOVERY-SANDBOX |
-| 10 | glm | GLM-H08-022 | P1 | 2 | P3-CONTACT-EPISODE-EVIDENCE-LOGGER |
-| 11 | deepseek | DS-H14-023 | P2 | 2 | R3-MULTIMODAL-FUSION-MISSINGNESS |
-| 12 | glm | GLM-H16-102 | P2 | 2 | LONG-TERM-V112-102 |
+| 1 | REWORK | GLM-H12-101 | P0 | 26 | 逐指canonical frame与授权接触到A–Z键 |
+| 2 | REWORK | GLM-H12-102 | P0 | 29 | 十指身份与双拇指Space真实ingress |
+| 3 | REWORK | GLM-H01-104 | P1 | 8 | 14段确定性个体标定 |
+| 4 | REWORK | GLM-H10-102 | P2 | 16 | 连续绝对姿态的旋转增量观测 |
+| 5 | READY | GLM-H08-022 | P1 | 2 | 公共逐指接触资格、撤销及episode证据 |
+| 6 | READY | GLM-H16-102 | P2 | 2 | 具身与反馈实验矩阵 |
 
-## 当前状态计数
+`GLM-H09-021/022/103`、`GLM-H10-020/021`、`GLM-H11-021/102` 已被R19完全取代并CANCELLED，不得自动领取。
+
+## DeepSeek READY（5项）
+
+| 顺序 | 任务 | 优先级 | 任务版本 | 冻结基线 | 目标 |
+|---:|---|---|---:|---|---|
+| 1 | DS-H12-101 | P0 | 2 | 99382ba | 悬空逐指触键候选、邻键消歧及CER/WPM/KSPC |
+| 2 | DS-H07-101 | P1 | 2 | 99382ba | 跨采样率Kalman/One-Euro/causal对照 |
+| 3 | DS-H14-101 | P1 | 2 | 99382ba | 有授权真实数据才复跑；否则管线后BLOCK |
+| 4 | DS-H18-101 | P1 | 2 | 99382ba | 30条全文证据卡及机器校验 |
+| 5 | DS-H16-101 | P2 | 2 | 99382ba | 具身量表、计分、效度与许可契约 |
+
+五项均有独立干净worktree和 `evidence/task-freezes/*-r19-v1.md`。必须先完成DS-H14-023，再领取一个READY。
+
+## Codex READY（10项）
+
+| 顺序 | 任务 | 优先级 | 任务版本 | 目标 |
+|---:|---|---|---:|---|
+| 1 | CODEX-H18-026 | P0 | 2 | 原生模型真实调用回执门 |
+| 2 | CODEX-H08-003 | P1 | 2 | 接触Unity/Python独立差分与R19前置门 |
+| 3 | CODEX-H12-003 | P0 | 2 | HID真值回放契约 |
+| 4 | CODEX-H12-002 | P1 | 2 | 统一键盘验收runner |
+| 5 | CODEX-H18-020 | P0 | 2 | 资源、许可、版本门 |
+| 6 | CODEX-H18-022 | P0 | 2 | 跨引擎canonical hash门 |
+| 7 | CODEX-H18-028 | P0 | 2 | worktree/commit准入manifest |
+| 8 | CODEX-H05-002 | P1 | 2 | Python/Unity运动学一致性 |
+| 9 | CODEX-H07-002 | P1 | 2 | 稳定性差分门 |
+| 10 | CODEX-H18-027 | P1 | 2 | 截止与恢复沙箱 |
+
+`CODEX-R19-INTEGRATION-001` 保持TODO，直到R19提交干净commit并完成 `CODEX-H08-003`。
+
+## 状态统计
 
 | 状态 | 数量 |
 |---|---:|
 | ACCEPTED | 87 |
-| READY | 12 |
-| REVIEW_PENDING | 1 |
-| REWORK | 5 |
 | BLOCKED | 1 |
-| CANCELLED | 1 |
-| TODO | 100 |
+| CANCELLED | 8 |
+| IN_PROGRESS | 2 |
+| READY | 17 |
+| REVIEW_PENDING | 2 |
+| REWORK | 4 |
+| TODO | 88 |
 
-## 选择规则
+## 门禁
 
-- 每个执行模型一次保持一个主任务；有 REWORK 时先处理返工。
-- 依赖、冻结文件和证据格式见对应任务规格与 task-freezes。
-- 此文件是快照，不替代 Blackboard。
+- READY只表示依赖、隔离工作树和任务边界已冻结，不代表功能完成。
+- 数据或设备缺失必须BLOCK，不得用合成结果冒充真实复跑。
+- 外部R19未提交的diff不得进入集成；共享Host/Router/contact/ownership文件由Codex唯一裁决。
+- 周期截止仍为2026-12-03 10:51:17 +08，新增预算0 CNY。
