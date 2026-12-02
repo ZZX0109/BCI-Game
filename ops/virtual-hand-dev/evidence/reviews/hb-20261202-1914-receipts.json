@@ -1,0 +1,160 @@
+{
+  "trigger": "neuralife-60-120-chrome@2026-12-02T11:14:14.915Z",
+  "scheduled_at": "2026-12-02T19:14:14.915+08:00",
+  "candidate_cutoff": "2026-12-02T19:22:00+08:00",
+  "receipts": [
+    {
+      "task": "glm-h07-103",
+      "sha": "43fcaf1f9dd588e25d6d87f98897cfb4fb7c7834",
+      "exit": 0,
+      "total": "8",
+      "passed": "8",
+      "failed": "0",
+      "xmlSha256": "258B0C0361304853F7C343CC9830718C7AE55E424831CEBF908F4F13346B4160",
+      "completed": "2026-12-02T19:16:41.2731877+08:00"
+    },
+    {
+      "task": "glm-h12-101",
+      "sha": "e9e9f1656ccb231cd8c8de1a6d52dcb7918aa98d",
+      "exit": 0,
+      "total": "16",
+      "passed": "16",
+      "failed": "0",
+      "xmlSha256": "731424C7C1DEF76613F9261293D9ACBF1A4CB2CF21978F7AE913A85D6FC3B615",
+      "completed": "2026-12-02T19:17:02.1238625+08:00"
+    },
+    {
+      "task": "glm-h17-109",
+      "sha": "63a60f4fa406f8b534dc1df19a65bd6cfcebe0c2",
+      "exit": 0,
+      "total": "7",
+      "passed": "7",
+      "failed": "0",
+      "xmlSha256": "A772B83A229AA25B0C92CAAD5B5373C5FC5D311B430C8CF5D5F0B4C0ED1BB6F1",
+      "completed": "2026-12-02T19:17:15.3045685+08:00"
+    },
+    {
+      "task": "glm-h08-022",
+      "sha": "2f3d094185441bb2d139344d5220c03e85a944e2",
+      "exit": 0,
+      "total": "27",
+      "passed": "27",
+      "failed": "0",
+      "xmlSha256": "C2540F1F3A0757D41E1350C36525C81ADE622253207354B24CF9F5C1E5DABF4B",
+      "completed": "2026-12-02T19:16:42.2185966+08:00"
+    },
+    {
+      "task": "glm-h12-102",
+      "sha": "bfef5883baf0798f37cadf37a353652a85a1123b",
+      "exit": 0,
+      "total": "30",
+      "passed": "30",
+      "failed": "0",
+      "xmlSha256": "B2D45D302DECCCE9F7EDBF8F472424A20D66D3BECCB07F841D489B9ADE959ED0",
+      "completed": "2026-12-02T19:17:00.2438557+08:00"
+    },
+    {
+      "sha": "fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6",
+      "mode": "PlayMode",
+      "exit": 0,
+      "passed": "14",
+      "total": "14",
+      "failed": "0",
+      "xmlSha256": "52491E2DDF3D88EB00BDEA4FE8AB82BB7D23A8154F07522329E829E67B800363",
+      "finished": "2026-12-02T19:20:22.2440257+08:00"
+    },
+    {
+      "sha": "fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6",
+      "mode": "EditMode",
+      "exit": 0,
+      "passed": "23",
+      "total": "23",
+      "failed": "0",
+      "xmlSha256": "44F5F74567E4A2756263A822EEA5CC95C1A5D10B0B04D98C547D04A4EABDD2D7",
+      "finished": "2026-12-02T19:20:40.0677217+08:00"
+    },
+    {
+      "total": "12",
+      "exit": 0,
+      "finished": "2026-12-02T19:24:06.1684715+08:00",
+      "sha": "dbde35353b30e5ef2f0fb4385409f4bbf8b027c3",
+      "failed": "0",
+      "xmlSha256": "1EFF464F34DE390847E049E0F819F4E45E8A441E6A6C840B61E3A2C829979090",
+      "passed": "12"
+    },
+    {
+      "exit": 0,
+      "failed": "0",
+      "passed": "2",
+      "finished": "2026-12-02T19:24:49.4553568+08:00",
+      "xmlSha256": "79F5C9D23C642EF7AA6637FD3546073BB460FBC366CB76260097B49C580C9A7C",
+      "total": "2"
+    }
+  ],
+  "h09": {
+    "gate_sha": "3a0b2720b25763f41e5fbc211624767bd4056c95",
+    "source_sha": "fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6",
+    "tests": "7/7",
+    "exit": 0,
+    "fresh_runs": [
+      {
+        "passed": 12,
+        "total": 12,
+        "recompute_sha256": "e6a310f21b264f09e9f0d24aa91c7b038bb1905d79bb36dfcbd70018c130b28f"
+      },
+      {
+        "passed": 12,
+        "total": 12,
+        "recompute_sha256": "b93477f2b6d7c9c907290f997c5868ce26ca5488d3cba04a62acaa14a3472d3e"
+      }
+    ],
+    "mass_friction": [
+      {
+        "kg": 0.1,
+        "attach_phase": "low_mass_low_friction_acquire",
+        "closed": true
+      },
+      {
+        "kg": 0.8,
+        "attach_phase": "high_mass_high_friction_acquire",
+        "closed": true
+      }
+    ]
+  },
+  "stage2": {
+    "sha": "fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6",
+    "parent_sha": "885f5a78d4a706ed5f7273a0da03e4af5cdc6223",
+    "git_sha_manifest": "96/96",
+    "traces": 14,
+    "streams_per_trace": 4,
+    "contact_events": 4354,
+    "contact_grammar_issues": 0,
+    "rejection": "Distinct increasing observations can increment the same object in one host physics step. Existing EditMode counterexample accepts 20 calls without PhysicsStep and reaches 30 mm and 45 degrees after initial 3 mm and 3 degrees."
+  },
+  "deepseek": {
+    "sha": "3d9b3d275b9b59fdbd8c1a5fb63ca692f60b6970",
+    "tests": "41/41",
+    "exit": 0,
+    "counterexamples": [
+      {
+        "input": "no intended key",
+        "confirmed_terminals": 1,
+        "reported_false_triggers": 0
+      },
+      {
+        "input": "predicted only",
+        "confirmed_terminals": 1,
+        "source_gate_enforced": true,
+        "measured_trials": 0
+      },
+      {
+        "input": "cut after onset; gap >1s",
+        "phases": [
+          "down",
+          "cancel"
+        ],
+        "terminals": 1
+      }
+    ]
+  }
+}

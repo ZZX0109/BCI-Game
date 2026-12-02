@@ -1,0 +1,83 @@
+{
+  "board_version": 1513,
+  "board_sha256": "45aaccfab5bff746898657f4565fde8339f6c1bef1bbae0c5638db25c6af8b97",
+  "tasks": 217,
+  "owner_ready": {
+    "glm": 0,
+    "deepseek": 1,
+    "codex": 7
+  },
+  "states": {
+    "ACCEPTED": 98,
+    "READY": 8,
+    "TODO": 73,
+    "BLOCKED": 7,
+    "REWORK": 18,
+    "CANCELLED": 8,
+    "REVIEW_PENDING": 4,
+    "IN_PROGRESS": 1
+  },
+  "role_states": {
+    "glm": {
+      "READY": 0,
+      "REWORK": 10,
+      "IN_PROGRESS": 0,
+      "REVIEW_PENDING": 4
+    },
+    "deepseek": {
+      "READY": 1,
+      "REWORK": 7,
+      "IN_PROGRESS": 1,
+      "REVIEW_PENDING": 0
+    },
+    "codex": {
+      "READY": 7,
+      "REWORK": 1,
+      "IN_PROGRESS": 0,
+      "REVIEW_PENDING": 0
+    }
+  },
+  "eligible_worker_backlog": {
+    "glm": 10,
+    "deepseek": 8,
+    "codex": 7
+  },
+  "important_tasks": {
+    "GLM-H12-102": {
+      "state": "ACCEPTED",
+      "version": 44,
+      "spec_version": 1,
+      "spec_path": "state/task_specs/GLM-H12-102.v1.json"
+    },
+    "CODEX-H09-001": {
+      "state": "ACCEPTED",
+      "version": 9,
+      "spec_version": 2,
+      "spec_path": "state/task_specs/CODEX-H09-001.v2.json"
+    },
+    "EXT-R19-STAGE2-INHAND": {
+      "state": "REWORK",
+      "version": 8,
+      "spec_version": 3,
+      "spec_path": "state/task_specs/EXT-R19-STAGE2-INHAND.v3.json"
+    },
+    "CODEX-H10-001": {
+      "state": "BLOCKED",
+      "version": 6,
+      "spec_version": 5,
+      "spec_path": "state/task_specs/CODEX-H10-001.v5.json"
+    },
+    "CODEX-R19-INTEGRATION-001": {
+      "state": "BLOCKED",
+      "version": 7,
+      "spec_version": 6,
+      "spec_path": "state/task_specs/CODEX-R19-INTEGRATION-001.v6.json"
+    },
+    "EXT-FREE-HAND-SANDBOX": {
+      "state": "BLOCKED",
+      "version": 2,
+      "spec_version": 2,
+      "spec_path": "state/task_specs/EXT-FREE-HAND-SANDBOX.v2.json"
+    }
+  }
+}

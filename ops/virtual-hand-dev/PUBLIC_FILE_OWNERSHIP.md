@@ -10,7 +10,7 @@
 | `Assets/VirtualHand/Scripts/Runtime/Control/JointCommandComposer.cs`、共享控制公共契约 | Codex | 缺少实际运行调用点由 CODEX-H15-003 接线。DS 交付算法和对照，GLM 使用冻结结果消费 |
 | `Assets/VirtualHand/Scripts/Runtime/Interaction/FingerContactStateMachine.cs` | Codex | 只有已授权的确认事件可进物权和应用层。GLM 消费夹层，DS 保留独立 oracle |
 | `Assets/VirtualHand/Scripts/Runtime/Interaction/Grasp/BimanualGraspCoordinator.cs`、`Preview/GraspConstraintCommandMapper.cs`（同 Grasp 目录） | Codex | 现有物权状态与命令映射提供唯一授权，保持同物体和绑定代次 |
-| `Assets/VirtualHand/Scripts/Runtime/Interaction/Grasp/Physics/PhysicalGraspExecutor.cs` 和同目录物理资产 | 外部专项开发，Codex 负责准入 | 当前 Stage 2 独立工作区拥有修改权。固化同物体、同物理步目标，有关修复通过 ST2/H09/H10 门 |
+| `Assets/VirtualHand/Scripts/Runtime/Interaction/Grasp/Physics/PhysicalGraspExecutor.cs` 和同目录物理资产 | 外部专项开发，Codex 负责准入 | 既有 Stage 2 工作区拥有定向修改权。fb6cae52 在同一步接受多个不同序列，返工沿同一执行器按物体和 Host 固定物理步限一次，并保留物权及绑定代次验证 |
 | `Assets/VirtualHand/Experiments/PhysicalGrasp/`、`Assets/VirtualHand/Experiments/InHandManipulation/` 与对应实验和轨迹 | 外部专项开发，Codex 负责准入 | R18 ContactGrasp 共享场景变更必须和过去证据及功能一起审查。外部工作区中现有文件变更先留存 |
 | FreeHandSandbox 及后续实验路径 | 用户已有外部会话，Codex 负责目录冻结与准入 | 使用统一输入、刚体及权属。前置通过后锁定文件、scene GUID 和实际 SHA |
 | `Assets/VirtualHand/Scripts/H12/` 的任务子范围与康复 Game/Qt 应用适配路径 | GLM 按任务独立拥有，Codex 负责准入 | 输入是确认的事件和明确的 endpoint。共享文件冲突通过精确规格和候选关卡处理 |

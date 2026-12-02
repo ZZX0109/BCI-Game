@@ -1,0 +1,213 @@
+{
+  "start_board_version": 1485,
+  "end_board_version": 1511,
+  "operations": [
+    {
+      "kind": "transition-task",
+      "id": "GLM-H07-103",
+      "to": "REWORK",
+      "op_id": "hb-1914-glm-h07-103-rework",
+      "board_version": 1486,
+      "task_version": 9,
+      "sha": "43fcaf1f9dd588e25d6d87f98897cfb4fb7c7834"
+    },
+    {
+      "kind": "append-message",
+      "id": "MSG-HB-1914-GLM-H07-103",
+      "to": "glm",
+      "op_id": "hb-1914-glm-h07-103-message",
+      "board_version": 1487
+    },
+    {
+      "kind": "transition-task",
+      "id": "GLM-H08-022",
+      "to": "REWORK",
+      "op_id": "hb-1914-glm-h08-022-rework",
+      "board_version": 1488,
+      "task_version": 17,
+      "sha": "2f3d094185441bb2d139344d5220c03e85a944e2"
+    },
+    {
+      "kind": "append-message",
+      "id": "MSG-HB-1914-GLM-H08-022",
+      "to": "glm",
+      "op_id": "hb-1914-glm-h08-022-message",
+      "board_version": 1489
+    },
+    {
+      "kind": "transition-task",
+      "id": "GLM-H12-101",
+      "to": "REWORK",
+      "op_id": "hb-1914-glm-h12-101-rework",
+      "board_version": 1490,
+      "task_version": 41,
+      "sha": "e9e9f1656ccb231cd8c8de1a6d52dcb7918aa98d"
+    },
+    {
+      "kind": "append-message",
+      "id": "MSG-HB-1914-GLM-H12-101",
+      "to": "glm",
+      "op_id": "hb-1914-glm-h12-101-message",
+      "board_version": 1491
+    },
+    {
+      "kind": "transition-task",
+      "id": "GLM-H12-102",
+      "to": "ACCEPTED",
+      "op_id": "hb-1914-glm-h12-102-accepted",
+      "board_version": 1492,
+      "task_version": 44,
+      "sha": "bfef5883baf0798f37cadf37a353652a85a1123b"
+    },
+    {
+      "kind": "append-message",
+      "id": "MSG-HB-1914-GLM-H12-102",
+      "to": "glm",
+      "op_id": "hb-1914-glm-h12-102-message",
+      "board_version": 1493
+    },
+    {
+      "kind": "transition-task",
+      "id": "GLM-H12-105",
+      "to": "REWORK",
+      "op_id": "hb-1914-glm-h12-105-rework",
+      "board_version": 1494,
+      "task_version": 12,
+      "sha": "dbde35353b30e5ef2f0fb4385409f4bbf8b027c3"
+    },
+    {
+      "kind": "append-message",
+      "id": "MSG-HB-1914-GLM-H12-105",
+      "to": "glm",
+      "op_id": "hb-1914-glm-h12-105-message",
+      "board_version": 1495
+    },
+    {
+      "kind": "transition-task",
+      "id": "GLM-H17-109",
+      "to": "REWORK",
+      "op_id": "hb-1914-glm-h17-109-rework",
+      "board_version": 1496,
+      "task_version": 6,
+      "sha": "63a60f4fa406f8b534dc1df19a65bd6cfcebe0c2"
+    },
+    {
+      "kind": "append-message",
+      "id": "MSG-HB-1914-GLM-H17-109",
+      "to": "glm",
+      "op_id": "hb-1914-glm-h17-109-message",
+      "board_version": 1497
+    },
+    {
+      "kind": "transition-task",
+      "id": "DS-H12-101",
+      "to": "REWORK",
+      "op_id": "hb-1914-ds-h12-101-rework",
+      "board_version": 1498,
+      "task_version": 8,
+      "sha": "3d9b3d275b9b59fdbd8c1a5fb63ca692f60b6970"
+    },
+    {
+      "kind": "append-message",
+      "id": "MSG-HB-1914-DS-H12-101",
+      "to": "deepseek",
+      "op_id": "hb-1914-ds-h12-101-message",
+      "board_version": 1499
+    },
+    {
+      "kind": "transition-task",
+      "id": "CODEX-H09-001",
+      "to": "IN_PROGRESS",
+      "op_id": "hb-1914-codex-h09-001-in_progress",
+      "board_version": 1500,
+      "task_version": 7,
+      "sha": "3a0b2720b25763f41e5fbc211624767bd4056c95"
+    },
+    {
+      "kind": "transition-task",
+      "id": "EXT-R19-STAGE2-INHAND",
+      "to": "REVIEW_PENDING",
+      "op_id": "hb-1914-ext-r19-stage2-inhand-review_pending",
+      "board_version": 1503,
+      "task_version": 6,
+      "sha": "fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6"
+    },
+    {
+      "kind": "transition-task",
+      "id": "EXT-R19-STAGE2-INHAND",
+      "to": "REWORK",
+      "op_id": "hb-1914-ext-r19-stage2-inhand-rework",
+      "board_version": 1504,
+      "task_version": 7,
+      "sha": "fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6"
+    },
+    {
+      "kind": "append-message",
+      "id": "MSG-HB-1914-EXT-R19-STAGE2-INHAND",
+      "to": "codex",
+      "op_id": "hb-1914-ext-r19-stage2-inhand-message",
+      "board_version": 1505
+    },
+    {
+      "kind": "transition-task",
+      "id": "CODEX-H09-001",
+      "to": "REVIEW_PENDING",
+      "op_id": "hb-1914-codex-h09-001-review_pending",
+      "board_version": 1506,
+      "task_version": 8,
+      "sha": "3a0b2720b25763f41e5fbc211624767bd4056c95"
+    },
+    {
+      "kind": "transition-task",
+      "id": "CODEX-H09-001",
+      "to": "ACCEPTED",
+      "op_id": "hb-1914-codex-h09-001-accepted",
+      "board_version": 1507,
+      "task_version": 9,
+      "sha": "3a0b2720b25763f41e5fbc211624767bd4056c95"
+    },
+    {
+      "kind": "version-task-spec",
+      "id": "EXT-R19-STAGE2-INHAND",
+      "op_id": "hb-1914-ext-r19-stage2-inhand-spec",
+      "board_version": 1508,
+      "task_version": 8,
+      "spec_version": 3,
+      "spec_path": "state/task_specs/EXT-R19-STAGE2-INHAND.v3.json"
+    },
+    {
+      "kind": "version-task-spec",
+      "id": "CODEX-H10-001",
+      "op_id": "hb-1914-codex-h10-001-spec",
+      "board_version": 1509,
+      "task_version": 6,
+      "spec_version": 5,
+      "spec_path": "state/task_specs/CODEX-H10-001.v5.json"
+    },
+    {
+      "kind": "version-task-spec",
+      "id": "CODEX-R19-INTEGRATION-001",
+      "op_id": "hb-1914-codex-r19-integration-001-spec",
+      "board_version": 1510,
+      "task_version": 7,
+      "spec_version": 6,
+      "spec_path": "state/task_specs/CODEX-R19-INTEGRATION-001.v6.json"
+    },
+    {
+      "kind": "update-region",
+      "id": "00",
+      "op_id": "hb-1914-region00",
+      "board_version": 1511
+    }
+  ],
+  "recovered_attempts": [
+    {
+      "id": "EXT-R19-STAGE2-INHAND",
+      "reason": "Candidate workspace no longer clean"
+    },
+    {
+      "id": "CODEX-H09-001",
+      "reason": "transition hb-1914-codex-h09-001-review_pending failed: "
+    }
+  ]
+}

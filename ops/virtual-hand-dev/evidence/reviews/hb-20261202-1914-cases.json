@@ -1,0 +1,75 @@
+{
+  "coverage_cutoff": "2026-12-02T19:22:00+08:00",
+  "cases": [
+    {
+      "id": "GLM-H07-103",
+      "sha": "43fcaf1f9dd588e25d6d87f98897cfb4fb7c7834",
+      "workspace": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h07-103",
+      "rev": 8,
+      "tests": "8/8",
+      "result": "REWORK",
+      "why": "两侧用同一 measured 开关。实际场景同失 12 帧，提交轨迹左右同失 10 帧。缺少一侧失追、对侧连续有效及恢复后拒绝旧段的可重算验证。",
+      "next": "用独立左右可见性窗口复跑 TrackingLab，保留同源 raw/filtered、各侧真实分母、旧 epoch/旧序列拒绝及恢复轨迹。"
+    },
+    {
+      "id": "GLM-H08-022",
+      "sha": "2f3d094185441bb2d139344d5220c03e85a944e2",
+      "workspace": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h08-022",
+      "rev": 16,
+      "tests": "27/27",
+      "result": "REWORK",
+      "why": "缺必需关节时同帧终止已通过。FrameContactHostConsumer 无生产调用者或场景挂载，重建缓冲及有效碰撞观测没有真实写入，且新建两套 FSM 实例并改动 Codex 公共 FSM。",
+      "next": "与 Codex 对齐一次公共 FSM 审查；沿唯一 VirtualHandHost 链消费现有接触批次或注入现有 FSM，实跑来源切换、缺帧和对侧隔离。"
+    },
+    {
+      "id": "GLM-H12-101",
+      "sha": "e9e9f1656ccb231cd8c8de1a6d52dcb7918aa98d",
+      "workspace": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h12-101",
+      "rev": 40,
+      "tests": "16/16",
+      "result": "REWORK",
+      "why": "Submit 无非测试调用；新增 Host 权限入口只看启用和有限时间戳。t=1.0 同时间戳左右票据同键 0x3ff0000000000000，HashSet 无界且缺来源/epoch/sequence 校验。",
+      "next": "通过已有授权快照走 (side, epoch, sequence) 的有限状态去重与撤销。经 Codex 审查公共 Host 改动，提供场景双手同帧、重播、失追及恢复证据。"
+    },
+    {
+      "id": "GLM-H12-102",
+      "sha": "bfef5883baf0798f37cadf37a353652a85a1123b",
+      "workspace": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h12-102",
+      "rev": 43,
+      "tests": "30/30",
+      "result": "ACCEPTED",
+      "why": "十路终态独立验收。反时序批量终态被整体拒绝，两侧拇指和普通键各有唯一终态。AbortAll 清除活动字母和拇指。",
+      "next": "保留已验收的十路仲裁器；统一键盘生产接线继续走 GLM-H12-101，发布基线须包含 H12 路径。"
+    },
+    {
+      "id": "GLM-H12-105",
+      "sha": "dbde35353b30e5ef2f0fb4385409f4bbf8b027c3",
+      "workspace": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h12-105",
+      "rev": 11,
+      "tests": "12/12",
+      "result": "REWORK",
+      "why": "19:21 补审。TickHandFrame 只有测试调用；builder 建立的 10 个探针停在初始 Transform，真实 Elena/授权 Host 无驱动。桥私有 FSM 将任意探针一律标记 Valid=true。",
+      "next": "接入既有生产源资格，使用实际手指/已授权接触供给钢琴，并在开场实跑和弦、复按、离键和失追。"
+    },
+    {
+      "id": "GLM-H17-109",
+      "sha": "63a60f4fa406f8b534dc1df19a65bd6cfcebe0c2",
+      "workspace": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h17-109",
+      "rev": 5,
+      "tests": "7/7",
+      "result": "REWORK",
+      "why": "Admit 只检查 epoch/sequence，未消费 Timestamp/Provenance。SourceSwitch 用反射检查入口，无 SetInputSource 真实运行或拒绝路径。",
+      "next": "在现有游戏管理器接线，验证非法时间、未经授权来源、合法重启、一次抓取和原有 PICO/键盘行为。"
+    },
+    {
+      "id": "DS-H12-101",
+      "sha": "3d9b3d275b9b59fdbd8c1a5fb63ca692f60b6970",
+      "workspace": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h12-101",
+      "rev": 7,
+      "tests": "41/41",
+      "result": "REWORK",
+      "why": "无意图试次有 1 终态而 false_trigger_raw=0，预测源 1 终态且声称 gate enforced。Down 后出现 >1s 缺帧仍已计 1 终态。ghost 计数为常量路径。",
+      "next": "分别输出候选、资格、确认与终止；由事件重算空目标假阳性和取消前后分母。不把预测确认为已授权输入。修正 DS-H07-101 领取说明中误套的 H15 证据。"
+    }
+  ]
+}
