@@ -2,19 +2,19 @@
   "schema": 2,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 1360,
-    "board_sha256": "9ae05b02e5944a77a900b353f671563e76a40ed42152b3c9d3021e47a6aaed44"
+    "board_version": 1380,
+    "board_sha256": "cbdb491acadbf3be2410d348962a158c9b54ebdcb489f50e216ef69215a72caa"
   },
   "task_count": 211,
   "spec_count": 211,
   "counts_by_state": {
     "ACCEPTED": 94,
-    "READY": 14,
+    "READY": 13,
     "TODO": 74,
     "BLOCKED": 6,
     "IN_PROGRESS": 3,
     "CANCELLED": 8,
-    "REWORK": 12
+    "REWORK": 13
   },
   "counts_by_owner": {
     "codex": 37,
@@ -33,10 +33,10 @@
       "ACCEPTED": 48,
       "TODO": 54,
       "CANCELLED": 7,
-      "REWORK": 6,
-      "IN_PROGRESS": 1,
+      "REWORK": 7,
       "BLOCKED": 2,
-      "READY": 5
+      "READY": 4,
+      "IN_PROGRESS": 1
     },
     "deepseek": {
       "ACCEPTED": 36,
@@ -716,7 +716,7 @@
         "CODEX-H10-001",
         "CODEX-H11-001"
       ],
-      "spec_path": "state/task_specs/CODEX-R19-INTEGRATION-001.v3.json",
+      "spec_path": "state/task_specs/CODEX-R19-INTEGRATION-001.v4.json",
       "source_freeze_required": false,
       "source_freeze_record": null
     },
@@ -2072,7 +2072,7 @@
       "owner": "glm",
       "module": "H12",
       "priority": "P0",
-      "state": "IN_PROGRESS",
+      "state": "REWORK",
       "parent": "GLM-H12-020",
       "dependencies": [
         "GLM-H11-020"
@@ -2333,7 +2333,7 @@
       "owner": "glm",
       "module": "H17",
       "priority": "P1",
-      "state": "READY",
+      "state": "IN_PROGRESS",
       "parent": "NONE",
       "dependencies": [
         "GLM-H17-020",
