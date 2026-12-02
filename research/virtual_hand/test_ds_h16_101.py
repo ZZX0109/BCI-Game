@@ -345,5 +345,71 @@ class MeasureManifestTests(unittest.TestCase):
         self.assertTrue(summary["all_matched"])
 
 
+import ds_h16_101 as _hb  # noqa: E402
+
+
+class BlockedTargetTests(unittest.TestCase):
+    """The third rework: fields that cannot be substantiated here are BLOCKED, not OPEN."""
+
+    def test_the_target_set_the_task_names_is_recorded(self):
+        manifest = _hb.build_target_manifest()
+        self.assertEqual(manifest["target_year_window"], [2021, 2025])
+        self.assertGreaterEqual(manifest["card_count"], 1)
+
+    def test_every_evidence_field_is_blocked_rather_than_open(self):
+        manifest = _hb.build_target_manifest()
+        for card in manifest["cards"]:
+            for field in _hb.EVIDENCE_FIELDS:
+                self.assertEqual(card[field]["status"], _hb.STATUS_BLOCKED, field)
+                self.assertNotEqual(card[field]["status"], _hb.STATUS_OPEN)
+
+    def test_a_blocked_field_states_what_it_requires(self):
+        field = _hb.build_target_manifest()["cards"][0]["scoring"]
+        self.assertIn("authorised primary-source record", field["requires"])
+        self.assertFalse(field["authorised_source_present"])
+        self.assertFalse(field["download_authorised"])
+
+    def test_no_instrument_identity_is_invented(self):
+        manifest = _hb.build_target_manifest()
+        for card in manifest["cards"]:
+            self.assertFalse(card["identity_verified"])
+            self.assertEqual(card["identity_blocked"]["status"], _hb.STATUS_BLOCKED)
+
+    def test_item_text_is_blocked_and_never_reproduced(self):
+        manifest = _hb.build_target_manifest()
+        self.assertEqual(manifest["cards"][0]["item_text"]["status"], _hb.STATUS_BLOCKED)
+        self.assertFalse(manifest["full_instrument_reproduced"])
+
+    def test_the_manifest_says_supplementation_is_incomplete(self):
+        manifest = _hb.build_target_manifest()
+        self.assertFalse(manifest["evidence_supplementation_complete"])
+        self.assertIn("no primary-source record", manifest["incomplete_because"])
+
+    def test_no_network_and_no_clinical_claim(self):
+        manifest = _hb.build_target_manifest()
+        self.assertFalse(manifest["network_access_used"])
+        self.assertFalse(manifest["download_authorised"])
+        self.assertFalse(manifest["clinical_validity_claimed"])
+
+    def test_the_blocked_list_is_machine_readable(self):
+        manifest = _hb.build_target_manifest()
+        self.assertEqual(manifest["blocked_count"], len(manifest["blocked_items"]))
+        for item in manifest["blocked_items"]:
+            for key in ("target_id", "field", "reason"):
+                self.assertIn(key, item)
+
+    def test_blocked_is_distinct_from_open(self):
+        self.assertNotEqual(_hb.STATUS_BLOCKED, _hb.STATUS_OPEN)
+
+    def test_the_earlier_manifest_still_refuses_a_clinical_claim_without_a_source(self):
+        with self.assertRaises(_hb.MeasureRefusal) as caught:
+            _hb.build_measure_manifest([{"instrument_id": "c", "construct": "agency",
+                                         "clinical_validity_claim": True}])
+        self.assertEqual(caught.exception.code, _hb.REFUSAL_CLINICAL_WITHOUT_SOURCE)
+
+    def test_the_existing_corpus_still_matches(self):
+        self.assertTrue(_hb.build_summary()["all_matched"])
+
+
 if __name__ == "__main__":
     unittest.main()

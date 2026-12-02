@@ -684,6 +684,70 @@ def measure_digest(payload):
 
 DECLARED_INSTRUMENTS = []
 
+# ------------------------------------------------- BLOCKED evidence targets ---
+# The board reason says my manifest contained no named primary-source instrument cards and
+# that self-generated schema tests do not complete evidence supplementation. It is right, and
+# I cannot fix it by retrieving: I have no authorisation to fetch, and inventing an instrument
+# title, a scoring rule, a Chinese norm or a licence would fabricate exactly what this task
+# exists to prevent. So the target set the task names is recorded, every field that would need
+# a traceable source is BLOCKED with the reason and the authorisation it requires, and the
+# result says outright that supplementation is INCOMPLETE.
+
+STATUS_BLOCKED = "BLOCKED"
+STATUS_OPEN = "OPEN"
+#: the target window the task names: 2021/2025 embodiment questionnaires and Chinese scales
+TARGET_YEARS = (2021, 2025)
+#: the fields that require a traceable primary source before they may carry a value
+EVIDENCE_FIELDS = ("item_source", "scoring", "language_status", "chinese_norms",
+                   "reliability_validity", "population", "licence", "permission")
+
+
+def blocked_field(reason, requires="an authorised primary-source record"):
+    """A field that CANNOT be filled here, distinct from one that is merely unknown."""
+    return {"status": STATUS_BLOCKED, "reason": reason, "requires": requires,
+            "download_authorised": False, "authorised_source_present": False}
+
+
+def build_target_manifest(targets=None) -> Dict:
+    """Name the target set and BLOCK every field until an authorised source exists."""
+    if targets is None:
+        targets = [{"target_id": "embodiment-questionnaires-2021-2025",
+                    "describes": ("2021/2025 embodiment questionnaires and Chinese scales, "
+                                  "the set this task names"),
+                    "year_window": list(TARGET_YEARS), "named_instrument": None},
+                   {"target_id": "clinical-evidence-supplement",
+                    "describes": "clinical evidence supplementation for the same set",
+                    "year_window": list(TARGET_YEARS), "named_instrument": None}]
+    reason = ("no authorised primary source is available on this machine and retrieval is not "
+              "authorised, so this field cannot be substantiated here")
+    cards = []
+    for target in targets:
+        card = dict(target)
+        card["constructs"] = ["ownership", "agency", "self_location"]
+        for field in EVIDENCE_FIELDS:
+            card[field] = blocked_field(reason)
+        # the instrument IDENTITY is itself unverified, and naming one without a source would
+        # be an invented citation
+        card["identity_verified"] = False
+        card["identity_blocked"] = blocked_field(
+            "the instrument identity cannot be verified without its primary source")
+        card["item_text"] = blocked_field(
+            "item text may not be reproduced or invented without a permitted source")
+        cards.append(card)
+    blocked_items = [{"target_id": card["target_id"], "field": field, "reason": reason}
+                     for card in cards for field in EVIDENCE_FIELDS + ("identity", "item_text")]
+    return {"schema": MANIFEST_SCHEMA, "version": VERSION, "task": "DS-H16-101",
+            "target_year_window": list(TARGET_YEARS), "cards": cards,
+            "card_count": len(cards), "blocked_items": blocked_items,
+            "blocked_count": len(blocked_items),
+            "evidence_supplementation_complete": False,
+            "incomplete_because": ("no primary-source record was retrieved and none may be "
+                                   "fetched from here, so this manifest is the scaffold and "
+                                   "the refusal, not the completed evidence base"),
+            "network_access_used": False, "download_authorised": False,
+            "full_instrument_reproduced": False, "clinical_validity_claimed": False}
+
+
 def build_summary() -> Dict:
     rows = []
     for case in build_cases():
