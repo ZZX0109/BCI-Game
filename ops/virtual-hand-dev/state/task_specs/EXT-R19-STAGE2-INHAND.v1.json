@@ -1,0 +1,175 @@
+{
+  "id": "EXT-R19-STAGE2-INHAND",
+  "parent_task_id": "EXT-R19-PHYSICAL-GRASP",
+  "h_module": "H10",
+  "phase": "EXTERNAL-STAGE2-ACTIVE-INHAND-MANIPULATION",
+  "owner": "codex",
+  "spec_version": 1,
+  "priority": "P0",
+  "initial_state": "READY",
+  "problem": "Complete active finger-driven in-hand translation, object rotation, finger transfer, regrasp and failure recovery while reusing the accepted R19 authority and physics stack.",
+  "current_code": "The accepted R19 commit 7f20dc4 provides software-physics grasp, carry, release, two-way handover and wrist-driven rotation from deterministic REPLAY. No committed second-stage implementation, dedicated scene, trajectory set or test receipt was found at the 2026-12-02 15:44 +08 audit cutoff. The existing R19 worktree is dirty with an uncommitted contact-evidence repair whose latest scene PlayMode run is 1/2, so none of those bytes are an admitted stage-two baseline.",
+  "dependencies": [
+    "EXT-R19-PHYSICAL-GRASP ACCEPTED for isolated software physics at 7f20dc4b0a6f21b429d3d7a3f2ec8a5825788f7a",
+    "CODEX-H08-003 ACCEPTED as an independent contact differential gate",
+    "User directly assigned the existing external model session; do not start a duplicate session"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261202/codex-physical-grasp-r19 (existing user-directed session only; Codex read-only until a clean checkpoint)",
+  "git_baseline": "Accepted base 7f20dc4b0a6f21b429d3d7a3f2ec8a5825788f7a on codex/virtual-hand-physical-grasp-r19; stage-two commit SHA is not yet available and must be recorded before review.",
+  "targets": {
+    "files": [
+      "PLANNED task-owned active-in-hand runtime under Assets/VirtualHand/Scripts/Runtime/Interaction/Grasp/Manipulation/**",
+      "PLANNED isolated stage-two scene/driver under Assets/VirtualHand/Experiments/ActiveInHand/**",
+      "PLANNED targeted EditMode and PlayMode tests",
+      "PLANNED evidence/R19-stage2/**"
+    ],
+    "classes": [
+      "task-owned active in-hand manipulation policy/executor extensions",
+      "stage-two experiment driver that consumes the existing R19 contact, ownership and physics system"
+    ],
+    "functions": [
+      "finger-driven palm-relative translation",
+      "finger-driven object rotation with wrist approximately fixed",
+      "finger transfer, regrasp and recovery",
+      "export synchronized contact, joint, object, ownership and failure traces"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "active fingertip command and contact-plan consumption without a second hand writer",
+      "finger gait, substitution and regrasp state over the existing owner and constraint lifecycle",
+      "software scenarios for translation, rotation, slip, drop, contact loss and recovery"
+    ],
+    "modify": [
+      "only task-owned R19 physical/manipulation seams; public shared files require a separate minimal patch proposal and Codex admission"
+    ],
+    "preserve": [
+      "HandInputRouter, VirtualHandHost and HandRigDriver as the sole production control chain",
+      "FingerContactStateMachine and BimanualGraspCoordinator as the sole contact and ownership authorities",
+      "accepted R19 grasp/carry/release/handover scenes and original evidence"
+    ]
+  },
+  "algorithm": {
+    "method": "Drive bounded palm-relative object motion by authorized per-finger contact and joint commands, using contact-mode transitions and regrasp only through the existing R19 physical constraint lifecycle.",
+    "rationale": "The accepted R19 evidence proves wrist-driven object motion. Stage two must isolate additional object motion attributable to finger actuation while keeping the wrist near a declared tolerance and preserving one authority chain."
+  },
+  "io": {
+    "inputs": [
+      "authorized MANUAL or REPLAY per-joint/finger commands with hand, source epoch, sequence and timestamp",
+      "accepted fingertip contact events and current R19 object ownership/constraint state",
+      "Rigidbody/Collider state and declared palm/wrist poses"
+    ],
+    "outputs": [
+      "palm-relative object translation and rotation attributable to active finger motion",
+      "contact-mode, participating-finger, ownership, slip, drop and recovery transitions",
+      "machine-readable synchronized trace and explicit refusal/terminal reasons"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "Unity world, palm-local, object-local and joint-local frames named per record"
+    ],
+    "units": [
+      "metres, seconds, radians, metres per second and radians per second"
+    ],
+    "provenance": [
+      "MANUAL, REPLAY, DEVICE, INFERENCE and ASSISTANCE remain distinct; Unity software physics is never relabelled as human/device measurement"
+    ],
+    "permissions": [
+      "software-only isolated development; no hardware, participant, clinical, real-force or physiological claim"
+    ]
+  },
+  "steps": [
+    "Finish or checkpoint the current R19 contact-evidence repair without overwriting the accepted 7f20dc4 evidence.",
+    "Create one clean stage-two commit or series on the existing user-directed branch/session and publish exact ancestry and changed files.",
+    "Implement finger-driven translation and rotation with a declared fixed-wrist tolerance and no scripted object teleport.",
+    "Implement finger transfer, substitution and regrasp using the existing coordinator and executor.",
+    "Inject contact loss, slip, drop, tracking loss and object-switch failures and demonstrate typed recovery or terminal refusal.",
+    "Export aligned joint/contact/object/ownership traces and run minimal targeted EditMode/PlayMode tests.",
+    "Submit exact SHA, test XML, trace hashes and limitations for Codex independent review."
+  ],
+  "edge_cases": [
+    "receiver or replacement finger never reaches an authorized stable contact",
+    "wrist exceeds the fixed-wrist tolerance during a claimed finger-driven trial",
+    "contact loss and slip occur during translation or rotation",
+    "object drops and is re-acquired without ghost ownership",
+    "object identity, source epoch or command sequence changes mid-trial",
+    "two hands or two objects are active without ownership cross-talk"
+  ],
+  "experiments": [
+    "fixed-wrist palm-relative translation with at least two object shapes",
+    "fixed-wrist finger-driven rotation around at least two axes",
+    "index-to-middle or equivalent finger transfer and successful regrasp",
+    "contact loss, slip/drop and recovery with a no-recovery negative control",
+    "preset wrist/object trajectory control proving the active condition is not a scripted object path"
+  ],
+  "tests": {
+    "unit": [
+      "contact-mode transitions, fixed-wrist attribution, identity/epoch refusal and one-terminal behavior"
+    ],
+    "integration": [
+      "actual Elena fingers through the existing Host/contact/coordinator/R19 executor to Rigidbody motion"
+    ],
+    "visual": [
+      "software-scene capture may support but never replace trace and physics assertions"
+    ]
+  },
+  "metrics": [
+    "palm-relative translation and signed/net rotation with declared thresholds",
+    "wrist translation/rotation bound for active-finger trials",
+    "participating-finger changes, contact continuity, slip, drop, recovery latency and path efficiency",
+    "zero duplicate hand writer, contact FSM, owner ledger or physics executor"
+  ],
+  "reproduce_commands": [
+    "Unity batchmode targeted EditMode filter for the stage-two manipulation classes",
+    "Unity batchmode targeted PlayMode filter for the stage-two scene",
+    "offline trace validator comparing active-finger trials with preset/wrist-driven controls"
+  ],
+  "artifacts": [
+    "clean committed stage-two runtime and scene",
+    "evidence/R19-stage2/test-results.xml",
+    "evidence/R19-stage2/traces/*.ndjson",
+    "evidence/R19-stage2/Results.md and SHA256SUMS.txt"
+  ],
+  "deliverables": [
+    "exact commit SHA, branch, baseline and changed-file list",
+    "call graph proving reuse of the accepted control/contact/ownership/physics stack",
+    "targeted test receipts and synchronized traces",
+    "explicit known gaps and Codex integration instructions"
+  ],
+  "acceptance": [
+    "at least one palm-relative translation and one rotation are caused by authorized finger motion while the wrist stays within the declared tolerance",
+    "finger transfer/regrasp and failure recovery run through the existing ownership and constraint system",
+    "preset or wrist-driven object paths are labelled and excluded from the active-finger claim",
+    "all admitted code is clean, committed and independently reproducible; the latest targeted suites pass",
+    "no hardware, human, force or clinical capability is claimed"
+  ],
+  "downstream_dependencies": [
+    "CODEX-H10-001",
+    "CODEX-R19-INTEGRATION-001",
+    "EXT-FREE-HAND-SANDBOX",
+    "DS-H10-021 actual-trace evaluation"
+  ],
+  "rollback": [
+    "Keep the accepted R19 commit intact and drop or revert only stage-two commits in the isolated external branch."
+  ],
+  "forbidden_scope": [
+    "no duplicate HandInputRouter, VirtualHandHost, HandRigDriver, FingerContactStateMachine, BimanualGraspCoordinator or PhysicalGraspExecutor",
+    "no object teleport or preset trajectory used as evidence of active finger manipulation",
+    "no automatic main merge, dependency installation, Unity upgrade, hardware or participant work",
+    "no acceptance of dirty or uncommitted bytes"
+  ],
+  "authorization": {
+    "source": "User direct dispatch confirmed in the 2026-12-02 Blackboard restructuring instruction",
+    "executor_role": "USER_DIRECT_EXTERNAL",
+    "provider_model": "UNVERIFIED",
+    "session_id": "EXISTING_USER_SESSION_UNVERIFIED",
+    "codex_responsibility": "registry, coordination, evidence review, integration and final acceptance only"
+  },
+  "cycle_boundary": {
+    "started_at": "2026-11-30T10:51:17+08:00",
+    "deadline": "2026-12-03T10:51:17+08:00",
+    "additional_budget_cny": 0,
+    "extension_authorized": false
+  }
+}

@@ -1058,6 +1058,14 @@ class RoleBlackboardGatewayTests(TempRoot):
         self.assertEqual(codex_argv[codex_argv.index("--actor") + 1], "codex")
         supersede_argv = role_gateway.controller_argv(self.root, "codex", ["supersede-terminal-messages", "--evidence", "done"])
         self.assertEqual(supersede_argv[supersede_argv.index("--actor") + 1], "codex")
+        register_argv = role_gateway.controller_argv(self.root, "codex", ["register-batch", "--tasks-dir", "batch"])
+        self.assertEqual(register_argv[register_argv.index("--actor") + 1], "codex")
+        add_argv = role_gateway.controller_argv(self.root, "codex", ["add-task", "--task-id", "CODEX-X-2"])
+        self.assertEqual(add_argv[add_argv.index("--actor") + 1], "codex")
+        with self.assertRaises(role_gateway.GatewayError):
+            role_gateway.controller_argv(self.root, "glm", ["register-batch", "--tasks-dir", "batch"])
+        with self.assertRaises(role_gateway.GatewayError):
+            role_gateway.controller_argv(self.root, "deepseek", ["add-task", "--task-id", "DS-X-1"])
         with self.assertRaises(role_gateway.GatewayError):
             role_gateway.controller_argv(self.root, "chrome", ["status"])
 

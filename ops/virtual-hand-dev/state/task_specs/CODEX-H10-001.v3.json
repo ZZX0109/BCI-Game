@@ -1,0 +1,69 @@
+{
+  "id": "CODEX-H10-001",
+  "h_module": "H10",
+  "phase": "P3-STAGE2-INHAND-MANIPULATION-DIFFERENTIAL-GATE",
+  "owner": "codex",
+  "spec_version": 3,
+  "priority": "P0",
+  "problem": "Independently validate the external stage-two active in-hand implementation and distinguish finger-driven motion from wrist-driven or preset object trajectories.",
+  "current_code": "Accepted R19 at 7f20dc4 contains wrist-driven rotation and software grasp physics. DS-H10-020 is an accepted synthetic/replay oracle. No committed active-finger stage-two trace exists, so the gate remains blocked after specification until EXT-R19-STAGE2-INHAND is accepted.",
+  "dependencies": [
+    "EXT-R19-PHYSICAL-GRASP ACCEPTED",
+    "EXT-R19-STAGE2-INHAND ACCEPTED",
+    "DS-H10-020 ACCEPTED",
+    "CODEX-H09-001 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261202/codex-h10-001-r19",
+  "git_baseline": "Create from the exact accepted stage-two commit and accepted H09 gate in an isolated Codex worktree.",
+  "targets": {
+    "files": [
+      "PLANNED tools/virtual_hand/check_inhand_manipulation.py",
+      "PLANNED tests/virtual_hand/test_codex_h10_001.py",
+      "PLANNED evidence/CODEX-H10-001-stage2/**"
+    ],
+    "classes": ["InHandManipulationGate"],
+    "functions": ["normalize_phases", "attribute_motion_source", "compare", "fault_matrix"]
+  },
+  "change_plan": {
+    "add": ["independent stage-two trace comparator, motion-attribution gate and failure fixtures"],
+    "modify": ["only Codex gate files; external Unity production code remains read-only"],
+    "preserve": ["R19 unique executor, accepted H10 observation schemas and exact source provenance"]
+  },
+  "algorithm": {
+    "method": "Normalize synchronized wrist, finger, contact and object traces, attribute palm-relative motion to authorized finger actuation, then compare translation, rotation, substitution, regrasp and terminal semantics with independent references.",
+    "rationale": "Object motion alone cannot distinguish active in-hand manipulation from a moving wrist or scripted target path."
+  },
+  "io": {
+    "inputs": ["accepted stage-two synchronized traces, DS-H10-020 reference output and accepted H09 episode result"],
+    "outputs": ["phase-aligned PASS, FAIL or BLOCKED result with explicit motion source and minimal counterexample"]
+  },
+  "data_contract": {
+    "coordinates": ["joint-local, wrist/palm-local, object-local and declared world frames"],
+    "units": ["metres, seconds and radians"],
+    "provenance": ["finger command, wrist motion, preset target, engine state and derived metric remain separate"],
+    "permissions": ["local isolated software validation only"]
+  },
+  "steps": [
+    "verify exact dependency SHAs and reject dirty/uncommitted stage-two inputs",
+    "normalize synchronized joint/contact/wrist/object records",
+    "check fixed-wrist attribution and reject preset-only motion claims",
+    "compare translation, rotation, finger transfer and regrasp outcomes",
+    "inject drop, contact-loss, reset, identity and ordering faults",
+    "record tests, hashes and one reviewable commit"
+  ],
+  "edge_cases": ["drop", "unreachable goal", "event reorder", "segment reset", "hand swap", "wrist drift", "preset trajectory masquerading as active motion"],
+  "experiments": ["nominal finger-driven translate/rotate", "finger transfer/regrasp", "wrist-driven and preset negative controls", "at least four injected failures"],
+  "tests": {
+    "unit": ["phase, quaternion, source attribution and terminal reason tests"],
+    "integration": ["consume exact accepted stage-two Unity traces"],
+    "visual": ["optional capture never replaces trace and physics comparison"]
+  },
+  "metrics": ["palm-relative displacement and rotation", "wrist bound", "contact continuity", "path efficiency", "slip/drop/recovery", "same-seed output byte stability"],
+  "reproduce_commands": ["targeted CODEX-H10-001 tests", "stage-two trace validator", "grouped R19 manipulation regression"],
+  "artifacts": ["gate source", "fault fixtures", "results JSON", "review report"],
+  "deliverables": ["one clean local commit with commands, exit codes and exact input SHAs"],
+  "acceptance": ["actual accepted stage-two trace is consumed", "finger-driven motion is separated from wrist/preset controls", "targeted tests pass", "no human, device or force claim is inferred"],
+  "downstream_dependencies": ["CODEX-R19-INTEGRATION-001", "EXT-FREE-HAND-SANDBOX", "DS-H10-021 actual-trace evaluation"],
+  "rollback": ["drop only the isolated gate commit"],
+  "forbidden_scope": ["no duplicate manipulation runtime", "no Unity source edit", "no merge to main", "no dependency install", "no dirty-main edit", "no budget or cycle extension"]
+}

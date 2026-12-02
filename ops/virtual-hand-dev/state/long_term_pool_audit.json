@@ -2,41 +2,40 @@
   "schema": 2,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 1340,
-    "board_sha256": "f303b8fdd890de4c907142dce5ec54034acbe18e502511da894da2ef011a3378"
+    "board_version": 1359,
+    "board_sha256": "3c2910e148f179815c5270a682b3b62a9a8acfb8547e25e18bf245445907a7c2"
   },
-  "task_count": 209,
-  "spec_count": 209,
+  "task_count": 211,
+  "spec_count": 211,
   "counts_by_state": {
-    "ACCEPTED": 93,
-    "READY": 12,
-    "TODO": 78,
-    "IN_PROGRESS": 1,
-    "BLOCKED": 3,
+    "ACCEPTED": 94,
+    "READY": 14,
+    "TODO": 74,
+    "BLOCKED": 6,
+    "IN_PROGRESS": 2,
     "CANCELLED": 8,
-    "REWORK": 13,
-    "REVIEW_PENDING": 1
+    "REWORK": 13
   },
   "counts_by_owner": {
-    "codex": 35,
+    "codex": 37,
     "glm": 123,
     "deepseek": 51
   },
   "counts_by_owner_and_state": {
     "codex": {
-      "ACCEPTED": 9,
-      "READY": 6,
-      "TODO": 18,
-      "IN_PROGRESS": 1,
-      "BLOCKED": 1
+      "ACCEPTED": 10,
+      "READY": 8,
+      "TODO": 14,
+      "BLOCKED": 4,
+      "IN_PROGRESS": 1
     },
     "glm": {
       "ACCEPTED": 48,
       "TODO": 54,
       "CANCELLED": 7,
       "REWORK": 6,
+      "IN_PROGRESS": 1,
       "BLOCKED": 2,
-      "REVIEW_PENDING": 1,
       "READY": 5
     },
     "deepseek": {
@@ -277,7 +276,7 @@
       "owner": "codex",
       "module": "H08",
       "priority": "P1",
-      "state": "IN_PROGRESS",
+      "state": "ACCEPTED",
       "parent": "NONE",
       "dependencies": [
         "GLM-H08-021",
@@ -333,9 +332,7 @@
         "GLM-H08-021",
         "CODEX-H08-003"
       ],
-      "unaccepted_dependencies": [
-        "CODEX-H08-003"
-      ],
+      "unaccepted_dependencies": [],
       "spec_path": "state/task_specs/CODEX-H18-023.v1.json",
       "source_freeze_required": false,
       "source_freeze_record": null
@@ -381,16 +378,14 @@
       "owner": "codex",
       "module": "H09",
       "priority": "P1",
-      "state": "TODO",
+      "state": "READY",
       "parent": "NONE",
       "dependencies": [
         "EXT-R19-PHYSICAL-GRASP",
         "DS-H09-020",
         "CODEX-H08-003"
       ],
-      "unaccepted_dependencies": [
-        "CODEX-H08-003"
-      ],
+      "unaccepted_dependencies": [],
       "spec_path": "state/task_specs/CODEX-H09-001.v2.json",
       "source_freeze_required": false,
       "source_freeze_record": null
@@ -399,18 +394,20 @@
       "id": "CODEX-H10-001",
       "owner": "codex",
       "module": "H10",
-      "priority": "P2",
-      "state": "TODO",
+      "priority": "P0",
+      "state": "BLOCKED",
       "parent": "NONE",
       "dependencies": [
         "EXT-R19-PHYSICAL-GRASP",
+        "EXT-R19-STAGE2-INHAND",
         "DS-H10-020",
         "CODEX-H09-001"
       ],
       "unaccepted_dependencies": [
+        "EXT-R19-STAGE2-INHAND",
         "CODEX-H09-001"
       ],
-      "spec_path": "state/task_specs/CODEX-H10-001.v2.json",
+      "spec_path": "state/task_specs/CODEX-H10-001.v3.json",
       "source_freeze_required": false,
       "source_freeze_record": null
     },
@@ -419,16 +416,14 @@
       "owner": "codex",
       "module": "H11",
       "priority": "P1",
-      "state": "TODO",
+      "state": "READY",
       "parent": "NONE",
       "dependencies": [
         "EXT-R19-PHYSICAL-GRASP",
         "DS-H11-020",
         "CODEX-H08-003"
       ],
-      "unaccepted_dependencies": [
-        "CODEX-H08-003"
-      ],
+      "unaccepted_dependencies": [],
       "spec_path": "state/task_specs/CODEX-H11-001.v2.json",
       "source_freeze_required": false,
       "source_freeze_record": null
@@ -704,22 +699,58 @@
       "owner": "codex",
       "module": "H18",
       "priority": "P0",
-      "state": "TODO",
-      "parent": "EXT-R19-PHYSICAL-GRASP",
+      "state": "BLOCKED",
+      "parent": "EXT-R19-STAGE2-INHAND",
       "dependencies": [
         "EXT-R19-PHYSICAL-GRASP",
+        "EXT-R19-STAGE2-INHAND",
         "CODEX-H08-003",
         "CODEX-H09-001",
         "CODEX-H10-001",
         "CODEX-H11-001"
       ],
       "unaccepted_dependencies": [
-        "CODEX-H08-003",
+        "EXT-R19-STAGE2-INHAND",
         "CODEX-H09-001",
         "CODEX-H10-001",
         "CODEX-H11-001"
       ],
-      "spec_path": "state/task_specs/CODEX-R19-INTEGRATION-001.v2.json",
+      "spec_path": "state/task_specs/CODEX-R19-INTEGRATION-001.v3.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "EXT-FREE-HAND-SANDBOX",
+      "owner": "codex",
+      "module": "H18",
+      "priority": "P0",
+      "state": "BLOCKED",
+      "parent": "EXT-R19-STAGE2-INHAND",
+      "dependencies": [
+        "EXT-R19-STAGE2-INHAND",
+        "CODEX-R19-INTEGRATION-001"
+      ],
+      "unaccepted_dependencies": [
+        "EXT-R19-STAGE2-INHAND",
+        "CODEX-R19-INTEGRATION-001"
+      ],
+      "spec_path": "state/task_specs/EXT-FREE-HAND-SANDBOX.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "EXT-R19-STAGE2-INHAND",
+      "owner": "codex",
+      "module": "H10",
+      "priority": "P0",
+      "state": "IN_PROGRESS",
+      "parent": "EXT-R19-PHYSICAL-GRASP",
+      "dependencies": [
+        "EXT-R19-PHYSICAL-GRASP",
+        "CODEX-H08-003"
+      ],
+      "unaccepted_dependencies": [],
+      "spec_path": "state/task_specs/EXT-R19-STAGE2-INHAND.v2.json",
       "source_freeze_required": false,
       "source_freeze_record": null
     },
@@ -1313,8 +1344,7 @@
         "CODEX-H08-003"
       ],
       "unaccepted_dependencies": [
-        "GLM-H08-022",
-        "CODEX-H08-003"
+        "GLM-H08-022"
       ],
       "spec_path": "state/task_specs/GLM-H12-022.v2.json",
       "source_freeze_required": false,
@@ -2041,7 +2071,7 @@
       "owner": "glm",
       "module": "H12",
       "priority": "P0",
-      "state": "REWORK",
+      "state": "IN_PROGRESS",
       "parent": "GLM-H12-020",
       "dependencies": [
         "GLM-H11-020"
@@ -2091,7 +2121,7 @@
       "owner": "glm",
       "module": "H12",
       "priority": "P1",
-      "state": "REVIEW_PENDING",
+      "state": "REWORK",
       "parent": "NONE",
       "dependencies": [
         "GLM-H08-021",

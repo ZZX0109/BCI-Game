@@ -1,48 +1,51 @@
 # 当前持续执行队列
 
-Blackboard v1340 快照，209 项任务。实时领取依据为 [blackboard.md](blackboard.md)。每个会话同时处理一个主任务，按 IN_PROGRESS → REWORK → READY 执行。
+Blackboard v1359 快照，211 项任务。实时领取依据为 [blackboard.md](blackboard.md)。每个会话同时处理一个主任务，顺序为自身 `IN_PROGRESS → REWORK → READY`；`TODO` 不可自行释放。
 
-## READY
+## GLM
 
-GLM 5 项、DeepSeek 1 项、Codex 6 项。GLM 和 DeepSeek 的候选共 6 项。
+当前主任务：`GLM-H12-102`（P0，IN_PROGRESS）。
 
-| 角色 | 任务规格 | 优先级 | 交付目标 |
-| --- | --- | --- | --- |
-| GLM | [GLM-H17-101](state/task_specs/GLM-H17-101.v2.json) | P1 | Qt 汉诺塔双手分工、取盘和放置适配 |
-| GLM | [GLM-H17-103](state/task_specs/GLM-H17-103.v2.json) | P1 | Qt Pointer 指尖指向、停留与目标选择的端到端回放 |
-| GLM | [GLM-H17-104](state/task_specs/GLM-H17-104.v2.json) | P1 | Qt 抓娃娃机二维定位、捏合确认与状态证据 |
-| GLM | [GLM-H17-105](state/task_specs/GLM-H17-105.v2.json) | P1 | Qt Traffic 分离选择、手部执行和反应时间的交互回放 |
-| GLM | [GLM-H16-102](state/task_specs/GLM-H16-102.v1.json) | P2 | 镜像、推断、实测及不同辅助条件的具身测试场 |
-| DeepSeek | [DS-H10-021](state/task_specs/DS-H10-021.v2.json) | P2 | 基于接触模式图的掌内旋转、平移、换指和重抓规划 |
-| Codex | [CODEX-H18-026](state/task_specs/CODEX-H18-026.v1.json) | P0 | Implement a redacted receipt verifier joining native model route, session, task, commit, tests, time and Blackboard transition. |
-| Codex | [CODEX-H18-028](state/task_specs/CODEX-H18-028.v1.json) | P0 | Implement a task-to-worktree commit admission manifest preventing overlapping writes and unauthorized integration. |
-| Codex | [CODEX-H05-002](state/task_specs/CODEX-H05-002.v1.json) | P1 | Build a parity runner that compares Unity outputs against DS golden fixtures with defined float tolerances. |
-| Codex | [CODEX-H07-002](state/task_specs/CODEX-H07-002.v1.json) | P1 | Implement a grouped stability checkpoint comparing Unity filtering with accepted research oracles. |
-| Codex | [CODEX-H12-002](state/task_specs/CODEX-H12-002.v1.json) | P1 | Provide one CLI that computes unified metrics and emits reproducible JSON/Markdown acceptance reports. |
-| Codex | [CODEX-H18-027](state/task_specs/CODEX-H18-027.v1.json) | P1 | Implement an isolated sandbox drill for deadline stop, lock release, checkpoint preservation and idempotent recovery. |
+返工顺序：
 
-## 进行中、返工和待审
+1. [GLM-H12-101](state/task_specs/GLM-H12-101.v1.json)（P0）— KeyboardLab 生产授权接触入口、Epoch 失效及共享 ingress。
+2. [GLM-H12-105](state/task_specs/GLM-H12-105.v2.json)（P1）— 可执行钢琴场景、真实事件入口、视觉/音频生命周期及 PlayMode。
+3. [GLM-H08-022](state/task_specs/GLM-H08-022.v1.json)（P1）— 必要关节、帧绑定、stale refusal 与生产接触资格。
+4. [GLM-H07-103](state/task_specs/GLM-H07-103.v2.json)（P1）— TrackingLab 场景、长轨迹和可复算恢复/串扰统计。
+5. [GLM-H17-102](state/task_specs/GLM-H17-102.v2.json)（P1）— Sokoban 带来源/时序的真实适配器回放。
+6. [GLM-H10-102](state/task_specs/GLM-H10-102.v1.json)（P2）— 实际初始姿态、严格 lineage 和净角/路径角分离。
 
-| 状态 | 角色 | 任务规格 | 目标 |
-| --- | --- | --- | --- |
-| REWORK | GLM | [GLM-H12-101](state/task_specs/GLM-H12-101.v1.json) | Keyboard Lab：A–Z键位几何、指尖位置映射及文本组件 |
-| REWORK | GLM | [GLM-H12-102](state/task_specs/GLM-H12-102.v1.json) | 十指输入覆盖、同手/双手连续按压、多指冲突处理 |
-| REWORK | GLM | [GLM-H07-103](state/task_specs/GLM-H07-103.v2.json) | Unity TrackingLab，回放双手交叉遮挡、高速切换和长序列 |
-| REWORK | GLM | [GLM-H08-022](state/task_specs/GLM-H08-022.v1.json) | Implement contact eligibility separation, necessary-joint masks and a replayable one-terminal-per-episode evidence log. |
-| REWORK | GLM | [GLM-H17-102](state/task_specs/GLM-H17-102.v2.json) | Qt Sokoban 虚拟手方向适配和真实关卡回放 |
-| REWORK | GLM | [GLM-H10-102](state/task_specs/GLM-H10-102.v1.json) | 单手球体/圆柱旋转和翻转 |
-| REVIEW_PENDING | GLM | [GLM-H12-105](state/task_specs/GLM-H12-105.v2.json) | Unity VirtualPianoLab，十指和弦、重复敲击与逐键反馈 |
-| REWORK | DeepSeek | [DS-H12-101](state/task_specs/DS-H12-101.v1.json) | 悬空按键候选算法：指尖速度/方向/深度、个体阈值、邻键混淆 |
-| REWORK | DeepSeek | [DS-H07-101](state/task_specs/DS-H07-101.v1.json) | Kalman基线及滤波参数跨采样率对照 |
-| REWORK | DeepSeek | [DS-H14-101](state/task_specs/DS-H14-101.v1.json) | 已有EEG数据真实复跑及EMG回归；置换、CI、跨会话/被试 |
-| REWORK | DeepSeek | [DS-H15-023](state/task_specs/DS-H15-023.v1.json) | Implement deterministic PCA, NMF and linear autoregressive latent motion baselines under kinematic constraints. |
-| REWORK | DeepSeek | [DS-H18-101](state/task_specs/DS-H18-101.v1.json) | R3核心论文30张全文卡与数据库回填、DOI/分区/证据核对 |
-| REWORK | DeepSeek | [DS-H14-023](state/task_specs/DS-H14-023.v1.json) | Implement early, late and confidence-gated multimodal fusion with dropout and asynchronous latency evaluation. |
-| REWORK | DeepSeek | [DS-H16-101](state/task_specs/DS-H16-101.v1.json) | 2021/2025具身问卷及中文量表、临床证据专项补证 |
-| IN_PROGRESS | Codex | [CODEX-H08-003](state/task_specs/CODEX-H08-003.v1.json) | Build an independent differential gate comparing Unity canonical-frame contact traces with the accepted DeepSeek event oracle. |
+READY 储备：
 
-本轮接通 `GLM-H17-101` 汉诺塔、`GLM-H17-104` 抓娃娃机和 `DS-H10-021` 离线掌内重抓算法的规格与 worktree。R19 的 Unity 软件物理候选已验收，生产整合仍按独立的 H08/H09/H10/H11 及 R19 最终准入顺序。
+- [GLM-H17-101](state/task_specs/GLM-H17-101.v2.json)、[GLM-H17-103](state/task_specs/GLM-H17-103.v2.json)、[GLM-H17-104](state/task_specs/GLM-H17-104.v2.json)、[GLM-H17-105](state/task_specs/GLM-H17-105.v2.json)（P1）。
+- [GLM-H16-102](state/task_specs/GLM-H16-102.v1.json)（P2）。
 
-`GLM-H12-104` 与 `GLM-H18-102` 等待 HID 和跨语言校验器修正。参见[本轮证据](evidence/reviews/hb-20261202-1517.md)与[校验器修正草案](task_batches/hb-20261202-1517/CODEX-H18-029.v1.json)。
+`GLM-H12-104`、`GLM-H18-102` 保持 BLOCKED。GLM 不修改 R19 物理执行层，不创建第二套 Host、Router、Rig、Contact 或物权系统。
 
-ACCEPTED 93、BLOCKED 3、CANCELLED 8、IN_PROGRESS 1、READY 12、REVIEW_PENDING 1、REWORK 13、TODO 78。依赖环、缺失依赖、READY 工作区违规均为 0。周期截止仍为 2026-12-03 10:51:17 +08:00。
+## DeepSeek
+
+优先返工：
+
+1. [DS-H12-101](state/task_specs/DS-H12-101.v1.json)（P0）— 有界键体、来源资格、终止记账和独立混淆分母。
+2. [DS-H07-101](state/task_specs/DS-H07-101.v1.json)（P1）— 每轴状态/协方差、gap lineage 与有效真值。
+3. [DS-H14-101](state/task_specs/DS-H14-101.v1.json)（P1）— 真实固定数据绑定及严格跨被试分组。
+4. [DS-H15-023](state/task_specs/DS-H15-023.v1.json)（P1）— 显式秩、多族留出及真实逐关节时序约束。
+5. [DS-H18-101](state/task_specs/DS-H18-101.v1.json)（P1）— 拒绝重复/冲突 ID，补 30 条真实文献核对。
+6. [DS-H14-023](state/task_specs/DS-H14-023.v1.json)、[DS-H16-101](state/task_specs/DS-H16-101.v1.json)（P2）。
+
+READY 储备： [DS-H10-021](state/task_specs/DS-H10-021.v2.json)（P2）— 接触模式图、掌内平移/旋转、换指和重抓规划。可先基于 R19 已验收数据开发算法和固定语料；对主动掌内效果的最终结论必须等待 `EXT-R19-STAGE2-INHAND` 真实轨迹。
+
+## Codex 与外部专项
+
+- 外部现有会话： [EXT-R19-STAGE2-INHAND](state/task_specs/EXT-R19-STAGE2-INHAND.v2.json) P0/IN_PROGRESS；不重复启动。当前无可验收 Stage 2 SHA。
+- FreeHandSandbox： [EXT-FREE-HAND-SANDBOX](state/task_specs/EXT-FREE-HAND-SANDBOX.v1.json) P0/BLOCKED，等待 Stage 2 与统一集成。
+- READY P0： [CODEX-H18-026](state/task_specs/CODEX-H18-026.v1.json)、[CODEX-H18-028](state/task_specs/CODEX-H18-028.v1.json)。
+- READY P1： [CODEX-H05-002](state/task_specs/CODEX-H05-002.v1.json)、[CODEX-H07-002](state/task_specs/CODEX-H07-002.v1.json)、[CODEX-H09-001](state/task_specs/CODEX-H09-001.v2.json)、[CODEX-H11-001](state/task_specs/CODEX-H11-001.v2.json)、[CODEX-H12-002](state/task_specs/CODEX-H12-002.v1.json)、[CODEX-H18-027](state/task_specs/CODEX-H18-027.v1.json)。
+- BLOCKED： [CODEX-H10-001](state/task_specs/CODEX-H10-001.v3.json) 等 Stage 2；[CODEX-R19-INTEGRATION-001](state/task_specs/CODEX-R19-INTEGRATION-001.v3.json) 等 H08/H09/H10/H11 全部通过；`CODEX-H18-101` 等 H18-026。
+
+## 汇总
+
+- 状态：ACCEPTED 94、BLOCKED 6、CANCELLED 8、IN_PROGRESS 2、READY 14、REWORK 13、TODO 74。
+- READY：GLM 5、DeepSeek 1、Codex 8。
+- 当前统一生产基线仍为 R18 `4a3b32180585f18728c2e25b9f7431be3dfe665c`；R19 `7f20dc4b0a6f21b429d3d7a3f2ec8a5825788f7a` 是隔离候选。
+- 正式周期截止仍为 `2026-12-03 10:51:17 +08`，不自动延长，新增预算 0。

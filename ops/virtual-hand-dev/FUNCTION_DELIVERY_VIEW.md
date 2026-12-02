@@ -1,27 +1,27 @@
-# Neuralife 完整功能交付视图
+# Neuralife 功能交付视图（F01–F11）
 
-版本：FDV-R19-3；证据截至 2026-12-02 14:03 +08。功能包不复制任务池，只把原任务、源码、入口和验收组织成可交付目标。
+证据截止：2026-12-02 15:53 +08。任务状态仍以 [blackboard.md](blackboard.md) 为唯一事实源；本表只映射现有任务，不复制任务、也不重复计算完成率。
 
-成熟度：L1=规格/证据；L2=独立可运行模块；L3=统一软件集成；L4=真实目标设备；L5=复杂/长时/跨设备；L6=科研效度或产品验收。部分能力以 `P` 标记，不自动上调整包。
+状态用语：`PASS`=有独立证据；`PARTIAL`=部分实现；`FAIL`=证据明确未过；`UNVERIFIED`=没有足够证据；`N/A`=当前阶段不适用。
 
-| 包 | 目标与唯一主责 | 原任务/剩余范围 | 当前成熟度与已集成源码 | 正常入口/场景 | 完整验收门 | 阻塞与下一步 |
-|---|---|---|---|---|---|---|
-| F01 高自由度双手运动控制 | GLM工程，Codex准入 | H01/H02/H05/H06；H01-104、H02-101..105、H05-101/102、H06-101/103/104 | L3-P：R18含Elena、Host、Router、Driver；关节演示和导出已存在，个体标定仍返工 | FirstPersonHands、JointDOFDemo | 双手26关节→20通道→真实Elena骨骼；MCP/PIP/DIP/拇指/腕臂独立、限位、骨长、蒙皮与性能 | 先完成H01-104，再冻结骨轴/高维/IK/腕臂任务；真机仍L4阻塞 |
-| F02 完整十指虚拟键盘 | GLM工程；DeepSeek算法；Codex验收 | GLM-H12-101/102 REWORK，H08-022 READY，H12-020/022/103待依赖；DS-H12-101；CODEX-H12-002/003/004 | L2-P：已有键盘几何/场景，但当前桥错误使用整手抓握/掌根，未形成逐指A–Z闭环 | VirtualKeyboardLab（需完善）、HID回放独立门 | A–Z、十指身份、双拇指Space、重复同键、连续双手文本、无效/过期/未授权零输出；CER/WPM/KSPC与PlayMode | GLM先修101/102，DS给独立候选/指标，Codex跑002/003后释放004 |
-| F03 物理抓握与双手搬运 | 用户直派R19唯一开发；Codex准入 | EXT-R19；复用H09-020/101/102/151、H11-020/101；CODEX-H08/H09/H10/H11 v2门与R19集成门v2 | L3-P：R18有授权/接触/物权/预览；R19已生成未提交的执行器与PhysicalGraspLab，尚无测试回执或可接纳commit | R18 ContactGraspLab；R19 PhysicalGraspLab（开发态） | pinch/tripod/power、搬运、腕旋、释放/掉落、双向交接、失追撤销；单一writer/contact/owner；轨迹和端到端PlayMode | R19身份/commit/test未核验；先提交，再依次完成H08/H09/H10/H11与最终准入 |
-| F04 主动掌内操作 | R19物理执行；DeepSeek规划；Codex验收 | 复用H10-101/103/151/152；H10-102返工；DS-H10-020待审，H10-021待释放；CODEX-H10-001 | L2：平移/旋转观察和离线指标存在，主动物理操作未集成 | PalmTranslationLab、PalmRotationLab；目标PhysicalGraspLab | 实际物体掌内平移/旋转/重抓，路径效率、姿态误差、滑移/掉落，真实轨迹消费 | 修H10-102并验收DS-H10-020；R19冻结轨迹接口后释放DS-H10-021 |
-| F05 VR近场与远场交互 | GLM工程；Codex设备准入 | H13-101/102/104；H03设备任务；DS-H13系列 | L2-P：软件选择/交互原型与指标存在，无目标设备完整链路 | VRKeyboard/Selection实验入口待冻结 | 近场抓取、远场指向、拖动/模式切换；目标SDK版本、设备输入、时延和失追证据 | 先做SDK/许可/版本准入；H13-103只有设备授权后真机 |
-| F06 人体与手部个体化标定 | GLM工程；Codex资产/一致性门 | H01-102/103/104、已验收Elena导出，H05相关 | L2-P：Elena左右骨架/蒙皮导出可复算；14段比例标定缺陷未闭合 | Elena Exporter、CalibrationLab待统一 | 左右独立、14段来源、骨轴、确定性比例、蒙皮/掌形视觉、资产哈希与重复导出一致 | 完成H01-104后冻结骨轴和蒙皮修复；不假设镜像等价 |
-| F07 多模态意图及共享控制 | DeepSeek算法；GLM接线；Codex仲裁门 | DS-H14-023/H15-023待审、H14-101 READY；GLM-H14-101/102、H15-102 | L2-P：离线融合/协同/反事实模块存在，未稳定进入生产手驱动 | 算法CLI与Unity协同解码模块；生产入口待接 | raw/prediction/assistance/final/counterfactual五路分离，缺失模态、authority边界、真实数据来源和跨会话评价 | 完成三项DS独立审查；没有真实EEG/EMG时只报离线/合成 |
-| F08 虚拟钢琴与精细节律 | GLM工程；DeepSeek时序指标；Codex验收 | H12键盘通用层、H17 rhythm、相关H12/13任务 | L1/L2-P：通用逐指/节律素材存在，未形成统一场景交付 | PianoLab待冻结，Qt rhythm入口 | 十指独立音键、和弦/轮指/节律、音频时钟、误触漏触与时序误差 | 依赖F01/F02逐指接触闭合后释放，不复制键盘桥 |
-| F09 双手装配与复杂工具 | GLM后续工程；R19基础物理；Codex准入 | GLM-H11-103、H17-106/115、R19基础搬运交接 | L1/L2-P：协调和基础场景/算法存在，装配工具未集成 | AssemblyLab/ToolLab待冻结 | 双手角色分配、稳定持有、对位插接、旋钮/工具/开盖，失败恢复与单一物权 | 先完成F03基础约束和交接；再冻结任务与资产，不把R19基础抓握冒充完整装配 |
-| F10 全康复游戏适配 | GLM逐入口；Codex总验收 | GLM-H17-101..115；11功能/14物理入口审计 | L1/L2-P：已有入口和部分适配/审计，未全量走统一手部链 | Qt七模块、Unity Game01–04及集成分支 | 每入口真实控制映射、剂量/难度/反馈、构建、场景和回归；临床有效性另证 | F01/F02/F03接口稳定后分批适配；保留各仓独立构建与证据 |
-| F11 真机、性能、记录与部署 | Codex系统门；GLM工程；DeepSeek故障算法 | H18全链、CODEX-H18-020/022/026/027/028、DS-H18-023待依赖 | L3-P：软件回放/日志/哈希/工作树机制较强；真实调用回执和设备性能未闭合 | R18/R19集成、Qt/Unity回放、构建矩阵 | 可复算协议/时钟/日志、真实调度回执、断线恢复、帧率/GC/延迟、目标设备构建与长时稳定 | 优先H18-026；H18-023等回放门；真机和发布权限仍独立授权 |
+| 功能 | 关联任务/版本 | 独立实现 | 软件测试 | 统一集成 | 自由交互 | 人工验收 | 真机验证 | 当前裁决与下一门禁 |
+|---|---|---|---|---|---|---|---|---|
+| F01 高自由度运动与人体骨架 | H01/H02/H03/H05；GLM-H01-151、GLM-H02-011/021、GLM-H05-020 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | Elena 双手、20 通道及部分映射已有；20 通道不能等同 20 个已证实的解剖自由度。继续逐骨骼轴响应、串扰、ROM、速度/加速度和个体化标定。 |
+| F02 自由物理抓握 | EXT-R19-PHYSICAL-GRASP `7f20dc4` | PASS（隔离候选） | PARTIAL | FAIL | PARTIAL | UNVERIFIED | N/A | 提交内 23/23；但 H08 差分在已提交轨迹发现 3 个 `missing_contact_mirror`。脏修复定向 12/12，R19 场景仅 1/2，尚不能进入生产基线。 |
+| F03 主动掌内操作 | EXT-R19-STAGE2-INHAND；GLM-H10-102；DS-H10-021；CODEX-H10-001 | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | N/A | 未发现独立 Stage 2 commit、场景、固定腕主动轨迹或测试回执。R19 的旋转由 REPLAY 腕旋转驱动，不能冒充手指主动旋转。 |
+| F04 统一自由交互环境 | EXT-FREE-HAND-SANDBOX | BLOCKED | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | 已登记 P0，但等待 F02/F03 和统一集成门；只复用用户现有外部模型会话，不重复启动。 |
+| F05 十指虚拟键盘 | GLM-H12-101/102/104；DS-H12-101；CODEX-H12-002 | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | KeyboardLab、逐指账本已有，但 H12-101/102/104 仍需返工；补左右拇指身份、功能键、并发、重复键、接触到文本闭环。 |
+| F06 虚拟钢琴 | GLM-H12-105 | PARTIAL | PARTIAL（8/8 直接类测试） | FAIL | FAIL | UNVERIFIED | N/A | 驱动不是 MonoBehaviour，场景没有生产输入/接触接线、实时键态或 PlayMode，且越权修改既有 asmdef；已退回 REWORK。 |
+| F07 VR 空间交互 | H04/H07/H08/H13；GLM-H07-103、GLM-H08-022 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | 继续遮挡/延迟/换源、滤波、重定向、接触资格、多指尖 IK；裸手设备入口在硬件条件满足前不得宣称真机通过。 |
+| F08 双手装配与复杂工具 | H09/H10/H11；CODEX-H09-001、CODEX-H11-001 | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | N/A | 抓握与物权模块已有；R19 H09/H11 专项门已 READY，主动掌内和装配/工具仍待后续阶段。 |
+| F09 多模态感知及智能控制 | H14/H15；DS-H14-023、DS-H15-023 | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | 保留用户意图、辅助、推断和最终输出分离；优先为 FreeHandSandbox 建真实消费者，避免孤立合成实验。 |
+| F10 康复任务和游戏适配 | H16/H17；GLM-H17-101/102/103/104/105 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | 使用统一虚拟手能力适配；底层依赖不足时明确 BLOCKED，禁止预设动作或伪成功事件绕过。 |
+| F11 真实设备及系统部署 | H03/H04/H07/H13/H18 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | 生产来源、Epoch、Lost/Recovered 和部署工具已有部分能力；PICO/OpenXR/XR Hands/Ultraleap 等需实际设备与兼容版本验收。 |
 
-## 跨功能文件所有权
+## 基线与门禁
 
-- `HandInputRouter`、`VirtualHandHost`、公共数据契约：Codex唯一准入；执行模型不得并发覆盖。
-- R19：物理约束执行与PhysicalGraspLab；只能消费现有接触/物权。
-- GLM H12：逐指键盘和接触资格；不得修改R19物理层。
-- DeepSeek：独立参考算法、语料和评价，不写Unity生产运行时。
-- 任何公共缝修改先在Blackboard登记，其他模型以只读消费者或最小补丁建议参与。
+- 当前生产基线：`codex/virtual-hand-cycle01-r18-integration@4a3b32180585f18728c2e25b9f7431be3dfe665c`。
+- R19 隔离候选：`codex/virtual-hand-physical-grasp-r19@7f20dc4b0a6f21b429d3d7a3f2ec8a5825788f7a`；不是统一生产基线。
+- 第二阶段：`EXT-R19-STAGE2-INHAND` 已登记为现有外部会话的 `IN_PROGRESS` 管理代理；没有干净提交前不得验收。
+- 最终准入：H08/H09/H10/H11 门全部通过后，才允许 `CODEX-R19-INTEGRATION-001` 形成新的统一 SHA。
+- `MANUAL`、`REPLAY`、`DEVICE`、`INFERENCE`、`ASSISTANCE` 必须保持独立来源；手动或合成输入不得标记为设备实测。

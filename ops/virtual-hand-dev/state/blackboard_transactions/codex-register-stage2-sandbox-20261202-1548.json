@@ -1,0 +1,18 @@
+{
+  "board_sha256": "fb94743d7429697e0db271c756b62a1f1fb68b0b3e60df491b2a502fa459c82c",
+  "committed_at": "2026-12-02T15:47:28+08:00",
+  "created_at": "2026-12-02T15:47:28+08:00",
+  "from_version": 1343,
+  "op_id": "codex-register-stage2-sandbox-20261202-1548",
+  "schema": 1,
+  "spec_paths": [
+    "state/task_specs/EXT-FREE-HAND-SANDBOX.v1.json",
+    "state/task_specs/EXT-R19-STAGE2-INHAND.v1.json"
+  ],
+  "status": "COMMITTED",
+  "task_ids": [
+    "EXT-FREE-HAND-SANDBOX",
+    "EXT-R19-STAGE2-INHAND"
+  ],
+  "to_version": 1344
+}

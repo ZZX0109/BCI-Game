@@ -19,6 +19,8 @@ import worker
 
 ALLOWED = {
     "status",
+    "add-task",
+    "register-batch",
     "transition-task",
     "version-task-spec",
     "append-message",
@@ -37,6 +39,8 @@ def controller_argv(root: Path, role: str, forwarded: list[str]) -> list[str]:
         raise GatewayError("manual Blackboard gateway only permits codex, glm or deepseek")
     if not forwarded or forwarded[0] not in ALLOWED:
         raise GatewayError(f"command must be one of: {', '.join(sorted(ALLOWED))}")
+    if forwarded[0] in {"add-task", "register-batch"} and role != "codex":
+        raise GatewayError(f"{forwarded[0]} is restricted to the codex role")
     if any(value == "--actor" or value.startswith("--actor=") or value == "--root" or value.startswith("--root=")
            for value in forwarded):
         raise GatewayError("actor/root overrides are forbidden")
