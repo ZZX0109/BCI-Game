@@ -2,19 +2,19 @@
   "schema": 2,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 1567,
-    "board_sha256": "0a85ace4745aa505987de7475da731622e9320e0763d6ba8f532394aabafe26f"
+    "board_version": 1573,
+    "board_sha256": "c8e9de0ab10939818b0ea30e725ab626c0a65b64db555f395255565df8a9ab59"
   },
-  "task_count": 217,
-  "spec_count": 217,
+  "task_count": 218,
+  "spec_count": 218,
   "counts_by_owner": {
     "codex": 42,
-    "glm": 123,
+    "glm": 124,
     "deepseek": 52
   },
   "counts_by_state": {
     "ACCEPTED": 101,
-    "READY": 9,
+    "READY": 10,
     "TODO": 72,
     "BLOCKED": 7,
     "REWORK": 19,
@@ -1639,9 +1639,9 @@
       "h_module": "H10",
       "priority": "P0",
       "state": "REWORK",
-      "task_version": 8,
-      "spec_version": 3,
-      "spec_path": "state/task_specs/EXT-R19-STAGE2-INHAND.v3.json",
+      "task_version": 9,
+      "spec_version": 4,
+      "spec_path": "state/task_specs/EXT-R19-STAGE2-INHAND.v4.json",
       "parent_task_id": "EXT-R19-PHYSICAL-GRASP",
       "dependencies": [
         "EXT-R19-PHYSICAL-GRASP",
@@ -3855,6 +3855,23 @@
         "GLM-H11-103"
       ],
       "source_freeze_required": true,
+      "source_freeze_record": null
+    },
+    {
+      "id": "GLM-H17-116",
+      "owner": "glm",
+      "h_module": "H17",
+      "priority": "P2",
+      "state": "READY",
+      "task_version": 2,
+      "spec_version": 1,
+      "spec_path": "state/task_specs/GLM-H17-116.v1.json",
+      "parent_task_id": "GLM-H17-101",
+      "dependencies": [
+        "GLM-H17-101"
+      ],
+      "unaccepted_dependencies": [],
+      "source_freeze_required": false,
       "source_freeze_record": null
     },
     {

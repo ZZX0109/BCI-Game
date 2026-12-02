@@ -13,7 +13,7 @@
 | F07 VR 空间交互 | H03/H04/H07/H13、GLM-H07-103、GLM-H08-022 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | 独立遮挡试验实现，默认场景仍需接线，拒绝帧不得更新滤波器。接触适配共享 FSM 注入通过，缺实际 Host 批次。 |
 | F08 双手装配与复杂工具 | CODEX-H11-001、EXT-R19-STAGE3-BIMANUAL、EXT-R19-STAGE4-TOOLS、EXT-R19-STAGE5-DAILY、GLM-H11-103 | PARTIAL | PARTIAL | BLOCKED | UNVERIFIED | UNVERIFIED | N/A | R19 双向交接通过，装配与可动结构依赖同一自由场。GLM 适配训练任务与反馈 |
 | F09 多模态感知及智能控制 | DS-H14-023、DS-H15-023、CODEX-H15-002/003、EXT-R19-STAGE6-DEXTERITY | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | 现有贡献拆分与限位模块部分验收。确认 Composer 实际消费，核验来源、限位、拒绝与反事实 |
-| F10 康复任务和游戏适配 | H16/H17、GLM-H11-103、GLM-H17-101/102/103/104/105/115 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | 汉诺塔合法与非法回放通过原 QML 入口，夹爪、红绿灯、指向与推箱各按实际反例返工。真实设备及康复验收分阶段。 |
+| F10 康复任务和游戏适配 | H16/H17、GLM-H11-103、GLM-H17-101/102/103/104/105/115 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | 汉诺塔已发布固定回放。真实 QML 补测发现坏帧推进水位及新段持续闭合提前确认，H17-116 已派发。其他游戏继续各自真实入口返工。 |
 | F11 真实设备及系统部署 | H03/H04/H07/H13/H18 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | 经核验的来源、路由、协议和部署材料作为软件证据。真机需另有设备、权限、版本和实际运行回执 |
 
 生产 R18 `4a3b32180585f18728c2e25b9f7431be3dfe665c`。R19 隔离物理 `885f5a78d4a706ed5f7273a0da03e4af5cdc6223`。统一审查候选 `fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6`，正式通过版本待门禁关闭。关联 [功能与任务索引](state/functional_task_mapping.csv)、[阶段原始审查](evidence/reviews/post-stage2-20261202/review.md) 和 [20:20 复核](evidence/reviews/hb-20261202-2020.md)。

@@ -1,0 +1,94 @@
+{
+  "board_version": 1573,
+  "board_sha256": "c8e9de0ab10939818b0ea30e725ab626c0a65b64db555f395255565df8a9ab59",
+  "tasks": 218,
+  "owner_ready": {
+    "glm": 2,
+    "deepseek": 1,
+    "codex": 7
+  },
+  "states": {
+    "ACCEPTED": 101,
+    "READY": 10,
+    "TODO": 72,
+    "BLOCKED": 7,
+    "REWORK": 19,
+    "CANCELLED": 8,
+    "IN_PROGRESS": 1
+  },
+  "role_states": {
+    "glm": {
+      "READY": 2,
+      "REWORK": 11,
+      "IN_PROGRESS": 0,
+      "REVIEW_PENDING": 0
+    },
+    "deepseek": {
+      "READY": 1,
+      "REWORK": 7,
+      "IN_PROGRESS": 1,
+      "REVIEW_PENDING": 0
+    },
+    "codex": {
+      "READY": 7,
+      "REWORK": 1,
+      "IN_PROGRESS": 0,
+      "REVIEW_PENDING": 0
+    }
+  },
+  "eligible_worker_backlog": {
+    "glm": 13,
+    "deepseek": 8,
+    "codex": 7
+  },
+  "important_tasks": {
+    "GLM-H17-116": {
+      "state": "READY",
+      "version": 2,
+      "spec_version": 1,
+      "spec_path": "state/task_specs/GLM-H17-116.v1.json"
+    },
+    "GLM-H02-103": {
+      "state": "READY",
+      "version": 3,
+      "spec_version": 2,
+      "spec_path": "state/task_specs/GLM-H02-103.v2.json"
+    },
+    "GLM-H12-102": {
+      "state": "ACCEPTED",
+      "version": 44,
+      "spec_version": 1,
+      "spec_path": "state/task_specs/GLM-H12-102.v1.json"
+    },
+    "CODEX-H09-001": {
+      "state": "ACCEPTED",
+      "version": 9,
+      "spec_version": 2,
+      "spec_path": "state/task_specs/CODEX-H09-001.v2.json"
+    },
+    "EXT-R19-STAGE2-INHAND": {
+      "state": "REWORK",
+      "version": 9,
+      "spec_version": 4,
+      "spec_path": "state/task_specs/EXT-R19-STAGE2-INHAND.v4.json"
+    },
+    "CODEX-H10-001": {
+      "state": "BLOCKED",
+      "version": 6,
+      "spec_version": 5,
+      "spec_path": "state/task_specs/CODEX-H10-001.v5.json"
+    },
+    "CODEX-R19-INTEGRATION-001": {
+      "state": "BLOCKED",
+      "version": 7,
+      "spec_version": 6,
+      "spec_path": "state/task_specs/CODEX-R19-INTEGRATION-001.v6.json"
+    },
+    "EXT-FREE-HAND-SANDBOX": {
+      "state": "BLOCKED",
+      "version": 2,
+      "spec_version": 2,
+      "spec_path": "state/task_specs/EXT-FREE-HAND-SANDBOX.v2.json"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "initial_version": 1567,
+  "end_version": 1573,
+  "operations": [
+    {
+      "label": "Stage 2 v4",
+      "version": 1568,
+      "op_id": "hb-2020-chrome-stage2-v4",
+      "task_version": 9,
+      "spec_version": 4
+    },
+    {
+      "label": "H17-116 registered",
+      "version": 1569,
+      "op_id": "hb-2020-chrome-h17-116-add",
+      "task_version": null,
+      "spec_version": null
+    },
+    {
+      "label": "H17-116 ready",
+      "version": 1570,
+      "op_id": "hb-2020-chrome-h17-116-ready",
+      "task_version": null,
+      "spec_version": null
+    },
+    {
+      "label": "H17 message",
+      "version": 1571,
+      "op_id": "hb-2020-chrome-h17-116-note",
+      "task_version": null,
+      "spec_version": null
+    },
+    {
+      "label": "Stage 2 message",
+      "version": 1572,
+      "op_id": "hb-2020-chrome-stage2-note",
+      "task_version": null,
+      "spec_version": null
+    },
+    {
+      "label": "Chrome plan summary",
+      "version": 1573,
+      "op_id": "hb-2020-chrome-region00",
+      "task_version": null,
+      "spec_version": null
+    }
+  ]
+}

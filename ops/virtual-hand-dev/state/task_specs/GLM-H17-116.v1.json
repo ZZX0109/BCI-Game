@@ -1,0 +1,124 @@
+{
+  "id": "GLM-H17-116",
+  "parent_task_id": "GLM-H17-101",
+  "h_module": "H17",
+  "phase": "H17-QT-HANOI-REPLAY-ADMISSION",
+  "owner": "glm",
+  "spec_version": 1,
+  "priority": "P2",
+  "initial_state": "TODO",
+  "problem": "Qt 汉诺塔授权回放拒绝事务。修复非法高序号样本抬高水位并阻断后续合法操作。",
+  "current_code": "发布 14efe6b376b0f55168089213daaf10f9a842726d 的两条真实 QML 正向/负向路径已验收。额外真实 QML 反例：序列 1,99(非法轴1.5),2,3，使已拒绝的 99 推进水位，seq2/3 被拒，最终 focusPole=1，干净等价控制为0。现有回放契约入口继续复用。",
+  "dependencies": [
+    "GLM-H17-101 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h17-116",
+  "git_baseline": "agent/glm-h17-116-hanoi-ingress@14efe6b376b0f55168089213daaf10f9a842726d; ready only after exact clean worktree has been verified",
+  "targets": {
+    "files": [
+      "tools/virtual_hand/qt_hanoi_hand.py",
+      "tests/virtual_hand/test_qt_hanoi_hand.py",
+      "evidence/GLM-H17-116/**"
+    ],
+    "classes": [
+      "HanoiHandAdapter"
+    ],
+    "functions": [
+      "consume_intent",
+      "_check_common",
+      "_commit_order",
+      "replay_round"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "真实 QML 反例和明确拒绝回执"
+    ],
+    "modify": [
+      "现有 HanoiHandAdapter：整条输入验证完成后才更新状态"
+    ],
+    "preserve": [
+      "原 Qt dispatchHostAction、角色分配、现有来源授权机制及合法7步轨迹",
+      "No repository-wide extractor before shared contract and real consumer proof. Keep the strict stream boundary independently verifiable."
+    ]
+  },
+  "algorithm": {
+    "method": "原适配器先完整校验现有回放记录所声明的字段、数值范围、有限时间以及扩展的因果/身份检查，再提交合法同段水位与边沿。数据无效不能改变已准入状态或伪造失追。被独立授权通道确认的失追/撤销继续用原已有关闭路径。",
+    "rationale": "重用现有源授权与 Qt 行为，不让游戏适配器成为新的权威源。拒绝失败记录与可用流状态分别保存。"
+  },
+  "io": {
+    "inputs": [
+      "原有效版本化合成/授权 replay 记录，声明来源、权限、侧、epoch、sequence、时间(s)、手角色及轴/捏合信息"
+    ],
+    "outputs": [
+      "原有合法动作记录，typed refusal，实际 QML 位置及本回放输入状态"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "适配器使用声明的手局部控制量和规范化二维轴。映射至宿主动作时记录方向。"
+    ],
+    "units": [
+      "秒、无量纲轴、宿主棋盘或平面单位。"
+    ],
+    "provenance": [
+      "用户意图、允许事件、宿主实际施行与辅助结果分别保留。"
+    ],
+    "permissions": [
+      "使用已安装 PySide6 和模拟宿主；正式 Windows 宿主、真机和人体采集另行授权。"
+    ]
+  },
+  "steps": [
+    "冻结公开基线和真实 QML 反例。",
+    "验证并消耗原权限及版本字段。非有限或越界输入不得更新可用水位/边沿。保持合法失追、角色和段重启。",
+    "从同一初始 QML 状态回放对照序列 1,2,3 与 1,99(invalid axis),2,3，核对原命令数、焦点轨迹、拒绝原因和状态恢复。",
+    "保留原 12 条正反用例并定向验证坏时间、坏类型、重复和合法重启。",
+    "Replay epoch 7/seq1 closed; epoch 8/seq1 NaN; epoch 8/seq1 closed, seq2 closed, seq3 open, seq4 closed. The malformed frame consumes no revision. Only the last frame can confirm in epoch 8."
+  ],
+  "edge_cases": [
+    "无穷、NaN、无权限、非法范围和晚到旧段",
+    "真实撤销要关闭既有状态，普通无效数据不能前进或重置准入状态"
+  ],
+  "experiments": [
+    "真实 tool Runner 的两个 QML 轨迹及稳定的首尾焦点"
+  ],
+  "tests": {
+    "unit": [
+      "非法高序号不推进水位；无效字段与旧段拒绝，等价合法重启。"
+    ],
+    "integration": [
+      "QML uncorrupted/malformed 高序号反例，原 7 步及实际失权无动作。"
+    ],
+    "visual": [
+      "可选，软件回放来源。"
+    ]
+  },
+  "metrics": [
+    "拒绝样本额外动作 0，且与无坏样本基准使用相同已准入动作序列和最后焦点。"
+  ],
+  "reproduce_commands": [
+    "python -B -X dev -W error::ResourceWarning -m unittest tests.virtual_hand.test_qt_hanoi_hand -v"
+  ],
+  "artifacts": [
+    "evidence/GLM-H17-116/test-report.md",
+    "evidence/GLM-H17-116/results.json"
+  ],
+  "deliverables": [
+    "现有适配器定向补丁、真实 QML 流前后对照及干净本地 Git SHA"
+  ],
+  "acceptance": [
+    "真实 QML 对照中 seq99 拒绝，seq2、seq3 仍工作，最终焦点与正常回放完全相同。拒绝前后合法水位因果一致。",
+    "既有双手汉诺塔和游戏宿主接口行为通过回归。",
+    "QML heldDisc, moves and illegal remain stable across the illegal first frame and held closure in the new epoch. A genuine re-open and closure can emit one new confirm."
+  ],
+  "downstream_dependencies": [
+    "CODEX-H17-002 可复用已验证的可追溯性和原受控接口。"
+  ],
+  "rollback": [
+    "隔离分支保留历史。拒收时仅使用可审计的本地回退。"
+  ],
+  "forbidden_scope": [
+    "Do not add a second authority selector, copy a new game runtime or modify QML game rules.",
+    "No production hardware/human work, main merge, dependency install or unrelated game changes."
+  ]
+}

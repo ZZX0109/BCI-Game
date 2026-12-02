@@ -1,7 +1,7 @@
 # 活跃任务工作区审计
 
-- Blackboard：v1567；活跃任务 29；唯一目录 29。
-- 状态：{'OK_CLEAN': 27, 'OK_DIRTY': 2}。READY违规：无。
+- Blackboard：v1573；活跃任务 30；唯一目录 30。
+- 状态：{'OK_CLEAN': 28, 'OK_DIRTY': 2}。READY违规：无。
 - `OK_DIRTY` 对 IN_PROGRESS 只是观测状态，不代表任务完成；REVIEW_PENDING 应提交后保持干净。
 
 | 任务 | owner | 状态 | 工作区状态 | 分支 | HEAD | dirty | workdir |
@@ -24,6 +24,7 @@
 | DS-H16-101 | deepseek | REWORK | OK_CLEAN | agent/deepseek-h16-101-r19 | 049eb5248f2d | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h16-101` |
 | DS-H18-101 | deepseek | REWORK | OK_CLEAN | agent/deepseek-h18-101-r19 | 158a1665c751 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h18-101` |
 | GLM-H02-103 | glm | READY | OK_CLEAN | agent/glm-h02-103-r18 | d8dc86ea4591 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h02-103` |
+| GLM-H17-116 | glm | READY | OK_CLEAN | agent/glm-h17-116-hanoi-ingress | 14efe6b376b0 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h17-116` |
 | GLM-H07-103 | glm | REWORK | OK_CLEAN | agent/glm-h07-103-r19 | a351b5a45c00 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h07-103` |
 | GLM-H08-022 | glm | REWORK | OK_CLEAN | agent/glm-h08-022 | 26846db26d1f | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-022` |
 | GLM-H12-101 | glm | REWORK | OK_CLEAN | agent/glm-h12-101 | 14da26eed277 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h12-101` |

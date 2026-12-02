@@ -2,13 +2,13 @@
   "schema": 1,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 1567,
-    "board_sha256": "0a85ace4745aa505987de7475da731622e9320e0763d6ba8f532394aabafe26f"
+    "board_version": 1573,
+    "board_sha256": "c8e9de0ab10939818b0ea30e725ab626c0a65b64db555f395255565df8a9ab59"
   },
-  "active_task_count": 29,
-  "unique_workdir_count": 29,
+  "active_task_count": 30,
+  "unique_workdir_count": 30,
   "status_counts": {
-    "OK_CLEAN": 27,
+    "OK_CLEAN": 28,
     "OK_DIRTY": 2
   },
   "ready_violations": [],
@@ -151,7 +151,7 @@
       "owner": "codex",
       "task_state": "REWORK",
       "priority": "P0",
-      "task_version": 8,
+      "task_version": 9,
       "declared_workdir": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261202\\codex-physical-grasp-r19",
       "declared_baseline": "Preserve isolated R19 physical 885f5a78d4a706ed5f7273a0da03e4af5cdc6223. Base rework on the exact clean external candidate fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6 on codex/virtual-hand-stage2-inhand-r19.",
       "path": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261202\\codex-physical-grasp-r19",
@@ -349,6 +349,25 @@
       "git_ok": true,
       "branch": "agent/glm-h02-103-r18",
       "head": "d8dc86ea45911c1be47ad70a52403e3efa8d6b8e",
+      "upstream": null,
+      "dirty_entry_count": 0,
+      "status": "OK_CLEAN",
+      "error": null,
+      "ready_violation": false
+    },
+    {
+      "task_id": "GLM-H17-116",
+      "owner": "glm",
+      "task_state": "READY",
+      "priority": "P2",
+      "task_version": 2,
+      "declared_workdir": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\glm-h17-116",
+      "declared_baseline": "agent/glm-h17-116-hanoi-ingress@14efe6b376b0f55168089213daaf10f9a842726d; ready only after exact clean worktree has been verified",
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\glm-h17-116",
+      "exists": true,
+      "git_ok": true,
+      "branch": "agent/glm-h17-116-hanoi-ingress",
+      "head": "14efe6b376b0f55168089213daaf10f9a842726d",
       "upstream": null,
       "dirty_entry_count": 0,
       "status": "OK_CLEAN",

@@ -2,14 +2,14 @@
   "schema": 2,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 1567,
-    "board_sha256": "0a85ace4745aa505987de7475da731622e9320e0763d6ba8f532394aabafe26f"
+    "board_version": 1573,
+    "board_sha256": "c8e9de0ab10939818b0ea30e725ab626c0a65b64db555f395255565df8a9ab59"
   },
-  "task_count": 217,
-  "spec_count": 217,
+  "task_count": 218,
+  "spec_count": 218,
   "counts_by_state": {
     "ACCEPTED": 101,
-    "READY": 9,
+    "READY": 10,
     "TODO": 72,
     "BLOCKED": 7,
     "REWORK": 19,
@@ -18,7 +18,7 @@
   },
   "counts_by_owner": {
     "codex": 42,
-    "glm": 123,
+    "glm": 124,
     "deepseek": 52
   },
   "counts_by_owner_and_state": {
@@ -35,7 +35,7 @@
       "CANCELLED": 7,
       "REWORK": 11,
       "BLOCKED": 3,
-      "READY": 1
+      "READY": 2
     },
     "deepseek": {
       "ACCEPTED": 36,
@@ -750,7 +750,7 @@
         "CODEX-H08-003"
       ],
       "unaccepted_dependencies": [],
-      "spec_path": "state/task_specs/EXT-R19-STAGE2-INHAND.v3.json",
+      "spec_path": "state/task_specs/EXT-R19-STAGE2-INHAND.v4.json",
       "source_freeze_required": false,
       "source_freeze_record": null
     },
@@ -2875,6 +2875,21 @@
       ],
       "unaccepted_dependencies": [],
       "spec_path": "state/task_specs/GLM-H10-152.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "GLM-H17-116",
+      "owner": "glm",
+      "module": "H17",
+      "priority": "P2",
+      "state": "READY",
+      "parent": "GLM-H17-101",
+      "dependencies": [
+        "GLM-H17-101"
+      ],
+      "unaccepted_dependencies": [],
+      "spec_path": "state/task_specs/GLM-H17-116.v1.json",
       "source_freeze_required": false,
       "source_freeze_record": null
     },
