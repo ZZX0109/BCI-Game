@@ -2,8 +2,8 @@
   "schema": 2,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 1272,
-    "board_sha256": "e01da831b21f9f0b7dc1890b3e55c20abfc8eca3b137f915ce4ef98bf94c0a41"
+    "board_version": 1279,
+    "board_sha256": "b013c7f1d6e3354db5ecef87f0dabce7d8be9d2ead4d91cebec1724fc0baeac3"
   },
   "task_count": 209,
   "spec_count": 209,
@@ -12,10 +12,10 @@
     "READY": 19,
     "TODO": 83,
     "BLOCKED": 1,
-    "IN_PROGRESS": 4,
+    "IN_PROGRESS": 3,
     "CANCELLED": 8,
-    "REWORK": 4,
-    "REVIEW_PENDING": 1
+    "REVIEW_PENDING": 4,
+    "REWORK": 2
   },
   "counts_by_owner": {
     "codex": 35,
@@ -34,9 +34,8 @@
       "ACCEPTED": 48,
       "TODO": 58,
       "CANCELLED": 7,
-      "REWORK": 2,
-      "REVIEW_PENDING": 1,
-      "IN_PROGRESS": 2,
+      "REVIEW_PENDING": 4,
+      "IN_PROGRESS": 1,
       "READY": 5
     },
     "deepseek": {
@@ -1231,7 +1230,7 @@
       "owner": "glm",
       "module": "H08",
       "priority": "P1",
-      "state": "REWORK",
+      "state": "REVIEW_PENDING",
       "parent": "NONE",
       "dependencies": [
         "GLM-H08-021",
@@ -2046,7 +2045,7 @@
       "owner": "glm",
       "module": "H12",
       "priority": "P0",
-      "state": "REWORK",
+      "state": "REVIEW_PENDING",
       "parent": "GLM-H12-020",
       "dependencies": [],
       "unaccepted_dependencies": [],
@@ -2059,7 +2058,7 @@
       "owner": "glm",
       "module": "H12",
       "priority": "P0",
-      "state": "IN_PROGRESS",
+      "state": "REVIEW_PENDING",
       "parent": "GLM-H12-020",
       "dependencies": [
         "GLM-H11-020"

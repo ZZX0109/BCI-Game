@@ -2,8 +2,8 @@
   "schema": 2,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 1272,
-    "board_sha256": "e01da831b21f9f0b7dc1890b3e55c20abfc8eca3b137f915ce4ef98bf94c0a41"
+    "board_version": 1279,
+    "board_sha256": "b013c7f1d6e3354db5ecef87f0dabce7d8be9d2ead4d91cebec1724fc0baeac3"
   },
   "task_count": 209,
   "spec_count": 209,
@@ -17,10 +17,10 @@
     "READY": 19,
     "TODO": 83,
     "BLOCKED": 1,
-    "IN_PROGRESS": 4,
+    "IN_PROGRESS": 3,
     "CANCELLED": 8,
-    "REWORK": 4,
-    "REVIEW_PENDING": 1
+    "REVIEW_PENDING": 4,
+    "REWORK": 2
   },
   "records": [
     {
@@ -2504,8 +2504,8 @@
       "owner": "glm",
       "h_module": "H08",
       "priority": "P1",
-      "state": "REWORK",
-      "task_version": 5,
+      "state": "REVIEW_PENDING",
+      "task_version": 7,
       "spec_version": 1,
       "spec_path": "state/task_specs/GLM-H08-022.v1.json",
       "parent_task_id": "NONE",
@@ -3004,8 +3004,8 @@
       "owner": "glm",
       "h_module": "H12",
       "priority": "P0",
-      "state": "REWORK",
-      "task_version": 29,
+      "state": "REVIEW_PENDING",
+      "task_version": 31,
       "spec_version": 1,
       "spec_path": "state/task_specs/GLM-H12-101.v1.json",
       "parent_task_id": "GLM-H12-020",
@@ -3019,8 +3019,8 @@
       "owner": "glm",
       "h_module": "H12",
       "priority": "P0",
-      "state": "IN_PROGRESS",
-      "task_version": 33,
+      "state": "REVIEW_PENDING",
+      "task_version": 34,
       "spec_version": 1,
       "spec_path": "state/task_specs/GLM-H12-102.v1.json",
       "parent_task_id": "GLM-H12-020",
