@@ -1,0 +1,88 @@
+{
+  "board_version": 1592,
+  "board_sha256": "757b315f8dd86565547ac3c3e4b6805932a5c0306f3a38069164b5dd76400866",
+  "tasks": 218,
+  "owner_ready": {
+    "glm": 0,
+    "deepseek": 1,
+    "codex": 7
+  },
+  "states": {
+    "ACCEPTED": 101,
+    "READY": 8,
+    "TODO": 72,
+    "BLOCKED": 7,
+    "REWORK": 17,
+    "CANCELLED": 8,
+    "REVIEW_PENDING": 3,
+    "IN_PROGRESS": 2
+  },
+  "role_states": {
+    "glm": {
+      "READY": 0,
+      "REWORK": 9,
+      "REVIEW_PENDING": 3,
+      "IN_PROGRESS": 1
+    },
+    "deepseek": {
+      "READY": 1,
+      "REWORK": 7,
+      "REVIEW_PENDING": 0,
+      "IN_PROGRESS": 1
+    },
+    "codex": {
+      "READY": 7,
+      "REWORK": 1,
+      "REVIEW_PENDING": 0,
+      "IN_PROGRESS": 0
+    }
+  },
+  "eligible_worker_backlog": {
+    "glm": 9,
+    "deepseek": 8,
+    "codex": 7
+  },
+  "remaining_review_pending": [
+    {
+      "id": "GLM-H08-022",
+      "version": 22,
+      "at": "2026-12-02T21:32:44+08:00"
+    },
+    {
+      "id": "GLM-H07-103",
+      "version": 14,
+      "at": "2026-12-02T21:35:20+08:00"
+    },
+    {
+      "id": "GLM-H12-101",
+      "version": 46,
+      "at": "2026-12-02T21:29:02+08:00"
+    }
+  ],
+  "active": [
+    {
+      "id": "GLM-H12-105",
+      "version": 16,
+      "at": "2026-12-02T21:35:24+08:00"
+    },
+    {
+      "id": "DS-H18-101",
+      "version": 6,
+      "at": "2026-12-02T21:30:09+08:00"
+    }
+  ],
+  "reviewed": {
+    "GLM-H02-103": {
+      "state": "REWORK",
+      "version": 6
+    },
+    "GLM-H17-116": {
+      "state": "REWORK",
+      "version": 5
+    },
+    "DS-H14-101": {
+      "state": "REWORK",
+      "version": 8
+    }
+  }
+}

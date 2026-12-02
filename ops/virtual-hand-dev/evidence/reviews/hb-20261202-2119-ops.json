@@ -1,0 +1,54 @@
+{
+  "start_board": 1578,
+  "end_board": 1592,
+  "operations": [
+    {
+      "kind": "transition-task",
+      "task_version": 8,
+      "sha": "1058a3f1c24d832993eaf84cc5d72e245cfb7813",
+      "id": "DS-H14-101",
+      "board_version": 1579,
+      "op_id": "hb-2119-ds-h14-101-rework",
+      "decision": "REWORK"
+    },
+    {
+      "id": "MSG-HB-2119-DS-H14-101",
+      "board_version": 1580,
+      "kind": "append-message",
+      "op_id": "hb-2119-ds-h14-101-message",
+      "to": "deepseek"
+    },
+    {
+      "op_id": "hb-2119-glm-h02-103-rework",
+      "id": "GLM-H02-103",
+      "board_version": 1589,
+      "task_version": 6,
+      "sha": "f5a73bef4281f471150e8623cf711736ce84c2ee",
+      "decision": "REWORK",
+      "kind": "transition-task"
+    },
+    {
+      "kind": "append-message",
+      "op_id": "hb-2119-glm-h02-103-feedback",
+      "id": "MSG-HB-2119-GLM-H02-103",
+      "board_version": 1590,
+      "to": "glm"
+    },
+    {
+      "op_id": "hb-2119-glm-h17-116-rework",
+      "id": "GLM-H17-116",
+      "board_version": 1591,
+      "task_version": 5,
+      "sha": "0423859716cd974ad635a6fe30fffea8eae37aa2",
+      "decision": "REWORK",
+      "kind": "transition-task"
+    },
+    {
+      "kind": "append-message",
+      "op_id": "hb-2119-glm-h17-116-feedback",
+      "id": "MSG-HB-2119-GLM-H17-116",
+      "board_version": 1592,
+      "to": "glm"
+    }
+  ]
+}

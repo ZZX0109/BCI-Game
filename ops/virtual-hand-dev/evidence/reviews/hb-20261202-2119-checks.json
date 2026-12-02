@@ -1,0 +1,559 @@
+{
+  "trigger": "neuralife-60-120-chrome@2026-12-02T13:19:17.223Z",
+  "coverage_cutoff": "2026-12-02T21:27:37.9313658+08:00",
+  "zcode": {
+    "native": [
+      {
+        "file": "model-io-sess_312cec11-0f10-4ed2-b12b-48be483bd2cd.jsonl",
+        "latest": {
+          "session": "sess_312cec11-0f10-4ed2-b12b-48be483bd2cd",
+          "started": "2026-12-02T13:20:17.188Z",
+          "completed": "2026-12-02T13:20:19.908Z",
+          "route": "new-provider/glm-5.3-flash",
+          "effort": "max"
+        },
+        "after_cutoff": {
+          "('new-provider/glm-5.3-flash', 'max')": 3
+        }
+      },
+      {
+        "file": "model-io-sess_269831f8-157c-4755-837a-6952302ad637.jsonl",
+        "latest": {
+          "session": "sess_269831f8-157c-4755-837a-6952302ad637",
+          "started": "2026-12-02T13:20:13.697Z",
+          "completed": "2026-12-02T13:20:16.701Z",
+          "route": "new-provider/glm-5.3-flash",
+          "effort": "max"
+        },
+        "after_cutoff": {
+          "('new-provider/glm-5.3-flash', 'max')": 1
+        }
+      }
+    ],
+    "workspaces": [
+      {
+        "id": "GLM-H08-022",
+        "state": "REWORK",
+        "task_version": 20,
+        "sha": "26846db26d1fe05a776446d4a3030c1e97078286",
+        "branch": "agent/glm-h08-022",
+        "worktree": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\glm-h08-022",
+        "dirty": 0,
+        "commit_time": "2026-12-02T19:43:41+08:00"
+      },
+      {
+        "id": "GLM-H02-103",
+        "state": "IN_PROGRESS",
+        "task_version": 4,
+        "sha": "d8dc86ea45911c1be47ad70a52403e3efa8d6b8e",
+        "branch": "agent/glm-h02-103-r18",
+        "worktree": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\glm-h02-103",
+        "dirty": 1,
+        "commit_time": "2026-12-02T19:26:47+08:00"
+      },
+      {
+        "id": "GLM-H07-103",
+        "state": "REWORK",
+        "task_version": 12,
+        "sha": "a351b5a45c00b3c26e0f202d78417b5aed8b67f7",
+        "branch": "agent/glm-h07-103-r19",
+        "worktree": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\glm-h07-103",
+        "dirty": 0,
+        "commit_time": "2026-12-02T19:35:18+08:00"
+      },
+      {
+        "id": "GLM-H12-101",
+        "state": "IN_PROGRESS",
+        "task_version": 45,
+        "sha": "14da26eed277e42268cc79ca6046cfdcde5112e4",
+        "branch": "agent/glm-h12-101",
+        "worktree": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\glm-h12-101",
+        "dirty": 0,
+        "commit_time": "2026-12-02T19:42:12+08:00"
+      },
+      {
+        "id": "GLM-H12-105",
+        "state": "REWORK",
+        "task_version": 15,
+        "sha": "cf51cf0c35d2d6f24b0ee5ce7c121a8450056f01",
+        "branch": "agent/glm-h12-105-r19",
+        "worktree": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\glm-h12-105",
+        "dirty": 0,
+        "commit_time": "2026-12-02T19:46:56+08:00"
+      },
+      {
+        "id": "GLM-H16-102",
+        "state": "REWORK",
+        "task_version": 8,
+        "sha": "318a6fa92aad0a7c67e3ad019d0bb0da1996163d",
+        "branch": "agent/glm-h16-102",
+        "worktree": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\glm-h16-102",
+        "dirty": 0,
+        "commit_time": "2026-12-02T19:30:22+08:00"
+      },
+      {
+        "id": "GLM-H17-102",
+        "state": "REWORK",
+        "task_version": 12,
+        "sha": "02a6662e3714001c924e52d004d074f3d40727c0",
+        "branch": "agent/glm-h17-102-r19",
+        "worktree": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\glm-h17-102",
+        "dirty": 0,
+        "commit_time": "2026-12-02T19:48:20+08:00"
+      },
+      {
+        "id": "GLM-H17-103",
+        "state": "REWORK",
+        "task_version": 9,
+        "sha": "0afc6b5bee71768d9ec0e0e5dca83dbcea1a3555",
+        "branch": "agent/glm-h17-103-r19",
+        "worktree": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\glm-h17-103",
+        "dirty": 0,
+        "commit_time": "2026-12-02T19:49:26+08:00"
+      },
+      {
+        "id": "GLM-H17-104",
+        "state": "REWORK",
+        "task_version": 9,
+        "sha": "5e8cc452e32ade2056d4706cf63e7d4faa64d934",
+        "branch": "agent/glm-h17-104-r19",
+        "worktree": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\glm-h17-104",
+        "dirty": 0,
+        "commit_time": "2026-12-02T19:50:34+08:00"
+      },
+      {
+        "id": "GLM-H17-105",
+        "state": "REWORK",
+        "task_version": 9,
+        "sha": "237e39553a7ec2e4eb5c78f56d28532516b12a89",
+        "branch": "agent/glm-h17-105-r19",
+        "worktree": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\glm-h17-105",
+        "dirty": 0,
+        "commit_time": "2026-12-02T19:52:11+08:00"
+      },
+      {
+        "id": "GLM-H17-108",
+        "state": "REWORK",
+        "task_version": 9,
+        "sha": "78429e90760857259d40d279068cba65fb475dd4",
+        "branch": "agent/glm-h17-108-sokoban-adapter",
+        "worktree": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\glm-h17-108",
+        "dirty": 0,
+        "commit_time": "2026-12-02T19:54:12+08:00"
+      },
+      {
+        "id": "GLM-H17-109",
+        "state": "REWORK",
+        "task_version": 9,
+        "sha": "1673d8cf9b4d5064255fe864710f95890c7cba17",
+        "branch": "agent/glm-h17-109-claw-adapter",
+        "worktree": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\glm-h17-109",
+        "dirty": 0,
+        "commit_time": "2026-12-02T19:59:02+08:00"
+      },
+      {
+        "id": "GLM-H17-116",
+        "state": "READY",
+        "task_version": 2,
+        "sha": "14efe6b376b0f55168089213daaf10f9a842726d",
+        "branch": "agent/glm-h17-116-hanoi-ingress",
+        "worktree": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\glm-h17-116",
+        "dirty": 0,
+        "commit_time": "2026-12-02T20:37:12+08:00"
+      }
+    ],
+    "submit_reviews": [
+      {
+        "id": "GLM-H02-103",
+        "rev": 5,
+        "sha": "f5a73bef4281f471150e8623cf711736ce84c2ee",
+        "worktree": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h02-103",
+        "branch": "agent/glm-h02-103-r18",
+        "tests": "11/11 and 2 independently reproduced negative probes",
+        "why": "Epoch=0 and UnknownSide still produce a masked DIP layer. Public array mutation redirects a fallback from Index DIP 6 to MCP 4. Actual Elena fixture only checks right Index DIP, and generic raw logs/XML are outside the frozen scope.",
+        "fix": "用现有授权手侧、epoch、sequence 接缝拒绝无效身份，冻结四对不可变映射。补双手 2×4 真实 Elena 骨骼与串扰验证，任务证据放专属目录并脱敏。",
+        "result": "REWORK",
+        "receipt": {
+          "run_result": "Passed",
+          "sha": "f5a73bef4281f471150e8623cf711736ce84c2ee",
+          "completed": "2026-12-02T21:27:26.4060334+08:00",
+          "xml_sha": "d2c5fbcc7b05298a41acde5d20e545f619e60cd5f7d5d38d47535e4b0f877b96",
+          "exact_worker_tests": {
+            "passed": 11,
+            "total": 11
+          },
+          "operator_negative_probes": [
+            {
+              "result": "Passed",
+              "id": "ReproducesInferenceIntoMcpAfterPublicPairArrayMutation"
+            },
+            {
+              "result": "Passed",
+              "id": "ReproducesInferenceWithoutValidEpochOrSide"
+            }
+          ],
+          "process_end": "isolated editor terminated after full XML was persisted; no ordinary exit code",
+          "process_end_recorded_at": "2026-12-02T21:37:18.4057227+08:00"
+        },
+        "initial_filter_selected_zero_tests": true
+      },
+      {
+        "id": "GLM-H17-116",
+        "rev": 4,
+        "sha": "0423859716cd974ad635a6fe30fffea8eae37aa2",
+        "worktree": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h17-116",
+        "branch": "agent/glm-h17-116-hanoi-ingress",
+        "tests": "16/16 and four real QML probes",
+        "why": "Invalid seq99 now refuses without advancing. In real QML, +Inf and 2.1 to 1.9s regression still move the focus. After rejecting the first epoch-8 NaN, two consecutive closed observations still emit confirm on seq2 and change heldDisc 1 to -1.",
+        "fix": "完整检查临时记录的有限及同段因果时间；新段首合法闭合只初始化，不触发。第二个闭合继续抑制，打开再闭合才响应。用本次四条真实 QML 轨迹复算。",
+        "result": "REWORK",
+        "receipt": {
+          "sha": "0423859716cd974ad635a6fe30fffea8eae37aa2",
+          "digest": "1c68670aa9fb075fc6e0f63e737454ef16216b65ec7945de5b6861f7446317fa",
+          "exit": 0
+        },
+        "real_qml_probes": {
+          "infinite": {
+            "counters": {
+              "admitted_actions": 2,
+              "intents": 3,
+              "refusals": 0,
+              "refusals_by_reason": {},
+              "schema": "neuralife.virtual-hand.hanoi-hand/1.0.0"
+            },
+            "rows": [
+              {
+                "actions": [
+                  "right"
+                ],
+                "epoch": 7,
+                "focus": 1,
+                "held": -1,
+                "seq": 1,
+                "time": "2.0"
+              },
+              {
+                "actions": [],
+                "epoch": 7,
+                "focus": 1,
+                "held": -1,
+                "seq": 2,
+                "time": "2.1"
+              },
+              {
+                "actions": [
+                  "left"
+                ],
+                "epoch": 7,
+                "focus": 0,
+                "held": -1,
+                "seq": 3,
+                "time": "inf"
+              }
+            ]
+          },
+          "nan_at_new_epoch": {
+            "counters": {
+              "admitted_actions": 3,
+              "intents": 5,
+              "refusals": 1,
+              "refusals_by_reason": {
+                "invalid-pinch": 1
+              },
+              "schema": "neuralife.virtual-hand.hanoi-hand/1.0.0"
+            },
+            "rows": [
+              {
+                "actions": [
+                  "confirm"
+                ],
+                "epoch": 7,
+                "focus": 0,
+                "held": 1,
+                "seq": 1,
+                "time": "2.0"
+              },
+              {
+                "actions": [],
+                "epoch": 8,
+                "focus": 0,
+                "held": 1,
+                "seq": 1,
+                "time": "2.1"
+              },
+              {
+                "actions": [],
+                "epoch": 8,
+                "focus": 0,
+                "held": 1,
+                "seq": 1,
+                "time": "2.2"
+              },
+              {
+                "actions": [
+                  "confirm"
+                ],
+                "epoch": 8,
+                "focus": 0,
+                "held": -1,
+                "seq": 2,
+                "time": "2.3"
+              },
+              {
+                "actions": [],
+                "epoch": 8,
+                "focus": 0,
+                "held": -1,
+                "seq": 3,
+                "time": "2.4"
+              },
+              {
+                "actions": [
+                  "confirm"
+                ],
+                "epoch": 8,
+                "focus": 0,
+                "held": 1,
+                "seq": 4,
+                "time": "2.5"
+              }
+            ]
+          },
+          "regressed_clock": {
+            "counters": {
+              "admitted_actions": 2,
+              "intents": 3,
+              "refusals": 0,
+              "refusals_by_reason": {},
+              "schema": "neuralife.virtual-hand.hanoi-hand/1.0.0"
+            },
+            "rows": [
+              {
+                "actions": [
+                  "right"
+                ],
+                "epoch": 7,
+                "focus": 1,
+                "held": -1,
+                "seq": 1,
+                "time": "2.0"
+              },
+              {
+                "actions": [],
+                "epoch": 7,
+                "focus": 1,
+                "held": -1,
+                "seq": 2,
+                "time": "2.1"
+              },
+              {
+                "actions": [
+                  "left"
+                ],
+                "epoch": 7,
+                "focus": 0,
+                "held": -1,
+                "seq": 3,
+                "time": "1.9"
+              }
+            ]
+          },
+          "valid_after_invalid_99": {
+            "counters": {
+              "admitted_actions": 2,
+              "intents": 3,
+              "refusals": 1,
+              "refusals_by_reason": {
+                "invalid-axis": 1
+              },
+              "schema": "neuralife.virtual-hand.hanoi-hand/1.0.0"
+            },
+            "rows": [
+              {
+                "actions": [
+                  "right"
+                ],
+                "epoch": 7,
+                "focus": 1,
+                "held": -1,
+                "seq": 1,
+                "time": "1.0"
+              },
+              {
+                "actions": [],
+                "epoch": 7,
+                "focus": 1,
+                "held": -1,
+                "seq": 99,
+                "time": "1.1"
+              },
+              {
+                "actions": [],
+                "epoch": 7,
+                "focus": 1,
+                "held": -1,
+                "seq": 2,
+                "time": "1.2"
+              },
+              {
+                "actions": [
+                  "left"
+                ],
+                "epoch": 7,
+                "focus": 0,
+                "held": -1,
+                "seq": 3,
+                "time": "1.3"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "native_later": [
+      {
+        "latest": {
+          "session": "sess_312cec11-0f10-4ed2-b12b-48be483bd2cd",
+          "route": "new-provider/glm-5.3-flash",
+          "effort": "max",
+          "completed": "2026-12-02T13:25:20.021Z"
+        },
+        "matched": {
+          "GLM-H02-103": {
+            "session": "sess_312cec11-0f10-4ed2-b12b-48be483bd2cd",
+            "route": "new-provider/glm-5.3-flash",
+            "effort": "max",
+            "completed": "2026-12-02T13:23:34.052Z"
+          },
+          "GLM-H17-116": {
+            "session": "sess_312cec11-0f10-4ed2-b12b-48be483bd2cd",
+            "route": "new-provider/glm-5.3-flash",
+            "effort": "max",
+            "completed": "2026-12-02T13:23:41.689Z"
+          }
+        }
+      },
+      {
+        "latest": {
+          "session": "sess_269831f8-157c-4755-837a-6952302ad637",
+          "route": "new-provider/glm-5.3-flash",
+          "effort": "max",
+          "completed": "2026-12-02T13:25:23.995Z"
+        },
+        "matched": {
+          "GLM-H12-101": {
+            "session": "sess_269831f8-157c-4755-837a-6952302ad637",
+            "route": "new-provider/glm-5.3-flash",
+            "effort": "max",
+            "completed": "2026-12-02T13:20:47.341Z"
+          }
+        }
+      }
+    ],
+    "post_coverage": [
+      {
+        "id": "GLM-H08-022",
+        "version": 22,
+        "at": "2026-12-02T21:32:44+08:00"
+      },
+      {
+        "id": "GLM-H07-103",
+        "version": 14,
+        "at": "2026-12-02T21:35:20+08:00"
+      },
+      {
+        "id": "GLM-H12-101",
+        "version": 46,
+        "at": "2026-12-02T21:29:02+08:00"
+      }
+    ]
+  },
+  "deepseek": {
+    "native": {
+      "schedule": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "state": "active",
+      "rrule": "DTSTART;TZID=Asia/Shanghai:20261201T163000\nRRULE:FREQ=MINUTELY;INTERVAL=30",
+      "expected_target_matches": true,
+      "lastDelivery": {
+        "scheduledAt": "2026-12-02T13:00:00Z",
+        "deliveredAt": "2026-12-02T13:00:00.059Z",
+        "targetSessionId": "session-955fad9e-4b6e-4bc1-888c-950e24002e28"
+      },
+      "selection": {
+        "lastUsed": {
+          "provider": "tencent-tokenhub",
+          "model": "deepseek-v4.1-flash"
+        },
+        "pending": null
+      }
+    },
+    "candidate": {
+      "id": "DS-H14-101",
+      "sha": "1058a3f1c24d832993eaf84cc5d72e245cfb7813",
+      "branch": "agent/deepseek-h14-101-r19",
+      "worktree": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h14-101",
+      "tests": {
+        "command": "python -B -X dev -W error::ResourceWarning -m unittest research.virtual_hand.test_ds_h14_101",
+        "passed": 39,
+        "total": 39,
+        "exit": 0,
+        "log_sha": "d999be9a3299f0a9361d3c285a4c1c0d17ba0e718eb20a7881edde2e5e909a00"
+      },
+      "staged_summary": {
+        "reproducible": true,
+        "parsed_matches_committed": true,
+        "label": "declared synthetic",
+        "canonical_sha": "2138868757a665dba6257b5d0ead2efeedb010615aec7c71056f9e80b0851b6e"
+      },
+      "disposition": "REWORK",
+      "pre_review_revision": 7,
+      "clean_at_check": true,
+      "counterexamples": [
+        {
+          "case": "unrelated hashed text and separately supplied synthetic trial arrays",
+          "evidence_grade": "real",
+          "empirical_standing": true,
+          "digest_ok": true,
+          "rows": 9,
+          "signals_read_from_file": 0
+        },
+        {
+          "case": "reuse same trial in train and test",
+          "overlap": 1,
+          "row": {
+            "fold": 0,
+            "train": 9,
+            "test": 1,
+            "macro_f1": 1,
+            "emg_rmse": 0,
+            "status": "ok",
+            "denominator": 1
+          }
+        }
+      ]
+    }
+  },
+  "stage2": {
+    "pin": "fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6",
+    "worktree": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261202/codex-physical-grasp-r19",
+    "status": "REWORK",
+    "porcelain_lines_at_check": 109,
+    "executor_changed": false
+  },
+  "release_fresh": 0,
+  "release_hold_reasons": {
+    "GLM-H01-103": "定位已观察的变形、要改的具体网格/绑定以及可复算的局部畸变基线。当前真实骨架检查未给出这一修复的输入和证据。",
+    "GLM-H02-101": "已有 MCP 屈伸、Spread 观测。先冻结两轴联动的实际缺口、骨轴及与已验收 HandJointLab 的复用范围。",
+    "GLM-H02-102": "R18 已有 PIP 屈伸路径。先确认 PIP 在其他轴固定或输入缺测时的生产缺口和合法接入。",
+    "GLM-H02-104": "需冻结现有拇指骨的 CMC/MCP/IP 定位、对掌目标与可验证的触达几何或接触输入。",
+    "GLM-H02-105": "需定位 26 关节真实入口与现有控制写入链的高维保真缺口，并冻结公共 Rig 接缝。",
+    "GLM-H03-101": "实际设备、SDK、权限和回调验证条件待核。",
+    "GLM-H05-101": "先核对已验收 GoldenFixtureAdapter、DS-H05-002 金标准和现有 H05 并行复算，冻结真实轴补偿缺口与调用点，避免再造姿态写入。",
+    "GLM-H06-101": "已有 H06 连续性和不变量台架。需定位腕/前臂的实际轴和段长读出，利用现有腕臂求解与已授权位姿。",
+    "DS-H18-102": "仿真机型、资产版本、可用许可及接口消费者尚未冻结。"
+  },
+  "chrome": {
+    "due": false,
+    "previous_real_reply": "2026-12-02T20:45:55.625+08:00"
+  }
+}

@@ -2,19 +2,20 @@
   "schema": 2,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 1573,
-    "board_sha256": "c8e9de0ab10939818b0ea30e725ab626c0a65b64db555f395255565df8a9ab59"
+    "board_version": 1592,
+    "board_sha256": "757b315f8dd86565547ac3c3e4b6805932a5c0306f3a38069164b5dd76400866"
   },
   "task_count": 218,
   "spec_count": 218,
   "counts_by_state": {
     "ACCEPTED": 101,
-    "READY": 10,
+    "READY": 8,
     "TODO": 72,
     "BLOCKED": 7,
-    "REWORK": 19,
+    "REWORK": 17,
     "CANCELLED": 8,
-    "IN_PROGRESS": 1
+    "REVIEW_PENDING": 3,
+    "IN_PROGRESS": 2
   },
   "counts_by_owner": {
     "codex": 42,
@@ -33,9 +34,10 @@
       "ACCEPTED": 53,
       "TODO": 48,
       "CANCELLED": 7,
-      "REWORK": 11,
+      "REVIEW_PENDING": 3,
       "BLOCKED": 3,
-      "READY": 2
+      "REWORK": 9,
+      "IN_PROGRESS": 1
     },
     "deepseek": {
       "ACCEPTED": 36,
@@ -1332,7 +1334,7 @@
       "owner": "glm",
       "module": "H08",
       "priority": "P1",
-      "state": "REWORK",
+      "state": "REVIEW_PENDING",
       "parent": "NONE",
       "dependencies": [
         "GLM-H08-021",
@@ -1615,7 +1617,7 @@
       "owner": "glm",
       "module": "H02",
       "priority": "P0",
-      "state": "READY",
+      "state": "REWORK",
       "parent": "GLM-H02-011",
       "dependencies": [
         "GLM-H01-102",
@@ -1933,7 +1935,7 @@
       "owner": "glm",
       "module": "H07",
       "priority": "P1",
-      "state": "REWORK",
+      "state": "REVIEW_PENDING",
       "parent": "NONE",
       "dependencies": [
         "GLM-H07-101",
@@ -2133,7 +2135,7 @@
       "owner": "glm",
       "module": "H12",
       "priority": "P0",
-      "state": "REWORK",
+      "state": "REVIEW_PENDING",
       "parent": "GLM-H12-020",
       "dependencies": [],
       "unaccepted_dependencies": [],
@@ -2195,7 +2197,7 @@
       "owner": "glm",
       "module": "H12",
       "priority": "P1",
-      "state": "REWORK",
+      "state": "IN_PROGRESS",
       "parent": "NONE",
       "dependencies": [
         "GLM-H08-021",
@@ -2883,7 +2885,7 @@
       "owner": "glm",
       "module": "H17",
       "priority": "P2",
-      "state": "READY",
+      "state": "REWORK",
       "parent": "GLM-H17-101",
       "dependencies": [
         "GLM-H17-101"
@@ -3577,7 +3579,7 @@
       "owner": "deepseek",
       "module": "H14",
       "priority": "P1",
-      "state": "IN_PROGRESS",
+      "state": "REWORK",
       "parent": "NONE",
       "dependencies": [
         "DS-H14-022"
@@ -3607,7 +3609,7 @@
       "owner": "deepseek",
       "module": "H18",
       "priority": "P1",
-      "state": "REWORK",
+      "state": "IN_PROGRESS",
       "parent": "NONE",
       "dependencies": [],
       "unaccepted_dependencies": [],
