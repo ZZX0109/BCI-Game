@@ -1,6 +1,6 @@
 # R19 多模型任务重分配与执行记录
 
-证据时间：2026-12-02 13:51 +08；Blackboard `v1222`。本文是管理视图，任务状态仍以 `blackboard.md` 为唯一事实源。
+证据时间：2026-12-02 14:03 +08；Blackboard `v1234`。本文是管理视图，任务状态仍以 `blackboard.md` 为唯一事实源。
 
 ## 1. 最新统计
 
@@ -10,9 +10,9 @@
 | ACCEPTED | 87 |
 | BLOCKED | 1 |
 | CANCELLED | 8 |
-| IN_PROGRESS | 2 |
+| IN_PROGRESS | 1 |
 | READY | 17 |
-| REVIEW_PENDING | 2 |
+| REVIEW_PENDING | 3 |
 | REWORK | 4 |
 | TODO | 88 |
 
@@ -20,7 +20,7 @@
 |---|---:|---:|---:|
 | Codex | 35 | 5 | 1 IN_PROGRESS、10 READY |
 | GLM | 123 | 47 | 4 REWORK、2 READY |
-| DeepSeek | 51 | 35 | 1 IN_PROGRESS、2 REVIEW_PENDING、5 READY |
+| DeepSeek | 51 | 35 | 3 REVIEW_PENDING、5 READY |
 
 `EXT-R19-PHYSICAL-GRASP` 因外部模型不是 Blackboard 角色而由 Codex 代管；它不代表 Codex 模型完成了开发。
 
@@ -30,7 +30,7 @@
 |---|---|---|---|
 | Codex | 当前桌面会话的后端 provider/model 未写入本地文件，故记 `UNVERIFIED` | 执行任务池重分配、控制器变更、冻结和集成门 | Blackboard v1194→v1214 交易、快照和本文件 |
 | ZCode / GLM | 要求路由 `new-provider/glm-5.3-flash`；本次没有新的模型调用回执 | 无 IN_PROGRESS；4项 REWORK、2项 READY | Blackboard任务证据与 `MSG-R19-GLM-REALLOCATION-20261202`；不能把配置当作本次调用 |
-| DeepSeek Harness | 活跃证据为 `tencent-tokenhub/deepseek-v4.1-flash`、固定会话 `session-955fad9e-4b6e-4bc1-888c-950e24002e28` | `DS-H14-023` IN_PROGRESS；2项待审；5项新READY | DS-H14-023 task v3、两项提交证据、5个新worktree |
+| DeepSeek Harness | 活跃证据为 `tencent-tokenhub/deepseek-v4.1-flash`、固定会话 `session-955fad9e-4b6e-4bc1-888c-950e24002e28` | `DS-H14-023` 已提交待审；共3项待审、5项READY | DS-H14-023 task状态回执、两项既有提交证据、5个新worktree |
 | 用户直派 R19 | `USER_DIRECT_EXTERNAL`；provider/model/session `UNVERIFIED` | IN_PROGRESS；4个已修改文件及新增物理执行/实验/测试目录，仍无R19 commit/remote receipt | 已生成PhysicalGraspLab场景并看到Executor、Driver/Builder及EditMode/PlayMode测试源码；尚无测试运行回执，不得冒充GLM/DeepSeek |
 
 ## 3. R19 与原任务映射
@@ -57,10 +57,10 @@
 | GLM-H11-102 | 双手搬运运行时，TODO | CANCELLED/SUPERSEDED | 由R19覆盖 |
 | GLM-H11-103 | 装配和复杂工具，TODO | 保留 | R19完成基础交接后再冻结，范围更大 |
 | CODEX-H08-003 | 接触差分门，READY | 继续 | R19集成前置门，不改R19物理代码 |
-| CODEX-H09-001 | 抓握episode集成门，TODO | 保留 | 用R19替代旧GLM runtime依赖；细分验收 |
-| CODEX-H10-001 | 掌内操作差分门，TODO | 保留 | 等R19提交与DS-H10-020验收 |
-| CODEX-H11-001 | 双手并发门，TODO | 保留 | 用R19+已有协调器做双向交接验收 |
-| CODEX-R19-INTEGRATION-001 | 新增统一准入门 | TODO | 汇总commit准入、冲突裁决与最终回归 |
+| CODEX-H09-001 | 抓握episode集成门，TODO | v2保留 | 机器依赖改为EXT-R19、DS-H09-020、H08门 |
+| CODEX-H10-001 | 掌内操作差分门，TODO | v2保留 | 机器依赖改为EXT-R19、DS-H10-020、H09门 |
+| CODEX-H11-001 | 双手并发门，TODO | v2保留 | 机器依赖改为EXT-R19、DS-H11-020、H08门 |
+| CODEX-R19-INTEGRATION-001 | 新增统一准入门 | v2 TODO | 等EXT-R19及H08/H09/H10/H11全部验收后汇总 |
 
 取消只表示停止重复派发；历史规格、版本与证据全部保留，完成率没有增加。
 
@@ -81,8 +81,7 @@
 
 ### DeepSeek：算法、实验和独立审查
 
-1. 完成 `DS-H14-023`（IN_PROGRESS）。
-2. Codex验收 `DS-H15-023`、`DS-H10-020`；未验收前不释放依赖项。
+1. Codex验收新提交的 `DS-H14-023` 以及 `DS-H15-023`、`DS-H10-020`；未验收前不释放依赖项。
 3. `DS-H12-101` READY：逐指悬空触键候选和键盘指标，优先供F02闭环。
 4. `DS-H07-101` READY：跨采样率Kalman/One-Euro/causal对照，输出GLM可复算格式。
 5. `DS-H14-101` READY：真实数据存在才复跑；无授权数据则实现管线并BLOCK，不虚构。
@@ -96,7 +95,7 @@
 - READY：`CODEX-H18-026`、`H18-020/022/028/027`、`H12-002/003`、`H08-003`、`H05-002`、`H07-002`。
 - 优先闭合真实调用回执 `CODEX-H18-026`，再完成接触差分 `CODEX-H08-003` 和键盘验收 `CODEX-H12-002/003`。
 - `CODEX-H12-004` 等H12-101/102与现有评估门通过后释放。
-- R19形成干净提交后执行 `CODEX-R19-INTEGRATION-001`，对公共文件、真实调用路径、PhysicalGraspLab和必要回归做独立准入。
+- R19形成干净提交并经H08/H09/H10/H11四个独立门后执行 `CODEX-R19-INTEGRATION-001` v2，对公共文件、真实调用路径、PhysicalGraspLab和必要回归做最终准入。
 
 ## 5. READY 与依赖关系
 
@@ -110,10 +109,11 @@
 1. 重新读取R19工作区，核实实际模型/会话、基线、提交、文件与测试回执。
 2. 拒绝未提交、混合范围或第二套Host/Router/contact/ownership实现。
 3. 完成 `CODEX-H08-003` 同输入、独立实现的contact差分门。
-4. 冻结R19可接纳commit并创建 `codex-cycle01-r19-integration` 隔离worktree。
-5. 先集成task-owned物理执行和场景，再逐个裁决三个当前共享/既有文件diff。
-6. 运行PhysicalGraspLab定向EditMode/PlayMode；随后运行被共享接口影响的接触、物权、键盘与高DOF回归。
-7. 形成ACCEPT/REWORK/REJECT，不直接合并main；有环境支持时补截图/视频。
+4. 按v2规格完成 `CODEX-H09/H10/H11-001` episode、掌内和双手并发验收。
+5. 冻结R19可接纳commit并创建 `codex-cycle01-r19-integration` 隔离worktree。
+6. 先集成task-owned物理执行和场景，再逐个裁决当前共享/既有文件diff。
+7. 运行PhysicalGraspLab定向EditMode/PlayMode；随后运行被共享接口影响的接触、物权、键盘与高DOF回归。
+8. 形成ACCEPT/REWORK/REJECT，不直接合并main；有环境支持时补截图/视频。
 
 ## 7. 控制面证据
 
@@ -125,8 +125,8 @@
 - 每一步均生成 `snapshots/blackboard.v*.md`、`logs/blackboard-audit.jsonl` 和 `state/blackboard_transactions/*.json`（注册操作）。
 - Blackboard status：`human_projection_consistent=true`、`strict_auth=PROVISIONED`。
 - 正式周期和预算未变：截止 `2026-12-03 10:51:17 +08`，新增预算0 CNY。
-- `state/long_term_task_index.json`、`long_term_pool_audit.json`、`long_term_dependency_edges.csv` 已由确定性生成器从v1222重建：209项spec、缺失依赖0、依赖环0。
-- `ACTIVE_WORKSPACES.md`/`state/active_workspace_audit.json`：25个活跃任务、24个实际worktree、23 clean、2个IN_PROGRESS dirty、READY违规0；此前缺失的6个Codex READY worktree已从已发布管理基线补建。
+- `state/long_term_task_index.json`、`long_term_pool_audit.json`、`long_term_dependency_edges.csv` 已从v1234重建：209项活动spec、缺失依赖0、依赖环0、非终态任务引用CANCELLED依赖0。
+- `ACTIVE_WORKSPACES.md`/`state/active_workspace_audit.json`：25个活跃任务、24个实际worktree、24 clean、仅EXT-R19 dirty、READY违规0；此前缺失的6个Codex READY worktree已从已发布管理基线补建。
 - 两个关键控制操作的原始追加式日志摘录见 `evidence/automation/r19-control-operations-20261202.md`。
 
 ## 8. 尚未闭合

@@ -1,0 +1,53 @@
+{
+  "id": "GLM-H12-022",
+  "h_module": "H12",
+  "phase": "P5-VIRTUAL-KEYBOARD-GENERIC-CONSUMER-V2",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P2",
+  "problem": "Implement the keyboard as a pure per-finger contact consumer without an unrelated physical-object ownership dependency.",
+  "current_code": "The keyboard requires accepted per-finger contact and ingress, not the cancelled GLM-H11-021 ownership runtime.",
+  "dependencies": ["GLM-H08-022 ACCEPTED", "GLM-H12-021 ACCEPTED", "CODEX-H08-003 ACCEPTED"],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261202/glm-h12-022-r19",
+  "git_baseline": "Create from the latest accepted keyboard/contact dependency head in an isolated Game04 worktree.",
+  "targets": {
+    "files": ["PLANNED:Assets/VirtualHand/Scripts/Runtime/Applications/GenericVirtualKeyboardConsumer.cs", "PLANNED:Assets/VirtualHand/Tests/GLM-H12-022Tests.cs", "PLANNED:evidence/GLM-H12-022/**"],
+    "classes": ["GenericVirtualKeyboardConsumer", "KeyboardLayoutMap"],
+    "functions": ["Consume", "EmitTextEvent", "Reset"]
+  },
+  "change_plan": {
+    "add": ["declarative layout consumer and end-to-end text fixtures"],
+    "modify": ["only task-owned keyboard files"],
+    "preserve": ["generic per-finger contact semantics and keyboard-free core"]
+  },
+  "algorithm": {
+    "method": "Map authorized per-finger terminal contact events through a declarative layout without pose or letter special cases.",
+    "rationale": "Two-hand typing needs hand identity but not physical-object ownership."
+  },
+  "io": {
+    "inputs": ["authorized finger, object/key id, Down/Up/Cancel and source epoch"],
+    "outputs": ["typed key and text events with rejection reasons"]
+  },
+  "data_contract": {
+    "coordinates": ["declared keyboard-local frame"],
+    "units": ["metres and seconds"],
+    "provenance": ["measured, predicted, mirrored and assisted sources remain distinct"],
+    "permissions": ["software replay and simulation only"]
+  },
+  "steps": ["verify contact and ingress dependencies", "implement declarative consumer", "wire actual scene", "test A-Z and controls", "submit commit and receipts"],
+  "edge_cases": ["two-hand same timestamp", "repeat key", "modifier", "Backspace", "lost tracking", "layout switch"],
+  "experiments": ["A-Z", "continuous dual-hand text", "invalid and stale event rejection"],
+  "tests": {
+    "unit": ["layout, repeat, modifier and cancellation invariants"],
+    "integration": ["actual VirtualKeyboardLab ingress to text path"],
+    "visual": ["PlayMode scene capture labeled simulation"]
+  },
+  "metrics": ["A-Z exact", "CER/WPM/KSPC inputs traceable", "zero stale or unauthorized output"],
+  "reproduce_commands": ["targeted GLM-H12-022 EditMode/PlayMode tests", "grouped keyboard regression"],
+  "artifacts": ["implementation", "scene wiring", "fixtures", "results and report"],
+  "deliverables": ["one clean commit with exact commands, counts and changed files"],
+  "acceptance": ["real GLM route evidence", "A-Z and continuous text pass", "no whole-hand or physical-owner shortcut"],
+  "downstream_dependencies": ["CODEX-H12-004", "CODEX-H17-002"],
+  "rollback": ["revert only the isolated keyboard commit"],
+  "forbidden_scope": ["no physical ownership runtime", "no push or merge", "no dependency install", "no device or clinical claim"]
+}

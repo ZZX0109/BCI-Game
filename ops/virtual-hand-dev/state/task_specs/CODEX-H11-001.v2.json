@@ -1,0 +1,53 @@
+{
+  "id": "CODEX-H11-001",
+  "h_module": "H11",
+  "phase": "P3-R19-BIMANUAL-CONCURRENCY-GATE",
+  "owner": "codex",
+  "spec_version": 2,
+  "priority": "P1",
+  "problem": "Validate R19 bimanual handoff while preserving the existing single ownership coordinator.",
+  "current_code": "R18 already supplies the accepted coordinator; R19 may execute constraints but cannot create another owner.",
+  "dependencies": ["EXT-R19-PHYSICAL-GRASP ACCEPTED", "DS-H11-020 ACCEPTED", "CODEX-H08-003 ACCEPTED"],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261202/codex-h11-001-r19",
+  "git_baseline": "Create from the accepted R19 delivery commit and accepted contact gate in an isolated Codex worktree.",
+  "targets": {
+    "files": ["PLANNED:tools/virtual_hand/check_bimanual_concurrency.py", "PLANNED:tests/virtual_hand/test_codex_h11_001.py", "PLANNED:evidence/CODEX-H11-001-r19/**"],
+    "classes": ["BimanualConcurrencyGate"],
+    "functions": ["normalize_order", "compare_handoff", "verify_authority"]
+  },
+  "change_plan": {
+    "add": ["independent handoff and ownership admission fixtures"],
+    "modify": ["only Codex gate files; existing coordinator and R19 executor are read-only"],
+    "preserve": ["one owner, one contact FSM and one hand input writer"]
+  },
+  "algorithm": {
+    "method": "Replay event-order permutations, hand loss and same-object transfer against independent ownership expectations.",
+    "rationale": "The gate proves R19 consumes existing ownership rather than silently introducing a second authority."
+  },
+  "io": {
+    "inputs": ["accepted R19 two-hand trace and DS-H11 independent expectations"],
+    "outputs": ["order-normalized handoff and authority admission result"]
+  },
+  "data_contract": {
+    "coordinates": ["shared object identity and declared hand-local/world frames"],
+    "units": ["seconds, metres and radians"],
+    "provenance": ["contact, ownership decision and physical constraint state remain separate"],
+    "permissions": ["local isolated validation only"]
+  },
+  "steps": ["verify dependency SHAs", "normalize left/right events", "inject order and loss faults", "verify one owner and one terminal", "record tests and commit"],
+  "edge_cases": ["same timestamp", "input order swap", "one-hand loss", "clock mismatch", "handoff reversal"],
+  "experiments": ["left-to-right handoff", "right-to-left handoff", "receiver loss and owner cancel"],
+  "tests": {
+    "unit": ["order, ownership and terminal mutation tests"],
+    "integration": ["consume actual R19 two-hand trace"],
+    "visual": ["optional capture is supporting evidence only"]
+  },
+  "metrics": ["normalized result order-invariant", "one owner after handoff", "no missing or duplicate event"],
+  "reproduce_commands": ["targeted CODEX-H11-001 tests", "grouped R19 bimanual regression"],
+  "artifacts": ["gate source", "permutation fixtures", "results JSON", "review report"],
+  "deliverables": ["one clean local commit with commands, exit codes and input SHAs"],
+  "acceptance": ["single ownership is proven", "both handoff directions pass", "loss and cancel fail closed"],
+  "downstream_dependencies": ["CODEX-R19-INTEGRATION-001", "GLM-H11-103"],
+  "rollback": ["drop only the isolated gate commit"],
+  "forbidden_scope": ["no second ownership coordinator", "no merge to main", "no dependency install", "no dirty-main edit", "no budget or cycle extension"]
+}

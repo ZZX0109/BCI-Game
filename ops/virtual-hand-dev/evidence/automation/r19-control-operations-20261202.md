@@ -29,3 +29,32 @@
 ```
 
 旧的“无场景”进度消息由同一真实接收角色 Codex 先确认、再标记已解决；新消息准确记录 `PhysicalGraspLab.unity` 已存在，同时继续保留 commit、测试回执和模型身份未核实的边界。机器索引和工作区审计随后以Blackboard v1222重新生成。
+
+## R19 验收门规格版本化
+
+最后审计发现H09/H10/H11旧规格仍机器依赖已取消的GLM运行时。为避免仅在文档中“宣称替代”，控制器新增Codex专属 `version-task-spec` 原子操作：旧规格只读保留，新规格、任务指针、快照、审计和交易清单一次提交。应用记录如下：
+
+```json
+{"action":"version_task_spec","actor":"codex","from_spec_version":1,"from_task_version":1,"from_version":1222,"op_id":"codex-r19-version-h09-gate-20261202","task_id":"CODEX-H09-001","timestamp":"2026-12-02T13:57:13+08:00","to_spec_version":2,"to_task_version":2,"to_version":1223}
+{"action":"version_task_spec","actor":"codex","from_spec_version":1,"from_task_version":1,"from_version":1223,"op_id":"codex-r19-version-h10-gate-20261202","task_id":"CODEX-H10-001","timestamp":"2026-12-02T13:57:18+08:00","to_spec_version":2,"to_task_version":2,"to_version":1224}
+{"action":"version_task_spec","actor":"codex","from_spec_version":1,"from_task_version":1,"from_version":1224,"op_id":"codex-r19-version-h11-gate-20261202","task_id":"CODEX-H11-001","timestamp":"2026-12-02T13:57:24+08:00","to_spec_version":2,"to_task_version":2,"to_version":1225}
+{"action":"version_task_spec","actor":"codex","from_spec_version":1,"from_task_version":1,"from_version":1225,"op_id":"codex-r19-version-integration-gate-20261202","task_id":"CODEX-R19-INTEGRATION-001","timestamp":"2026-12-02T13:57:30+08:00","to_spec_version":2,"to_task_version":2,"to_version":1226}
+{"action":"update_region","actor":"codex","from_version":1226,"op_id":"codex-r19-sync-versioned-gates-region00-20261202","region":"00","timestamp":"2026-12-02T13:58:06+08:00","to_version":1227}
+```
+
+重建结果：209项任务、209份活动规格、缺失依赖0、依赖环0。旧v1规格仍在 `state/task_specs/`，未被覆盖或删除。
+
+## 全池取消依赖闭合
+
+全图复核又发现四个远期TODO仍引用被R19取消的任务。以下操作保持GLM归属和TODO状态，仅版本化依赖：
+
+```json
+{"action":"version_task_spec","actor":"codex","from_version":1228,"op_id":"codex-r19-version-glm-h11-103-20261202","task_id":"GLM-H11-103","timestamp":"2026-12-02T14:01:17+08:00","to_spec_version":2,"to_task_version":2,"to_version":1229}
+{"action":"version_task_spec","actor":"codex","from_version":1229,"op_id":"codex-r19-version-glm-h12-022-20261202","task_id":"GLM-H12-022","timestamp":"2026-12-02T14:01:28+08:00","to_spec_version":2,"to_task_version":2,"to_version":1230}
+{"action":"version_task_spec","actor":"codex","from_version":1230,"op_id":"codex-r19-version-glm-h17-115-20261202","task_id":"GLM-H17-115","timestamp":"2026-12-02T14:01:34+08:00","to_spec_version":2,"to_task_version":2,"to_version":1231}
+{"action":"version_task_spec","actor":"codex","from_version":1231,"op_id":"codex-r19-version-glm-h18-105-20261202","task_id":"GLM-H18-105","timestamp":"2026-12-02T14:01:39+08:00","to_spec_version":2,"to_task_version":2,"to_version":1232}
+{"action":"update_region","actor":"codex","from_version":1232,"op_id":"codex-r19-sync-all-versioned-dependencies-region00-20261202","region":"00","timestamp":"2026-12-02T14:02:28+08:00","to_version":1233}
+{"action":"update_region","actor":"codex","from_version":1233,"op_id":"codex-r19-final-workspace-and-dependency-state-20261202","region":"00","timestamp":"2026-12-02T14:03:03+08:00","to_version":1234}
+```
+
+最终确定性检查：209项活动规格、缺失依赖0、依赖环0、非终态任务引用CANCELLED依赖0；25个活跃任务映射到24个实际worktree，24 clean、仅EXT-R19 dirty、READY违规0。

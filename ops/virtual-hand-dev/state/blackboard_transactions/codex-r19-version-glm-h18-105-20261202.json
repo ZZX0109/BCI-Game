@@ -1,0 +1,14 @@
+{
+  "board_sha256": "349e0a17bc6ae8b76e48e3ddfc1cfa3f91a7ffc5eb075d2f11359c8f60696631",
+  "committed_at": "2026-12-02T14:01:39+08:00",
+  "created_at": "2026-12-02T14:01:39+08:00",
+  "from_spec_version": 1,
+  "from_version": 1231,
+  "op_id": "codex-r19-version-glm-h18-105-20261202",
+  "schema": 1,
+  "spec_path": "state/task_specs/GLM-H18-105.v2.json",
+  "status": "COMMITTED",
+  "task_id": "GLM-H18-105",
+  "to_spec_version": 2,
+  "to_version": 1232
+}

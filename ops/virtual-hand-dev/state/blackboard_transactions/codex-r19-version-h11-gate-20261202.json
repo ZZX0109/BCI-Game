@@ -1,0 +1,14 @@
+{
+  "board_sha256": "d8bc3f5b5d12b2ff34c5614aeef41a4947f1708cc5ff9bf0d70fe3507f7ad060",
+  "committed_at": "2026-12-02T13:57:24+08:00",
+  "created_at": "2026-12-02T13:57:24+08:00",
+  "from_spec_version": 1,
+  "from_version": 1224,
+  "op_id": "codex-r19-version-h11-gate-20261202",
+  "schema": 1,
+  "spec_path": "state/task_specs/CODEX-H11-001.v2.json",
+  "status": "COMMITTED",
+  "task_id": "CODEX-H11-001",
+  "to_spec_version": 2,
+  "to_version": 1225
+}

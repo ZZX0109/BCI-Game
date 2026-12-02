@@ -20,6 +20,7 @@ import worker
 ALLOWED = {
     "status",
     "transition-task",
+    "version-task-spec",
     "append-message",
     "transition-message",
     "supersede-terminal-messages",

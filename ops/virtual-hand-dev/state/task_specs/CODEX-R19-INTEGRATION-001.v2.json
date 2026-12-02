@@ -1,0 +1,54 @@
+{
+  "id": "CODEX-R19-INTEGRATION-001",
+  "parent_task_id": "EXT-R19-PHYSICAL-GRASP",
+  "h_module": "H18",
+  "phase": "R19-UNIFIED-INTEGRATION-ADMISSION-V2",
+  "owner": "codex",
+  "spec_version": 2,
+  "priority": "P0",
+  "problem": "Integrate the accepted external R19 delivery only after all contact, episode, manipulation and bimanual admission gates pass.",
+  "current_code": "R18 is the production baseline; R19 has an uncommitted scene and executor but no accepted commit or test receipt.",
+  "dependencies": ["EXT-R19-PHYSICAL-GRASP ACCEPTED", "CODEX-H08-003 ACCEPTED", "CODEX-H09-001 ACCEPTED", "CODEX-H10-001 ACCEPTED", "CODEX-H11-001 ACCEPTED"],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261202/codex-cycle01-r19-integration",
+  "git_baseline": "Create only after all five immutable dependencies are accepted; base from the latest accepted R18 lineage.",
+  "targets": {
+    "files": ["R19 committed task-owned physics and PhysicalGraspLab files", "minimal reviewed shared patches", "evidence/R19-integration/**"],
+    "classes": ["CodexR19AdmissionManifest", "existing R18 authority components as read-only dependencies"],
+    "functions": ["verify_ownership", "apply_admitted_commits", "run_end_to_end_gates"]
+  },
+  "change_plan": {
+    "add": ["integration manifest, conflict decisions and end-to-end receipts"],
+    "modify": ["only minimal shared seams proven necessary by review"],
+    "preserve": ["single writer, contact FSM and object owner", "R18 replay defaults", "unrelated keyboard and high-DOF work"]
+  },
+  "algorithm": {
+    "method": "Commit-level admission with exact ancestry, file ownership, call-graph, functional-gate and grouped-regression checks.",
+    "rationale": "Final integration must depend on independent subgates rather than treating an isolated scene as production acceptance."
+  },
+  "io": {
+    "inputs": ["accepted R19 commit plus H08/H09/H10/H11 gate receipts"],
+    "outputs": ["one unified integration commit or explicit REWORK/REJECT decision"]
+  },
+  "data_contract": {
+    "coordinates": ["R18/R19 declared world, palm-local and object-local frames"],
+    "units": ["metres, seconds and radians"],
+    "provenance": ["simulation, replay, device and human evidence remain distinct"],
+    "permissions": ["local isolated integration until explicit publication authority"]
+  },
+  "steps": ["verify accepted dependency SHAs", "review shared-file ownership", "create isolated integration worktree", "apply minimal commits", "run PhysicalGraspLab and grouped regressions", "record ACCEPT, REWORK or REJECT"],
+  "edge_cases": ["mixed-scope R19 commit", "keyboard conflict", "duplicate authority", "scene runs while production path is disconnected"],
+  "experiments": ["R18 replay default versus R19 physical path", "release, cancel, loss and two-way handoff", "contact, keyboard and high-DOF regression"],
+  "tests": {
+    "unit": ["authority and constraint lifecycle invariants"],
+    "integration": ["actual PhysicalGraspLab call graph and all four accepted subgates"],
+    "visual": ["integrated lab capture when rendering is available"]
+  },
+  "metrics": ["zero duplicate authority implementations", "zero unreviewed shared conflicts", "all selected regressions have exact receipts"],
+  "reproduce_commands": ["commit ancestry and changed-file checks", "R19 EditMode/PlayMode filters", "Codex grouped regression"],
+  "artifacts": ["admission manifest", "test results", "conflict decisions", "review report"],
+  "deliverables": ["accepted integration commit or evidence-backed rework decision"],
+  "acceptance": ["all five dependencies accepted", "single-authority boundaries intact", "end-to-end scene and regression pass", "no software result promoted to hardware evidence"],
+  "downstream_dependencies": ["future production-scene admission", "F03/F04/F09 maturity updates"],
+  "rollback": ["drop the isolated candidate or revert only admitted R19 commits"],
+  "forbidden_scope": ["no automatic main merge", "no dirty-main integration", "no dependency install or Unity upgrade", "no acceptance from reports alone"]
+}

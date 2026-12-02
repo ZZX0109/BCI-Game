@@ -146,6 +146,48 @@ class BlackboardTests(TempRoot):
         completed = board.split("#### 已完成 / 已关闭", 1)[1]
         self.assertIn("T-H02-001", completed)
 
+    def test_codex_versions_nonterminal_task_spec_atomically(self):
+        self.add_task(task_id="CODEX-H09-001", owner="codex")
+        old_path = self.root / "state" / "task_specs" / "CODEX-H09-001.v1.json"
+        old_bytes = old_path.read_bytes()
+        candidate = json.loads(old_bytes.decode("utf-8"))
+        candidate["spec_version"] = 2
+        candidate["dependencies"] = ["EXT-R19-PHYSICAL-GRASP ACCEPTED"]
+        candidate_path = self.root / "candidate-v2.json"
+        candidate_path.write_text(json.dumps(candidate), encoding="utf-8")
+
+        result = bb.cmd_version_task_spec(argparse.Namespace(
+            actor="codex",
+            op_id="version-codex-h09",
+            expected_version=self.version(),
+            retry_conflicts=0,
+            task_id="CODEX-H09-001",
+            expected_task_version=1,
+            spec_file=str(candidate_path),
+            evidence="R19 replaces the cancelled legacy runtime dependency",
+        ))
+        self.assertEqual(result["spec_version"], 2)
+        self.assertEqual(old_path.read_bytes(), old_bytes)
+        new_path = self.root / "state" / "task_specs" / "CODEX-H09-001.v2.json"
+        self.assertTrue(new_path.exists())
+        task = next(task for _match, task in bb.task_objects(bb.read_board()) if task["id"] == "CODEX-H09-001")
+        self.assertEqual(task["state"], "TODO")
+        self.assertEqual(task["version"], 2)
+        self.assertEqual(task["spec_version"], 2)
+        self.assertEqual(task["spec_path"], "state/task_specs/CODEX-H09-001.v2.json")
+
+        with self.assertRaisesRegex(bb.BlackboardError, "advance exactly once"):
+            bb.cmd_version_task_spec(argparse.Namespace(
+                actor="codex",
+                op_id="repeat-version-codex-h09",
+                expected_version=self.version(),
+                retry_conflicts=0,
+                task_id="CODEX-H09-001",
+                expected_task_version=2,
+                spec_file=str(candidate_path),
+                evidence="must reject a repeated spec version",
+            ))
+
     def test_acceptance_requires_evidence_and_cancel_is_codex_only(self):
         self.add_task(task_id="T-H02-ACCEPT", owner="glm")
         self.transition("codex", "T-H02-ACCEPT", 1, "READY", "release-a")

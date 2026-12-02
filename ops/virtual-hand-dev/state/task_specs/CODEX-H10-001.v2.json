@@ -1,0 +1,53 @@
+{
+  "id": "CODEX-H10-001",
+  "h_module": "H10",
+  "phase": "P3-R19-INHAND-MANIPULATION-DIFFERENTIAL-GATE",
+  "owner": "codex",
+  "spec_version": 2,
+  "priority": "P2",
+  "problem": "Validate R19 in-hand phases without depending on the cancelled duplicate GLM manipulation runtime.",
+  "current_code": "R19 owns physical execution; DS-H10-020 supplies the independent algorithmic reference and H09 admits episode grammar.",
+  "dependencies": ["EXT-R19-PHYSICAL-GRASP ACCEPTED", "DS-H10-020 ACCEPTED", "CODEX-H09-001 ACCEPTED"],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261202/codex-h10-001-r19",
+  "git_baseline": "Create from the accepted R19 delivery and accepted H09 gate commits in an isolated Codex worktree.",
+  "targets": {
+    "files": ["PLANNED:tools/virtual_hand/check_inhand_manipulation.py", "PLANNED:tests/virtual_hand/test_codex_h10_001.py", "PLANNED:evidence/CODEX-H10-001-r19/**"],
+    "classes": ["InHandManipulationGate"],
+    "functions": ["normalize_phases", "compare", "fault_matrix"]
+  },
+  "change_plan": {
+    "add": ["independent phase comparator and failure-injection fixtures"],
+    "modify": ["only Codex gate files; no R19 physics edits"],
+    "preserve": ["R19 unique executor and accepted H10 observation schemas"]
+  },
+  "algorithm": {
+    "method": "Normalize translate, rotate, substitution, regrasp and terminal phases, then compare endpoints and reasons.",
+    "rationale": "A differential gate validates actual R19 trajectories without recreating physical manipulation."
+  },
+  "io": {
+    "inputs": ["accepted R19 trajectory, DS-H10-020 reference output and H09 episode result"],
+    "outputs": ["phase-aligned PASS, FAIL or BLOCKED record"]
+  },
+  "data_contract": {
+    "coordinates": ["palm-local, object-local and declared world frames"],
+    "units": ["metres, seconds and radians"],
+    "provenance": ["engine state, derived metric and external truth are separate"],
+    "permissions": ["local isolated validation only"]
+  },
+  "steps": ["verify dependency SHAs", "normalize actual phases", "compare DS reference", "inject drop, reset and order faults", "record tests and commit"],
+  "edge_cases": ["drop", "unreachable goal", "event reorder", "segment reset", "hand swap"],
+  "experiments": ["nominal translate and rotate", "regrasp", "at least three injected failures"],
+  "tests": {
+    "unit": ["phase, quaternion and terminal reason tests"],
+    "integration": ["consume actual PhysicalGraspLab trajectory"],
+    "visual": ["optional capture does not replace numeric comparison"]
+  },
+  "metrics": ["phase boundaries reproducible", "terminal reason exact", "same-seed output byte-stable"],
+  "reproduce_commands": ["targeted CODEX-H10-001 tests", "grouped R19 manipulation regression"],
+  "artifacts": ["gate source", "fault fixtures", "results JSON", "review report"],
+  "deliverables": ["one clean local commit with commands, exit codes and candidate SHAs"],
+  "acceptance": ["actual R19 trajectory is consumed", "targeted tests pass", "no real-force claim from engine state"],
+  "downstream_dependencies": ["CODEX-R19-INTEGRATION-001", "DS-H10-021"],
+  "rollback": ["drop only the isolated gate commit"],
+  "forbidden_scope": ["no duplicate manipulation runtime", "no merge to main", "no dependency install", "no dirty-main edit", "no budget or cycle extension"]
+}

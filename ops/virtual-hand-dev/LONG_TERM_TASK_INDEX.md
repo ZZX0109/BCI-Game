@@ -1,8 +1,8 @@
 # Neuralife 长期任务索引
 
-当前机器事实源：`state/long_term_task_index.json`（schema 2，Blackboard v1222）。该索引覆盖全部209项任务及209份不可变规格；缺失规格0、缺失依赖0、依赖环0。当前状态为ACCEPTED 87、READY 17、REWORK 4、REVIEW_PENDING 2、IN_PROGRESS 2、BLOCKED 1、CANCELLED 8、TODO 88。
+当前机器事实源：`state/long_term_task_index.json`（schema 2，Blackboard v1234）。该索引覆盖全部209项任务及其209份活动不可变规格；旧规格版本继续保留但不重复计数。校验结果为缺失规格0、缺失依赖0、依赖环0、非终态任务引用CANCELLED依赖0。当前状态为ACCEPTED 87、READY 17、REWORK 4、REVIEW_PENDING 3、IN_PROGRESS 1、BLOCKED 1、CANCELLED 8、TODO 88。
 
-R19新增 `EXT-R19-PHYSICAL-GRASP` 与 `CODEX-R19-INTEGRATION-001`；七项被外部物理专项完全覆盖的旧GLM任务保留历史并标记CANCELLED。当前可执行顺序见 `CURRENT_READY_QUEUE.md`，R19映射见 `R19_TASK_REALLOCATION.md`，全部依赖边见 `state/long_term_dependency_edges.csv`。
+R19新增 `EXT-R19-PHYSICAL-GRASP` 与 `CODEX-R19-INTEGRATION-001`；七项被外部物理专项完全覆盖的旧GLM任务保留历史并标记CANCELLED。`CODEX-H09/H10/H11-001`、R19最终集成门以及受影响的 `GLM-H11-103/H12-022/H17-115/H18-105` 均已升级到spec v2，机器依赖不再指向这些取消任务。当前可执行顺序见 `CURRENT_READY_QUEUE.md`，R19映射见 `R19_TASK_REALLOCATION.md`，全部依赖边见 `state/long_term_dependency_edges.csv`。
 
 下列正文保留原v112扩展的86项远期候选人类可读清单；它不是当前完整状态投影，也不得覆盖上述209项机器索引。
 

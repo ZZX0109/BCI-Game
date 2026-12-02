@@ -1,0 +1,54 @@
+{
+  "id": "GLM-H18-105",
+  "parent_task_id": "NONE",
+  "h_module": "H18",
+  "phase": "LONG-TERM-V112-105-R19",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P2",
+  "problem": "手物轨迹、接触、物体状态及来源导出必须消费统一R19集成链。",
+  "current_code": "PLANNED-FREEZE: exact export seams are frozen only after R19 integration and replay gate acceptance.",
+  "dependencies": ["CODEX-R19-INTEGRATION-001 ACCEPTED", "CODEX-H18-023 ACCEPTED"],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261202/glm-h18-105-r19",
+  "git_baseline": "PLANNED-FREEZE: create from accepted R19 integration plus H18 replay gate before READY.",
+  "targets": {
+    "files": ["PLANNED-FREEZE:Assets/VirtualHand/Scripts/Runtime/Telemetry/PhysicalHandTraceExporter.cs", "PLANNED-FREEZE:Assets/VirtualHand/Tests/GLM-H18-105Tests.cs"],
+    "classes": ["PLANNED-FREEZE:PhysicalHandTraceExporter"],
+    "functions": ["PLANNED-FREEZE:record contact, object, constraint and provenance fields"]
+  },
+  "change_plan": {
+    "add": ["versioned trajectory and object-state export adapter"],
+    "modify": ["only source-frozen telemetry files"],
+    "preserve": ["R19 runtime, public frame contract and privacy boundaries"]
+  },
+  "algorithm": {
+    "method": "Serialize accepted R19 contact, ownership, constraint and trajectory states with explicit clocks and provenance.",
+    "rationale": "Telemetry must observe the unique integrated runtime, not the cancelled GLM-H09-021 implementation."
+  },
+  "io": {
+    "inputs": ["accepted R19 integration events and H18 canonical clocks"],
+    "outputs": ["versioned replayable NDJSON plus schema and hashes"]
+  },
+  "data_contract": {
+    "coordinates": ["canonical world, palm and object frames"],
+    "units": ["metres, seconds and radians"],
+    "provenance": ["measurement, device estimate, engine state, prediction and assistance are separate"],
+    "permissions": ["privacy-filtered software traces only"]
+  },
+  "steps": ["freeze exact event seams", "implement exporter", "round-trip schema", "fault-inject clocks and provenance", "submit commit and receipts"],
+  "edge_cases": ["clock regression", "source epoch change", "lost ownership", "cancel", "non-finite state"],
+  "experiments": ["nominal grasp", "drop and handoff", "corrupt clock/provenance rejection"],
+  "tests": {
+    "unit": ["schema, finite-value and provenance tests"],
+    "integration": ["actual integrated R19 trace round trip"],
+    "visual": ["not required; trace evidence is primary"]
+  },
+  "metrics": ["byte-stable replay", "zero provenance conflation", "all required fields present"],
+  "reproduce_commands": ["PLANNED-FREEZE: exact Unity and replay commands after source inspection"],
+  "artifacts": ["exporter", "schema", "trace", "hash manifest and report"],
+  "deliverables": ["replayable hand-object trace interface with explicit provenance"],
+  "acceptance": ["R19 integrated path is consumed", "round trip and fault tests pass", "no engine state is mislabeled as real measurement"],
+  "downstream_dependencies": ["F11 deployment and research exports"],
+  "rollback": ["revert only the isolated telemetry commit"],
+  "forbidden_scope": ["no duplicate runtime", "no push or merge", "no dependency install", "no private or clinical data claim"]
+}

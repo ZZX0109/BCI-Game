@@ -1,0 +1,54 @@
+{
+  "id": "GLM-H17-115",
+  "parent_task_id": "NONE",
+  "h_module": "H17",
+  "phase": "LONG-TERM-V112-115-R19",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P2",
+  "problem": "日常功能范式必须建立在已集成R19物理链和已验收复杂双手任务之上。",
+  "current_code": "PLANNED-FREEZE: exact application sources remain to be inspected after R19 integration and H11-103 acceptance.",
+  "dependencies": ["CODEX-R19-INTEGRATION-001 ACCEPTED", "GLM-H11-103 ACCEPTED"],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261202/glm-h17-115-r19",
+  "git_baseline": "PLANNED-FREEZE: create from accepted R19 integration plus H11-103 before READY.",
+  "targets": {
+    "files": ["PLANNED-FREEZE:Assets/VirtualHand/Experiments/DailyLiving/**", "PLANNED-FREEZE:Assets/VirtualHand/Tests/GLM-H17-115Tests.cs"],
+    "classes": ["PLANNED-FREEZE:daily-living task controllers"],
+    "functions": ["PLANNED-FREEZE:lid, knob, tool, cube and sorting actions"]
+  },
+  "change_plan": {
+    "add": ["daily-living task scenes and explicit failure flows"],
+    "modify": ["only source-frozen application files"],
+    "preserve": ["accepted R19 and H11 foundations"]
+  },
+  "algorithm": {
+    "method": "Compose accepted grasp, manipulation and bimanual primitives into daily-living state machines.",
+    "rationale": "Applications should reuse one physical foundation rather than the cancelled H09 mode runtime."
+  },
+  "io": {
+    "inputs": ["accepted R19/H11 events and task-specific object metadata"],
+    "outputs": ["task progress, failure, retry and dose/feedback records"]
+  },
+  "data_contract": {
+    "coordinates": ["R19 declared frames plus source-frozen task-local frames"],
+    "units": ["SI units and radians"],
+    "provenance": ["engine state, user input and assistance remain distinct"],
+    "permissions": ["software-only until separate hardware/human approval"]
+  },
+  "steps": ["freeze sources and assets", "create isolated worktree", "implement task slices", "test faults and retry", "submit one commit and evidence"],
+  "edge_cases": ["wrong tool", "dropped part", "jammed lid", "handoff loss", "sorting ambiguity"],
+  "experiments": ["lid and knob", "tool and cube", "sorting with injected errors"],
+  "tests": {
+    "unit": ["task state and failure invariants"],
+    "integration": ["reuse accepted R19/H11 call paths"],
+    "visual": ["scene evidence labeled software simulation"]
+  },
+  "metrics": ["task completion denominator", "typed failure rate", "zero duplicate authority"],
+  "reproduce_commands": ["PLANNED-FREEZE: exact Unity filters after source inspection"],
+  "artifacts": ["scenes", "controllers", "tests", "traces and report"],
+  "deliverables": ["lid, knob, tool, cube and sorting capabilities with receipts"],
+  "acceptance": ["common foundation is reused", "success/failure/retry are executable", "Codex independently validates"],
+  "downstream_dependencies": ["F09 and F10 maturity updates"],
+  "rollback": ["revert only the isolated application commit"],
+  "forbidden_scope": ["no duplicate physics", "no push or merge", "no dependency install", "no human or clinical claim"]
+}

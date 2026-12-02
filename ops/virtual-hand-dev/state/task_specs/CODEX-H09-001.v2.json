@@ -1,0 +1,57 @@
+{
+  "id": "CODEX-H09-001",
+  "h_module": "H09",
+  "phase": "P3-R19-GRASP-EPISODE-INTEGRATION-GATE",
+  "owner": "codex",
+  "spec_version": 2,
+  "priority": "P1",
+  "problem": "Admit R19 grasp episodes without depending on the cancelled duplicate GLM grasp runtime.",
+  "current_code": "R19 is the unique physical executor; accepted DS-H09 metrics and CODEX-H08-003 remain independent gates.",
+  "dependencies": [
+    "EXT-R19-PHYSICAL-GRASP ACCEPTED",
+    "DS-H09-020 ACCEPTED",
+    "CODEX-H08-003 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261202/codex-h09-001-r19",
+  "git_baseline": "Create from the accepted R19 delivery commit in an isolated Codex worktree after all dependencies pass.",
+  "targets": {
+    "files": ["PLANNED:tools/virtual_hand/check_grasp_episodes.py", "PLANNED:tests/virtual_hand/test_codex_h09_001.py", "PLANNED:evidence/CODEX-H09-001-r19/**"],
+    "classes": ["GraspEpisodeGate"],
+    "functions": ["compare_episode", "inject_mutations", "verify_identity"]
+  },
+  "change_plan": {
+    "add": ["independent episode comparator, adversarial fixtures and machine-readable receipt"],
+    "modify": ["only Codex-owned gate files; R19 production code remains read-only"],
+    "preserve": ["single control writer, contact FSM, ownership coordinator and R18 replay defaults"]
+  },
+  "algorithm": {
+    "method": "Compare normalized R19 traces across acquire, hold, slip, drop, release, cancel and object switch.",
+    "rationale": "The gate must consume the unique R19 executor rather than recreate a cancelled Unity runtime."
+  },
+  "io": {
+    "inputs": ["R19 committed trace and DS-H09 independent expectations"],
+    "outputs": ["deterministic PASS, FAIL or BLOCKED result with exact mutation evidence"]
+  },
+  "data_contract": {
+    "coordinates": ["declared Unity world, palm-local and object-local frames"],
+    "units": ["metres, seconds and radians"],
+    "provenance": ["simulation, replay, prediction and device evidence remain distinct"],
+    "permissions": ["local isolated admission only"]
+  },
+  "steps": ["verify exact dependency commits", "normalize R19 episodes", "inject reorder, duplicate, deletion and identity mutations", "run targeted tests", "write one reviewable commit and receipt"],
+  "edge_cases": ["object switch", "tracking loss", "teleport", "duplicate terminal", "late release"],
+  "experiments": ["nominal R19 episode", "at least four adversarial mutations", "missing-evidence refusal"],
+  "tests": {
+    "unit": ["grammar, identity and terminal mutation tests"],
+    "integration": ["consume an actual R19 PhysicalGraspLab trace"],
+    "visual": ["optional scene capture is evidence only, not the oracle"]
+  },
+  "metrics": ["one terminal per episode", "zero object identity drift", "all injected mutations detected"],
+  "reproduce_commands": ["targeted CODEX-H09-001 tests", "grouped R19 regression at the integration checkpoint"],
+  "artifacts": ["gate source", "adversarial fixtures", "results JSON", "review report"],
+  "deliverables": ["one clean local commit with commands, exit codes and input SHAs"],
+  "acceptance": ["independent expectations are not copied from R19", "targeted tests pass", "no device or human claim is inferred"],
+  "downstream_dependencies": ["CODEX-H10-001", "CODEX-R19-INTEGRATION-001"],
+  "rollback": ["drop only the isolated gate commit"],
+  "forbidden_scope": ["no duplicate physical runtime", "no merge to main", "no dependency install", "no dirty-main edit", "no budget or cycle extension"]
+}

@@ -1,6 +1,6 @@
 # 当前持续执行队列
 
-源：`blackboard.md` v1222；209项任务。状态以Blackboard为唯一事实源，本文件只提供可读快照。
+源：`blackboard.md` v1234；209项任务。状态以Blackboard为唯一事实源，本文件只提供可读快照。
 
 每个执行模型一次只执行一个主任务。领取顺序为 `IN_PROGRESS → REWORK → READY`；REVIEW_PENDING等待Codex，不应被执行模型反复重跑。
 
@@ -9,7 +9,7 @@
 | 负责人/执行方 | 状态 | 任务 | 优先级 | 任务版本 | 说明 |
 |---|---|---|---|---:|---|
 | 用户直派外部模型（Codex代管） | IN_PROGRESS | EXT-R19-PHYSICAL-GRASP | P0 | 3 | provider/model/session未核实；已生成PhysicalGraspLab及执行器/测试源码但全部未提交，无R19 commit或测试回执 |
-| DeepSeek | IN_PROGRESS | DS-H14-023 | P2 | 3 | 当前唯一DeepSeek主任务 |
+| DeepSeek | REVIEW_PENDING | DS-H14-023 | P2 | 4 | 14:00已提交，等待Codex独立验收 |
 | DeepSeek | REVIEW_PENDING | DS-H15-023 | P1 | 16 | 等Codex独立验收 |
 | DeepSeek | REVIEW_PENDING | DS-H10-020 | P2 | 7 | 等Codex独立验收 |
 
@@ -36,7 +36,7 @@
 | 4 | DS-H18-101 | P1 | 2 | 99382ba | 30条全文证据卡及机器校验 |
 | 5 | DS-H16-101 | P2 | 2 | 99382ba | 具身量表、计分、效度与许可契约 |
 
-五项均有独立干净worktree和 `evidence/task-freezes/*-r19-v1.md`。必须先完成DS-H14-023，再领取一个READY。
+五项均有独立干净worktree和 `evidence/task-freezes/*-r19-v1.md`。DS-H14-023已提交待审；DeepSeek下一次真实会话可领取一个READY，优先DS-H12-101。
 
 ## Codex READY（10项）
 
@@ -53,7 +53,7 @@
 | 9 | CODEX-H07-002 | P1 | 2 | 稳定性差分门 |
 | 10 | CODEX-H18-027 | P1 | 2 | 截止与恢复沙箱 |
 
-`CODEX-R19-INTEGRATION-001` 保持TODO，直到R19提交干净commit并完成 `CODEX-H08-003`。
+`CODEX-R19-INTEGRATION-001` v2保持TODO，直到EXT-R19与 `CODEX-H08/H09/H10/H11` 四个独立门全部ACCEPTED。H09/H10/H11规格已版本化，不再依赖被取消的GLM物理运行时。
 
 ## 状态统计
 
@@ -62,9 +62,9 @@
 | ACCEPTED | 87 |
 | BLOCKED | 1 |
 | CANCELLED | 8 |
-| IN_PROGRESS | 2 |
+| IN_PROGRESS | 1 |
 | READY | 17 |
-| REVIEW_PENDING | 2 |
+| REVIEW_PENDING | 3 |
 | REWORK | 4 |
 | TODO | 88 |
 
@@ -74,4 +74,4 @@
 - 数据或设备缺失必须BLOCK，不得用合成结果冒充真实复跑。
 - 外部R19未提交的diff不得进入集成；共享Host/Router/contact/ownership文件由Codex唯一裁决。
 - 周期截止仍为2026-12-03 10:51:17 +08，新增预算0 CNY。
-- 25项活跃任务的24个声明工作区均已实际存在；READY工作区全部clean。详见 `ACTIVE_WORKSPACES.md`。
+- 25项活跃任务的24个声明工作区均已实际存在；24个worktree clean，只有仍在开发的EXT-R19 dirty，READY违规0。详见 `ACTIVE_WORKSPACES.md`。

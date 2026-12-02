@@ -810,6 +810,139 @@ def cmd_register_batch(args: argparse.Namespace) -> dict[str, Any]:
         return {"status": "APPLIED", "version": new_meta["version"], "op_id": args.op_id, "task_count": len(ids), "task_ids": ids, "source": args.source}
 
 
+def cmd_version_task_spec(args: argparse.Namespace) -> dict[str, Any]:
+    """Atomically point a non-terminal task at its next immutable spec."""
+    if args.actor != "codex":
+        raise BlackboardError("only codex may version task specifications")
+    if not args.evidence.strip():
+        raise BlackboardError("version-task-spec requires non-empty evidence")
+    spec_source = Path(args.spec_file)
+    spec_bytes = spec_source.read_bytes()
+    spec = json.loads(spec_bytes.decode("utf-8"))
+    validate_task_spec(spec)
+    authenticate(args.actor)
+
+    with exclusive_lock():
+        recover_prepared_transactions()
+        old = read_board()
+        old_meta = parse_meta(old)
+        if args.op_id in old_meta.get("applied_ops", []):
+            return {"status": "IDEMPOTENT_REPLAY", "version": old_meta["version"], "op_id": args.op_id}
+        if old_meta["version"] != args.expected_version:
+            raise BlackboardError(f"version conflict: expected {args.expected_version}, actual {old_meta['version']}")
+
+        hits = [(match, task) for match, task in task_objects(old) if task["id"] == args.task_id]
+        if len(hits) != 1:
+            raise BlackboardError(f"expected exactly one task {args.task_id}, found {len(hits)}")
+        match, current = hits[0]
+        if current["version"] != args.expected_task_version:
+            raise BlackboardError(
+                f"task version conflict for {args.task_id}: expected {args.expected_task_version}, actual {current['version']}"
+            )
+        if current["state"] not in {"TODO", "BLOCKED", "REWORK"}:
+            raise BlackboardError(
+                f"task specification may only be versioned in TODO, BLOCKED or REWORK; actual {current['state']}"
+            )
+        if spec["id"] != current["id"] or spec["owner"] != current["owner"]:
+            raise BlackboardError("versioned specification must preserve task id and owner")
+        if spec["h_module"] != current["h_module"]:
+            raise BlackboardError("versioned specification must preserve h_module")
+        expected_spec_version = current["spec_version"] + 1
+        if spec["spec_version"] != expected_spec_version:
+            raise BlackboardError(
+                f"spec_version must advance exactly once: expected {expected_spec_version}, actual {spec['spec_version']}"
+            )
+
+        old_spec_path = (ROOT / current["spec_path"]).resolve()
+        if ROOT.resolve() not in old_spec_path.parents or not old_spec_path.exists():
+            raise BlackboardError(f"immutable task specification missing or outside root: {current['spec_path']}")
+        old_spec_bytes = old_spec_path.read_bytes()
+        if hashlib.sha256(old_spec_bytes).hexdigest() != current.get("spec_sha256"):
+            raise BlackboardError(f"immutable task specification hash mismatch for {args.task_id}")
+        validate_task_spec(json.loads(old_spec_bytes.decode("utf-8")))
+
+        spec_rel = Path("state") / "task_specs" / f"{spec['id']}.v{spec['spec_version']}.json"
+        target = ROOT / spec_rel
+        if target.exists() and hashlib.sha256(target.read_bytes()).hexdigest() != hashlib.sha256(spec_bytes).hexdigest():
+            raise BlackboardError(f"immutable task specification conflict: {spec_rel.as_posix()}")
+
+        updated = dict(current)
+        updated.update(
+            spec_version=spec["spec_version"],
+            spec_path=spec_rel.as_posix(),
+            spec_sha256=hashlib.sha256(spec_bytes).hexdigest(),
+            phase=spec["phase"],
+            priority=spec["priority"],
+            version=current["version"] + 1,
+            updated_at=now(),
+            last_actor=args.actor,
+            evidence=args.evidence,
+        )
+        changed = old[:match.start()] + f"<!-- TASK {json_compact(updated)} -->" + old[match.end():]
+        changed = sync_human_views(changed)
+        new_meta = dict(old_meta)
+        new_meta.update(
+            version=old_meta["version"] + 1,
+            updated_at=now(),
+            last_actor=args.actor,
+            last_op_id=args.op_id,
+            applied_ops=list(old_meta.get("applied_ops", []))[-999:] + [args.op_id],
+        )
+        changed = replace_meta(changed, new_meta)
+        validate_board(changed)
+
+        transaction = TRANSACTIONS / f"{args.op_id}.json"
+        manifest = {
+            "schema": 1,
+            "status": "PREPARED",
+            "op_id": args.op_id,
+            "created_at": now(),
+            "from_version": old_meta["version"],
+            "to_version": new_meta["version"],
+            "task_id": args.task_id,
+            "from_spec_version": current["spec_version"],
+            "to_spec_version": spec["spec_version"],
+            "board_sha256": sha256_text(changed),
+            "spec_path": spec_rel.as_posix(),
+        }
+        atomic_write(transaction, json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+        snapshot = make_snapshot(old)
+        created = False
+        try:
+            if not target.exists():
+                atomic_write(target, spec_bytes.decode("utf-8"))
+                try:
+                    target.chmod(0o444)
+                except OSError:
+                    pass
+                created = True
+            atomic_write(BOARD, changed)
+            append_audit({
+                "timestamp": now(), "actor": args.actor, "op_id": args.op_id,
+                "action": "version_task_spec", "task_id": args.task_id,
+                "from_task_version": current["version"], "to_task_version": updated["version"],
+                "from_spec_version": current["spec_version"], "to_spec_version": spec["spec_version"],
+                "from_version": old_meta["version"], "to_version": new_meta["version"],
+                "before_sha256": sha256_text(old), "after_sha256": sha256_text(changed),
+                "snapshot": str(snapshot.relative_to(ROOT)), "evidence": args.evidence,
+            })
+            manifest.update(status="COMMITTED", committed_at=now())
+            atomic_write(transaction, json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+        except Exception:
+            if BOARD.exists() and BOARD.read_text(encoding="utf-8") == old:
+                if created:
+                    target.unlink(missing_ok=True)
+                manifest.update(status="ROLLED_BACK", rolled_back_at=now())
+                atomic_write(transaction, json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+            raise
+        return {
+            "status": "APPLIED", "version": new_meta["version"], "op_id": args.op_id,
+            "task_id": args.task_id, "task_version": updated["version"],
+            "spec_version": spec["spec_version"], "spec_path": spec_rel.as_posix(),
+            "snapshot": str(snapshot),
+        }
+
+
 def cmd_transition_task(args: argparse.Namespace) -> dict[str, Any]:
     if args.to_state not in PRIMARY_FLOW:
         raise BlackboardError(f"unknown state: {args.to_state}")
@@ -1092,6 +1225,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--skip-existing", action="store_true", help="skip only byte-identical tasks already registered")
     p.add_argument("--source", default="manual_codex_user_dispatch", choices=sorted(DISPATCH_SOURCES))
     p.set_defaults(func=cmd_register_batch)
+
+    p = sub.add_parser("version-task-spec")
+    add_common_mutation(p)
+    p.add_argument("--task-id", required=True)
+    p.add_argument("--expected-task-version", required=True, type=int)
+    p.add_argument("--spec-file", required=True)
+    p.add_argument("--evidence", required=True)
+    p.set_defaults(func=cmd_version_task_spec)
 
     p = sub.add_parser("transition-task")
     add_common_mutation(p)
