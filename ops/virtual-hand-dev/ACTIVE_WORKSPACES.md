@@ -1,12 +1,12 @@
 # 活跃任务工作区审计
 
-- Blackboard：v1359；活跃任务 29；唯一目录 29。
-- 状态：{'OK_CLEAN': 27, 'OK_DIRTY': 2}。READY违规：无。
+- Blackboard：v1360；活跃任务 29；唯一目录 29。
+- 状态：{'OK_CLEAN': 26, 'OK_DIRTY': 3}。READY违规：无。
 - `OK_DIRTY` 对 IN_PROGRESS 只是观测状态，不代表任务完成；REVIEW_PENDING 应提交后保持干净。
 
 | 任务 | owner | 状态 | 工作区状态 | 分支 | HEAD | dirty | workdir |
 |---|---|---|---|---|---|---:|---|
-| EXT-R19-STAGE2-INHAND | codex | IN_PROGRESS | OK_DIRTY | codex/virtual-hand-physical-grasp-r19 | 7f20dc4b0a6f | 31 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261202\codex-physical-grasp-r19` |
+| EXT-R19-STAGE2-INHAND | codex | IN_PROGRESS | OK_DIRTY | codex/virtual-hand-physical-grasp-r19 | 7f20dc4b0a6f | 34 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261202\codex-physical-grasp-r19` |
 | CODEX-H05-002 | codex | READY | OK_CLEAN | agent/codex-h05-parity | e62b9079645b | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h05-parity` |
 | CODEX-H07-002 | codex | READY | OK_CLEAN | agent/codex-h07-002-r19 | 0532913caaee | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h07-002` |
 | CODEX-H09-001 | codex | READY | OK_CLEAN | codex/h09-001-r19-gate | 7f20dc4b0a6f | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261202\codex-h09-001-r19` |
@@ -15,12 +15,12 @@
 | CODEX-H18-026 | codex | READY | OK_CLEAN | agent/codex-h18-026-r19 | 0532913caaee | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h18-026` |
 | CODEX-H18-027 | codex | READY | OK_CLEAN | agent/codex-h18-027-r19 | 0532913caaee | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h18-027` |
 | CODEX-H18-028 | codex | READY | OK_CLEAN | agent/codex-h18-028-r19 | 0532913caaee | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h18-028` |
+| DS-H15-023 | deepseek | IN_PROGRESS | OK_DIRTY | agent/deepseek-h15-023 | adb34d8d6b93 | 1 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h15-023` |
 | DS-H10-021 | deepseek | READY | OK_CLEAN | agent/deepseek-h10-021-r19 | 570c62701d66 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h10-021` |
 | DS-H07-101 | deepseek | REWORK | OK_CLEAN | agent/deepseek-h07-101-r19 | 09c4bef2635a | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h07-101` |
 | DS-H12-101 | deepseek | REWORK | OK_CLEAN | agent/deepseek-h12-101-r19 | 93a2fe2e5e4a | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h12-101` |
 | DS-H14-023 | deepseek | REWORK | OK_CLEAN | agent/deepseek-h14-023 | 08c8b3fc6383 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h14-023` |
 | DS-H14-101 | deepseek | REWORK | OK_CLEAN | agent/deepseek-h14-101-r19 | 10ef5a671f1b | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h14-101` |
-| DS-H15-023 | deepseek | REWORK | OK_CLEAN | agent/deepseek-h15-023 | adb34d8d6b93 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h15-023` |
 | DS-H16-101 | deepseek | REWORK | OK_CLEAN | agent/deepseek-h16-101-r19 | 049eb5248f2d | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h16-101` |
 | DS-H18-101 | deepseek | REWORK | OK_CLEAN | agent/deepseek-h18-101-r19 | 158a1665c751 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h18-101` |
 | GLM-H12-102 | glm | IN_PROGRESS | OK_DIRTY | agent/glm-h12-102 | eb3021228e0e | 4 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h12-102` |

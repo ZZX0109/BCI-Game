@@ -2,14 +2,14 @@
   "schema": 1,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 1359,
-    "board_sha256": "3c2910e148f179815c5270a682b3b62a9a8acfb8547e25e18bf245445907a7c2"
+    "board_version": 1360,
+    "board_sha256": "9ae05b02e5944a77a900b353f671563e76a40ed42152b3c9d3021e47a6aaed44"
   },
   "active_task_count": 29,
   "unique_workdir_count": 29,
   "status_counts": {
-    "OK_CLEAN": 27,
-    "OK_DIRTY": 2
+    "OK_CLEAN": 26,
+    "OK_DIRTY": 3
   },
   "ready_violations": [],
   "bindings": [
@@ -27,7 +27,7 @@
       "branch": "codex/virtual-hand-physical-grasp-r19",
       "head": "7f20dc4b0a6f21b429d3d7a3f2ec8a5825788f7a",
       "upstream": "origin/codex/virtual-hand-physical-grasp-r19",
-      "dirty_entry_count": 31,
+      "dirty_entry_count": 34,
       "status": "OK_DIRTY",
       "error": null,
       "ready_violation": false
@@ -185,6 +185,25 @@
       "ready_violation": false
     },
     {
+      "task_id": "DS-H15-023",
+      "owner": "deepseek",
+      "task_state": "IN_PROGRESS",
+      "priority": "P1",
+      "task_version": 18,
+      "declared_workdir": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\ds-h15-023",
+      "declared_baseline": "Create or reuse a dedicated isolated research task branch from the latest Codex-accepted dependency head; never edit the dirty main worktree.",
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\ds-h15-023",
+      "exists": true,
+      "git_ok": true,
+      "branch": "agent/deepseek-h15-023",
+      "head": "adb34d8d6b933149fe5a5bc2204930a6882e07f1",
+      "upstream": null,
+      "dirty_entry_count": 1,
+      "status": "OK_DIRTY",
+      "error": null,
+      "ready_violation": false
+    },
+    {
       "task_id": "DS-H10-021",
       "owner": "deepseek",
       "task_state": "READY",
@@ -273,25 +292,6 @@
       "git_ok": true,
       "branch": "agent/deepseek-h14-101-r19",
       "head": "10ef5a671f1bced396a9d92cfe58a0fbea559a4b",
-      "upstream": null,
-      "dirty_entry_count": 0,
-      "status": "OK_CLEAN",
-      "error": null,
-      "ready_violation": false
-    },
-    {
-      "task_id": "DS-H15-023",
-      "owner": "deepseek",
-      "task_state": "REWORK",
-      "priority": "P1",
-      "task_version": 17,
-      "declared_workdir": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\ds-h15-023",
-      "declared_baseline": "Create or reuse a dedicated isolated research task branch from the latest Codex-accepted dependency head; never edit the dirty main worktree.",
-      "path": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\ds-h15-023",
-      "exists": true,
-      "git_ok": true,
-      "branch": "agent/deepseek-h15-023",
-      "head": "adb34d8d6b933149fe5a5bc2204930a6882e07f1",
       "upstream": null,
       "dirty_entry_count": 0,
       "status": "OK_CLEAN",

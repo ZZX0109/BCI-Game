@@ -34,10 +34,10 @@ Stage 2 v1 把说明文字拼进 `workdir`，首次工作区审计误报 `MISSIN
 ## 最终机器审计
 
 - `audit_long_term_pool.py --machine-only`：211 项；缺失依赖 0；依赖环 0；退出 0。
-- `audit_active_workspaces.py`：29 个活跃任务绑定 29 个工作区；27 `OK_CLEAN`、2 `OK_DIRTY`、0 `MISSING`、0 READY 违规；退出 0。
+- `audit_active_workspaces.py`（v1360）：29 个活跃任务绑定 29 个工作区；26 `OK_CLEAN`、3 `OK_DIRTY`、0 `MISSING`、0 READY 违规；退出 0。
 - 角色网关定向测试 2/2、完整机制测试 75/75 通过；新增断言证明只有 Codex 可经网关执行 `add-task` / `register-batch`。
-- 两个脏工作区均处于 `IN_PROGRESS`：外部 R19/Stage 2 会话和 GLM-H12-102；没有把脏工作区释放为 READY。
-- `codex-blackboard.ps1 status`：v1359，human projection consistent，211 tasks / 315 messages；状态为 ACCEPTED 94、BLOCKED 6、CANCELLED 8、IN_PROGRESS 2、READY 14、REWORK 13、TODO 74。
+- 三个脏工作区均处于 `IN_PROGRESS`：外部 R19/Stage 2、GLM-H12-102 和刚领取的 DS-H15-023；没有把脏工作区释放为 READY。
+- 重构控制面在 v1359 完成。随后 DeepSeek 固定会话合法领取 `DS-H15-023`，形成 v1360；human projection consistent，211 tasks / 315 messages；状态为 ACCEPTED 94、BLOCKED 6、CANCELLED 8、IN_PROGRESS 3、READY 14、REWORK 12、TODO 74。该增量是预期持续开发，不是重构冲突。
 
 ## 未闭合项
 

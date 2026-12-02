@@ -2,8 +2,8 @@
   "schema": 2,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 1359,
-    "board_sha256": "3c2910e148f179815c5270a682b3b62a9a8acfb8547e25e18bf245445907a7c2"
+    "board_version": 1360,
+    "board_sha256": "9ae05b02e5944a77a900b353f671563e76a40ed42152b3c9d3021e47a6aaed44"
   },
   "task_count": 211,
   "spec_count": 211,
@@ -12,9 +12,9 @@
     "READY": 14,
     "TODO": 74,
     "BLOCKED": 6,
-    "IN_PROGRESS": 2,
+    "IN_PROGRESS": 3,
     "CANCELLED": 8,
-    "REWORK": 13
+    "REWORK": 12
   },
   "counts_by_owner": {
     "codex": 37,
@@ -43,7 +43,8 @@
       "CANCELLED": 1,
       "TODO": 6,
       "READY": 1,
-      "REWORK": 7
+      "REWORK": 6,
+      "IN_PROGRESS": 1
     }
   },
   "missing_specs": [],
@@ -3371,7 +3372,7 @@
       "owner": "deepseek",
       "module": "H15",
       "priority": "P1",
-      "state": "REWORK",
+      "state": "IN_PROGRESS",
       "parent": "NONE",
       "dependencies": [
         "DS-H15-001",

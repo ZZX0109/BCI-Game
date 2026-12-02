@@ -1,6 +1,6 @@
 # 当前持续执行队列
 
-Blackboard v1359 快照，211 项任务。实时领取依据为 [blackboard.md](blackboard.md)。每个会话同时处理一个主任务，顺序为自身 `IN_PROGRESS → REWORK → READY`；`TODO` 不可自行释放。
+Blackboard v1360 快照，211 项任务。实时领取依据为 [blackboard.md](blackboard.md)。每个会话同时处理一个主任务，顺序为自身 `IN_PROGRESS → REWORK → READY`；`TODO` 不可自行释放。
 
 ## GLM
 
@@ -24,14 +24,15 @@ READY 储备：
 
 ## DeepSeek
 
+当前主任务：[DS-H15-023](state/task_specs/DS-H15-023.v1.json)（P1，IN_PROGRESS）— 显式低秩、多算法留出、逐关节时序约束和重复时间戳拒绝；固定会话已在 v1360 合法领取。
+
 优先返工：
 
 1. [DS-H12-101](state/task_specs/DS-H12-101.v1.json)（P0）— 有界键体、来源资格、终止记账和独立混淆分母。
 2. [DS-H07-101](state/task_specs/DS-H07-101.v1.json)（P1）— 每轴状态/协方差、gap lineage 与有效真值。
 3. [DS-H14-101](state/task_specs/DS-H14-101.v1.json)（P1）— 真实固定数据绑定及严格跨被试分组。
-4. [DS-H15-023](state/task_specs/DS-H15-023.v1.json)（P1）— 显式秩、多族留出及真实逐关节时序约束。
-5. [DS-H18-101](state/task_specs/DS-H18-101.v1.json)（P1）— 拒绝重复/冲突 ID，补 30 条真实文献核对。
-6. [DS-H14-023](state/task_specs/DS-H14-023.v1.json)、[DS-H16-101](state/task_specs/DS-H16-101.v1.json)（P2）。
+4. [DS-H18-101](state/task_specs/DS-H18-101.v1.json)（P1）— 拒绝重复/冲突 ID，补 30 条真实文献核对。
+5. [DS-H14-023](state/task_specs/DS-H14-023.v1.json)、[DS-H16-101](state/task_specs/DS-H16-101.v1.json)（P2）。
 
 READY 储备： [DS-H10-021](state/task_specs/DS-H10-021.v2.json)（P2）— 接触模式图、掌内平移/旋转、换指和重抓规划。可先基于 R19 已验收数据开发算法和固定语料；对主动掌内效果的最终结论必须等待 `EXT-R19-STAGE2-INHAND` 真实轨迹。
 
@@ -45,7 +46,7 @@ READY 储备： [DS-H10-021](state/task_specs/DS-H10-021.v2.json)（P2）— 接
 
 ## 汇总
 
-- 状态：ACCEPTED 94、BLOCKED 6、CANCELLED 8、IN_PROGRESS 2、READY 14、REWORK 13、TODO 74。
+- 状态：ACCEPTED 94、BLOCKED 6、CANCELLED 8、IN_PROGRESS 3、READY 14、REWORK 12、TODO 74。
 - READY：GLM 5、DeepSeek 1、Codex 8。
 - 当前统一生产基线仍为 R18 `4a3b32180585f18728c2e25b9f7431be3dfe665c`；R19 `7f20dc4b0a6f21b429d3d7a3f2ec8a5825788f7a` 是隔离候选。
 - 正式周期截止仍为 `2026-12-03 10:51:17 +08`，不自动延长，新增预算 0。
