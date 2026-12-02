@@ -1,0 +1,133 @@
+{
+  "id": "GLM-H02-103",
+  "parent_task_id": "GLM-H02-011",
+  "h_module": "H02",
+  "phase": "LONG-TERM-V112-103",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P0",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_FROZEN",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "四指DIP独立屈伸及可配置耦合回退",
+  "current_code": "R18 HandRigDriver.SetControls already consumes independent legacy DIP values. Current clean baseline contains verified Elena dual-side control paths. Sparse JointCommandLayer and JointCommandComposer already define normalized controls, provenance and arbitration. This task supplies only a configurable inference for missing distal controls. No existing DIP/PIP fallback was found in the exact runtime.",
+  "dependencies": [
+    "GLM-H01-102 ACCEPTED",
+    "GLM-H02-011 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H02-011（子项）；GLM-H01-102",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h02-103",
+  "git_baseline": "agent/glm-h02-103-r18@d8dc86ea45911c1be47ad70a52403e3efa8d6b8e; dedicated clean worktree verified 2026-12-02. Do not rebase during delivery.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Runtime/Control/DipFlexionFallback.cs and .meta",
+      "Assets/VirtualHand/Tests/Editor/DipFlexionFallbackTests.cs and .meta",
+      "evidence/GLM-H02-103/**"
+    ],
+    "classes": [
+      "DipFlexionFallback"
+    ],
+    "functions": [
+      "TryBuildLayer: one already-authorized hand and frame -> sparse JointCommandLayer or typed no-output result",
+      "Reuse JointCommandComposer.Compose and HandRigDriver.SetControls only in the isolated Unity verification path."
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Configurable per-finger distal fallback and targeted integration fixture using existing Elena assets."
+    ],
+    "modify": [
+      "Only the task-owned target and fixture files, if present. Reuse existing Unity runtime APIs without editing shared source."
+    ],
+    "preserve": [
+      "R18 20-control contract; all 26-frame, Host, Router, rig and assets remain owned by their existing production owners."
+    ]
+  },
+  "algorithm": {
+    "method": "Given a held-by-caller measurement layer, for each enabled PIP/DIP pair with present finite measured PIP and explicitly absent DIP, emit DIP = clamp01(PIP * ratio) in a separate inference layer. Ratios are finite and within 0..1 in normalized control space. DIP/PIP pairs are sourced from the frozen existing HandJointLab control labels: 5/6, 9/10, 13/14 and 17/18. Respect an observed DIP immediately, and skip invalid, stale or unavailable per-side input. Default coupling disabled.",
+    "rationale": "This is a configurable motion prior for missing tracking data, with no anatomical or human measurement claim."
+  },
+  "io": {
+    "inputs": [
+      "Single-hand frame admitted by upstream existing/fixture gate, current source epoch/sequence, normalized measured JointCommandLayer with 20 valid/masked controls, and four enable/ratio pairs.",
+      "Do not infer eligibility from geometry, source name substrings, estimated/predicted input or a missing epoch."
+    ],
+    "outputs": [
+      "Sparse JointCommandLayer with JointCommandProvenance.Inference and JointDofKind.Flexion, touching only authorized missing DIP indices; typed disabled/invalid/absent reasons as needed."
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "R18 20-control layer stays in normalized per-hand space; physical validation observes existing Elena bone localRotation."
+    ],
+    "units": [
+      "Normalized 0..1 controls, scalar coefficients, seconds and radians/degrees explicitly labelled in diagnostic output."
+    ],
+    "provenance": [
+      "Input measured controls and inference mask/results separated; no authority promotion, no contact events, software-only fixture."
+    ],
+    "permissions": [
+      "Only isolated design/runtime and test files. Production-host wiring reviewed separately by Codex."
+    ]
+  },
+  "steps": [
+    "Confirm clean baseline and actual Elena DIP binding paths before implementing.",
+    "Implement sparse inference with validation and record input/refusal and output provenance. Use only the 4 existing PIP/DIP pairs.",
+    "Exercise a loop from legitimate and missing input through the existing composer to HandRigDriver in an isolated Unity EditMode fixture. Preserve production scenes.",
+    "Test measured DIP priority, fallback disabled, stale/crossed source, invalid coefficient, and recovery where measured DIP resumes. Export results and local commit for independent review."
+  ],
+  "edge_cases": [
+    "Invalid/nonfinite or stale input returns no layer. Never override a measured/masked DIP.",
+    "Default disabled, missing/unknown PIP skipped, invalid config fails closed, sides and epochs stay independent.",
+    "Configuration changes and recovery cannot reclassify older emitted values as a measurement."
+  ],
+  "experiments": [
+    "Both real Elena prefab instances. Four isolated PIP-only inputs, four observed DIP override comparisons, disabled and recovered controls."
+  ],
+  "tests": {
+    "unit": [
+      "Validate signature/roles and cases above, finite values, only authorized missing DIP mask bits, deterministic same-input result."
+    ],
+    "integration": [
+      "Existing JointCommandComposer and existing Elena HandRigDriver are exercised under Unity with isolated fixture and real bone localRotation readout."
+    ],
+    "visual": [
+      "Optional editor capture labelled software-only."
+    ]
+  },
+  "metrics": [
+    "Four DIP pairs per side, zero other written channel bits. 0 measured DIPs overwritten. Compare normalized fallback within 1e-6 and record actual target and non-target bone local-axis change."
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 -batchmode -nographics -projectPath <frozen workdir> -runTests -testPlatform EditMode -testFilter DipFlexionFallbackTests -testResults <TEMP>/GLM-H02-103.xml -logFile <TEMP>/GLM-H02-103.log"
+  ],
+  "artifacts": [
+    "evidence/GLM-H02-103/test-report.md",
+    "evidence/GLM-H02-103/results.json"
+  ],
+  "deliverables": [
+    "Task-owned runtime, Unity fixture, exact SHA, ledger with 2x4 pairs and exercise of independent DIP measured priority, exit code and XML digest"
+  ],
+  "acceptance": [
+    "Four measured DIP channels per hand remain independently adjustable and always outrank inferred values. Valid missing DIP goes through existing composition; no missed or altered unrelated channels.",
+    "Disabled/malformed/revoked inputs refuse; fallback is explicitly inference. Software-only real asset fixture passes for both hands and captured results are recomputable.",
+    "Codex reviews exact GLM route, worktree, changed paths, test scope and no changes to shared production authority."
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "CODEX-H15-003 production authorization path may later consume the admitted layer by separate review."
+  ],
+  "rollback": [
+    "revert the isolated local commit; do not reset, delete user files, or rewrite accepted history"
+  ],
+  "forbidden_scope": [
+    "no push or merge",
+    "no dependency installation or Unity upgrade",
+    "no main-worktree overwrite",
+    "no human/FES/clinical/robot-hardware action without separate authorization",
+    "no simulated result presented as real measurement",
+    "No alternative rig driver, composer, contact authority, runtime preset, or duplicate joint map."
+  ]
+}

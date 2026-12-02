@@ -1,0 +1,137 @@
+[
+  {
+    "id": "GLM-H01-102",
+    "rev": 8,
+    "sha": "d8dc86ea45911c1be47ad70a52403e3efa8d6b8e",
+    "tests": "10/10",
+    "result": "ACCEPTED",
+    "why": "左右实装 prefab 各 20 通道、21 条绑定。两个 prefab 引用同一 ElenaNativeRig_R。导出两次均与已提交表逐字节一致。",
+    "next": "使用现有轴角和骨路径作为 H02 冻结输入；保持共享资产来源单列。"
+  },
+  {
+    "id": "GLM-H02-107",
+    "rev": 8,
+    "sha": "95e3988eff8bd7338b6ca3cd2a4e28d655ea7aa2",
+    "tests": "18/18",
+    "result": "ACCEPTED",
+    "why": "导出器已归回冻结测试文件。两侧各 5 个有符号观测、15/15 原屈伸路径。覆盖真实骨 localRotation 和耦合，不将控制通道直接当解剖自由度。",
+    "next": "用既有诊断读数验证后续关节开发，保持唯一路由。"
+  },
+  {
+    "id": "GLM-H07-103",
+    "rev": 11,
+    "sha": "a351b5a45c00b3c26e0f202d78417b5aed8b67f7",
+    "tests": "9/9",
+    "result": "REWORK",
+    "why": "独立测试左失 12、右失 0，旧时钟 1 拒绝。实际场景仍自动用双侧同失 fixture。拒绝帧仍传给 filter.ProcessWithRotations 并更新 lastFrameTime，测试把坏帧放在最后。",
+    "next": "在生产台架入口验证异步遮挡，先判来源/时戳再提交滤波状态。复跑坏帧之后的合法输出与未投坏帧对照，导出粗细时间、raw/filtered、分母和旧段证据。"
+  },
+  {
+    "id": "GLM-H08-022",
+    "rev": 19,
+    "sha": "26846db26d1fe05a776446d4a3030c1e97078286",
+    "tests": "28/28",
+    "result": "REWORK",
+    "why": "共享 FSM 注入已经实现。FrameContactHostConsumer 只由测试 AddComponent/Initialize，真实场景没有初始化、碰撞观察写入或调用点。",
+    "next": "用现有生产 Host、在用缓冲、碰撞观测及单一 FSM 批次验证正常、失效和双侧隔离。"
+  },
+  {
+    "id": "GLM-H12-101",
+    "rev": 43,
+    "sha": "14da26eed277e42268cc79ca6046cfdcde5112e4",
+    "tests": "32/32 EditMode + 2/2 PlayMode",
+    "result": "REWORK",
+    "why": "FIFO 有界，定向测试明确要求票据淘汰后旧 seq 可再次取得资格。键压缩至 16 位 epoch/seq，且无外部 Submit 的运行期生产调用。",
+    "next": "在同一 Host 已准入的每侧真实输入快照中绑定完整 epoch/sequence。验证超窗口重放仍拒绝，同手或跨侧的高位变化不碰撞。"
+  },
+  {
+    "id": "GLM-H12-105",
+    "rev": 14,
+    "sha": "cf51cf0c35d2d6f24b0ee5ce7c121a8450056f01",
+    "tests": "13/13",
+    "result": "REWORK",
+    "why": "Host 只枚举同 GameObject 的回调。钢琴场景仍无该 Host 与实装授权探针接线。新增测试直接调用 HostTick，绕过 Host Update，碰撞探针被恒定标实。",
+    "next": "把钢琴接至现有 Host 的授权接触生产入口。以实际场景 Test Play 证明来源、双手和弦、重复敲击及失追。"
+  },
+  {
+    "id": "GLM-H16-102",
+    "rev": 7,
+    "sha": "318a6fa92aad0a7c67e3ad019d0bb0da1996163d",
+    "tests": "10/10",
+    "result": "REWORK",
+    "why": "停止后镜像提示已有门。AssistanceCommand 和 FinalOutput 仍各复制同一 PostCommand 值，保留在日志中的同一可变 record 也直接返回。",
+    "next": "从现有 governor 提取实际辅助增量并分字段。返回不可改历史的结果或防御副本，测 null/零辅助、延时提示及修改读快照。"
+  },
+  {
+    "id": "GLM-H17-101",
+    "rev": 8,
+    "sha": "e5af79f8a5fb35ff07566d2ae920650e69cbc8fb",
+    "tests": "12/12 原 SHA + 12/12 发布树",
+    "result": "ACCEPTED",
+    "why": "QML 同场对照完成 7 步，两路径非法次数为 0，失权和旧段无响应。角色、输入范围与轮回边沿覆盖。范围为软件回放适配。",
+    "next": "复用当前 Qt 回放适配和原玩法入口，后续真实输入接线单验。"
+  },
+  {
+    "id": "GLM-H17-102",
+    "rev": 11,
+    "sha": "02a6662e3714001c924e52d004d074f3d40727c0",
+    "tests": "11/11",
+    "result": "REWORK",
+    "why": "有限值和旧段门现在覆盖真实 QML 合法路径。最新交付仍落在冻结任务之外的 sokoban_admission.py 及测试文件；未用实际 QML 证明暂停/失权/丢帧 0 动作。",
+    "next": "对齐冻结 qt_sokoban_hand 路径或先批准规格版本替代，补实际非法输入对照。关闭单元测试运行结束后的资源回收告警。"
+  },
+  {
+    "id": "GLM-H17-103",
+    "rev": 8,
+    "sha": "0afc6b5bee71768d9ec0e0e5dca83dbcea1a3555",
+    "tests": "15/15",
+    "result": "REWORK",
+    "why": "跨手和丢帧停留已关闭。独立重跑真实 QML 返回 target.hit distance=15.6、aim=(79,290)、target=(83,305)、pixelsPerLogicalUnit=1.05176，仍高于 1 px。",
+    "next": "统一目标、光标和布局缩放再对两个实际画布回读残差。文档转述的 MappingTests 不能替代该结果。"
+  },
+  {
+    "id": "GLM-H17-104",
+    "rev": 8,
+    "sha": "5e8cc452e32ade2056d4706cf63e7d4faa64d934",
+    "tests": "11/11",
+    "result": "REWORK",
+    "why": "fail-closed 和暂停已有覆盖。直接喂连续闭合 0.9，epoch/seq (5,1),(6,2),(6,3)，第三次仍产生 confirm，期间没有张开。",
+    "next": "只在 epoch 变更时清一次边沿状态，保留 held 值。至少回放两个持续闭合帧、再张开、再闭合，并核对真实 Qt 抓取次数。"
+  },
+  {
+    "id": "GLM-H17-105",
+    "rev": 8,
+    "sha": "237e39553a7ec2e4eb5c78f56d28532516b12a89",
+    "tests": "9/9",
+    "result": "REWORK",
+    "why": "正无穷可进入 press 和耗时。提示 2.0、选择 3.0、press 2.5 仍发出动作，仅把耗时设空。",
+    "next": "同时验证提示、选择、动作的有限同一因果钟，非法事件无 QML 动作。保留首帧合法移动和固定时钟账本。"
+  },
+  {
+    "id": "GLM-H17-108",
+    "rev": 8,
+    "sha": "78429e90760857259d40d279068cba65fb475dd4",
+    "tests": "15/15",
+    "result": "REWORK",
+    "why": "镜像拒绝通过。两个所谓 RealBindingPath 用例均仅调用 gate.Evaluate；重复时间戳不能替代真实墙壁阻挡及箱格变化。",
+    "next": "在现有 SokobanFullBodyBinding 和实际关卡执行合法推进及墙阻，保留来源、状态、箱格及原用法。"
+  },
+  {
+    "id": "GLM-H17-109",
+    "rev": 8,
+    "sha": "1673d8cf9b4d5064255fe864710f95890c7cba17",
+    "tests": "10/10",
+    "result": "REWORK",
+    "why": "已有时间和来源标签初筛，但 Contains(replay) 会批准不可信的含 replay 文本。SetInputSource 测试安装后直接读 wired，没从实际管理器运行抓取或轨迹。",
+    "next": "限制来源为现有经授权回放契约。实际管理器 Tick/PlayMode 比较成功、失权、拒绝、旧源切换。"
+  },
+  {
+    "id": "DS-H07-101",
+    "rev": 7,
+    "sha": "b69ff8c158db3ecf61c6f188df61755cb6a5ef3c",
+    "tests": "46/46",
+    "result": "REWORK",
+    "why": "输入 0.008 到 0.486 s 缺口，30 Hz 游标跳过第一个恢复样本，直接重置 1 次、重采样 0 次。当前 Kalman 对角近似遗漏交叉协方差及测量更新速度方差，独立同 Q/R 对照末点相差 0.01675 m。",
+    "next": "用原区间标记每个被跨过的断点，标记不可测分母。保留完整 2x2 协方差或以明确近似和真 Kalman 对照命名；用真实运行回执附加会话来源。"
+  }
+]

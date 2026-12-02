@@ -1,0 +1,329 @@
+{
+  "trigger": "neuralife-60-120-chrome@2026-12-02T12:20:46.286Z",
+  "scope": "Independent local checks at exact candidate SHAs",
+  "unity": [
+    {
+      "id": "GLM-H01-102",
+      "sha": "d8dc86ea45911c1be47ad70a52403e3efa8d6b8e",
+      "mode": "EditMode",
+      "filter": "ElenaRigProfileValidatorTests",
+      "exit": 0,
+      "completed": "2026-12-02T20:24:00.7401110+08:00",
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "xmlSha256": "ba12193b10f8b2dd41cfd006d677ab982a98fff8bed31df498dee5aa4249f495"
+    },
+    {
+      "id": "GLM-H02-107",
+      "sha": "95e3988eff8bd7338b6ca3cd2a4e28d655ea7aa2",
+      "mode": "EditMode",
+      "filter": "HandJointLabTests",
+      "exit": 0,
+      "completed": "2026-12-02T20:25:13.5537051+08:00",
+      "total": 18,
+      "passed": 18,
+      "failed": 0,
+      "xmlSha256": "0914e996c75952b81eef6542f3813cecb52646c85940e81c5ca2ae90448c4405"
+    },
+    {
+      "id": "GLM-H07-103",
+      "sha": "a351b5a45c00b3c26e0f202d78417b5aed8b67f7",
+      "mode": "EditMode",
+      "filter": "GLMH07103Tests",
+      "exit": 0,
+      "completed": "2026-12-02T20:26:14.6666429+08:00",
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "xmlSha256": "28990b295161ac6be4f3093029a02ebd791cf2b07ae8d00b06bcd78ff283e1cc"
+    },
+    {
+      "id": "GLM-H08-022",
+      "sha": "26846db26d1fe05a776446d4a3030c1e97078286",
+      "mode": "EditMode",
+      "filter": "GLMH08022Tests",
+      "exit": 0,
+      "completed": "2026-12-02T20:24:01.3722920+08:00",
+      "total": 28,
+      "passed": 28,
+      "failed": 0,
+      "xmlSha256": "2580302cafb6897b0f5462a6fcefd39a120d1a7a7ecf4ae12bd2b042db5248a1"
+    },
+    {
+      "id": "GLM-H12-101",
+      "sha": "14da26eed277e42268cc79ca6046cfdcde5112e4",
+      "mode": "EditMode",
+      "filter": "TrackedJointSourceTests|KeyboardLabSceneWiringTests",
+      "exit": 0,
+      "completed": "2026-12-02T20:25:17.3091661+08:00",
+      "total": 32,
+      "passed": 32,
+      "failed": 0,
+      "xmlSha256": "4e3d3c9725b892c775dc73c7f33b556700546f2d5c46f9c29a6786305be904c7"
+    },
+    {
+      "id": "GLM-H12-101",
+      "sha": "14da26eed277e42268cc79ca6046cfdcde5112e4",
+      "mode": "PlayMode",
+      "filter": "KeyboardAuthorityPlayModeTests",
+      "exit": 0,
+      "completed": "2026-12-02T20:25:37.5458657+08:00",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "xmlSha256": "ba974522fb9bac4d9fbfc58bd1a984d75e8dca7c93c8f26aca732d45670a1444"
+    },
+    {
+      "id": "GLM-H12-105",
+      "sha": "cf51cf0c35d2d6f24b0ee5ce7c121a8450056f01",
+      "mode": "EditMode",
+      "filter": "GLMH12105Tests",
+      "exit": 0,
+      "completed": "2026-12-02T20:26:39.3922082+08:00",
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "xmlSha256": "f50f31034b60f745fd512d9e7ceacff142ee505d77cd99e67dc73b8f00b20827"
+    },
+    {
+      "id": "GLM-H16-102",
+      "sha": "318a6fa92aad0a7c67e3ad019d0bb0da1996163d",
+      "mode": "EditMode",
+      "filter": "GLMH16102Tests",
+      "exit": 0,
+      "completed": "2026-12-02T20:23:56.1490950+08:00",
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "xmlSha256": "f1ac39752c72668395ad39be695f4cc39e9ecdf750fe77a5d0349f8d37a82824"
+    },
+    {
+      "id": "GLM-H17-108",
+      "sha": "78429e90760857259d40d279068cba65fb475dd4",
+      "mode": "EditMode",
+      "filter": "SokobanHandInputTests",
+      "exit": 0,
+      "completed": "2026-12-02T20:24:54.7826867+08:00",
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "xmlSha256": "927c17d4569b68968da653ea4ffdf067ab4b5ced1f3816946a7fcfa66d4584c1",
+      "note": "The first filter matched the filename but selected no tests. The corrected filter is SokobanPushGateTests."
+    },
+    {
+      "id": "GLM-H17-109",
+      "sha": "1673d8cf9b4d5064255fe864710f95890c7cba17",
+      "mode": "EditMode",
+      "filter": "AuthorizedHandReplayInputTests",
+      "exit": 0,
+      "completed": "2026-12-02T20:25:51.1423259+08:00",
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "xmlSha256": "f451a79162eba639698b116afb9dbee776ce8c5e9b1e78ed106eaf29d9ae3f71"
+    },
+    {
+      "filter": "SokobanPushGateTests",
+      "completed": "2026-12-02T20:28:20.7761302+08:00",
+      "exit": 0,
+      "sha": "78429e90760857259d40d279068cba65fb475dd4",
+      "failed": 0,
+      "total": 15,
+      "id": "GLM-H17-108",
+      "passed": 15,
+      "xmlSha256": "d0babb4a0292da92b16491dcaf12f78e8be4336ecdc6ad93c44c57462fc40877"
+    }
+  ],
+  "python": [
+    {
+      "id": "GLM-H17-101",
+      "sha": "e5af79f8a5fb35ff07566d2ae920650e69cbc8fb",
+      "module": "tests.virtual_hand.test_qt_hanoi_hand",
+      "exit": 0,
+      "tests": 12,
+      "log_sha256": "795e592e2ed8950828403e99c31c994c61097b2ec461d4f62b9230b466154696",
+      "summary": [
+        "Ran 12 tests in 1.563s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "id": "GLM-H17-102",
+      "sha": "02a6662e3714001c924e52d004d074f3d40727c0",
+      "module": "tests.virtual_hand.test_sokoban_admission",
+      "exit": 0,
+      "tests": 11,
+      "log_sha256": "343da1b172241af2261ab69ac5924d733ee504db34bed09bf29f93b046c64cc6",
+      "summary": [
+        "",
+        "OK",
+        "ResourceWarning: gc: 5 uncollectable objects at shutdown; use gc.set_debug(gc.DEBUG_UNCOLLECTABLE) to list them"
+      ]
+    },
+    {
+      "id": "GLM-H17-103",
+      "sha": "0afc6b5bee71768d9ec0e0e5dca83dbcea1a3555",
+      "module": "tests.virtual_hand.test_qt_pointer_hand",
+      "exit": 0,
+      "tests": 15,
+      "log_sha256": "f72a02a66423148c94538d1bfb27cef38792ddeb58584a2f5ba4c5c37f38eb40",
+      "summary": [
+        "Ran 15 tests in 0.584s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "id": "GLM-H17-104",
+      "sha": "5e8cc452e32ade2056d4706cf63e7d4faa64d934",
+      "module": "tests.virtual_hand.test_qt_claw_hand",
+      "exit": 0,
+      "tests": 11,
+      "log_sha256": "a8f14189cdb56a65f4209aefdb56838779cce10ab8f9d673350b1477e9f66c5b",
+      "summary": [
+        "Ran 11 tests in 1.206s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "id": "GLM-H17-105",
+      "sha": "237e39553a7ec2e4eb5c78f56d28532516b12a89",
+      "module": "tests.virtual_hand.test_qt_traffic_hand",
+      "exit": 0,
+      "tests": 9,
+      "log_sha256": "ac1f00d10e97d9b80fed9164895a9f89b19ea1874acf5e0021e47c065aeffd9e",
+      "summary": [
+        "Ran 9 tests in 0.992s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "id": "DS-H07-101",
+      "sha": "b69ff8c158db3ecf61c6f188df61755cb6a5ef3c",
+      "module": "research.virtual_hand.test_ds_h07_101",
+      "exit": 0,
+      "tests": 46,
+      "log_sha256": "39ff994bc28cbcd1f4d86d4d12339c2ba8d9b164e75531539a545e42fa89dd50",
+      "summary": [
+        "Ran 46 tests in 0.296s",
+        "",
+        "OK"
+      ]
+    }
+  ],
+  "qt_hanoi_release_projection": {
+    "parent": "e237cc4d4bcc35eb7bd20def34fa981b7049d72a",
+    "source": "e5af79f8a5fb35ff07566d2ae920650e69cbc8fb",
+    "mode": "isolated projected source and test",
+    "index_tree": "942445ac36814ebe44c88719c8a41d447ac68f93",
+    "filtered": [
+      "tests/virtual_hand/test_qt_hanoi_hand.py",
+      "tools/virtual_hand/qt_hanoi_hand.py"
+    ],
+    "exit": 0,
+    "logSha256": "1270833fa12115077c3f38ea32f5f4d9a464a3c2e5310b2dbf90e0e6e33fa479",
+    "test_count": "Ran 12 tests in 1.572s",
+    "qml_cases": [
+      "test_direct_vs_bimanual_step_by_step_parity (tests.virtual_hand.test_qt_hanoi_hand.HanoiReplayRoundTests.test_direct_vs_bimanual_step_by_step_parity) ... ok",
+      "test_unauthorized_and_stale_records_produce_zero_actions (tests.virtual_hand.test_qt_hanoi_hand.HanoiReplayRoundTests.test_unauthorized_and_stale_records_produce_zero_actions) ... ok"
+    ]
+  },
+  "elena_csv": {
+    "repeated": true,
+    "sha": "d8dc86ea45911c1be47ad70a52403e3efa8d6b8e",
+    "exits": [
+      0,
+      0
+    ],
+    "matches_committed": true,
+    "hashes": [
+      "7D530CCD96EC6843E3D7822574164C4F54D100C4348BE08319C62ACE5AC58B2C",
+      "7D530CCD96EC6843E3D7822574164C4F54D100C4348BE08319C62ACE5AC58B2C",
+      "7D530CCD96EC6843E3D7822574164C4F54D100C4348BE08319C62ACE5AC58B2C"
+    ]
+  },
+  "probes": {
+    "ds_gap": {
+      "times_seconds": [
+        0,
+        0.008,
+        0.486,
+        0.492,
+        0.498,
+        0.531,
+        0.57
+      ],
+      "threshold_seconds": 0.25,
+      "rate_hz": 30,
+      "direct_reseeds": 1,
+      "resampled_reseeds": 0,
+      "derived_denominator": 18,
+      "derived_loss": 0.166666666667
+    },
+    "ds_full_covariance": {
+      "reference_m": 0.0721514872864257,
+      "implementation_m": 0.055404061024,
+      "absolute_difference_m": 0.016747426262425702
+    },
+    "pointer_real_scene": {
+      "aim": [
+        79,
+        290
+      ],
+      "target": [
+        83,
+        305
+      ],
+      "distance": 15.6,
+      "pixels_per_logical_unit": 1.05175983436853
+    },
+    "claw_pinch": {
+      "epochs": [
+        5,
+        6,
+        6,
+        6,
+        6
+      ],
+      "sequence": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pinch": [
+        0.9,
+        0.9,
+        0.9,
+        0.2,
+        0.9
+      ],
+      "confirmed": [
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    "traffic": [
+      {
+        "prompt_s": 2,
+        "choice_s": 3,
+        "action_s": 2.5,
+        "admitted": true
+      },
+      {
+        "prompt_s": 2,
+        "choice_s": 2.1,
+        "action_s": "positive_infinity",
+        "admitted": true
+      }
+    ]
+  }
+}
