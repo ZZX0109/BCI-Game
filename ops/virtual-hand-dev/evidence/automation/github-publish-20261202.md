@@ -19,3 +19,10 @@
 - 207 项任务；READY=10、IN_PROGRESS=2、REVIEW_PENDING=5、REWORK=1、ACCEPTED=83。
 - 同步范围：共享黑板、207 份冻结任务规格、能力矩阵、长期路线图、任务索引、当前队列快照。
 - 未纳入凭据、DPAPI 角色令牌、运行时调度状态、缓存或日志。工作区其他未提交源文件没有进入本次提交。
+
+
+## Blackboard follow-on update
+
+- Blackboard is now v1136, SHA-256 `55eccdac30af6d16893f29d4a66927c180152b3d9739a95750f66c7ddb9fca1f`; 207 tasks, READY=12, IN_PROGRESS=2, REVIEW_PENDING=5, REWORK=1, ACCEPTED=83.
+- Added two GLM READY tasks: `GLM-H01-104` (hand anthropometry profile/calibration, base `589ed8101a4eea28f9b8aba417413227be4abc49`) and `GLM-H15-101` (per-channel shared-control modes, base `a9c7a0c64fdc24a6b4d30374f1d40346453af1b4`). Both have isolated worktrees and frozen acceptance commands in `evidence/task-freezes/`.
+- GLM-H12-102 remains its active primary task; the two new tasks are queued in order and do not interrupt it.

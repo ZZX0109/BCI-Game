@@ -1,8 +1,8 @@
 # 当前持续执行队列
 
-源：blackboard.md v1132（SHA-256 `44369277fc310c866034d1530065ba5b96224c5be10d358b9aae0eb4651dcab2`），207项任务。
-状态计数：READY=10；IN_PROGRESS=2；REVIEW_PENDING=5；REWORK=1；TODO=104；ACCEPTED=83。
-READY 表示任务依赖和执行范围已冻结；TODO 不得自动领取。每个执行模型保持一个主任务。
+源：blackboard.md v1136（SHA-256 `55eccdac30af6d16893f29d4a66927c180152b3d9739a95750f66c7ddb9fca1f`），207项任务。
+状态计数：READY=12；IN_PROGRESS=2；REVIEW_PENDING=5；REWORK=1；TODO=102；ACCEPTED=83。
+READY 表示执行范围、隔离工作树和验收门已冻结；TODO 不得自动领取。每个执行模型保持一个主任务。
 
 ## READY
 
@@ -17,9 +17,9 @@ READY 表示任务依赖和执行范围已冻结；TODO 不得自动领取。每
 | 7 | codex | CODEX-H07-002 | P1 | 2 |
 | 8 | codex | CODEX-H12-002 | P1 | 2 |
 | 9 | codex | CODEX-H18-027 | P1 | 2 |
-| 10 | deepseek | DS-H14-023 | P2 | 2 |
-
-当前 GLM READY 数为 0；GLM-H12-102 仍在执行中。
+| 10 | glm | GLM-H01-104 | P1 | 2 |
+| 11 | glm | GLM-H15-101 | P1 | 2 |
+| 12 | deepseek | DS-H14-023 | P2 | 2 |
 
 ## IN_PROGRESS
 
@@ -37,5 +37,5 @@ READY 表示任务依赖和执行范围已冻结；TODO 不得自动领取。每
 ## 选择规则
 
 - 每个执行模型一次只执行一个主任务；完成、提交、阻塞或返工时立即更新黑板。
-- REVIEW_PENDING 等待 Codex 审查；REWORK 优先于 READY；TODO 等待依赖和源代码冻结。
+- REVIEW_PENDING 等待 Codex 审查；REWORK 优先于 READY；TODO 等待依赖和源码冻结。
 - 本文件是便于查看的快照；blackboard.md 是唯一共享事实源。
