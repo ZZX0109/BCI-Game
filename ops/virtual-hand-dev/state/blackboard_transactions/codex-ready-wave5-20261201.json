@@ -1,0 +1,22 @@
+{
+  "board_sha256": "691e5291d3605fd476227794bffef39005be24edb2b0b0db96659e9b573bebfc",
+  "committed_at": "2026-12-01T09:08:41+08:00",
+  "created_at": "2026-12-01T09:08:41+08:00",
+  "from_version": 386,
+  "op_id": "codex-ready-wave5-20261201",
+  "schema": 1,
+  "spec_paths": [
+    "state/task_specs/DS-H09-152.v1.json",
+    "state/task_specs/DS-H10-151.v1.json",
+    "state/task_specs/GLM-H10-151.v1.json",
+    "state/task_specs/GLM-H10-152.v1.json"
+  ],
+  "status": "COMMITTED",
+  "task_ids": [
+    "DS-H09-152",
+    "DS-H10-151",
+    "GLM-H10-151",
+    "GLM-H10-152"
+  ],
+  "to_version": 387
+}

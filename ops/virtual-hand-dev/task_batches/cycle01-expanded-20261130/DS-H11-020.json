@@ -1,0 +1,22 @@
+{
+  "id":"DS-H11-020","h_module":"H11","phase":"R2-BIMANUAL-COORDINATION-ORACLE","owner":"deepseek","spec_version":1,"priority":"P0",
+  "problem":"Define and implement an independent oracle for two-hand, multi-finger event ordering, authority transfer and coordination metrics.",
+  "current_code":"Per-hand contact events exist, but simultaneous bimanual semantics are not frozen.",
+  "dependencies":["DS-H08-001 ACCEPTED","DS-H15-001 ACCEPTED"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h11-bimanual","git_baseline":"research branch from accepted contact/shared-control baselines",
+  "targets":{"files":["PLANNED:research/virtual_hand/bimanual_oracle.py","PLANNED:research/virtual_hand/test_bimanual_oracle.py","PLANNED:research/virtual_hand/DS-H11-020.md"],"classes":["BimanualOracle"],"functions":["order","arbitrate","score"]},
+  "change_plan":{"add":["oracle/tests/report"],"modify":["no GLM code"],"preserve":["ten finger identities"]},
+  "algorithm":{"method":"partial-order event model with deterministic tie-break, per-object authority and cancellation invariants","rationale":"Two hands must not be flattened into one pointer."},
+  "io":{"inputs":["left/right finger event streams"],"outputs":["ordered actions, authority trace and coordination metrics"]},
+  "data_contract":{"coordinates":["not required beyond event IDs"],"units":["s"],"provenance":["source/assistance retained"],"permissions":["synthetic"]},
+  "steps":["freeze semantics","implement oracle","seeded adversarial traces","mutation tests","report/commit"],
+  "edge_cases":["same timestamp","crossing hands","one hand lost","two objects","shared object","authority handoff"],
+  "experiments":["ten-finger and two-object traces"],
+  "tests":{"unit":["ordering/authority invariants"],"integration":["H08 events and H15 authority"],"visual":["none"]},
+  "metrics":["zero identity swaps","zero duplicate terminals","deterministic tie-break"],
+  "reproduce_commands":["python -m unittest research.virtual_hand.test_bimanual_oracle -v"],
+  "artifacts":["oracle","tests","report"],"deliverables":["bimanual reference semantics"],
+  "acceptance":["actual DeepSeek provider/model recorded","old or new session allowed","tests and mutation guards pass"],
+  "downstream_dependencies":["GLM-H11-020"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no keyboard-specific rule","no Unity edit","no push/merge"]
+}

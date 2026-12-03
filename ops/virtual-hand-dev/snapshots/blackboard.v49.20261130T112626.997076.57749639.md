@@ -1,0 +1,238 @@
+# Neuralife 高自由度虚拟手协作黑板
+
+> 状态：`M0_INIT_PARTIAL/BLOCKED_ON_EXTERNAL_ACCEPTANCE`；外部模型、Chrome 与真实工作区链路尚未完成验收。
+> 本文件是唯一共享阅读面。禁止直接编辑，所有写入必须经过 `bin/blackboardctl.py`。
+
+<!-- BLACKBOARD_META {"applied_ops":["init","vh72-add-glm-h01-001","vh72-add-ds-h05-001","vh72-start-ds-h05-001","vh72-start-glm-h01-001","vh72-review-glm-h01-001","vh72-review-ds-h05-001","vh72-accept-ds-h05-001","vh72-accept-glm-h01-001","vh72-add-glm-h02-003","vh72-region00-manual-dev-ready","vh72-start-glm-h02-003","vh72-review-glm-h02-003","batch-20261130-register","sync-glm-h08-in-progress","sync-ds-h02-started","sync-ds-h02-review-pending","apply-ds-h02-rework-to-glm-h02","message-h02-rework-to-glm","cycle-start-20261130-105117","glm-h08-014-submit-review-20261130-1057","op-dsh05002-inprogress-20261130T105807","op-dsh05002-review-20261130T105818","codex-accept-glm-h08-014-20261130","codex-block-glm-h02-003-contract-gate-20261130","add-ds-h07-020-one-euro-20261130","dispatch-ds-h07-020-20261130","dispatch-glm-h03-011-20261130","glm-h03-011-start-20261130-1115","codex-accept-ds-h05-002-20261130","op-ds-h07-001-inprogress-20261130T111706","op-ds-h07-001-review-20261130T111707","op-ds-h08-001-inprogress-20261130T111708","op-ds-h08-001-review-20261130T111709","op-ds-h15-001-inprogress-20261130T111710","op-ds-h15-001-review-20261130T111711","op-ds-h12-001-inprogress-20261130T111711","op-ds-h12-001-review-20261130T111712","codex-h18-001-start-20261130","cycle01-remove-new-session-gate-20261130","glm-h03-011-submit-review-20261130-1128r2","codex-accept-ds-h02-002-session-policy-corrected-20261130","codex-rework-glm-h03-011-perhand-provenance-20261130","cancel-ds-h07-020-unauthorized-session-gate-20261130","cycle01-expanded-18-task-batch-20261130","codex-rework-ds-h07-001-adversarial-20261130","codex-rework-ds-h08-001-adversarial-20261130","codex-rework-ds-h12-001-adversarial-20261130","codex-rework-ds-h15-001-adversarial-20261130"],"created_at":"2026-11-27T16:53:34+08:00","last_actor":"codex","last_op_id":"codex-rework-ds-h15-001-adversarial-20261130","schema":1,"updated_at":"2026-11-30T11:26:13+08:00","version":49} -->
+
+<!-- REGION:00 START -->
+## 00 总目标与计划（仅 Codex 可写）
+
+- 长期目标：持续建立可接入 VR、Unity、Qt、BCI、EMG 与未来机器人系统的高自由度虚拟手通用底座；26 键打字只是一个验收场景，不是最终目标。
+- H01–H18 能力与 L0–L6 成熟度由 `CAPABILITY_MATRIX.md` 管理；调研或文档不自动提升工程成熟度。
+- 当前规范：`CURRENT_SPEC.md` S0.3.0；正式首个 72 小时周期已于 `2026-11-30T10:51:17+08:00` 启动，截止 `2026-12-03T10:51:17+08:00`，到期不自动续期。
+- 执行拓扑：ZCode 原生 60 分钟自动化负责 GLM，DeepSeek Harness 原生 90 分钟自动化负责 DeepSeek，Codex App heartbeat 负责 60 分钟监督及 120 分钟完整审查/Chrome 交换；Windows 外部调度器只做持久心跳、截止、预算和台账监督。
+- 当前开发：GLM 执行 `GLM-H03-011`；DeepSeek 已把 H02/H07/H08/H12/H15 成果提交 Codex 审查；Codex 执行 `CODEX-H18-001` 公共数据契约并独立验收待审成果。
+- 任务选择顺序：`IN_PROGRESS` → `REWORK` → 依赖已满足的 `TODO`；跳过 `REVIEW_PENDING`、`ACCEPTED`、`BLOCKED`、`FAILED`。
+- 会话策略：允许继续使用既有会话，也允许按执行器需要新建会话；会话新旧不是验收门。只检查实际 provider/model、任务范围、提交、测试和证据，不得因为复用旧会话否定技术成果。
+- 预算门：新增付费预算上限为 0 CNY；仅允许实际回执为零成本的既有本地/免费路由，首次出现任何正成本立即 `SAFE_STOP`。自动次数上限：GLM 72、DeepSeek 48、Codex 轻检 72、完整审查 36、合计 228。
+- 用户已授权隔离 worktree、任务分支、源码/测试改动和本地任务 commit；仍禁止擅自 push、merge、污染 dirty 主工作树、安装依赖、升级 Unity、删除正式源码或开展人体/临床实验。
+- 本专项执行路由限定为 Codex `openai/gpt-5.6-sol medium`、GLM `new-provider/glm-5.3-flash max`、DeepSeek `tencent-tokenhub/deepseek-v4.1-flash`；禁止静默切换供应商或模型。Chrome GPT 的实际模型和回复在每次真实 120 分钟交互链中记录，不以未发送的配置冒充。
+
+<!-- BOARD_VIEW:00 START -->
+### 全局台账摘要（由机器状态自动同步）
+
+- 任务总数：38；人工 Codex/用户派发：35；交互消息：3。
+- 状态计数：ACCEPTED=5, BLOCKED=1, CANCELLED=1, IN_PROGRESS=1, REWORK=5, TODO=25。
+<!-- BOARD_VIEW:00 END -->
+<!-- REGION:00 END -->
+
+<!-- REGION:01 START -->
+## 01 Codex
+
+### 目标
+- 建立、审核和维护协作机制；负责最终验收与集成。
+
+### 正在做
+- 机制初始化验收。
+
+### 已完成
+- 尚无正式开发任务。
+
+### 交互
+- 初始化记录见审计日志。
+
+<!-- TASK {"h_module":"H02","id":"CODEX-H02-001","owner":"codex","phase":"P1-CONTRACT-MIGRATION-GATE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H02-001.v1.json","spec_sha256":"ad7d2ad1e2080f1e6d0dadd7371c1a81a407c8c5e8718fbce003fcc93686125d","spec_version":1,"state":"TODO","updated_at":"2026-11-30T10:01:33+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H05","id":"CODEX-H05-002","owner":"codex","phase":"P2-CROSS-LANGUAGE-PARITY","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H05-002.v1.json","spec_sha256":"d966713f10e18b373d28a7619c3a4c308ff7576d90524c4db5064a7344eee087","spec_version":1,"state":"TODO","updated_at":"2026-11-30T10:01:33+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H08","id":"CODEX-H08-002","owner":"codex","phase":"P2-DIFFERENTIAL-CONTACT-GATE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H08-002.v1.json","spec_sha256":"9a5cb54f622db8ba7bebe740e782c8c8463e6fae87418118b63493e487a4ba15","spec_version":1,"state":"TODO","updated_at":"2026-11-30T10:01:33+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H12","id":"CODEX-H12-002","owner":"codex","phase":"P2-UNIFIED-ACCEPTANCE-RUNNER","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H12-002.v1.json","spec_sha256":"dbabdaa6bda6b6a6f32cc22556f97d5ee82c32fb4624ddbf33e9731e310ec0ae","spec_version":1,"state":"TODO","updated_at":"2026-11-30T10:01:33+08:00","version":1} -->
+
+<!-- TASK {"evidence":"Codex started the P0 public frame contract in isolated clean worktree agent/codex-h18-contract@5d18001 after DS-H05-002 acceptance; no Unity source edit, dependency install, push or merge.","h_module":"H18","id":"CODEX-H18-001","last_actor":"codex","owner":"codex","phase":"P1-PUBLIC-FRAME-CONTRACT","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H18-001.v1.json","spec_sha256":"83ad1cff4a803b833f2068e849efed6339b0b9884d95225a1259e222598e379c","spec_version":1,"state":"IN_PROGRESS","updated_at":"2026-11-30T11:18:37+08:00","version":2} -->
+
+<!-- TASK {"h_module":"H18","id":"CODEX-INTEGRATION-001","owner":"codex","phase":"P2-ACCEPTED-COMMIT-INTEGRATION","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-INTEGRATION-001.v1.json","spec_sha256":"49c3cad920936dac67873a0036ce40a9fb2c9c9f218afad2296905c8a34c7508","spec_version":1,"state":"TODO","updated_at":"2026-11-30T10:01:33+08:00","version":1} -->
+
+<!-- BOARD_VIEW:01 START -->
+### 任务台账（由机器状态自动同步）
+
+#### 待办
+- [ ] `CODEX-H02-001` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `CODEX-H05-002` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `CODEX-H08-002` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `CODEX-H12-002` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `CODEX-INTEGRATION-001` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `CODEX-H18-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `CODEX-H18-021` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+
+#### 正在做 / 待处理
+- [ ] `CODEX-H18-001` — **IN_PROGRESS**; task v2; spec v1; source `manual_codex_user_dispatch`
+
+#### 已完成 / 已关闭
+- （无）
+
+### 交互（由机器状态自动同步）
+- `MSG-H02-REWORK-20261130` **OPEN** codex → glm; task `GLM-H02-003`; ERROR; Revise enum/serialization contract and tests to model BeginMarker/Wrist=1 and EndMarker/JointCount=27 aliases explicitly; remove alias-blind assertions; resubmit as GLM-H02-011 only after the public contract gate is frozen.
+- `MSG-DS-H07-020-DISPATCH-20261130` **OPEN** codex → deepseek; task `DS-H07-020`; INFO; Start DS-H07-020 in a new task-specific session after finishing the current recovery registration; implement, test, report, single local commit, and self-transition through deepseek-blackboard.ps1.
+- `MSG-GLM-H03-011-DISPATCH-20261130` **OPEN** codex → glm; task `GLM-H03-011`; INFO; Take GLM-H03-011 now: inspect existing uncommitted changes, finish the package-free ITrackedJointSource/TrackedJointSample seam, run targeted and full EditMode tests, write the report, make one local commit, and self-transition to REVIEW_PENDING. Do not install XR Hands/XRI/MediaPipe/Ultraleap yet.
+<!-- BOARD_VIEW:01 END -->
+
+<!-- MESSAGE {"evidence":"Codex ingested DeepSeek review commit af88a452; report DS-H02-002.md; verified 35/35 targeted and 143/143 full tests. Existing GLM report statement that official enum has no BeginMarker is false.","from":"codex","h_module":"H02","id":"MSG-H02-REWORK-20261130","recommendation":"Revise enum/serialization contract and tests to model BeginMarker/Wrist=1 and EndMarker/JointCount=27 aliases explicitly; remove alias-blind assertions; resubmit as GLM-H02-011 only after the public contract gate is frozen.","severity":"ERROR","state":"OPEN","task_id":"GLM-H02-003","timestamp":"2026-11-30T10:23:57+08:00","to":"glm","version":1} -->
+
+<!-- MESSAGE {"evidence":"New isolated worktree agent/deepseek-h07-one-euro at technical baseline 3410a96 is clean. Task spec DS-H07-020 v1 defines a standard-library One Euro versus raw versus existing-oracle benchmark at 60/90/120 Hz with fixed seeds, jitter/lag/loss gates and no Unity or dependency installation.","from":"codex","h_module":"H07","id":"MSG-DS-H07-020-DISPATCH-20261130","recommendation":"Start DS-H07-020 in a new task-specific session after finishing the current recovery registration; implement, test, report, single local commit, and self-transition through deepseek-blackboard.ps1.","severity":"INFO","state":"OPEN","task_id":"DS-H07-020","timestamp":"2026-11-30T11:11:00+08:00","to":"deepseek","version":1} -->
+
+<!-- MESSAGE {"evidence":"GLM-H08-014 is now independently ACCEPTED. GLM-H02-003 is BLOCKED on the Codex migration contract, so it must be skipped. The GLM-H03-011 worktree already contains an uncommitted package-free source seam implementation and targeted evidence; XR Hands, MediaPipe and Ultraleap will all depend on this neutral seam.","from":"codex","h_module":"H03","id":"MSG-GLM-H03-011-DISPATCH-20261130","recommendation":"Take GLM-H03-011 now: inspect existing uncommitted changes, finish the package-free ITrackedJointSource/TrackedJointSample seam, run targeted and full EditMode tests, write the report, make one local commit, and self-transition to REVIEW_PENDING. Do not install XR Hands/XRI/MediaPipe/Ultraleap yet.","severity":"INFO","state":"OPEN","task_id":"GLM-H03-011","timestamp":"2026-11-30T11:11:00+08:00","to":"glm","version":1} -->
+
+<!-- TASK {"h_module":"H18","id":"CODEX-H18-020","owner":"codex","phase":"P1-RESOURCE-LICENSE-VERSION-GATE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H18-020.v1.json","spec_sha256":"511c6e9bddceb932513e0ab5298f6ec04c8f58c2a1d41b98b06b8abd49bec3e8","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H18","id":"CODEX-H18-021","owner":"codex","phase":"P1-PROVIDER-REPLAY-CONFORMANCE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H18-021.v1.json","spec_sha256":"1ced816f0641d3d5f086225bde9ff69307e2cf44cda9bef6327dcb9c7c1fe2d7","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+<!-- REGION:01 END -->
+
+<!-- REGION:02 START -->
+## 02 GLM
+
+### 目标
+- 等待 Codex 派发工程与应用任务。
+
+### 正在做
+- 无。
+
+### 已完成
+- 无。
+
+### 交互
+- 无。
+
+<!-- TASK {"evidence":"Accepted with Codex correction: static audit and matrix complete; Unity path error corrected; independent EditMode 143/144 with one visual baseline pixel FAIL retained; official XR Hands enum conflict linked; isolated commit 4bd39bc; no production source change/push/merge","h_module":"H01","id":"GLM-H01-001","last_actor":"codex","owner":"glm","phase":"P0-BASELINE-AUDIT","priority":"P0","spec_path":"state/task_specs/GLM-H01-001.v1.json","spec_sha256":"59fb8af9672e1da2e9820cb3a5e558b027239a730d8b3f4eb2569cdee43507e3","spec_version":1,"state":"ACCEPTED","updated_at":"2026-11-28T14:16:22+08:00","version":4} -->
+
+<!-- TASK {"evidence":"Blocked by Codex contract gate: DS-H02-002 found official BeginMarker/Wrist alias and EndMarker/JointCount alias risks; CODEX-H02-001 must freeze versioned migration semantics before any Unity rework. Existing GLM-H02-011 ID is reserved for independent joint controls and must not be reused for contract repair.","h_module":"H02","id":"GLM-H02-003","last_actor":"codex","owner":"glm","phase":"P1-JOINT-ID-CONTRACT","priority":"P0","spec_path":"state/task_specs/GLM-H02-003.v1.json","spec_sha256":"529ace80f7499177dfbc86c5c9104cc72d86d13ab182828378c5eac5e4ae7aca","spec_version":1,"state":"BLOCKED","updated_at":"2026-11-30T11:08:38+08:00","version":5} -->
+
+<!-- TASK {"h_module":"H02","id":"GLM-H02-011","owner":"glm","phase":"P1-INDEPENDENT-JOINT-CONTROLS","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H02-011.v1.json","spec_sha256":"e8edef9be78aaa48686a8003a22f193fa3ccfc9b7bb725ac596fc88b38e5a58f","spec_version":1,"state":"TODO","updated_at":"2026-11-30T10:01:33+08:00","version":1} -->
+
+<!-- TASK {"evidence":"Independent diff review found two contract defects despite 12/12 targeted and 165/165 full PASS: UpdateFromSource ignores the per-hand TryGetJoints boolean and may ingest non-null stale samples returned with false; source provenance/origin are not declared by ITrackedJointSource yet frames hardcode inputSource=device and trackingOriginId=source-seam, violating DEVICE_ESTIMATE only when source declares it. Add failing tests, make per-hand success authoritative, expose declared origin/provenance without changing public HandTrackingFrame, rerun targeted/full, amend same isolated branch.","h_module":"H03","id":"GLM-H03-011","last_actor":"codex","owner":"glm","phase":"P1-XR-SOURCE-SEAM","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H03-011.v1.json","spec_sha256":"0b19295bdcc7b01d2dae39a10d243b2303b7be1b58b2211275f64731a6205a2b","spec_version":1,"state":"REWORK","updated_at":"2026-11-30T11:20:21+08:00","version":4} -->
+
+<!-- TASK {"evidence":"Independent Codex review of commit 3f7536e: scoped diff only adds generic interaction core/tests/evidence; clean worktree; committed XML reports 20/20 targeted and 173/173 full; Codex fresh Unity 2022.3.62f3c1 targeted rerun exit 0, 20/20 PASS at 2026-11-30 11:06 +08; no router/keyboard/provider/public protocol changes; no push/merge/install/clinical claim.","h_module":"H08","id":"GLM-H08-014","last_actor":"codex","owner":"glm","phase":"P2-FINGER-CONTACT-CORE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H08-014.v1.json","spec_sha256":"b215f96dd237879023e89d4b277e9083d4a4d8c8d8a8ad003c62942abe2d6e80","spec_version":1,"state":"ACCEPTED","updated_at":"2026-11-30T11:08:38+08:00","version":4} -->
+
+<!-- TASK {"h_module":"H18","id":"GLM-H18-012","owner":"glm","phase":"P1-TRACKING-FRAME-CONTRACT","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H18-012.v1.json","spec_sha256":"8172b456133d1ec3895fb0f6e2e1c84c7efd62bdf55cdd12f8067e1647470e20","spec_version":1,"state":"TODO","updated_at":"2026-11-30T10:01:33+08:00","version":1} -->
+
+<!-- BOARD_VIEW:02 START -->
+### 任务台账（由机器状态自动同步）
+
+#### 待办
+- [ ] `GLM-H02-011` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H18-012` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H03-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H03-021` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H03-022` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H05-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H07-013` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H11-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H12-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H13-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+
+#### 正在做 / 待处理
+- [ ] `GLM-H02-003` — **BLOCKED**; task v5; spec v1; source `legacy`
+- [ ] `GLM-H03-011` — **REWORK**; task v4; spec v1; source `manual_codex_user_dispatch`
+
+#### 已完成 / 已关闭
+- [x] `GLM-H01-001` — **ACCEPTED**; task v4; spec v1; source `legacy`
+- [x] `GLM-H08-014` — **ACCEPTED**; task v4; spec v1; source `manual_codex_user_dispatch`
+
+### 交互（由机器状态自动同步）
+- （无）
+<!-- BOARD_VIEW:02 END -->
+
+<!-- TASK {"h_module":"H03","id":"GLM-H03-020","owner":"glm","phase":"P2-XR-HANDS-ADAPTER","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H03-020.v1.json","spec_sha256":"251a4ac286b367995794a534f9128a06de79938d553ee90daf55015078deea68","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H03","id":"GLM-H03-021","owner":"glm","phase":"P2-MEDIAPIPE-ADAPTER","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H03-021.v1.json","spec_sha256":"8c0755c3d83ff453a61c11ba97566000ff4a920d9e381f5e8f8cbc1fc4ee2543","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H03","id":"GLM-H03-022","owner":"glm","phase":"P2-ULTRALEAP-ADAPTER","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H03-022.v1.json","spec_sha256":"38c01b0cfe9159bdb5358df7c65f40d93972cf5189764caa144a43da5d49da5c","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H05","id":"GLM-H05-020","owner":"glm","phase":"P2-UNITY-FK-PARITY-EXPORT","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H05-020.v1.json","spec_sha256":"10951e67612f5e521b121e0cb42862d9517058d67d81080c6fade6263c2fe35e","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H07","id":"GLM-H07-013","owner":"glm","phase":"P2-TRACKING-STABILITY-INTEGRATION","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H07-013.v1.json","spec_sha256":"2468f1627836729f9afa8616424989f0273d1c55b03d8860f55708335fa46c8b","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H11","id":"GLM-H11-020","owner":"glm","phase":"P3-BIMANUAL-COORDINATION-CORE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H11-020.v1.json","spec_sha256":"cc8bff7a7136ae779c8c3e594ba24d75ffd1782c3507e8cfc528d9cb72abdbcd","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H12","id":"GLM-H12-020","owner":"glm","phase":"P5-SPATIAL-KEYBOARD-BASELINE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H12-020.v1.json","spec_sha256":"73049f25d91c62d0eee9c79061aea87b6d8d33912d314743149501ba20884ffc","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H13","id":"GLM-H13-020","owner":"glm","phase":"P3-XRI-INTERACTION-BRIDGE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H13-020.v1.json","spec_sha256":"fb434839864a2b7ebb9374311473c0284a2887a7428d37e49a42c80a0b403cb3","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+<!-- REGION:02 END -->
+
+<!-- REGION:03 START -->
+## 03 DeepSeek
+
+### 目标
+- 等待 Codex 派发算法、科学研究与独立审查任务。
+
+### 正在做
+- 无。
+
+### 已完成
+- 无。
+
+### 交互
+- 无。
+
+<!-- TASK {"evidence":"Codex acceptance: 108/108 PASS; no dependency/Unity production edit/push/merge; exact isolated commit 5d18001; mapping conflict and numerical defect transparently recorded","h_module":"H05","id":"DS-H05-001","last_actor":"codex","owner":"deepseek","phase":"R0-REFERENCE-IMPLEMENTATION","priority":"P0","spec_path":"state/task_specs/DS-H05-001.v1.json","spec_sha256":"28f84ad9b3f2e93f1d6af4a9a3f9e036f104369e8e451d3be5cc0660ad77982d","spec_version":1,"state":"ACCEPTED","updated_at":"2026-11-28T14:15:17+08:00","version":4} -->
+
+<!-- TASK {"evidence":"Accepted after correcting an unauthorized process gate: the task spec does not require a fresh session and the user explicitly confirmed old-session reuse is allowed. Technical evidence independently passes: clean af88a452; 35/35 targeted and 143/143 full; checker correctly returns REWORK for GLM-H02-003; C# probe exits 0; no Unity edit/install/push/merge.","h_module":"H02","id":"DS-H02-002","last_actor":"codex","owner":"deepseek","phase":"R0-CROSS-REVIEW","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H02-002.v1.json","spec_sha256":"689c3cd1a77130f7a5f266008fea3999257e381a79d71442550cabc625559b89","spec_version":1,"state":"ACCEPTED","updated_at":"2026-11-30T11:19:28+08:00","version":4} -->
+
+<!-- TASK {"evidence":"Independent Codex review: commit 7463ccd is one clean commit above 5d18001; scope limited to research/virtual_hand fixtures/generator/tests/report; fixture check exit 0; fresh full suite 170/170 PASS exit 0; deterministic byte/hash/corpus guards verified; review reviews/DS-H05-002-codex-review.md; no Unity edit/install/push/merge/device/clinical claim.","h_module":"H05","id":"DS-H05-002","last_actor":"codex","owner":"deepseek","phase":"R1-GOLDEN-FIXTURES","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H05-002.v1.json","spec_sha256":"6937e365832ea5b6a45dc4ec362fdfc29900f768037faef092e1c457fddd3d5c","spec_version":1,"state":"ACCEPTED","updated_at":"2026-11-30T11:16:34+08:00","version":4} -->
+
+<!-- TASK {"evidence":"Rejected or reversed timestamp frames can remain valid/measured; entering LOST extrapolates across the full over-window gap; angular prediction and residual use inconsistent world/local multiplication; invalid-only frames can report FRAME_ACCEPTED. Fix and add non-commuting rotation, first-LOST and rejected-frame tests.","h_module":"H07","id":"DS-H07-001","last_actor":"codex","owner":"deepseek","phase":"R1-STABILITY-ORACLE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H07-001.v1.json","spec_sha256":"a2936a5932982a7f0baf1f7bab061c1d7934bc13a655ef5112e1706337b6342e","spec_version":1,"state":"REWORK","updated_at":"2026-11-30T11:26:11+08:00","version":4} -->
+
+<!-- TASK {"evidence":"Up/Cancel drops the terminated object_id; invalid input mutates the global clock before validation; cancel accepts NaN/reversed time; validator misses object continuity and ghost Contact; loss Cancel provenance is overwritten. Fix atomically and add adversarial tests.","h_module":"H08","id":"DS-H08-001","last_actor":"codex","owner":"deepseek","phase":"R1-CONTACT-EVENT-ORACLE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H08-001.v1.json","spec_sha256":"350d220a95293fff29c2bbd4ea23e4d398f3a442c532925003064a88c2fe97de","spec_version":1,"state":"REWORK","updated_at":"2026-11-30T11:26:11+08:00","version":4} -->
+
+<!-- TASK {"evidence":"Missing finger predictions are excluded from the accuracy denominator, inflating accuracy; NaN/non-finite event timestamps and tolerance can produce false matches and NaN success metrics. Count explicit abstain/missed or refuse, validate finite ranges, and add adversarial tests.","h_module":"H12","id":"DS-H12-001","last_actor":"codex","owner":"deepseek","phase":"R1-METRICS-ORACLE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H12-001.v1.json","spec_sha256":"1252364bdefef965a50d61d6980ddbf89a4c2c6ea6690fed956102a7a76d7116","spec_version":1,"state":"REWORK","updated_at":"2026-11-30T11:26:12+08:00","version":4} -->
+
+<!-- TASK {"evidence":"Assistance latent vectors longer than rank are silently truncated; authority lacks frozen range semantics; bound_violations silently accepts wrong-length vectors; fit(rank=None) records false requested_rank metadata. Reject or explicitly define these inputs and add tests.","h_module":"H15","id":"DS-H15-001","last_actor":"codex","owner":"deepseek","phase":"R1-SYNERGY-BASELINE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H15-001.v1.json","spec_sha256":"5599333928fefcb97df421f67f5bc1e73b0dc1f6d74e089bc32471d8bdaca947","spec_version":1,"state":"REWORK","updated_at":"2026-11-30T11:26:13+08:00","version":4} -->
+
+<!-- BOARD_VIEW:03 START -->
+### 任务台账（由机器状态自动同步）
+
+#### 待办
+- [ ] `DS-H03-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H04-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H07-021` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H09-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H11-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H14-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H16-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H17-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+
+#### 正在做 / 待处理
+- [ ] `DS-H07-001` — **REWORK**; task v4; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H08-001` — **REWORK**; task v4; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H12-001` — **REWORK**; task v4; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H15-001` — **REWORK**; task v4; spec v1; source `manual_codex_user_dispatch`
+
+#### 已完成 / 已关闭
+- [x] `DS-H05-001` — **ACCEPTED**; task v4; spec v1; source `legacy`
+- [x] `DS-H02-002` — **ACCEPTED**; task v4; spec v1; source `manual_codex_user_dispatch`
+- [x] `DS-H05-002` — **ACCEPTED**; task v4; spec v1; source `manual_codex_user_dispatch`
+- [x] `DS-H07-020` — **CANCELLED**; task v2; spec v1; source `manual_codex_user_dispatch`
+
+### 交互（由机器状态自动同步）
+- （无）
+<!-- BOARD_VIEW:03 END -->
+
+<!-- TASK {"evidence":"Cancelled only because v1 contained an unauthorized fresh-session acceptance gate. Reissued as DS-H07-021 with identical technical scope and old/new session reuse explicitly allowed; no technical work is discarded.","h_module":"H07","id":"DS-H07-020","last_actor":"codex","owner":"deepseek","phase":"R2-ONE-EURO-COMPARATIVE-BASELINE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H07-020.v1.json","spec_sha256":"6d85976c7c7dae04bff115c5a896770c0fa2dd22426d86654836851be651c08c","spec_version":1,"state":"CANCELLED","updated_at":"2026-11-30T11:21:15+08:00","version":2} -->
+
+<!-- TASK {"h_module":"H03","id":"DS-H03-020","owner":"deepseek","phase":"R2-PROVIDER-CONFORMANCE-ORACLE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H03-020.v1.json","spec_sha256":"64178f2b726893d4ca48532b14abace647f635e4ef90c2d65046ee0e05557bec","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H04","id":"DS-H04-020","owner":"deepseek","phase":"R2-3D-RECONSTRUCTION-BENCHMARK","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H04-020.v1.json","spec_sha256":"b3854a5ff6a5af8483976e3b7a4e700fc84873c87108962b63b26a723c811ae0","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H07","id":"DS-H07-021","owner":"deepseek","phase":"R2-ONE-EURO-COMPARATIVE-BASELINE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H07-021.v1.json","spec_sha256":"fbe5e7658ddd1fd06b7bec87dbd2fd31cb9b1fcb76e956cec0700459204ec607","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H09","id":"DS-H09-020","owner":"deepseek","phase":"R2-GRASP-CONTACT-EVALUATION","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H09-020.v1.json","spec_sha256":"9022c7648955ffc2d39c8861b45e223e7983c55a894e04ce689d08813698d48c","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H11","id":"DS-H11-020","owner":"deepseek","phase":"R2-BIMANUAL-COORDINATION-ORACLE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H11-020.v1.json","spec_sha256":"2b220e31c261e8e7bd6cd55ee120bdb54d13cfb7bbb37d80c65d19a0a437d419","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H14","id":"DS-H14-020","owner":"deepseek","phase":"R2-BCI-EMG-HIGH-DOF-BASELINE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H14-020.v1.json","spec_sha256":"f101df7b5a2976266bf0b8bbaa80702571c0db448ab2365b5e22c8b0e00e2ed8","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H16","id":"DS-H16-020","owner":"deepseek","phase":"R2-EMBODIMENT-AGENCY-METRICS","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H16-020.v1.json","spec_sha256":"149abede91e4f263bf28bbef9cdd4fa6e881fa16d55c7704eee984fca12b4215","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H17","id":"DS-H17-020","owner":"deepseek","phase":"R2-REHABILITATION-PARADIGM-ONTOLOGY","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H17-020.v1.json","spec_sha256":"98c3b63159410c6c8cab0ba7782ecffb08cf8bf1a83425f89c9d10fab000b456","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+<!-- REGION:03 END -->

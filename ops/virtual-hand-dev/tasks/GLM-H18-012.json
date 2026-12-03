@@ -1,0 +1,10 @@
+{
+  "id":"GLM-H18-012","h_module":"H18","phase":"P1-TRACKING-FRAME-CONTRACT","owner":"glm","spec_version":1,"priority":"P0",
+  "problem":"Implement the Codex-frozen tracking frame validator, immutable copy and version boundary.","current_code":"HandTrackingFrame fields are not a fully validated public cross-engine contract.","dependencies":["Codex must first freeze H18 field semantics in CURRENT_SPEC"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h18-frame-contract","git_baseline":"planned from accepted H02 head",
+  "targets":{"files":["Assets/VirtualHand/Scripts/Runtime/Tracking/HandTrackingFrame.cs","PLANNED:Assets/VirtualHand/Scripts/Runtime/Tracking/HandTrackingFrameContract.cs","PLANNED:Assets/VirtualHand/Tests/HandTrackingFrameContractTests.cs"],"classes":["HandTrackingFrameContract"],"functions":["Validate","DeepCopy"]},
+  "change_plan":{"add":["validator/copy/tests"],"modify":["only Codex-frozen fields"],"preserve":["backward adapter"]},"algorithm":{"method":"schema-versioned validation with finite/unit/time/length/provenance checks","rationale":"All consumers require one deterministic contract."},
+  "io":{"inputs":["tracking frame"],"outputs":["validated immutable snapshot or errors"]},"data_contract":{"coordinates":["Codex-frozen"],"units":["m, xyzw quaternion, monotonic s"],"provenance":["explicit source/active/assistance"],"permissions":["no patient identifiers"]},
+  "steps":["wait for freeze","implement/tests","full suite","report/commit"],"edge_cases":["NaN","wrong lengths","non-unit quaternion","time reversal","array aliasing","unknown schema"],"experiments":["mutation-after-copy test"],"tests":{"unit":["all rejection paths"],"integration":["roundtrip"],"visual":["none"]},
+  "metrics":["100% invalid fixtures rejected","zero alias mutation"],"reproduce_commands":["targeted/full tests"],"artifacts":["contract/tests/report"],"deliverables":["validator"],"acceptance":["Codex freeze exists","tests pass"],"downstream_dependencies":["H03/H07/H12"],"rollback":["revert"],"forbidden_scope":["do not invent public fields","no start before Codex freeze","no push/merge"]
+}

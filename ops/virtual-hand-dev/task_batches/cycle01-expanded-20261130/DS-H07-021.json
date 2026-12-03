@@ -1,0 +1,22 @@
+{
+  "id":"DS-H07-021","h_module":"H07","phase":"R2-ONE-EURO-COMPARATIVE-BASELINE","owner":"deepseek","spec_version":1,"priority":"P0",
+  "problem":"Add a deterministic One Euro Filter baseline and compare it with raw tracking and the corrected H07 oracle across rates, motion, jitter and loss.",
+  "current_code":"DS-H07-020 was cancelled only because its spec contained an unauthorized fresh-session gate; its technical scope remains required.",
+  "dependencies":["DS-H07-001 ACCEPTED"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h07-one-euro","git_baseline":"agent/deepseek-h07-one-euro rebased or recreated from accepted DS-H07-001",
+  "targets":{"files":["PLANNED:research/virtual_hand/one_euro_filter.py","PLANNED:research/virtual_hand/benchmark_tracking_filters.py","PLANNED:research/virtual_hand/test_one_euro_filter.py","PLANNED:research/virtual_hand/DS-H07-021.md"],"classes":["OneEuroFilter","FilterBenchmark"],"functions":["filter","alpha","benchmark"]},
+  "change_plan":{"add":["standard-library implementation, fixed-seed benchmark, tests/report"],"modify":["no existing oracle behavior"],"preserve":["RAW/FILTERED/PREDICTED and loss semantics"]},
+  "algorithm":{"method":"One Euro adaptive cutoff min_cutoff + beta times filtered derivative with causal alpha, compared on identical traces","rationale":"Jitter and latency must be evaluated together."},
+  "io":{"inputs":["timestamped scalar/vector/quaternion traces with validity"],"outputs":["filtered samples and deterministic benchmark JSON"]},
+  "data_contract":{"coordinates":["caller-declared"],"units":["m, rad, s"],"provenance":["RAW, ONE_EURO_FILTERED, EXISTING_FILTERED separate"],"permissions":["synthetic"]},
+  "steps":["implement","60/90/120Hz sweep","test timestamps/q-sign/loss","compare","report","commit"],
+  "edge_cases":["first sample","zero/negative dt","NaN/Inf","q/-q","loss/reacquisition","abrupt reversal"],
+  "experiments":["fixed seeds and held-out trajectories"],
+  "tests":{"unit":["formula/determinism/refusal"],"integration":["same traces through three methods"],"visual":["none"]},
+  "metrics":[">=30% stationary RMS jitter reduction","<=2 frames added lag","zero measured labels after loss","byte-identical JSON"],
+  "reproduce_commands":["python -m unittest research.virtual_hand.test_one_euro_filter -v","python research/virtual_hand/benchmark_tracking_filters.py"],
+  "artifacts":["implementation","tests","benchmark","report"],"deliverables":["One Euro baseline and recommendation"],
+  "acceptance":["actual DeepSeek provider/model recorded","old or new session both allowed","standard library only","all tests pass","no occlusion/device/clinical claim"],
+  "downstream_dependencies":["GLM-H07-013"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no dependency install","no Unity edit","no model/data download","no push/merge"]
+}

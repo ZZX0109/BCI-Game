@@ -1,0 +1,4 @@
+same target, reverse training rows, max delta 0.48566676537834574
+same target, change held-out row position, max delta 0.18494067903341294
+changed held-out rows change NMF reconstruction True
+one-value bounds exception IndexError

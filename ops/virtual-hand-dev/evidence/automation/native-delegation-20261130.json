@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "PASS_WITH_FIRST_RUN_ROUTE_PENDING_FOR_DEEPSEEK",
+  "verified_at": "2026-11-30T10:59:07+08:00",
+  "zcode_glm": {
+    "name": "Neuralife-GLM-60m",
+    "automation_id": "automation-73c3fc22-5950-4905-a42b-e77d5ecdfef8",
+    "status": "active",
+    "interval_minutes": 60,
+    "next_run": "2026-11-30T11:55:25+08:00",
+    "deadline": "2026-12-03T10:51:00+08:00",
+    "provider": "new-provider",
+    "model": "glm-5.3-flash",
+    "reasoning": "max",
+    "blackboard_gateway": "bin/glm-blackboard.ps1",
+    "first_task": {
+      "task_id": "GLM-H08-014",
+      "commit": "3f7536e",
+      "targeted_tests": "20/20 PASS",
+      "full_editmode_tests": "173/173 PASS",
+      "blackboard_transition": "IN_PROGRESS v2 -> REVIEW_PENDING v3; board v20 -> v21"
+    },
+    "ui_verified": true
+  },
+  "deepseek_harness": {
+    "name": "Neuralife-DeepSeek-90m",
+    "status": "active",
+    "active_evidence": "Task detail exposes Pause task action",
+    "interval_minutes": 90,
+    "next_run": "2026-11-30T12:21:00+08:00",
+    "deadline": "2026-12-03T10:51:00+08:00",
+    "rrule": "DTSTART;TZID=Asia/Shanghai:20261130T105100 RRULE:FREQ=MINUTELY;INTERVAL=90;UNTIL=20261203T025100Z",
+    "execution_location": "new chat on every run",
+    "displayed_model": "DeepSeek-V4.1-Flash",
+    "expected_provider": "tencent-tokenhub",
+    "first_run_provider_receipt": "PENDING_UNTIL_2026-11-30T12:21:00+08:00",
+    "blackboard_gateway": "bin/deepseek-blackboard.ps1",
+    "ui_verified": true
+  },
+  "central_scheduler": {
+    "mode": "watchdog_and_ledger_only",
+    "codex_delegate": "codex_app_heartbeat",
+    "glm_delegate": "zcode_native_automation",
+    "deepseek_delegate": "deepseek_harness_native_automation",
+    "duplicate_periodic_model_calls": false
+  }
+}

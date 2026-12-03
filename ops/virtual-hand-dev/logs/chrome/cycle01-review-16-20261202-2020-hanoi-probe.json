@@ -1,0 +1,77 @@
+{
+  "exchange": "cycle01-review-16-20261202-2020",
+  "verified_public_sha": "14efe6b376b0f55168089213daaf10f9a842726d",
+  "seam": "HanoiHandAdapter.consume_intent -> Runner.action -> QML focusPole",
+  "result": {
+    "baseline": {
+      "counters": {
+        "admitted_actions": 2,
+        "intents": 3,
+        "refusals": 0,
+        "refusals_by_reason": {},
+        "schema": "neuralife.virtual-hand.hanoi-hand/1.0.0"
+      },
+      "final_focus": 0,
+      "initial_focus": 0,
+      "rows": [
+        {
+          "actions": [
+            "right"
+          ],
+          "focus": 1,
+          "seq": 1
+        },
+        {
+          "actions": [],
+          "focus": 1,
+          "seq": 2
+        },
+        {
+          "actions": [
+            "left"
+          ],
+          "focus": 0,
+          "seq": 3
+        }
+      ]
+    },
+    "malformed_high_sequence": {
+      "counters": {
+        "admitted_actions": 1,
+        "intents": 2,
+        "refusals": 3,
+        "refusals_by_reason": {
+          "invalid-axis": 1,
+          "stale-sequence": 2
+        },
+        "schema": "neuralife.virtual-hand.hanoi-hand/1.0.0"
+      },
+      "final_focus": 1,
+      "initial_focus": 0,
+      "rows": [
+        {
+          "actions": [
+            "right"
+          ],
+          "focus": 1,
+          "seq": 1
+        },
+        {
+          "actions": [],
+          "focus": 1,
+          "seq": 99
+        },
+        {
+          "actions": [],
+          "focus": 1,
+          "seq": 2
+        },
+        {
+          "actions": [],
+          "focus": 1,
+          "seq": 3
+        }
+      ]
+    }
+  }
+}

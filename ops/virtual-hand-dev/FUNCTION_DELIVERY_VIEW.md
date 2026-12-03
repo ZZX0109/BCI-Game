@@ -16,4 +16,17 @@
 | F10 康复任务和游戏适配 | H16/H17、GLM-H11-103、GLM-H17-101/102/103/104/105/115/117 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | 汉诺塔既有定向回放及 pointer/target、pointer/pursuit 软件适配已验收。独立验证 1000×700 和 1280×720 目标误差均为 0 px。GLM-H17-117 已冻结四条真实 QML 停留连续性及时间反例。设备标定独立验收。其他 Qt 游戏继续各自真实入口返工。 |
 | F11 真实设备及系统部署 | H03/H04/H07/H13/H18 | PARTIAL | PARTIAL | PARTIAL | UNVERIFIED | UNVERIFIED | UNVERIFIED | 经核验的来源、路由、协议和部署材料作为软件证据。真机需另有设备、权限、版本和实际运行回执 |
 
-生产 R18 `4a3b32180585f18728c2e25b9f7431be3dfe665c`。R19 隔离物理 `885f5a78d4a706ed5f7273a0da03e4af5cdc6223`。统一审查候选 `fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6`，正式通过版本待门禁关闭。关联 [功能与任务索引](state/functional_task_mapping.csv)、[阶段原始审查](evidence/reviews/post-stage2-20261202/review.md) 和 [20:20 复核](evidence/reviews/hb-20261202-2020.md)。 最新外部隔离提交与十项裁决见 [22:19 复核](evidence/reviews/hb-20261202-2219.md)。
+生产 R18 `4a3b32180585f18728c2e25b9f7431be3dfe665c`。R19 隔离物理 `885f5a78d4a706ed5f7273a0da03e4af5cdc6223`。Stage 2 候选 `d4b1692f6227ad1652f54a9b680d492a0d0d2cc8`（REVIEW_PENDING，五项标准管理员源码核验通过，待 Codex 独立复跑）。授权手动输入候选 `32812d3ad552767ff13f8b916481b81e3508098b`（CODEX-H15-003 ACCEPTED，候选登记）。键盘候选 `327fe92f5003da5306728db7865bc01c87e9e633`。关联 [功能与任务索引](state/functional_task_mapping.csv)、[阶段原始审查](evidence/reviews/post-stage2-20261202/review.md) 和 [22:19 复核](evidence/reviews/hb-20261202-2219.md)。
+
+## 里程碑（cycle02）
+
+| 里程碑 | 定义 | 状态 |
+| --- | --- | --- |
+| M1 Stage 2 技术闭合 | EXT-R19-STAGE2-INHAND 由 Codex 复跑后 ACCEPTED | REVIEW_PENDING |
+| M2 授权手动入口闭合 | 32812d3 补全 XML/左右手/手腕/epoch/revoke 证据后 ACCEPTED | 候选登记完成 |
+| M3 R20 统一代码集成 | codex/virtual-hand-r20-demo-integration 单一 SHA 含 R19+Stage2+手动入口 | READY（独立整合模型执行中） |
+| M4 统一技术 Demo | NeuralifeDemoHub 在统一 SHA 上可运行 | 依赖 M3 |
+| M5 FreeHandSandbox | 自由交互沙箱（≠M4，需要 H08/H09/H10/H11 同 SHA 通过） | BLOCKED/P0 |
+| M6 简化键盘输入 | 授权入口上的单指简化键盘 | PARTIAL |
+| M7 完整十指键盘 | GLM-H12-101 逐指独立 Down/Hold/Up | P0 开发中 |
+| M8 真机验证 | 真实设备全链路 | 未开始 |

@@ -1,0 +1,31 @@
+{
+  "created_at": "2026-11-28T12:40:11+08:00",
+  "plaintext_stored": false,
+  "roles": {
+    "chrome": {
+      "digest": "02490bc9de584ae08836656275463a63a42daed2fa1eaa62c7f02acbc2ea103d",
+      "env": "NEURALIFE_CHROME_TOKEN",
+      "iterations": 200000,
+      "salt": "a57e0d12b583bc872184c095e2fd595c"
+    },
+    "codex": {
+      "digest": "6fe7f28a01b221d5e62b31d1a88ae535143cdce587e701af58eb0f8bcbba4805",
+      "env": "NEURALIFE_CODEX_TOKEN",
+      "iterations": 200000,
+      "salt": "ede6941e6a684f7d08b8227553538ecf"
+    },
+    "deepseek": {
+      "digest": "175475aa8c35f2be98b895c2cc020d45d489ae83cddf2a26cb114c402d70e027",
+      "env": "NEURALIFE_DEEPSEEK_TOKEN",
+      "iterations": 200000,
+      "salt": "725ec4e518173e9d99588778c277872b"
+    },
+    "glm": {
+      "digest": "ea60af60c94ff0faba4d3ff84ee2d23ad0826c0557a4a8b666b1a680e2307a85",
+      "env": "NEURALIFE_GLM_TOKEN",
+      "iterations": 200000,
+      "salt": "36f882d07c61a577d7502ff08891c5bd"
+    }
+  },
+  "schema": 1
+}

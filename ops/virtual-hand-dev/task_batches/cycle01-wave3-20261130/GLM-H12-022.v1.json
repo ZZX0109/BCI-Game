@@ -1,0 +1,141 @@
+{
+  "id": "GLM-H12-022",
+  "h_module": "H12",
+  "phase": "P5-VIRTUAL-KEYBOARD-GENERIC-CONSUMER",
+  "owner": "glm",
+  "spec_version": 1,
+  "priority": "P2",
+  "problem": "Implement a virtual keyboard as a pure consumer of the generic contact and bimanual event streams.",
+  "current_code": "The spatial keyboard baseline is isolated and has not proved A-Z and continuous text without keyboard logic in the core.",
+  "dependencies": [
+    "GLM-H08-022 ACCEPTED",
+    "GLM-H11-021 ACCEPTED",
+    "GLM-H12-021 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h12-022",
+  "git_baseline": "Create or reuse a dedicated isolated Game04 task branch from the latest Codex-accepted dependency head; never edit the dirty main worktree.",
+  "targets": {
+    "files": [
+      "PLANNED:Assets/VirtualHand/Scripts/Runtime/Applications/GenericVirtualKeyboardConsumer.cs",
+      "PLANNED:Assets/VirtualHand/Tests/GLM-H12-022Tests.cs",
+      "PLANNED:evidence/GLM-H12-022.md",
+      "PLANNED:evidence/GLM-H12-022-results.json"
+    ],
+    "classes": [
+      "GenericVirtualKeyboardConsumer",
+      "KeyboardLayoutMap"
+    ],
+    "functions": [
+      "Consume",
+      "EmitTextEvent",
+      "Reset"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "scoped runtime or validation implementation, deterministic fixtures, tests and machine-readable evidence"
+    ],
+    "modify": [
+      "only files named by this immutable specification after dependency verification"
+    ],
+    "preserve": [
+      "frozen H18 public payload, explicit provenance, generic non-keyboard architecture and existing accepted behavior"
+    ]
+  },
+  "algorithm": {
+    "method": "Map generic object IDs and terminal contact events through a declarative layout, with no pose or letter special cases.",
+    "rationale": "This closes a cross-component development gap that cannot be accepted from a document-only audit."
+  },
+  "io": {
+    "inputs": [
+      "canonical frames, declared source events or deterministic synthetic fixtures relevant to the task"
+    ],
+    "outputs": [
+      "typed decisions or runtime events plus machine-readable evidence and refusal reasons"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "H18 canonical frame or an explicitly declared local/object frame"
+    ],
+    "units": [
+      "SI units and seconds; normalized values only when explicitly named"
+    ],
+    "provenance": [
+      "measurement, prediction, inference, assistance and final output remain separate"
+    ],
+    "permissions": [
+      "synthetic, offline and software-only tests; no patient or unapproved device data"
+    ]
+  },
+  "steps": [
+    "verify every dependency and establish an isolated clean baseline",
+    "implement the scoped production or validation code",
+    "build a scenario matrix with at least two meaningful comparators and three fault or mutation families",
+    "run targeted tests and necessary local integration tests; defer broad regression to a 3-to-5-task integration checkpoint unless a frozen contract changes",
+    "write machine-readable results and an honest method/limitations report",
+    "create one reviewable local commit and submit exact evidence to Blackboard"
+  ],
+  "edge_cases": [
+    "two-hand same timestamp",
+    "repeat key",
+    "modifier",
+    "Backspace",
+    "lost tracking",
+    "layout switch"
+  ],
+  "experiments": [
+    "deterministic nominal scenario matrix",
+    "two meaningful existing/reference/null comparators",
+    "at least three ablations, mutations or injected faults"
+  ],
+  "tests": {
+    "unit": [
+      "invariant, boundary and mutation tests with non-vacuous assertions"
+    ],
+    "integration": [
+      "real scoped component path; grouped full regression is executed once at the next integration checkpoint"
+    ],
+    "visual": [
+      "PlayMode or rendered evidence only when the task requires it; never claim device or human validation"
+    ]
+  },
+  "metrics": [
+    "A-Z and continuous fixture exact",
+    "CER/WPM/KSPC inputs traceable",
+    "same stack passes non-keyboard object replay"
+  ],
+  "reproduce_commands": [
+    "targeted Unity EditMode tests for GLM-H12-022",
+    "grouped full Unity EditMode regression after 3-to-5 compatible candidates or a frozen-contract change"
+  ],
+  "artifacts": [
+    "implementation",
+    "tests and fixtures",
+    "machine-readable result file",
+    "method and limitation report"
+  ],
+  "deliverables": [
+    "one clean local commit, exact changed-file list, commands, exit codes and result counts"
+  ],
+  "acceptance": [
+    "actual new-provider/glm-5.3-flash route and effort evidence recorded",
+    "existing or new session is allowed and session age is not an acceptance gate",
+    "implementation, scenario matrix, comparators and fault tests are present; grouped regression receipt is required only at the configured checkpoint",
+    "no simulated result presented as device, patient or clinical performance"
+  ],
+  "downstream_dependencies": [
+    "CODEX-H12-004",
+    "CODEX-H17-002"
+  ],
+  "rollback": [
+    "keep the task branch isolated and revert only this task commit if Codex rejects admission"
+  ],
+  "forbidden_scope": [
+    "no push or merge",
+    "no dependency install or Unity upgrade",
+    "no dirty main-worktree edit",
+    "no real-device, human or clinical claim",
+    "no task-specific animation or scripted success"
+  ]
+}

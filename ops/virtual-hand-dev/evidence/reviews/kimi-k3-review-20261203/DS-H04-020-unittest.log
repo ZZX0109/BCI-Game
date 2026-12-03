@@ -1,0 +1,12 @@
+﻿python.exe : .......................................
+所在位置 行:3 字符: 8
++ $out = & python -B -X dev -W error::ResourceWarning -m unittest resea ...
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (.......................................:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 39 tests in 0.073s
+
+OK
+

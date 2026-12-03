@@ -1,0 +1,153 @@
+{
+    "id":  "CODEX-H10-001",
+    "h_module":  "H10",
+    "phase":  "P3-STAGE2-INHAND-MANIPULATION-DIFFERENTIAL-GATE",
+    "owner":  "codex",
+    "spec_version":  6,
+    "priority":  "P0",
+    "problem":  "Independently validate the external stage-two active in-hand implementation and distinguish finger-driven motion from wrist-driven or preset object trajectories.",
+    "current_code":  "Stage 2 candidate d4b1692f6227ad1652f54a9b680d492a0d0d2cc8 (codex/virtual-hand-stage2-inhand-r19, GitHub-verified 2026-12-03) is under independent acceptance as EXT-R19-STAGE2-INHAND REVIEW_PENDING. Per the 2026-12-03 management directive this task reruns the H10 causal gate on the final unified candidate SHA rather than re-developing Stage 2; it stays BLOCKED until EXT-R19-STAGE2-INHAND is ACCEPTED, then becomes READY.",
+    "dependencies":  [
+                         "EXT-R19-STAGE2-INHAND ACCEPTED",
+                         "EXT-R19-PHYSICAL-GRASP ACCEPTED",
+                         "DS-H10-020 ACCEPTED",
+                         "CODEX-H09-001 ACCEPTED"
+                     ],
+    "workdir":  "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261202/codex-h10-001-r19",
+    "git_baseline":  "Run on the final unified integration candidate SHA (codex/virtual-hand-demo-integration-r20) once EXT-R19-STAGE2-INHAND is ACCEPTED; do not fork Stage 2 development.",
+    "targets":  {
+                    "files":  [
+                                  "PLANNED tools/virtual_hand/check_inhand_manipulation.py",
+                                  "PLANNED tests/virtual_hand/test_codex_h10_001.py",
+                                  "PLANNED evidence/CODEX-H10-001-stage2/**"
+                              ],
+                    "classes":  [
+                                    "InHandManipulationGate"
+                                ],
+                    "functions":  [
+                                      "normalize_phases",
+                                      "attribute_motion_source",
+                                      "compare",
+                                      "fault_matrix"
+                                  ]
+                },
+    "change_plan":  {
+                        "add":  [
+                                    "independent stage-two trace comparator, motion-attribution gate and failure fixtures"
+                                ],
+                        "modify":  [
+                                       "only Codex gate files; external Unity production code remains read-only"
+                                   ],
+                        "preserve":  [
+                                         "R19 unique executor, accepted H10 observation schemas and exact source provenance"
+                                     ]
+                    },
+    "algorithm":  {
+                      "method":  "Normalize synchronized wrist, finger, contact and object traces, attribute palm-relative motion to authorized finger actuation, then compare translation, rotation, substitution, regrasp and terminal semantics with independent references.",
+                      "rationale":  "Object motion alone cannot distinguish active in-hand manipulation from a moving wrist or scripted target path."
+                  },
+    "io":  {
+               "inputs":  [
+                              "accepted stage-two synchronized traces, DS-H10-020 reference output and accepted H09 episode result"
+                          ],
+               "outputs":  [
+                               "phase-aligned PASS, FAIL or BLOCKED result with explicit motion source and minimal counterexample"
+                           ]
+           },
+    "data_contract":  {
+                          "coordinates":  [
+                                              "joint-local, wrist/palm-local, object-local and declared world frames"
+                                          ],
+                          "units":  [
+                                        "metres, seconds and radians"
+                                    ],
+                          "provenance":  [
+                                             "finger command, wrist motion, preset target, engine state and derived metric remain separate"
+                                         ],
+                          "permissions":  [
+                                              "local isolated software validation only"
+                                          ]
+                      },
+    "steps":  [
+                  "Verify exact admitted Stage 2, R19, DS-H10-020 and H09 inputs. Pin trace hashes, units, fixed step, validated role/source path and trial phases.",
+                  "First evaluate one absolute palm-relative target commit per object and host physics step. Carry object, owner, source epoch/revision, active binding generation and request sequence. Compare one request to ten exact duplicates. Reject conflicts at the same key, stale owner/epoch/binding and reversed step sequence; equal physical result after input-order permutations.",
+                  "Record synchronized wrist and palm poses, fingers\u0027 commands and actual bone readings, contact set, authorization and command identity, requested and final target, and rigidbody pose. Compute palm-relative motion by inverting palm pose, normalized quaternion geodesic angle and separate object-local tangential contact slip.",
+                  "Freeze the window and an independent noise bound from at least ten no-command fixed-wrist baselines under declared identical software settings. Freeze translation and rotation limits before scoring active results.",
+                  "Compare software-only fixed-wrist active fingers to no actuation, wrist-only, no authorized contact, preset, and reversed actuation controls. Require anatomical command and contact change before motion. Verify successful finger substitution keeps identity and constraint; failed substitution, drop, loss and recovery produce typed expected terminals.",
+                  "Record deterministic offline result and use normalized lifecycle and declared numeric tolerance to compare Unity runs. Export one reviewable commit with hashes, reproducer and explicit unsupported paths."
+              ],
+    "edge_cases":  [
+                       "drop",
+                       "unreachable goal",
+                       "event reorder",
+                       "segment reset",
+                       "hand swap",
+                       "wrist drift",
+                       "preset trajectory masquerading as active motion",
+                       "identical target request replayed 10 times in the same step",
+                       "conflicting payload on the same key",
+                       "handover and reacquire invalidate old binding evidence"
+                   ],
+    "experiments":  [
+                        "T0 fixed wrist/fingers no update; T1 fixed wrist active fingers; T2 wrist motion only; T3 revoked authority and same requested target; T4 preset control with explicit provenance; T5 reverse command",
+                        "T6 new authorized contact stabilizes before old finger leaves; T7 candidate contact fails; two consecutive abnormal sliding samples trigger typed failure or recovery",
+                        "One valid target, ten identical replays, conflicting payload, frame-order permutation, progression in next host fixed step, stale epoch, old owner and old binding"
+                    ],
+    "tests":  {
+                  "unit":  [
+                               "phase, quaternion, source attribution and terminal reason tests",
+                               "exact duplicate and conflicting payload, absolute-target fixed-step rate budget, and separate target residual and contact slip tests"
+                           ],
+                  "integration":  [
+                                      "consume exact accepted stage-two Unity traces"
+                                  ],
+                  "visual":  [
+                                 "optional capture never replaces trace and physics comparison"
+                             ]
+              },
+    "metrics":  [
+                    "Full fixed-step trace key and event-to-command join coverage",
+                    "At most one target commit per (object_id,fixed_step_index); single and ten-duplicate absolute target hashes equal; same key with different payload refuses",
+                    "Independent fixed wrist stability, palm-relative motion effect versus noise and controls, motion precedence, path efficiency and recovery",
+                    "Report anchor residual and object-local contact sliding separately. Independently compute from committed geometry and observation data.",
+                    "Provisional software experiment values of 5 mm and 3 degrees for wrist, 10 mm translation and 15 degrees rotation for active endpoint, and 5x the static P99 should be calibrated against T0 and frozen before scoring. These are suggestions pending measurements.",
+                    "Offline comparator reproducibility; Unity normalized lifecycle stability and declared numeric tolerances"
+                ],
+    "reproduce_commands":  [
+                               "targeted CODEX-H10-001 tests",
+                               "stage-two trace validator",
+                               "grouped R19 manipulation regression"
+                           ],
+    "artifacts":  [
+                      "gate source",
+                      "fault fixtures",
+                      "results JSON",
+                      "review report"
+                  ],
+    "deliverables":  [
+                         "one clean local commit with commands, exit codes and exact input SHAs"
+                     ],
+    "acceptance":  [
+                       "Admitted Stage 2 exact commit includes scene, independent synchronized traces and identified H09 evidence",
+                       "One absolute target per object per host fixed step. Repeated identical request is idempotent and conflicting or stale authority cannot move the target",
+                       "With the wrist inside its frozen tolerance, authorized finger command and contact changes predict measurable signed palm-relative changes distinct from static, wrist-only, preset and revoked controls",
+                       "New contact established before old contact is relinquished; failed transfer, slip/drop and recovery produce the declared typed outcomes without duplicating ownership or resurrection",
+                       "All targeted tests pass with exact input SHA and provenance labels"
+                   ],
+    "downstream_dependencies":  [
+                                    "CODEX-R19-INTEGRATION-001",
+                                    "EXT-FREE-HAND-SANDBOX",
+                                    "DS-H10-021 actual-trace evaluation"
+                                ],
+    "rollback":  [
+                     "drop only the isolated gate commit"
+                 ],
+    "forbidden_scope":  [
+                            "no duplicate manipulation runtime",
+                            "no Unity source edit",
+                            "no merge to main",
+                            "no dependency install",
+                            "no dirty-main edit",
+                            "no budget or cycle extension"
+                        ]
+}

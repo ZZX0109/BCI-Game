@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-01T18:57:24+08:00",
+  "decision": {
+    "actor": "codex",
+    "decided_at": "2026-12-01T19:04:56+08:00",
+    "outcome": "MODIFY",
+    "rationale": "Adopt a shared palm sample and a runnable contact-to-preview scene. Use the checked host gates and existing single-authority components. Keep H09 inferred geometry distinct from accepted measured ingress, keep physical writes gated, and reuse existing task IDs and approved owner routes."
+  },
+  "id": "cycle01-review-13b-20261201",
+  "interval_minutes": 120,
+  "packet": "Neuralife 技术复核 · cycle01-review-13b-20261201\n\n请用以下已发布 GitHub 提交复核本阶段代码。若 GitHub 内容不可读取，请标明哪些判断仅来自摘要。\n\n1. UnityGame-for-BCI，R16 集成分支 codex/virtual-hand-cycle01-r16-capability，e9a30c710f32e0d7acf1cc163eee62a8a7867d28。EditMode 471/471，PlayMode 81/81。https://github.com/ZZX0109/UnityGame-for-BCI/commit/e9a30c710f32e0d7acf1cc163eee62a8a7867d28\n2. UnityGame-for-BCI，Astra 掌内操作分支 codex/astra-palm-manipulation-r17，8ed6e7540fa200c4a0e8c58ba790e85aac48d717。包含掌内平移与旋转场景、轨迹导出、Elena 真实蒙皮采样、球体和圆柱可观测性处理。请以提交中的测试证据为准。https://github.com/ZZX0109/UnityGame-for-BCI/compare/b026822b34394cb25fc307a97db025b8ebdc4770...8ed6e7540fa200c4a0e8c58ba790e85aac48d717\n3. UnityGame-for-BCI，Elena 骨骼与绑定导出分支 codex/codex-elena-skeleton-export-r15，da3b8b1d9bf2d7072ac131aae679d4afa9d009d6。左右手各 84 个 Transform、各 69 个原始 BindPose，定向 5/5。https://github.com/ZZX0109/UnityGame-for-BCI/commit/da3b8b1d9bf2d7072ac131aae679d4afa9d009d6\n4. BCI-Game，研究分支 codex/virtual-hand-research-r16-20261201，3a7bdc1391b4f26cd0a5333f8533a57bcfd5219f。新增解码校准和置换对照，以及 XR 近远选择评价。发布树严格 Python 复跑 163/163。https://github.com/ZZX0109/BCI-Game/compare/580189bec9bd999dc446537d71553dd5bd8aca06...3a7bdc1391b4f26cd0a5333f8533a57bcfd5219f\n\n统一 R17 集成分支目前只有本地候选，远端可评估范围为上面的已发布分支。优先给出两项下一步可以直接开发的 Unity 功能以及最少验收条件。重点核对如何统一 Astra 场景与掌心记录器，怎样把逐指接触和双手物权衔接到一个可运行场景，以及在接入真实物理约束前必须满足什么门槛。请区分诊断回放与生产调用。\n",
+  "packet_sha256": "5d8fdaefa4b227cef5c42ddea5866bc1a453d314ee7c0917db368141213b85b4",
+  "redaction_count": 0,
+  "reply": {
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-13b-20261201.reply-observation.md",
+      "sha256": "6cec5146c73db31d7bc2f057753b543b45c02013b5b88aaf9b1356af0953dfa2"
+    },
+    "received_at": "2026-12-01T19:04:31+08:00",
+    "sha256": "d12d776cb9bfab5f1ad389584c5ad6fc4cb97f265a8e4f2da417535f7e0e5cf5",
+    "text": "# Chrome reply · cycle01-review-13b-20261201\n\nTechnical summary of the completed reply from the designated ChatGPT conversation. Chrome reported reading the four named GitHub revisions, source, scenes, records, and NUnit XML. It cited R16 471/471 EditMode and 81/81 PlayMode, Astra 8/8, Elena exporter 5/5, and the supplied Python release result of 163/163. Chrome said it did not run the Python suite itself.\n\nThe first proposed feature is a unified palm manipulation lab using one Elena asset path, one palm-relative sample and one recorder for translation and rotation. Existing scene entry points can remain. Align hand, target, object, epoch, sample IDs and source timestamps. Keep diagnostic playback that drives Transforms separate from passive runtime observation. Reuse one baked hand mesh per accepted hand revision and reject duplicate or misaligned samples. Retain sphere and cylinder observability metadata.\n\nThe second feature is one runnable scene that links skin geometry, the existing host, contact state machine, single bimanual ownership ledger, command mapper and recording sink. It should demonstrate confirmed pinch, pending handover, transfer only after confirmed receiving grasp, and release through one object ID. Treat skin projection as inferred contact and retain the router's measured-source, epoch, revision and deduplication checks. Verify mismatch rejection, late events, loss and cancellation along with the normal handover. Defer physical writes until geometry, time alignment, unique ownership, release on loss/object switch/epoch and once-per-physics-step write ownership are proven.\n\nChrome proposed that Astra owns palm sampling, Codex owns contact-scene integration and GLM handles sampling performance and visualization on the existing seam. This is a proposal and does not start any extra session or expand the development cycle.\n"
+  },
+  "schema": 1,
+  "source_sha256": "5d8fdaefa4b227cef5c42ddea5866bc1a453d314ee7c0917db368141213b85b4",
+  "status": "DECIDED",
+  "task_id": "CODEX-INTEGRATION-001",
+  "transmission": {
+    "actual_model_display": "GPT-5.6 Sol selected, 5.6 Pro, UI maximum; backend unverified",
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-13b-20261201.send.md",
+      "sha256": "66b6d3f5e5b5befd422594e1e07af9e9e5a5631a3c24bd03af0056c15b33a9ba"
+    },
+    "sent_at": "2026-12-01T18:58:43+08:00",
+    "test_only": false,
+    "transmitted": true,
+    "transport": "human-verified"
+  }
+}

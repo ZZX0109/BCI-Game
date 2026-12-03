@@ -1,0 +1,137 @@
+{
+  "id": "GLM-H09-151",
+  "parent_task_id": "GLM-H09-101",
+  "h_module": "H09",
+  "owner": "glm",
+  "phase": "P2-ISOLATED-CAPABILITY",
+  "spec_version": 1,
+  "initial_state": "READY",
+  "priority": "P1",
+  "problem": "Build the isolated Grasp Lab geometry and contact targets that later pinch, tripod, lateral and power grasp solvers will consume.",
+  "current_code": "Inspect Assets/VirtualHand/Scripts/Runtime/Interaction/HandInteractionRouter.cs and the Elena prefab assets as read-only. The accepted grab behavior stays separate.",
+  "dependencies": [
+    "GLM-H01-021 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h09-151",
+  "git_baseline": "agent/glm-h09-151@ab60ab5e0d9d34104314017a9f50c16cc5f41a6d; clean at dispatch",
+  "targets": {
+    "files": [
+      "PLANNED:Assets/VirtualHand/Scripts/Runtime/Diagnostics/GraspLabGeometry.cs",
+      "PLANNED:Assets/VirtualHand/Scripts/Editor/GraspLabSceneBuilder.cs",
+      "PLANNED:Assets/VirtualHand/Scenes/Diagnostics/GraspLab.unity",
+      "PLANNED:Assets/VirtualHand/Tests/Editor/GraspLabGeometryTests.cs",
+      "PLANNED:evidence/GLM-H09-151/targets.json",
+      "PLANNED:evidence/GLM-H09-151/report.md"
+    ],
+    "classes": [
+      "GraspLabGeometry",
+      "GraspLabSceneBuilder"
+    ],
+    "functions": [
+      "BuildScene",
+      "TryGetTarget",
+      "ExportTargets"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Assets/VirtualHand/Scripts/Runtime/Diagnostics/GraspLabGeometry.cs",
+      "Assets/VirtualHand/Scripts/Editor/GraspLabSceneBuilder.cs",
+      "Assets/VirtualHand/Scenes/Diagnostics/GraspLab.unity",
+      "Assets/VirtualHand/Tests/Editor/GraspLabGeometryTests.cs",
+      "evidence/GLM-H09-151/targets.json",
+      "evidence/GLM-H09-151/report.md"
+    ],
+    "modify": [
+      "New isolated task files only (Unity .meta alongside new files when applicable)"
+    ],
+    "preserve": [
+      "Existing runtime behavior, game assets and public data contracts"
+    ]
+  },
+  "algorithm": {
+    "method": "Create primitive test objects using metric dimensions and mark reusable object-local contact targets with stable shape, affordance and role IDs. Provide a resettable test lab scene using stock colliders.",
+    "rationale": "Provide a directly executable scoped result before cross-module integration."
+  },
+  "io": {
+    "inputs": [
+      "Synthetic sphere radius 0.03 m, cylinder radius 0.02 m and height 0.08 m, block 0.04 x 0.02 x 0.06 m; declared pinch/tripod/lateral/power mappings"
+    ],
+    "outputs": [
+      "Runnable isolated scene plus target points/outward normals in versioned JSON"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "One target record carries shape_id, affordance_id, role_id, point_m[3] and normal_unit[3]. Object-local coordinates. Targets are authored fixtures, not a grasp classification, measured hand contact or force."
+    ],
+    "units": [
+      "Meters/degrees or exact declared micrometers; never silently convert"
+    ],
+    "provenance": [
+      "Asset-derived/manually driven/synthetic evidence must be tagged by source"
+    ],
+    "permissions": [
+      "Isolated source and local synthetic or existing repository assets only"
+    ]
+  },
+  "steps": [
+    "Create and name three primitive props and use matching colliders.",
+    "Add target points and normals for four grasp affordances and build a resettable fixture scene.",
+    "Export stable records and prove transforming the object preserves local targets.",
+    "Run targeted tests, save actual command, result and route/session evidence, and make one local commit."
+  ],
+  "edge_cases": [
+    "Duplicate IDs, absent role, out-of-collider target, zero/incorrect normal, transformed object, repeated reset"
+  ],
+  "experiments": [
+    "For each shape verify target points and outward normals against independent analytic geometry.",
+    "Repeat export after object rotation and reset, with byte-identical local metadata."
+  ],
+  "tests": {
+    "unit": [
+      "For each shape verify target points and outward normals against independent analytic geometry.",
+      "Repeat export after object rotation and reset, with byte-identical local metadata."
+    ],
+    "integration": [
+      "Run the scoped Unity scene/asset path or the exact observed runtime component."
+    ],
+    "visual": [
+      "Use PlayMode or renderer evidence when the task requires a demo."
+    ]
+  },
+  "metrics": [
+    "All four affordances and three shapes covered. All target points within 0.5 mm of the intended surface and all absolute unit-normal norm errors below 1e-4."
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 EditMode test filter GraspLabGeometryTests (then PlayMode for a demo scene)"
+  ],
+  "artifacts": [
+    "Assets/VirtualHand/Scripts/Runtime/Diagnostics/GraspLabGeometry.cs",
+    "Assets/VirtualHand/Scripts/Editor/GraspLabSceneBuilder.cs",
+    "Assets/VirtualHand/Scenes/Diagnostics/GraspLab.unity",
+    "Assets/VirtualHand/Tests/Editor/GraspLabGeometryTests.cs",
+    "evidence/GLM-H09-151/targets.json",
+    "evidence/GLM-H09-151/report.md"
+  ],
+  "deliverables": [
+    "One local commit from agent/glm-h09-151 with executable implementation, tests and reproducible evidence",
+    "evidence/GLM-H09-151/report.md"
+  ],
+  "acceptance": [
+    "Actual new-provider/glm-5.3-flash max route and session evidenced.",
+    "All four affordances and three shapes covered. All target points within 0.5 mm of the intended surface and all absolute unit-normal norm errors below 1e-4.",
+    "Only targeted checks during this task, grouped regression at integration checkpoint."
+  ],
+  "downstream_dependencies": [
+    "GLM-H09-101",
+    "GLM-H09-022"
+  ],
+  "rollback": [
+    "Isolate or revert the task commit on its branch without affecting other worktrees."
+  ],
+  "forbidden_scope": [
+    "No main-worktree changes, merge, push, packages, Unity upgrade, hardware work or human trials.",
+    "No physical, clinical or unsupported live-device claims."
+  ]
+}

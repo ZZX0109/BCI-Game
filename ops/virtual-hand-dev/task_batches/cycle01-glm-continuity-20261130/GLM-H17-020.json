@@ -1,0 +1,22 @@
+{
+  "id":"GLM-H17-020","h_module":"H17","phase":"P2-ALL-PARADIGM-SOURCE-MAP","owner":"glm","spec_version":1,"priority":"P0",
+  "problem":"Build a source-level, machine-readable adaptation map for all 11 functional entries and 14 physical-project entries so later virtual-hand work is not limited to typing.",
+  "current_code":"Earlier reports describe entries, but no executable registry proves each local entry point, data path, action vocabulary, feedback and required H01-H18 capabilities.",
+  "dependencies":["NONE: read-only local source inventory is immediately available"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h17-paradigm-map","git_baseline":"isolated Neuralife branch from current accepted technical baseline; all unrelated dirty source remains read-only",
+  "targets":{"files":["PLANNED:contracts/virtual_hand/local_paradigms.json","PLANNED:tools/virtual_hand/check_local_paradigms.py","PLANNED:tests/virtual_hand/test_local_paradigms.py","PLANNED:evidence/GLM-H17-020-source-audit.md"],"classes":["LocalParadigmRegistry"],"functions":["discover","validate","coverage"]},
+  "change_plan":{"add":["registry, validator, tests and source audit"],"modify":["no game production source"],"preserve":["actual entry names and paths"]},
+  "algorithm":{"method":"static entry-point extraction plus typed capability/action/feedback/dependency registry","rationale":"Every later adapter must be traceable to real source, not a generic game label."},
+  "io":{"inputs":["Qt host and Unity Game01-04 source trees"],"outputs":["entry registry, missing-path findings and coverage matrix"]},
+  "data_contract":{"coordinates":["entry-specific and declared"],"units":["action/dose units retained"],"provenance":["source fact versus engineering proposal separated"],"permissions":["local source only"]},
+  "steps":["enumerate 11/14 entries","trace Qt-to-Unity launch/data paths","classify hand actions/feedback","write registry/validator/tests","report/commit"],
+  "edge_cases":["shared worktree","missing submodule","duplicate entry","placeholder UI","keyboard-only assumption","no hand interaction"] ,
+  "experiments":["mutation tests remove or duplicate an entry"],
+  "tests":{"unit":["registry completeness and path existence"],"integration":["Qt host and Game01-04 path cross-check"],"visual":["none"]},
+  "metrics":["11/11 function and 14/14 physical entries represented","every claim cites source path","missing implementation stays explicit"] ,
+  "reproduce_commands":["python -m unittest tests.virtual_hand.test_local_paradigms -v","python tools/virtual_hand/check_local_paradigms.py"],
+  "artifacts":["registry","validator","tests","audit report"],"deliverables":["full local-paradigm adaptation map"],
+  "acceptance":["actual GLM route recorded","old or new session allowed","all 25 entries accounted for","no production source edit","tests pass"],
+  "downstream_dependencies":["DS-H17-020","full-paradigm adapters"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no game behavior change","no dependency install","no push/merge","no clinical claim"]
+}

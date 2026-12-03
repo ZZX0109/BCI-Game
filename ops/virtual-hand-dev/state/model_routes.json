@@ -1,0 +1,98 @@
+{
+  "observations": {
+    "codex": {
+      "actual": {
+        "model": "gpt-5.6-sol",
+        "provider": "openai",
+        "reasoning": "medium"
+      },
+      "evidence": {
+        "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\evidence\\routes\\codex-mechanism-integration-review.json",
+        "sha256": "753be983e66ecaaa1671b27039038650d6efc4f78855393e9618b86eb6f66085"
+      },
+      "expected": {
+        "aliases": [
+          "sol5.6"
+        ],
+        "model": "gpt-5.6-sol",
+        "provider": "openai",
+        "reasoning": "medium"
+      },
+      "mismatches": [],
+      "observed_at": "2026-11-30T10:20:38+08:00",
+      "role": "codex",
+      "session": {
+        "ended_at": "2026-11-30T02:09:49.320Z",
+        "failure": null,
+        "session_id": "01a22a2c-237c-7fc2-b028-1eaf6f035468",
+        "started_at": "2026-11-30T01:57:45.474Z",
+        "status": "SUCCEEDED",
+        "task_id": "mechanism_integration_review"
+      },
+      "status": "MATCH",
+      "substitution_performed": false
+    },
+    "deepseek": {
+      "actual": {
+        "model": "deepseek-v4.1-flash",
+        "provider": "tencent-tokenhub",
+        "reasoning": null
+      },
+      "evidence": {
+        "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\evidence\\routes\\deepseek-h05-session.json",
+        "sha256": "ad6bde1160085d317ffc8578e5e04b88bbb6bd1f01931fa4243632bce727330c"
+      },
+      "expected": {
+        "model": "deepseek-v4.1-flash",
+        "provider": "tencent-tokenhub",
+        "reasoning": null
+      },
+      "mismatches": [],
+      "observed_at": "2026-11-30T10:20:38+08:00",
+      "role": "deepseek",
+      "session": {
+        "ended_at": "2026-11-28T06:13:56.000Z",
+        "failure": null,
+        "session_id": "session-927ec125-93d5-4ead-b3c6-78204b14ec29",
+        "started_at": "2026-11-28T05:33:54.957Z",
+        "status": "SUCCEEDED",
+        "task_id": "DS-H05-001"
+      },
+      "status": "MATCH",
+      "substitution_performed": false
+    },
+    "glm": {
+      "actual": {
+        "model": "glm-5.3-flash",
+        "provider": "new-provider",
+        "reasoning": "max"
+      },
+      "evidence": {
+        "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\evidence\\routes\\glm-h01-session.json",
+        "sha256": "aa8567ac1c934c737f1d3fb055213eb2a96558b04b14f21b66d306f76ad308de"
+      },
+      "expected": {
+        "model": "glm-5.3-flash",
+        "provider": "new-provider",
+        "reasoning": "max"
+      },
+      "mismatches": [],
+      "observed_at": "2026-11-30T10:20:38+08:00",
+      "role": "glm",
+      "session": {
+        "ended_at": "2026-11-28T05:43:47.496Z",
+        "failure": null,
+        "session_id": "sess_3cd15367-82e2-4662-bc52-f80f581dd48a",
+        "started_at": "2026-11-28T05:40:48.532Z",
+        "status": "SUCCEEDED",
+        "task_id": "GLM-H01-001"
+      },
+      "status": "MATCH",
+      "substitution_performed": false
+    }
+  },
+  "schema": 1,
+  "session_claims": {
+    "session-927ec125-93d5-4ead-b3c6-78204b14ec29": "DS-H05-001"
+  }
+}

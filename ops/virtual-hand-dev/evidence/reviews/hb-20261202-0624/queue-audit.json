@@ -1,0 +1,24 @@
+{
+  "trigger": "neuralife-60-120-chrome@2026-12-01T22:05:21.716Z",
+  "board_version": 1065,
+  "task_total": 207,
+  "states": {
+    "ACCEPTED": 74,
+    "READY": 11,
+    "REVIEW_PENDING": 13,
+    "REWORK": 3,
+    "IN_PROGRESS": 0,
+    "BLOCKED": 1,
+    "CANCELLED": 1,
+    "TODO": 104
+  },
+  "ready_by_owner": {
+    "codex": 9,
+    "deepseek": 2,
+    "glm": 0
+  },
+  "released": 0,
+  "reason": "Existing queue already has 11 READY. GLM-H15-020 and DS-H10-020 were returned to REWORK; preserve current tasks and do not release duplicates. No new TODO candidate was released because the current total queue exceeds the six-item capacity target.",
+  "unreleased_candidate_ids": [],
+  "evidence": "blackboard.md version 1065; queue audit at review time"
+}

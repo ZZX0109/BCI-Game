@@ -1,0 +1,22 @@
+{
+  "id":"CODEX-H18-021","h_module":"H18","phase":"P1-PROVIDER-REPLAY-CONFORMANCE","owner":"codex","spec_version":1,"priority":"P0",
+  "problem":"Define provider descriptors, raw-to-canonical replay and a conformance runner shared by XR Hands, MediaPipe and Ultraleap without pretending 21 and 26 joints are equivalent.",
+  "current_code":"H18-001 freezes canonical frames, but provider-specific coordinate, validity and inference metadata are not yet executable.",
+  "dependencies":["CODEX-H18-001 ACCEPTED","CODEX-H02-001 ACCEPTED","CODEX-H18-020 ACCEPTED"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/codex-h18-contract","git_baseline":"agent/codex-h18-contract after prerequisite acceptance",
+  "targets":{"files":["PLANNED:contracts/virtual_hand/provider.schema.json","PLANNED:contracts/virtual_hand/replay.schema.json","PLANNED:tools/virtual_hand/run_provider_conformance.py","PLANNED:tests/virtual_hand/test_provider_conformance.py"],"classes":["ProviderDescriptor","ConformanceRunner"],"functions":["map_raw","validate_replay","compare"]},
+  "change_plan":{"add":["provider/replay schemas and runner"],"modify":["canonical contract only by versioned extension"],"preserve":["measured and inferred joints remain distinct"]},
+  "algorithm":{"method":"two-layer raw plus canonical replay with explicit transform, joint map, confidence, validity, provenance and checksum","rationale":"Provider differences must remain observable and reproducible."},
+  "io":{"inputs":["provider descriptor and raw replay"],"outputs":["canonical frames, mapping report and refusal codes"]},
+  "data_contract":{"coordinates":["declared source frame to canonical frame transform"],"units":["m, quaternion xyzw, monotonic s"],"provenance":["DEVICE_ESTIMATE and KINEMATIC_INFERENCE separate"],"permissions":["synthetic fixtures only"]},
+  "steps":["freeze schemas","implement runner","add 21/26-joint fixtures","mutation tests","commit"],
+  "edge_cases":["handedness flip","mm to m","missing wrist/palm","clock reversal","duplicate joint","21-to-26 inference","loss/reacquisition"],
+  "experiments":["same canonical motion through three synthetic provider layouts"],
+  "tests":{"unit":["transform, mapping, provenance and refusal paths"],"integration":["GLM adapter replay contracts"],"visual":["none"]},
+  "metrics":["zero silent inferred-as-measured joint","same replay same checksum","all invalid mappings refused"],
+  "reproduce_commands":["python -m unittest tests.virtual_hand.test_provider_conformance -v"],
+  "artifacts":["schemas","runner","fixtures","report"],"deliverables":["provider-neutral conformance gate"],
+  "acceptance":["21 and 26 layouts remain explicit","all provenance fields retained","tests pass","no device claim"],
+  "downstream_dependencies":["GLM-H03-020","GLM-H03-021","GLM-H03-022"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no provider package install","no device claim","no silent interpolation","no push/merge"]
+}

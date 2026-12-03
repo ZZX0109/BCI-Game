@@ -1,0 +1,23 @@
+{
+  "matched_baseline_failures": {
+    "Neuralife.VirtualHand.PlayTests.PlayModeTaskTests.Carry_CompletesWithContinuousRestInsideDropZone": "too many weighted skin vertices penetrate the box\n  Expected: less than or equal to 0.0399999991f\n  But was:  0.200857311f",
+    "Neuralife.VirtualHand.PlayTests.PlayModeTaskTests.ManualPinch_BothHandsHaveOpposingPadContact": "thumb needs a facing contact patch within 3 mm\n  Expected: greater than or equal to 4\n  But was:  0",
+    "Neuralife.VirtualHand.PlayTests.PlayModeTaskTests.RealReplay_CarriesAndHandsOffThroughSavedButtons": "open fingers intrude while awaiting grip\n  Expected: less than 1.0f\n  But was:  10.7546425f"
+  },
+  "passed_k13": {
+    "EditMode": [
+      "Neuralife.VirtualHand.Tests.K13RuntimeTests.CompleteHandoverOnlyWhenReceiverRemainsQualified(Left)",
+      "Neuralife.VirtualHand.Tests.K13RuntimeTests.CompleteHandoverOnlyWhenReceiverRemainsQualified(Right)",
+      "Neuralife.VirtualHand.Tests.K13RuntimeTests.ContactAndHeldDoNotCreateGraspsAndWeakReceiverCannotTakeOwnership",
+      "Neuralife.VirtualHand.Tests.K13RuntimeTests.FreezeAndRuntimeRejectInvalidMetadataAndInputs",
+      "Neuralife.VirtualHand.Tests.K13RuntimeTests.FrozenBasisMatchesPinnedPythonForAllFourOutputs",
+      "Neuralife.VirtualHand.Tests.K13RuntimeTests.LostCancelledOrChangedObjectContactsCannotCompleteHandover",
+      "Neuralife.VirtualHand.Tests.K13RuntimeTests.ResetReceiverAndReplayedPacketsCannotRecreateOwnership",
+      "Neuralife.VirtualHand.Tests.K13RuntimeTests.SimultaneousWithdrawalDoesNotCompleteHandoverInEitherOrder"
+    ],
+    "PlayMode": [
+      "Neuralife.VirtualHand.PlayTests.R12FirstPersonRuntimeTests.K13HostFeedsConfirmedHandoverAndEpochCancellation",
+      "Neuralife.VirtualHand.PlayTests.R12FirstPersonRuntimeTests.K13IntentMovesAuthoredRigThroughOwnerAndExpiresWithoutContact"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "trigger": "neuralife-60-120-chrome@2026-12-01T23:07:23.704Z",
+  "completed_at": "2026-12-02T07:13:49+08:00",
+  "board_version": 1073,
+  "task_total": 207,
+  "states": {
+    "ACCEPTED": 74,
+    "READY": 10,
+    "REVIEW_PENDING": 13,
+    "REWORK": 3,
+    "IN_PROGRESS": 1,
+    "BLOCKED": 1,
+    "CANCELLED": 1,
+    "TODO": 104
+  },
+  "ready_by_owner": {
+    "codex": 9,
+    "deepseek": 1,
+    "glm": 0
+  },
+  "released": 0,
+  "glm_h15_020": {
+    "commit": "0ed1236f1ff0fdc4ba338866675a0ac5fbd02dad",
+    "test": "24/24 EXIT=0",
+    "decision": "REWORK",
+    "blocker": "results.json and targeted.xml 23/23, rework3.xml/report 24/24"
+  },
+  "ds_h10_020": "REWORK; no new repair verified",
+  "ds_h13_022": "IN_PROGRESS; clean worktree at 3a7bdc1391b4f26cd0a5333f8533a57bcfd5219f; no code delta",
+  "scheduler": {
+    "last_run": "2026-12-02T07:10:04+08:00",
+    "exit": 0,
+    "next": "2026-12-02T07:15:03+08:00",
+    "local_handoffs_are_model_invocations": false
+  },
+  "publish": {
+    "unity_r17_remote": "fc52eedb7186d846e9f7192d455b4a71edac8cac",
+    "new_pushes": 0
+  },
+  "chrome": {
+    "exchange": "cycle01-review-14-20261201",
+    "new_send": false,
+    "real_reply_verified": false,
+    "due": false
+  }
+}

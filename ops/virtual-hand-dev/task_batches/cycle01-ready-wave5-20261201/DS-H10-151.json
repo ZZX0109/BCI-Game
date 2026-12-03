@@ -1,0 +1,138 @@
+{
+  "id": "DS-H10-151",
+  "parent_task_id": "DS-H10-020",
+  "h_module": "H10",
+  "owner": "deepseek",
+  "phase": "P2-ISOLATED-CAPABILITY",
+  "spec_version": 1,
+  "initial_state": "READY",
+  "priority": "P1",
+  "problem": "Implement a runnable independent palm-relative translation/rotation reference to compare motion measured in the two offline Unity labs.",
+  "current_code": "Read research/virtual_hand/fixtures/h05/schema.json and golden corpus for numerical conventions. This isolated calculator consumes lab trace fixtures and does not implement the parent task's grasp/contact phase detection.",
+  "dependencies": [
+    "DS-H05-002 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h10-151",
+  "git_baseline": "agent/ds-h10-151@7463ccd2798ad41a2e494155e4af152eeec3efb1, clean at dispatch",
+  "targets": {
+    "files": [
+      "PLANNED:research/virtual_hand/palm_relative_motion.py",
+      "PLANNED:research/virtual_hand/test_palm_relative_motion.py",
+      "PLANNED:research/virtual_hand/fixtures/DS-H10-151-palm-motion.json",
+      "PLANNED:research/virtual_hand/results/DS-H10-151.json",
+      "PLANNED:research/virtual_hand/DS-H10-151.md"
+    ],
+    "classes": [
+      "PalmRelativeMotion"
+    ],
+    "functions": [
+      "evaluate_trial",
+      "compare_declared_result"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "research/virtual_hand/palm_relative_motion.py",
+      "research/virtual_hand/test_palm_relative_motion.py",
+      "research/virtual_hand/fixtures/DS-H10-151-palm-motion.json",
+      "research/virtual_hand/results/DS-H10-151.json",
+      "research/virtual_hand/DS-H10-151.md"
+    ],
+    "modify": [
+      "New task-owned files only. Unity adds .meta files alongside new assets and scripts."
+    ],
+    "preserve": [
+      "Existing runtime paths, public contracts and saved scenes."
+    ]
+  },
+  "algorithm": {
+    "method": "Recover relative object position and orientation independently using unit quaternion algebra and vector rotation. Accumulate sequential relative path lengths and evaluate geodesic endpoint angle with a normalized relative rotation and atan2. Ignore reported measurements while computing and compare only at the end.",
+    "rationale": "Provides a cross-language oracle for translation and rotation without needing the future Unity laboratory output for initial testing."
+  },
+  "io": {
+    "inputs": [
+      "inhand-palm-motion/v1 stage fixtures with independent composed rotations and translations."
+    ],
+    "outputs": [
+      "Recomputed path, displacement, endpoint angle and typed mismatches against declared observations, with deterministic CLI exit status."
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "inhand-palm-motion/v1 JSON {schema,case_id,fixture_kind,samples:[{index,t_s,palm_position_m,palm_rotation_xyzw,object_position_m,object_rotation_xyzw,valid}],result:{status,relative_displacement_m,relative_path_length_m,relative_net_angle_rad}}. Positions are 3-vectors and rotations are xyzw unit quaternions. Time is monotonic seconds. Poses are Unity world with unit scale and no reflected basis. Result scalars are nonnegative. On a rejected trace use status=rejected and null result scalars. Fixture kind is synthetic."
+    ],
+    "units": [
+      "Meters, radians, seconds."
+    ],
+    "provenance": [
+      "Synthetic fixtures with explicit case identity; implementation readback and expected result recorded separately."
+    ],
+    "permissions": [
+      "Only offline synthetic inputs within the isolated worktree."
+    ]
+  },
+  "steps": [
+    "Implement schema validation and local pose transforms.",
+    "Generate independently authored analytic fixtures, including a rotating frame composition.",
+    "Add deterministic CLI and known-answer checks. Reject duplicated indices, invalid sample and non-finite values before comparison.",
+    "Document exactly how to rerun with GLM evidence when branches deliver it."
+  ],
+  "edge_cases": [
+    "Quaternion antipodes, near-zero and 180 degree rotations, invalid/missing values, duplicated sample index, non-increasing time and object motion cancelling palm motion."
+  ],
+  "experiments": [
+    "40 mm straight translation",
+    "Co-moving object, zero relative motion",
+    "90 and 180 degree rotations",
+    "Motion returning to start with nonzero path",
+    "Mutated declared angle and malformed trace fail"
+  ],
+  "tests": {
+    "unit": [
+      "40 mm straight translation",
+      "Co-moving object, zero relative motion",
+      "90 and 180 degree rotations",
+      "Motion returning to start with nonzero path",
+      "Mutated declared angle and malformed trace fail"
+    ],
+    "integration": [
+      "CLI replay of all offline fixtures. Real GLM readback comparison follows once those artifacts exist."
+    ],
+    "visual": [
+      "No visual deliverable for independent numerical reference."
+    ]
+  },
+  "metrics": [
+    "Known-answer position within 1e-9 m and angular error within 1e-9 rad on synthetic calculations. Unity observations compare using position <=1e-4 m and angle <=1e-3 rad.",
+    "Injected wrong readbacks, invalid cases and duplicated IDs are detected; reruns produce identical output bytes."
+  ],
+  "reproduce_commands": [
+    "python -m unittest research.virtual_hand.test_palm_relative_motion -v"
+  ],
+  "artifacts": [
+    "research/virtual_hand/palm_relative_motion.py",
+    "research/virtual_hand/test_palm_relative_motion.py",
+    "research/virtual_hand/fixtures/DS-H10-151-palm-motion.json",
+    "research/virtual_hand/results/DS-H10-151.json",
+    "research/virtual_hand/DS-H10-151.md"
+  ],
+  "deliverables": [
+    "One local implementation commit with test command, exit code, model route/session, fixture and result checksum.",
+    "research/virtual_hand/DS-H10-151.md"
+  ],
+  "acceptance": [
+    "Known-answer position within 1e-9 m and angular error within 1e-9 rad on synthetic calculations. Unity observations compare using position <=1e-4 m and angle <=1e-3 rad.",
+    "Injected wrong readbacks, invalid cases and duplicated IDs are detected; reruns produce identical output bytes.",
+    "Targeted tests pass. Evidence states the limits of synthetic validation."
+  ],
+  "downstream_dependencies": [
+    "DS-H10-020 reference metrics",
+    "GLM-H10-151 and GLM-H10-152 artifact review"
+  ],
+  "rollback": [
+    "Revert only the local task commit or isolate the branch. Keep registered evidence."
+  ],
+  "forbidden_scope": [
+    "No main-worktree changes, push, merge, installation, Unity upgrade, device execution, patient trial, production control routing or claims of hardware capability."
+  ]
+}

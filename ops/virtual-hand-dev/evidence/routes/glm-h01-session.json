@@ -1,0 +1,17 @@
+{
+  "role": "glm",
+  "provider": "new-provider",
+  "model": "glm-5.3-flash",
+  "effort": "max",
+  "session_id": "sess_3cd15367-82e2-4662-bc52-f80f581dd48a",
+  "task_id": "GLM-H01-001",
+  "started_at": "2026-11-28T05:40:48.532Z",
+  "ended_at": "2026-11-28T05:43:47.496Z",
+  "status": "SUCCEEDED",
+  "source": {
+    "path": "C:/Users/Ait/.zcode/cli/rollout/model-io-sess_3cd15367-82e2-4662-bc52-f80f581dd48a.jsonl",
+    "sha256_at_verification": "809851a1e1b3868962c44ed28a64d7a8d450083e885a8ed9789f82f1a354fb1e",
+    "terminal_finish_reason": "stop",
+    "accepted_commit": "4bd39bc7e761c7a97de7baed3afb9d2843d5c855"
+  }
+}

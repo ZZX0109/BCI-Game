@@ -1,0 +1,11 @@
+{
+  "exchange_id": "cycle01-review-08-20261201",
+  "destination_thread": "6b07d1fe-ebb0-83ec-a314-1b40fc0f90f6",
+  "observed_finished_at": "2026-12-01T05:02:00+08:00",
+  "timestamp_precision": "minute of verification",
+  "source": "Chrome accessibility view and visible reply ending",
+  "reply_state": "回答已完成",
+  "displayed_thinking_duration": "4m 40s",
+  "local_record": "cycle01-review-08-20261201.reply.md",
+  "local_record_scope": "Technical summary from observed answer. Main reply was available via accessibility; final worktree, audit and reference portions confirmed in rendered UI. Backend model metadata and reply ID unavailable."
+}

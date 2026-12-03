@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "generated_at": "2026-11-30T10:49:19+08:00",
+  "strict": true,
+  "fallback_allowed": false,
+  "command": "python bin/routecheck.py --root . check",
+  "exit_code": 0,
+  "roles": {
+    "codex": {
+      "status": "MATCH",
+      "session_id": "01a22a2c-237c-7fc2-b028-1eaf6f035468",
+      "task_id": "mechanism_integration_review",
+      "observed_at": "2026-11-30T10:20:38+08:00",
+      "provider": "openai",
+      "model": "gpt-5.6-sol",
+      "reasoning": "medium",
+      "evidence": {
+        "path": "evidence/routes/codex-mechanism-integration-review.json",
+        "sha256": "753be983e66ecaaa1671b27039038650d6efc4f78855393e9618b86eb6f66085"
+      }
+    },
+    "glm": {
+      "status": "MATCH",
+      "session_id": "sess_3cd15367-82e2-4662-bc52-f80f581dd48a",
+      "task_id": "GLM-H01-001",
+      "observed_at": "2026-11-30T10:20:38+08:00",
+      "provider": "new-provider",
+      "model": "glm-5.3-flash",
+      "reasoning": "max",
+      "evidence": {
+        "path": "evidence/routes/glm-h01-session.json",
+        "sha256": "aa8567ac1c934c737f1d3fb055213eb2a96558b04b14f21b66d306f76ad308de"
+      }
+    },
+    "deepseek": {
+      "status": "MATCH",
+      "session_id": "session-927ec125-93d5-4ead-b3c6-78204b14ec29",
+      "task_id": "DS-H05-001",
+      "observed_at": "2026-11-30T10:20:38+08:00",
+      "provider": "tencent-tokenhub",
+      "model": "deepseek-v4.1-flash",
+      "reasoning": null,
+      "evidence": {
+        "path": "evidence/routes/deepseek-h05-session.json",
+        "sha256": "ad6bde1160085d317ffc8578e5e04b88bbb6bd1f01931fa4243632bce727330c"
+      }
+    }
+  },
+  "note": "Chrome consultation is owned by the active Codex App heartbeat and is not a prerequisite for starting the GLM/DeepSeek worker clock. Its real exchanges are recorded independently every 120 minutes."
+}

@@ -1,0 +1,23 @@
+{
+  "baseline_playmode_only_failures": {
+    "Neuralife.VirtualHand.PlayTests.PlayModeTaskTests.Carry_CompletesWithContinuousRestInsideDropZone": "too many weighted skin vertices penetrate the box\n  Expected: less than or equal to 0.0399999991f\n  But was:  0.200857311f",
+    "Neuralife.VirtualHand.PlayTests.PlayModeTaskTests.ManualPinch_BothHandsHaveOpposingPadContact": "thumb needs a facing contact patch within 3 mm\n  Expected: greater than or equal to 4\n  But was:  0",
+    "Neuralife.VirtualHand.PlayTests.PlayModeTaskTests.RealReplay_CarriesAndHandsOffThroughSavedButtons": "open fingers intrude while awaiting grip\n  Expected: less than 1.0f\n  But was:  10.7546425f"
+  },
+  "new_r12_playmode": 4,
+  "kimi_editmode": 6,
+  "matrix_comparison": {
+    "Coverage.json": {
+      "byte_identical": true,
+      "sha256_r12": "591ebec7375cecd046f5bf8e88a191323206a99bbf895d88038dbd8e6d87c29b"
+    },
+    "ControlInfluenceMatrix.csv": {
+      "byte_identical": true,
+      "sha256_r12": "2fb90b0b86977937394b248fe962b411fd8cc1f03de9cd26ffdc4713a31b3cd4"
+    },
+    "NegativeControls.csv": {
+      "byte_identical": true,
+      "sha256_r12": "b00bbcb6cf6ec6f1873b52810b3f7aaec57d70ba4b55b60ed1c4ea6e17367385"
+    }
+  }
+}

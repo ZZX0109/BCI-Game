@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-01T04:53:20+08:00",
+  "decision": {
+    "actor": "codex",
+    "decided_at": "2026-12-01T05:02:59+08:00",
+    "outcome": "MODIFY",
+    "rationale": "Adopt a sole real H03 lifecycle, distinct pending/fresh/display state, deterministic failed-run artifacts and whole-quaternion equivalence. Keep frozen tolerances, strict no merge and current release gates. Evidence evidence/automation/cycle01-review-08-decision.md."
+  },
+  "id": "cycle01-review-08-20261201",
+  "interval_minutes": 120,
+  "packet": "# cycle01-review-08-20261201\n\nNeuralife 虚拟手离线复核。保留冻结接口、现有设备依赖和已有的逐指接触差分验收。四项修订已独立复跑，以下均为软件证据。\n\n- 双手布局桥 27/27。已纳入原 H03 来源轮询，但新的 PollFromSource 仅测试调用，Unity Update 未接。它每次重用左右缓存，逐手无更新也会再喂控制，且从位置重新构造关节 ID，缺失掩码默认为有效。\n- 稳定性滤波 31/31。待处理样本已消耗一次，null 和非有限时间不重置水位。但实际来源未接，滤波缓冲仍直接给旧布局消费者；非法/重复提交会覆盖之前的有效待处理样本。\n- 来源仲裁 23/23。注入秒时钟已能验证静默过期；新增接纳和仲裁 API 无正常调用者，默认时钟按调用次数模拟秒数。\n- 运动学两项独立定向 2/2。已分三类证据，并观察到合成三骨变换受真实驱动。当前序列化四元数比较允许逐分量各选正负，实际语料中单分量翻转可使 134.85° 错误通过。导出的三骨基线局部旋转全为单位四元数，变异后的实际输出未写入独立工件。需要按原有实验范围保留 FK 与控制、实骨读回的边界。\n\n请给一个比新增包装器更直接的修复顺序：用唯一已有生产生命周期驱动真实左右输入、每手一次接纳与正确的过滤/仲裁，决定何处保留 pending、何处清除 fresh、何处重置来源段。提供两条针对实际路径的最小可失败证据。另请复核冻结容差下对四元数全局符号与局部符号变异的判定，给一个最小实际驱动前后收据。若四项持续因独立分支各自实现而产生旁路，请给一个不合并主线、可先经离线验证的集成策略。勿扩大到设备或人体。\n",
+  "packet_sha256": "4ec2b067c402678a3cfc19594bc13e8c0ae3462e564cbf0660a7788ef24bc331",
+  "redaction_count": 0,
+  "reply": {
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-08-20261201.reply-receipt.json",
+      "sha256": "637f61be298fc1377bccc47a54309ddf778a3d2a6143fdbadec097c1a0c1ad3e"
+    },
+    "received_at": "2026-12-01T05:02:00+08:00",
+    "sha256": "9c19994043c4fc6c613f0da6b86e57c767092dc9653b5c49b1c5867adc33b009",
+    "text": "# Chrome ChatGPT 第八轮实际回复记录\n\n交换 cycle01-review-08-20261201。完成状态于 2026-12-01 05:02 +08 核验。网页显示思考 4m 40s。以下为已观察到的技术摘要，正文和末节图文由会话界面读取。\n\n1. 使用现有 Host.Update/实际轮询生命周期。逐侧读取来源，新样本通过身份、时间、关节 ID 和掩码校验后进入待消费状态。拒绝输入不抹掉已接受的 pending。后续有效样本如果选择覆盖，应记录 overrun。每个保留的样本最多过滤和转换一次。仲裁每拍推进，fresh/驱动资格可持续到配置超时；运算调用只消费真正的新样本。切换来源及失追清理控制状态与滤波历史，视觉可以持有陈旧结果。\n2. 两项负对照为双手正常生产调用轨迹（左右哨兵、一次转换、实际控制和骨架观测）以及重复输入对完整静默的等时超时（接受次数没有续期，失追后旧显示没有驱动力）。把测试专用调用者与正常生产入口区分开。\n3. 四元数比较使用整体符号等价。有限和有效模长先验证，归一化后的绝对点积或旋转角应用冻结容差；每个分量局部符号变异不能由比较器分别匹配。角度等价与原始字节完整性分开。读回真实变换，归档同一明确非中立样本经实际驱动前后和一次单控制变异。记录输入来源、段、控制值、驱动次数、局部和世界坐标，声明单链样例范围。\n4. 在固定基线建立临时隔离工作树，收敛四项改动的调用边界，逐项统计真正生产调用者，复用单一状态写入者。负对照与冻结帧、接触差分回归都通过后保存 SHA、测试与差异证据。网页建议隔离处理冲突，并保持主线及原项目分支安全。\n5. 网页列出 Unity 双精度计时、Quaternion.Angle、本地 Transform 读回，以及 Microsoft Stopwatch 作为参考。\n\n本地另行裁决适用的运行顺序、正式路线、冻结基线与本周期禁止合并的限制。后台元数据不可访问。\n"
+  },
+  "schema": 1,
+  "source_sha256": "4ec2b067c402678a3cfc19594bc13e8c0ae3462e564cbf0660a7788ef24bc331",
+  "status": "DECIDED",
+  "task_id": "GLM-H02-021",
+  "transmission": {
+    "actual_model_display": "GPT-5.6 Sol selected, 5.6 Pro, level 5 of 5 (Chrome UI)",
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-08-20261201.transmission.json",
+      "sha256": "cc192da919e14010b1928bb626173cdefd267bf108eaf54fe7dec9a8b54ca78c"
+    },
+    "sent_at": "2026-12-01T04:54:00+08:00",
+    "test_only": false,
+    "transmitted": true,
+    "transport": "human-verified"
+  }
+}

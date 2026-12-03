@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "round": "DeepSeek-20261130-01",
+  "dispatch_kind": "manual_codex_user_dispatch",
+  "dispatcher": "user-proxy-for-codex",
+  "sent_at": "2026-11-30T09:23:18+08:00",
+  "session_id": "session-21c6ee16-07b4-426c-bd65-48aad8904d76",
+  "route": {"provider": "tencent-tokenhub", "model": "deepseek-v4.1-flash", "effort": null},
+  "compliance": {
+    "status": "POLICY_NONCOMPLIANT",
+    "reason": "Six tasks were completed in a reused Harness session whose prior goal was unrelated. Results are retained for review, but the round cannot satisfy the per-task fresh-session gate."
+  },
+  "session_metadata": {
+    "path": "C:/Users/Ait/.dsh/storages/session_projcache/sessions/session-21c6ee16-07b4-426c-bd65-48aad8904d76.json",
+    "sha256_at_verification": "b6608b0bed8743ce166c7d8dfc6b16c73423b04980211ef16996d7ff71573aa8",
+    "last_write_utc": "2026-11-30T02:21:00Z"
+  },
+  "tasks": [
+    {"id":"DS-H02-002","commit":"af88a452fa93fccc38259192c6db418fa2d98cdb","tests":"35/35 targeted; 143/143 full PASS","decision":"REWORK GLM-H02-003","report_sha256":"18fe10aad7d27d4079b1f15d5eb8d598ee5f156a1c3c26496a59e801a9107a0b"},
+    {"id":"DS-H05-002","commit":"7463ccd2798ad41a2e494155e4af152eeec3efb1","tests":"170/170 full PASS","decision":"REVIEW_PENDING","report_sha256":"74ac333a75beee33b768a7aba92c46636d784f42896f31a9c1d7e65fffac9d5c"},
+    {"id":"DS-H07-001","commit":"3410a96b5b4e3e83ca13828e2aa74813d2f84d63","tests":"59 targeted and 167 full PASS; 1 documented skip","decision":"REVIEW_PENDING","report_sha256":"e5ef06ebb604569450f350a1a9bbca054b514f23e065b6e268b66ce0a8ab7429"},
+    {"id":"DS-H08-001","commit":"9824d7c52b1715e6085bb503c38ae6f28d5d793b","tests":"76/76 targeted; 184/184 full PASS","decision":"REVIEW_PENDING","report_sha256":"f0b1bed46242a5dcf28a4de7f65322c74255c24e523e02af4c2fc05597b08508"},
+    {"id":"DS-H12-001","commit":"4bfce602032da345e75c6f571271b72446d44f1f","tests":"114/114 targeted; 222/222 full PASS","decision":"REVIEW_PENDING","report_sha256":"de4613ffc12be093261e4ccaed42ca0d3955ff4305aa365fbff95eadcd506ec7"},
+    {"id":"DS-H15-001","commit":"86cc6c31c830ac4b24d5664869641cc789e5dffe","tests":"58/58 targeted; 166/166 full PASS","decision":"REVIEW_PENDING","report_sha256":"ccb84c252addc2a791733767c4de45b0daafa41cd7030a85c30ba6f02ba440f8"}
+  ]
+}

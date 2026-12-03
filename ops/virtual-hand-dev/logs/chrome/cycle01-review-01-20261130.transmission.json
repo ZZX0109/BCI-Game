@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "exchange_id": "cycle01-review-01-20261130",
+  "destination_thread": "6b07d1fe-ebb0-83ec-a314-1b40fc0f90f6",
+  "transport": "mcp__codex_app__send_message_to_thread",
+  "acknowledgement": {
+    "threadId": "6b07d1fe-ebb0-83ec-a314-1b40fc0f90f6"
+  },
+  "destination_status_after_send": "active",
+  "configured_model": "6 Pro / 5 of 5 (saved automation)",
+  "actual_model_observation": "model and thinking metadata absent from transport receipt"
+}

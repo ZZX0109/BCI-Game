@@ -1,0 +1,34 @@
+{
+  "authorization_reference": "User message on 2026-11-30 Asia/Shanghai: 现在要开始周期性开发...这个周期性开发可以开始了",
+  "authorized_at": "2026-11-30T10:49:19+08:00",
+  "budget": {
+    "currency": "CNY",
+    "limit": 0,
+    "paid_calls_allowed": false,
+    "stop_on_limit": true
+  },
+  "evidence": {
+    "m0_acceptance": {
+      "path": "evidence/start/m0-acceptance-20261130.json",
+      "sha256": "98d7ada029c7565825fafb20b109ebf10e0da533836ece9b012c474e484a4dda",
+      "status": "PASS"
+    },
+    "route": {
+      "path": "evidence/start/route-check-20261130.json",
+      "sha256": "56feb1faf98f5f4ce160a0063501823da61fe736df3231662483d934b35c0a92",
+      "status": "PASS"
+    },
+    "workspace": {
+      "path": "evidence/start/workspace-check-20261130.json",
+      "sha256": "431182b2d75d21d8354f72c978b71eddc380286cf8bad760044ab3c5f831d557",
+      "status": "PASS"
+    }
+  },
+  "formal_cycle_hours": 72,
+  "note": "First authorized 72-hour cycle. GLM/DeepSeek are centrally scheduled; Codex/Chrome are delegated to the active Codex App heartbeat. No automatic renewal.",
+  "schema": 1,
+  "signature": "e948398d851bb97f16bd50ae573cc7a644fd02210156b6028bc55f1e44c0a659",
+  "signed_at": "2026-11-30T10:50:54+08:00",
+  "signed_by": "codex",
+  "user_authorized": true
+}

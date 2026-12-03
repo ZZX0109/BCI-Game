@@ -1,0 +1,14 @@
+{
+  "board_sha256": "19005b28a4ebfa9923f172c2ba0e1ced686efd446ed67d99eb95412c3009e29b",
+  "committed_at": "2026-12-02T19:30:31+08:00",
+  "created_at": "2026-12-02T19:30:31+08:00",
+  "from_spec_version": 4,
+  "from_version": 1508,
+  "op_id": "hb-1914-codex-h10-001-spec",
+  "schema": 1,
+  "spec_path": "state/task_specs/CODEX-H10-001.v5.json",
+  "status": "COMMITTED",
+  "task_id": "CODEX-H10-001",
+  "to_spec_version": 5,
+  "to_version": 1509
+}

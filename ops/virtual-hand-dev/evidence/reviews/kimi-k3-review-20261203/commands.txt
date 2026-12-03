@@ -1,0 +1,13 @@
+START 08:25:06 GLM-H03-021 [EditMode] MediaPipeJointSourceTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h03-mediapipe
+END   08:25:21 GLM-H03-021 [EditMode] MediaPipeJointSourceTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h03-mediapipe hung=False elapsed=0.3min total=24 passed=24 failed=0 result=Passed
+START 08:25:21 GLM-H03-022 [EditMode] UltraleapJointSourceTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h03-ultraleap
+END   08:25:36 GLM-H03-022 [EditMode] UltraleapJointSourceTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h03-ultraleap hung=False elapsed=0.3min total=19 passed=19 failed=0 result=Passed
+START 08:25:36 GLM-H08-022 [EditMode] GLMH08022Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-022
+END   08:25:51 GLM-H08-022 [EditMode] GLMH08022Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-022 hung=False elapsed=0.3min total=43 passed=43 failed=0 result=Passed
+START 08:25:51 DS-H04-020 [python] research.virtual_hand.test_reconstruction_benchmark -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h04-reconstruction
+END   08:25:51 DS-H04-020 [python] research.virtual_hand.test_reconstruction_benchmark -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h04-reconstruction exit=1 elapsed=0.1s tail: ---------------------------------------------------------------------- | Ran 1 test in 0.000s | FAILED (errors=1)
+START 08:25:51 DS-H12-101 [python] research.virtual_hand.test_ds_h12_101 -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h12-101
+END   08:25:51 DS-H12-101 [python] research.virtual_hand.test_ds_h12_101 -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h12-101 exit=1 elapsed=0.1s tail: ---------------------------------------------------------------------- | Ran 1 test in 0.000s | FAILED (errors=1)
+ALL RUNS COMPLETE
+RETRY DS-H04-020 from repo root: exit=0 Ran 39 tests OK (initial run failed with ImportError due to wrong cwd - harness-side error, not DS code)
+RETRY DS-H12-101 from repo root: exit=0 Ran 58 tests OK (same cwd note)

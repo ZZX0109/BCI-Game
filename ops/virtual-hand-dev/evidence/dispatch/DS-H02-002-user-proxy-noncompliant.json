@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "task_id": "DS-H02-002",
+  "role": "deepseek",
+  "dispatch_kind": "manual_codex_user_dispatch",
+  "dispatcher": "user-proxy-for-codex",
+  "sent_at": "2026-11-30T09:23:18+08:00",
+  "session_id": "session-21c6ee16-07b4-426c-bd65-48aad8904d76",
+  "route": {
+    "provider": "tencent-tokenhub",
+    "model": "deepseek-v4.1-flash",
+    "effort": null
+  },
+  "compliance": {
+    "status": "POLICY_NONCOMPLIANT",
+    "reason": "The user-proxy dispatch reused an existing session and unrelated prior goal. The artifact is retained, but this receipt must never satisfy the new-session gate."
+  },
+  "dispatch_prompt": {
+    "path": "C:/Users/Ait/Desktop/Neuralife/ops/virtual-hand-dev/tasks/DISPATCH-DS-H02-002.md",
+    "sha256": "d652200f862f81ffbdff0e1834d10b745a0a62fe2e70835de544d35db06fe872"
+  },
+  "session_metadata": {
+    "path": "C:/Users/Ait/.dsh/storages/session_projcache/sessions/session-21c6ee16-07b4-426c-bd65-48aad8904d76.json",
+    "sha256_at_verification": "0c42488974404c9167e192c1602e86882890e92abe5853381f21f066431d59c4",
+    "last_turn": 44,
+    "prior_goal_reused": true
+  },
+  "observed_state": "REVIEW_PENDING",
+  "evidence": {
+    "commit": "af88a452fa93fccc38259192c6db418fa2d98cdb",
+    "targeted_tests": "35/35 PASS",
+    "full_tests": "143/143 PASS",
+    "review_decision": "REWORK for GLM-H02-003@441de465",
+    "report": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h02-crossreview/research/virtual_hand/reviews/DS-H02-002.md",
+    "report_sha256": "18fe10aad7d27d4079b1f15d5eb8d598ee5f156a1c3c26496a59e801a9107a0b"
+  }
+}

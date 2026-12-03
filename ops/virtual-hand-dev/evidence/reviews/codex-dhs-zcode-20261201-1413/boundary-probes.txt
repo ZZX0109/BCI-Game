@@ -1,0 +1,28 @@
+h14 951bd95
+fold 0 participants shared [0, 1, 2, 3, 4, 5]
+fold 1 participants shared [0, 1, 2, 3, 4, 5]
+fold 2 participants shared [0, 1, 2, 3, 4, 5]
+ECE with held-only label sorted before fitted classes: 0.5666666666666667 manual expected 0.2333333333333334
+exit=0
+h12 20226dd
+182 independent signed/half-open boundary checks
+missing normal classified as Q
+positive value below half micron 4.999999999999999e-07 scaled 0.4999999999999999 rounded to 0
+exit=0
+h15 46dad85
+15 independent invalid/false/missing flag checks through the simulator all grant zero
+direct policy for string false: 1.0
+reference fixed policy for string false: 0.5
+exit=0
+h09 43eb542
+target [1.005, 2.005, 3] inside 0.004999999999999893 None
+target [1.05, 2.05, 3] outside -0.045999999999999944 None
+target [1.005, 2.005, 3.01] rejected None OUT_OF_PLANE
+too few usable points: 2 rejected INSUFFICIENT_POINTS
+exit=0
+h09track 8138e1d
+{'sample_pairs': 1, 'final_offset_m': 0.01999999999999999, 'dropped': False, 'degraded': True, 'unmatched_object_frames': 1}
+exit=0
+h10 b959e0e
+mixed valid/malformed readback [{'index': 0, 'field': 'declared_relative_position_m', 'code': 'MALFORMED_SAMPLE'}] True {'synthetic': {'position_m': 1e-09, 'angle_rad': 1e-09, 'passed': True}, 'unity': {'position_m': 0.0001, 'angle_rad': 0.001, 'passed': True}}
+exit=0

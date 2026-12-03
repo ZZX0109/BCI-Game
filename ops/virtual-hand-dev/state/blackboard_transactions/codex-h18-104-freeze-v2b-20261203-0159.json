@@ -1,0 +1,14 @@
+{
+  "board_sha256": "f8623e5ee0c012a942d50b99f6ff2158dfeddf12cec8020c5cb8d7699cec6a02",
+  "committed_at": "2026-12-03T01:56:47+08:00",
+  "created_at": "2026-12-03T01:56:47+08:00",
+  "from_spec_version": 1,
+  "from_version": 1850,
+  "op_id": "codex-h18-104-freeze-v2b-20261203-0159",
+  "schema": 1,
+  "spec_path": "state/task_specs/CODEX-H18-104.v2.json",
+  "status": "COMMITTED",
+  "task_id": "CODEX-H18-104",
+  "to_spec_version": 2,
+  "to_version": 1851
+}

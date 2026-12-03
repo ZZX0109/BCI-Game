@@ -1,0 +1,20 @@
+[
+  {
+    "phase": "EditMode",
+    "exit": 0,
+    "total": "385",
+    "passed": "385",
+    "failed": "0",
+    "skipped": "0",
+    "result": "Passed"
+  },
+  {
+    "phase": "PlayMode",
+    "exit": 2,
+    "total": "78",
+    "passed": "75",
+    "failed": "3",
+    "skipped": "0",
+    "result": "Failed(Child)"
+  }
+]

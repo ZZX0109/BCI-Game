@@ -1,0 +1,121 @@
+{
+  "id": "GLM-H17-104",
+  "parent_task_id": "NONE",
+  "h_module": "H17",
+  "phase": "LONG-TERM-V112-104",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "problem": "Qt 抓娃娃机二维定位、捏合确认与状态证据",
+  "current_code": "claw/Main.qml 的 Connections.onAction 进入 directionInput、trigger 和既有 advance。宿主支持四个方向及 confirm，aligning 阶段允许动作。tools/fake_host.py Runner.action 可在已安装的 Qt 中执行。",
+  "dependencies": [
+    "GLM-H17-020 ACCEPTED",
+    "GLM-H09-020 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h17-104",
+  "git_baseline": "agent/glm-h17-104-r19 @ f2bf95cc0273c043409f8df16918ae058bab8f82，Codex 已核对干净基线。",
+  "targets": {
+    "files": [
+      "tools/virtual_hand/qt_claw_hand.py",
+      "tests/virtual_hand/test_qt_claw_hand.py",
+      "evidence/GLM-H17-104-test-report.md",
+      "evidence/GLM-H17-104-results.json"
+    ],
+    "classes": [
+      "ClawHandAdapter"
+    ],
+    "functions": [
+      "consume_sample",
+      "replay_attempt"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "tools/virtual_hand/qt_claw_hand.py",
+      "tests/virtual_hand/test_qt_claw_hand.py",
+      "evidence/GLM-H17-104-test-report.md",
+      "evidence/GLM-H17-104-results.json"
+    ],
+    "modify": [
+      "仅新增规格所列适配器、测试和证据。现有 QML、宿主和包清单均保持原样。"
+    ],
+    "preserve": [
+      "claw/Main.qml、TaskDefinition.qml、tools/fake_host.py 与现有本地输入行为。"
+    ]
+  },
+  "algorithm": {
+    "method": "将校准后的手侧二维输入用死区、迟滞和边沿转为宿主方向。选择合适的 held 或 pulse 语义并记录；确认使用捏合闭合边沿，张开负责重置捏合锁。真实抓放和成败由原 QML 阶段推进。",
+    "rationale": "保留现有 offsetAtTrigger 成败判定，单独记录动作链可检查夹爪运动与模式边界。"
+  },
+  "io": {
+    "inputs": [
+      "以工具定义的版本化记录输入声明手侧、时间（秒）、来源、source epoch、sequence、有效位和用户权限。只允许合成和授权回放进入本轮测试。"
+    ],
+    "outputs": [
+      "请求、准入、方向、抓取触发、实际位置、试次终态、辅助记录和 ROM 代理同源对账。"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "适配器使用声明的手局部控制量和规范化二维轴。映射至宿主动作时记录方向。"
+    ],
+    "units": [
+      "秒、无量纲轴、宿主棋盘或平面单位。"
+    ],
+    "provenance": [
+      "用户意图、允许事件、宿主实际施行与辅助结果分别保留。"
+    ],
+    "permissions": [
+      "使用已安装 PySide6 和模拟宿主；正式 Windows 宿主、真机和人体采集另行授权。"
+    ]
+  },
+  "steps": [
+    "固定回放种子及定位阈值，记录归一化前后输入和四个方向的压下／释放。",
+    "用 Runner.action 驱动实际 QML，对照直接信号下相同试次的运动轨迹和抓取结果。",
+    "暂停、越界、自动阶段、重复输入及权限撤销时闭合适配器状态，保留原阶段结果和已有键盘入口。"
+  ],
+  "edge_cases": [
+    "持续 pinching 不会持续触发；lost 或换段后重置。",
+    "held/pulse 释放语义不混用；自动 lowering、transport 中的授权变化受控。"
+  ],
+  "experiments": [
+    "固定种子比较直接宿主越界及成功／失败试次与适配器回放。"
+  ],
+  "tests": {
+    "unit": [
+      "四向映射、夹取边沿、角色、重复及暂停分类。"
+    ],
+    "integration": [
+      "真实 QML 抓放轨迹的 phase、position_sample、trigger_requested、attempt 结算，和直接宿主记录逐项核对。"
+    ],
+    "visual": [
+      "固定输入记录与可复跑 QML 软件入口。"
+    ]
+  },
+  "metrics": [
+    "同输入的移动与抓取结果等价，辅助计数一致；重复、自动阶段和失权额外触发为 0；存在一个成功和一个拒绝或失败试次。"
+  ],
+  "reproduce_commands": [
+    "QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software python -B -m unittest tests.virtual_hand.test_qt_claw_hand"
+  ],
+  "artifacts": [
+    "evidence/GLM-H17-104-test-report.md",
+    "evidence/GLM-H17-104-results.json"
+  ],
+  "deliverables": [
+    "隔离提交、实际模型会话与指定源码 SHA、真实 QML 回放日志与退出码。"
+  ],
+  "acceptance": [
+    "实际 GLM 路由有证据；真实 QML 回放对照与个别失效轨迹均达标；现有输入保持。"
+  ],
+  "downstream_dependencies": [
+    "GLM-H17-021 及全范式覆盖检查。"
+  ],
+  "rollback": [
+    "隔离分支保留历史。拒收时仅使用可审计的本地回退。"
+  ],
+  "forbidden_scope": [
+    "禁止 push、merge、安装依赖、修改正式宿主、改动现有 QML 或进行设备和人体实验。"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-12-01T21:55:46+08:00",
+  "decision": null,
+  "id": "cycle01-review-14-20261201",
+  "interval_minutes": 120,
+  "packet": "# cycle01-review-14-20261201\n\n请独立审查 Neuralife Unity R17 已发布的增量，并建议下一阶段方案。证据为 UnityGame-for-BCI 分支 codex/virtual-hand-cycle01-r17-integration，提交 259ea6125b76beded449734e8637c255992c3f0a。\nhttps://github.com/ZZX0109/UnityGame-for-BCI/commit/259ea6125b76beded449734e8637c255992c3f0a\nhttps://github.com/ZZX0109/UnityGame-for-BCI/blob/259ea6125b76beded449734e8637c255992c3f0a/evidence/R17/R17-Astra-Repair.md\n\nR17 将 Astra 两个实际 Elena 掌内回放场景收敛到一个 Recorder，并与 H09 共用刚性掌心转换。采样器脱离生产 rig 缓存写入。实验实例隔离了启动时会重新启用 Router 的生产 Host，避免 XR 在回放期隐藏手部。测得 EditMode 504/504 和 PlayMode 83/83，R16 的 471+81 条用例按名保留，两个新 PlayMode 覆盖真实场景播放、停用恢复和重新启用。138 组原始 BindPose 与源 GLB 一致。两条发布数据的 154 行属于确定性回放，设备与人体测量尚无。生产 Host、Router、抓握 Owner 和命令预览分工仍在原有模块，未启用物理约束。\n\n问题：下一步如何以一条实际 Host 集成链验证 pinch→交接→释放？请给出最小具体的 Unity 入口和文件、geometry observation 与获授权接触的身份/时钟衔接、Source Epoch 与对象变更拒绝，以及可证伪的 3 条验收 trace。请指出发布代码仍有何不一致、哪些改动可复用现有模块。只允许软件 Fake Sink，不允许引入第二个物权/事件账本，不要求真实设备实验和 Rigidbody 写入。如果远端代码打开失败，请明确区分哪些建议只依赖上述已知信息。\n",
+  "packet_sha256": "603d9be0febc241353476c5993d77c3e17bc7fd817a654858b5860d352fd26ef",
+  "redaction_count": 0,
+  "reply": null,
+  "schema": 1,
+  "source_sha256": "603d9be0febc241353476c5993d77c3e17bc7fd817a654858b5860d352fd26ef",
+  "status": "SENT_AWAITING_REPLY",
+  "task_id": "CODEX-INTEGRATION-001",
+  "transmission": {
+    "actual_model_display": "GPT-5.6 Sol selected, 5.6 Pro, UI maximum, backend route unverified",
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-14-20261201.send.md",
+      "sha256": "bb49e3b0de68380cc479d9d14034377ba402788905bcdf8275831537be4d8d59"
+    },
+    "sent_at": "2026-12-01T22:00:50+08:00",
+    "test_only": false,
+    "transmitted": true,
+    "transport": "human-verified"
+  }
+}

@@ -1,0 +1,4666 @@
+{
+  "schema": 1,
+  "automation_id": "neuralife-60-120-chrome",
+  "cycle_started_at": "2026-11-30T10:51:17+08:00",
+  "cycle_deadline": "2026-12-03T10:51:17+08:00",
+  "last_trigger_at": "2026-12-02T22:19:18.036+08:00",
+  "trigger_count": 47,
+  "last_60_minute_check_at": "2026-12-02T22:47:09.133+08:00",
+  "last_120_minute_review_at": "2026-12-02T22:47:09.133+08:00",
+  "last_chrome_transmission_at": "2026-12-02T22:37:10.179+08:00",
+  "last_chrome_reply_at": "2026-12-02T22:41:53.363+08:00",
+  "next_trigger_includes_full_review": false,
+  "pending_chrome_exchange_id": null,
+  "historical_pending_chrome_exchange_ids": [
+    "cycle01-review-14-20261201"
+  ],
+  "hourly_20261202_1613": {
+    "trigger_id": "neuralife-60-120-chrome@2026-12-02T08:13:46.568Z",
+    "coverage_cutoff": "2026-12-02T16:27:53+08:00",
+    "evidence_path": "evidence/reviews/hb-20261202-1613.md",
+    "host_route": "gpt-6.2-sol",
+    "formal_development_route": "gpt-5.6-sol medium",
+    "development_route_match": false,
+    "board": {
+      "version": 1380,
+      "sha256": "cbdb491acadbf3be2410d348962a158c9b54ebdcb489f50e216ef69215a72caa",
+      "total": 211,
+      "states": {
+        "ACCEPTED": 94,
+        "BLOCKED": 6,
+        "CANCELLED": 8,
+        "IN_PROGRESS": 3,
+        "READY": 13,
+        "REWORK": 13,
+        "TODO": 74
+      },
+      "ready_by_owner": {
+        "glm": 4,
+        "deepseek": 1,
+        "codex": 8
+      },
+      "new_ready_count": 0,
+      "new_ready": [],
+      "worker_ready_count": 5,
+      "capacity_target": 6,
+      "capacity_shortfall": "GLM claimed H17-101. Remaining candidate gates include H18-021 compatibility and permission, H08-022 source gate, H12-002 metrics, missing source/worktree freeze and overlap with existing JointLab. Per-candidate details in the review.",
+      "audits": {
+        "missing_dependencies": 0,
+        "dependency_cycles": 0,
+        "ready_workdir_violations": 0,
+        "active_workdirs": 29,
+        "clean": 26,
+        "active_dirty": 3
+      }
+    },
+    "scheduler": {
+      "windows_last_checked_tick": "2026-12-02T16:25:04+08:00",
+      "exit": 0,
+      "loop_mode": "one_shot",
+      "central_handoffs_are_model_invocations": false,
+      "cycle_deadline": "2026-12-03T10:51:17+08:00",
+      "paid_budget_cny": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash max",
+      "session_joint_evidence": "Native model-I/O contains verified route fields and the abbreviated submission SHA in the noted sessions. Exact per-call receipt binding remains a separate gate.",
+      "reviewed": {
+        "GLM-H12-102": {
+          "sha": "a6cdea9a3e425812e89ef3209fc4b1ec5dd2a83e",
+          "session": "sess_312cec11-0f10-4ed2-b12b-48be483bd2cd",
+          "clean": true,
+          "decision": "REWORK",
+          "board_version": 1368,
+          "independent_unity": "24/24 exit 0",
+          "targeted_probe": "Up before Down is consumed; AbortAll, ReleaseAll and ingress ResetSession leave thumb state."
+        },
+        "GLM-H12-101": {
+          "sha": "3f56ca8381b1e0a193b1cf1f9de6df6750aa081f",
+          "session": "sess_312cec11-0f10-4ed2-b12b-48be483bd2cd",
+          "clean": true,
+          "decision": "REWORK",
+          "board_version": 1370,
+          "submitted_tests": "10/10 EditMode and 2/2 PlayMode",
+          "finding": "No normal runtime source binding, Host field unassigned, trust epoch independently generated."
+        },
+        "GLM-H08-022": {
+          "sha": "aecbd0ad7a283efa7d3f4251535cae879fa31683",
+          "session": "sess_269831f8-157c-4755-837a-6952302ad637",
+          "clean": true,
+          "decision": "REWORK",
+          "board_version": 1373,
+          "submitted_tests": "20/20 EditMode",
+          "finding": "No production invocation. Missing and identical conflicting frame can clear admission. Closing an episode loses Down frame identity."
+        },
+        "GLM-H10-102": {
+          "sha": "8691955559eb7dc1c26df838afc7213ba215583b",
+          "session": "sess_312cec11-0f10-4ed2-b12b-48be483bd2cd",
+          "clean": true,
+          "decision": "REWORK",
+          "board_version": 1379,
+          "submitted_tests": "23/23 EditMode",
+          "finding": "Identity seed creates false first displacement. Full angle is counted as Y twist for a pure X swing."
+        }
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "native_interval_minutes": 30,
+      "formal_interval_minutes": 90,
+      "native_delivery_observed_at": "2026-12-02T16:30:00.053+08:00",
+      "task": "DS-H15-023",
+      "head": "adb34d8d6b933149fe5a5bc2204930a6882e07f1",
+      "clean": false,
+      "staged_submission": false,
+      "decision": "IN_PROGRESS",
+      "test_scope": "53/53 independently passed on the working snapshot. Uncommitted timestamp refusal and projection; final experiment remains pending."
+    },
+    "r19": {
+      "branch": "codex/virtual-hand-physical-grasp-r19",
+      "sha": "885f5a78d4a706ed5f7273a0da03e4af5cdc6223",
+      "manifest": "53/53",
+      "submitted_xml": "12/12 Contact EditMode, 13/13 R19 EditMode, 9/9 R19 PlayMode",
+      "independent_h08": {
+        "streams": 12,
+        "events": 2163,
+        "issues": 0,
+        "exit": 0
+      },
+      "mass_friction_three_streams": "both profiles match",
+      "stage2_branch": "codex/virtual-hand-stage2-inhand-r19",
+      "stage2_state": "IN_PROGRESS; uncommitted motion target and experiment work"
+    },
+    "publish": {
+      "bci_coordination": {
+        "branch": "codex/virtual-hand",
+        "reviewed_sha": "7ae6cb9657108a87be5ba7e93ececf465d01f5ad",
+        "local_sha": "c9986309d0cfb4bcf43a43b82e37dafeeb94c774",
+        "remote_sha": "c9986309d0cfb4bcf43a43b82e37dafeeb94c774",
+        "board_version": 1389,
+        "receipt": "Fast-forward push and exact remote readback at 16:51:41. Published hash-checked snapshot; originating control board had already advanced to 1390."
+      },
+      "unity_r18": {
+        "branch": "codex/virtual-hand-cycle01-r18-integration",
+        "local_sha": "4a3b32180585f18728c2e25b9f7431be3dfe665c",
+        "remote_sha": "4a3b32180585f18728c2e25b9f7431be3dfe665c"
+      },
+      "unity_r19": {
+        "branch": "codex/virtual-hand-physical-grasp-r19",
+        "local_sha": "885f5a78d4a706ed5f7273a0da03e4af5cdc6223",
+        "remote_sha": "885f5a78d4a706ed5f7273a0da03e4af5cdc6223",
+        "receipt": "Already advanced by the external session; independently fetched"
+      },
+      "bci_research": {
+        "branch": "codex/virtual-hand-research-r16-20261201",
+        "remote_sha": "99382ba291ea534a6133d247e9d9f9251cf4072b"
+      },
+      "withheld": "GLM candidates returned for rework. DeepSeek and Stage 2 worktrees contain unstaged development. Worker raw editor logs withheld."
+    },
+    "chrome": {
+      "due": true,
+      "active_conversation": "https://chatgpt.com/g/g-p-6af13384f45c8191aaac913d8e03bac5-bci/c/6b067227-bfb0-83ec-9b7c-063f4442d2be",
+      "target_title": "检查虚拟手问题",
+      "exchange_id": "cycle01-review-15-20261202-1613",
+      "status": "DECIDED",
+      "new_send": true,
+      "reply_verified": true,
+      "sent_observed_at": "2026-12-02T16:36:08.585+08:00",
+      "model_ui": "GPT-5.6 Sol, 5.6 Pro, 5/5",
+      "backend_route": "UNVERIFIED",
+      "historical_pending": "cycle01-review-14-20261201",
+      "evidence": "logs/chrome/cycle01-review-15-20261202-1613.send.md",
+      "browser_transport": "Chrome tab binding timed out. Native Windows Chrome verified target, selection and message.",
+      "reply_observed_at": "2026-12-02T16:45:21.517+08:00",
+      "reply_evidence": "logs/chrome/cycle01-review-15-20261202-1613.reply-observation.md",
+      "reply_body_scope": "Accessible original body; embedded objects missing in text extraction",
+      "decision": "MODIFY",
+      "decision_path": "evidence/automation/cycle01-review-15-20261202-1613-decision.md",
+      "task_updates": [
+        "CODEX-H10-001 v4",
+        "H09 and H11 adjudication notes",
+        "Blackboard region 00"
+      ],
+      "validator": "validate-120 PASS; real transmission, reply, decision, persistence"
+    },
+    "completed_at": "2026-12-02T16:51:41.4555014+08:00",
+    "publication_snapshot": {
+      "version": 1389,
+      "sha256": "f966e7c36ccdef43f88d8b1c475780ec088b2818bf58e04e408031032ff445b8",
+      "ready_by_owner": {
+        "glm": 2,
+        "deepseek": 1,
+        "codex": 8
+      },
+      "review_pending_after_cutoff": [
+        "GLM-H17-101",
+        "GLM-H17-103",
+        "GLM-H17-104"
+      ],
+      "workspace_audit": {
+        "active": 29,
+        "clean": 27,
+        "in_progress_dirty": 2,
+        "missing_dependencies": 0,
+        "cycles": 0,
+        "ready_workdir_violations": 0
+      }
+    },
+    "live_after_publish": {
+      "version": 1390,
+      "sha256": "2496a584fdcb40cafbac88f0f3415ad91b44348774620d1065ba9396f98f7f4d",
+      "ready_by_owner": {
+        "glm": 1,
+        "deepseek": 1,
+        "codex": 8
+      },
+      "new_claim": "GLM-H17-105"
+    }
+  },
+  "hourly_20261202_1517": {
+    "trigger_id": "neuralife-60-120-chrome@2026-12-02T07:17:15.536Z",
+    "completed_at": "2026-12-02T15:38:22+08:00",
+    "coverage_cutoff": "2026-12-02T15:24:55+08:00",
+    "evidence_path": "evidence/reviews/hb-20261202-1517.md",
+    "host_route": "gpt-6.2-sol",
+    "formal_development_route": "gpt-5.6-sol medium",
+    "development_route_match": false,
+    "board": {
+      "version": 1341,
+      "sha256": "b8d6fe11ad4a59229e25a4300d893d593ed3060101c2a467612edf9b7b57921f",
+      "total": 209,
+      "states": {
+        "ACCEPTED": 93,
+        "BLOCKED": 3,
+        "CANCELLED": 8,
+        "IN_PROGRESS": 2,
+        "READY": 12,
+        "REVIEW_PENDING": 1,
+        "REWORK": 12,
+        "TODO": 78
+      },
+      "ready_by_owner": {
+        "glm": 5,
+        "deepseek": 1,
+        "codex": 6
+      },
+      "new_ready_count": 3,
+      "new_ready": [
+        "GLM-H17-101",
+        "GLM-H17-104",
+        "DS-H10-021"
+      ],
+      "released_through_board_version": 1336,
+      "capacity_target": 6,
+      "worker_ready_count": 6,
+      "remaining_todo": "Capacity satisfied. R19 final integration still depends on independent H08/H09/H10/H11. Provider-dependent work still needs compatibility/replay; commercial/physical provenance requires corrected admission gates."
+    },
+    "scheduler": {
+      "windows_last_checked_tick": "2026-12-02T15:35:04+08:00",
+      "exit": 0,
+      "missed_windows_runs": 0,
+      "central_handoffs_are_model_invocations": false,
+      "loop_mode": "one_shot",
+      "cycle_deadline": "2026-12-03T10:51:17+08:00",
+      "paid_budget_cny": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash max",
+      "sessions": [
+        "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+        "sess_312cec11-0f10-4ed2-b12b-48be483bd2cd",
+        "sess_269831f8-157c-4755-837a-6952302ad637"
+      ],
+      "route_evidence": "The active native model-I/O records contain providerId new-provider, model glm-5.3-flash and max; correlated at session level only.",
+      "reviewed": {
+        "GLM-H07-103": {
+          "sha": "d10946063732afb697b44342dfdbe862e214c279",
+          "reviewed_task_version": 5,
+          "decision": "REWORK",
+          "evidence": "5/5 XML verified; no TrackingLab.unity or exported per-frame trace; cross-talk counter only resets to zero. Add live software scene entry, committed >=3000 input/output frames, a swap fault and recomputable recovery/side counts."
+        },
+        "GLM-H08-022": {
+          "sha": "b7aba58b56e2ebbba1edc9faa9027594a983eaf1",
+          "reviewed_task_version": 7,
+          "decision": "REWORK",
+          "evidence": "Independent EditMode 17/17 exit 0. Required-joint evidence never affects EvaluateEligibility; stale frame can replace latest evidence; no production caller or epoch/seq in ReplayTrace. Gate before contact, bind the episode to exact frame and demonstrate missing-tip and stale-frame refusals."
+        },
+        "GLM-H10-102": {
+          "sha": "76240b83b98a4b9451639e76abdb9178c1790aa7",
+          "reviewed_task_version": 18,
+          "decision": "REWORK",
+          "evidence": "XML 19/19 verified. First sample bypasses newer-time check, blank epoch keeps bypassing it, zero-norm quaternion admitted and initial measured orientation assumed identity. Use real initial frame, strict non-empty lineage and distinguish signed net angle from traveled arc. Remove raw editor metadata from publishable evidence."
+        },
+        "GLM-H12-101": {
+          "sha": "85080ca358d3439d06c9918a74eacadd5344b8e1",
+          "reviewed_task_version": 31,
+          "decision": "REWORK",
+          "evidence": "Sided mapping is improved. Update calls the bridge but the normal scene has no Host binding to the non-serialized joint source or ongoing authorization/loss path. Public hostAuthorized is test or caller set. Prove actual authorized contact ingress in PlayMode, revoke/cancel by source epoch, and coordinate the single shared ingress/type with H12-102."
+        },
+        "GLM-H12-102": {
+          "sha": "eb3021228e0eb1800c4bdd57204a9dae432e9012",
+          "reviewed_task_version": 34,
+          "decision": "REWORK",
+          "evidence": "Independent EditMode 21/21 exit 0. Thumb/Index split confirmed. Down then Up before TypeGrantedPresses drops thumb because released key is absent, while letter history can type without its terminal. Add atomic ordered Down/terminal replay or explicit refusal semantics and a same-batch repeat test."
+        },
+        "GLM-H17-102": {
+          "sha": "0ffccfc7dacbb2ba64c4fe7de29aee167015b285",
+          "reviewed_task_version": 5,
+          "decision": "REWORK",
+          "evidence": "Independent PySide6 offscreen 7/7 exit 0 including actual S-01. Input only discrete direction/sequence, no axes, deadzone, hysteresis, timestamp, epoch or provenance. Add versioned admission sample and compare per-step direct-host and adapter events for move, push and wall block."
+        }
+      },
+      "active_after_review": [
+        {
+          "id": "GLM-H12-102",
+          "state": "IN_PROGRESS",
+          "version": 36,
+          "updated_at": "2026-12-02T15:35:22+08:00"
+        },
+        {
+          "id": "GLM-H12-105",
+          "state": "REVIEW_PENDING",
+          "version": 5,
+          "updated_at": "2026-12-02T15:34:22+08:00"
+        }
+      ]
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "native_interval_min": 30,
+      "formal_interval_min": 90,
+      "native_delivery_checked": "2026-12-02T15:30:00.054+08:00",
+      "reviewed": {
+        "DS-H07-101": {
+          "sha": "09c4bef2635a8959b0747017f5bc4c1b75d2861d",
+          "reviewed_task_version": 4,
+          "decision": "REWORK",
+          "evidence": "Independent 34/34 exit 0. Symmetric axes produce unequal estimates, velocity uncorrected; 0.48s missing interval resamples into 31 samples with zero resets. Implement per-axis covariance/velocity update, gap lineage/valid truth and synthetic provenance; correct the session ID."
+        },
+        "DS-H12-101": {
+          "sha": "93a2fe2e5e4a44bc95366f1281f42ad3a5843475",
+          "reviewed_task_version": 4,
+          "decision": "REWORK",
+          "evidence": "Independent 30/30 exit 0. Position (10,10,-0.01)m outside the 19mm-grid keyboard produces a P; stale gap increments cancel while leaving that terminal. Add bounded key hit volume, accepted source gate, correct release/cancel bookkeeping and independent confusion denominators."
+        },
+        "DS-H14-101": {
+          "sha": "10ef5a671f1bced396a9d92cfe58a0fbea559a4b",
+          "reviewed_task_version": 4,
+          "decision": "REWORK",
+          "evidence": "Independent 30/30 exit 0. Cannot qualify a real replication by hashing an unrelated test source; reject without a verified pinned dataset and loaded-trial binding. Cross-subject fold admitted all 3 overlapping subjects and F1=1.0; enforce actual group separation. Authorized data shortage stays open."
+        },
+        "DS-H16-101": {
+          "sha": "049eb5248f2de7689c10ab0308befe9026649a5a",
+          "reviewed_task_version": 4,
+          "decision": "REWORK",
+          "evidence": "Independent 39/39 exit 0. Structural checker exists; immutable source freeze also requires versioned original instrument sources/measurement fields/licences and machine-readable manifest/results. Produce real permitted metadata with missing source/Chinese/clinical evidence labelled OPEN."
+        },
+        "DS-H18-101": {
+          "sha": "158a1665c75119098bb938fa6d49d1271383194e",
+          "reviewed_task_version": 4,
+          "decision": "REWORK",
+          "evidence": "Independent 35/35 exit 0. 31 database rows including a duplicate ID incorrectly produce 30 verified and 0 mismatch. Refuse duplicate/conflicting IDs. Submit the 30 actual literature reconciliations requested by the freeze, with evidence grade and inaccessible fields OPEN."
+        }
+      }
+    },
+    "r19": {
+      "commit": "7f20dc4b0a6f21b429d3d7a3f2ec8a5825788f7a",
+      "pr_head_match": true,
+      "scope": "Unity simulation only according to existing independent acceptance",
+      "tests_submitted_passed": 23,
+      "manifest_matches": 46,
+      "scenario_evaluations_match": 12,
+      "provider_model_session": "UNVERIFIED",
+      "independent_unity_rerun": "R19 Unity project already open; hashes and traces were revalidated. Independent integration gates remain."
+    },
+    "codex_gate_followup": {
+      "status": "DRAFT_NEEDS_ADMIN_REGISTRATION",
+      "candidate": "task_batches/hb-20261202-1517/CODEX-H18-029.v1.json",
+      "draft_baseline": "9973d8281cbd6efbb88eff98f3202834dbf34c9f",
+      "reason": "Role-bound gateway rejects add-task. Separate documented administrative role-token environment was unavailable.",
+      "held_tasks": [
+        "GLM-H12-104",
+        "GLM-H18-102"
+      ]
+    },
+    "publish": {
+      "bci_coordination": {
+        "branch": "codex/virtual-hand",
+        "local_sha": "fb7787f2e4bc7c6a70e41e5b25bda06f8753e2a6",
+        "remote_sha": "fb7787f2e4bc7c6a70e41e5b25bda06f8753e2a6",
+        "board_version": 1340,
+        "board_sha256": "f303b8fdd890de4c907142dce5ec54034acbe18e502511da894da2ef011a3378",
+        "receipt": "Scoped fast-forward, exact remote readback. Only coordination metadata, active specs, drafts and redacted review."
+      },
+      "unity_r18": {
+        "branch": "codex/virtual-hand-cycle01-r18-integration",
+        "local_sha": "4a3b32180585f18728c2e25b9f7431be3dfe665c",
+        "remote_sha": "4a3b32180585f18728c2e25b9f7431be3dfe665c",
+        "receipt": "Exact readback; no new admitted source to publish."
+      },
+      "unity_r19": {
+        "branch": "codex/virtual-hand-physical-grasp-r19",
+        "local_sha": "7f20dc4b0a6f21b429d3d7a3f2ec8a5825788f7a",
+        "remote_sha": "7f20dc4b0a6f21b429d3d7a3f2ec8a5825788f7a",
+        "receipt": "Existing published source and PR head verified; subsequent R19 integration gates apply."
+      },
+      "bci_research_r16": {
+        "branch": "codex/virtual-hand-research-r16-20261201",
+        "local_base_sha": "99382ba291ea534a6133d247e9d9f9251cf4072b",
+        "remote_sha": "99382ba291ea534a6133d247e9d9f9251cf4072b",
+        "receipt": "Readback and clean task baseline object; no new accepted candidate on the authorized publication branch."
+      },
+      "candidate_publication": "11 reviewed worker candidates require rework. No task branches or raw logs were pushed."
+    },
+    "chrome": {
+      "due": false,
+      "conversation": "https://chatgpt.com/g/g-p-6af13384f45c8191aaac913d8e03bac5-bci/c/6b067227-bfb0-83ec-9b7c-063f4442d2be",
+      "new_send": false,
+      "next_trigger_includes_full_review": true,
+      "pending_historical_exchange_id": "cycle01-review-14-20261201"
+    }
+  },
+  "hourly_20261202_1409": {
+    "trigger_id": "neuralife-60-120-chrome@2026-12-02T06:09:44.298Z",
+    "completed_at": "2026-12-02T14:46:40+08:00",
+    "evidence_path": "evidence/reviews/hb-20261202-1409.md",
+    "coverage_cutoff": "2026-12-02T14:25:59+08:00",
+    "host_route": "gpt-6.2-sol",
+    "formal_development_route": "gpt-5.6-sol medium",
+    "development_route_match": false,
+    "board": {
+      "version": 1279,
+      "sha256": "b013c7f1d6e3354db5ecef87f0dabce7d8be9d2ead4d91cebec1724fc0baeac3",
+      "total": 209,
+      "states": {
+        "ACCEPTED": 89,
+        "READY": 19,
+        "TODO": 83,
+        "BLOCKED": 1,
+        "IN_PROGRESS": 3,
+        "CANCELLED": 8,
+        "REVIEW_PENDING": 4,
+        "REWORK": 2
+      },
+      "ready_by_owner": {
+        "glm": 5,
+        "deepseek": 4,
+        "codex": 10
+      },
+      "new_ready_count": 5,
+      "new_ready": [
+        "GLM-H07-103",
+        "GLM-H12-105",
+        "GLM-H17-102",
+        "GLM-H17-103",
+        "GLM-H17-105"
+      ],
+      "released_at_board_version": 1254,
+      "claimed_from_release": "GLM-H07-103",
+      "deepseek_remaining_gate": "H10-021 waits on the R19 trace interface; H03/H04/H18 candidates retain device/data/task gates. Current bank includes READY, REWORK and active H12-101."
+    },
+    "scheduler": {
+      "windows_last_checked_tick": "2026-12-02T14:40:04+08:00",
+      "exit": 0,
+      "missed_windows_runs": 0,
+      "central_handoffs_are_model_invocations": false,
+      "cycle_deadline": "2026-12-03T10:51:17+08:00",
+      "paid_budget_cny": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "parallel_sessions": [
+        "sess_312cec11-0f10-4ed2-b12b-48be483bd2cd",
+        "sess_269831f8-157c-4755-837a-6952302ad637"
+      ],
+      "route_evidence": "Native model I/O and guarded task transitions. No one-to-one native schedule-to-commit receipt for each submitted branch.",
+      "reviewed": {
+        "GLM-H01-104": {
+          "sha": "e4b86c2ea4cd893b5abb73fc295883000f112471",
+          "tests": "Independent EditMode 11/11 exit 0",
+          "decision": "ACCEPTED"
+        },
+        "GLM-H12-102": {
+          "sha": "c97082c5b25c1d570f2de800b10a36e703ac7f89",
+          "tests": "R8 submitted 19/19",
+          "decision": "REWORK: thumb still aliases same-side Index"
+        },
+        "GLM-H08-022": {
+          "sha": "f1b6216ba10ac1d2dc1766a687b44e4263c201c2",
+          "tests": "EditMode XML 13/13 verified",
+          "decision": "REWORK: missing required-joint frame data and mismatched-object terminal"
+        },
+        "GLM-H12-101": {
+          "sha": "6517c61b0b9d3701787c4c1a587cb3b7046c59ed",
+          "tests": "EditMode XML 22/22 verified",
+          "decision": "REWORK: scene entry and finger identity missing"
+        }
+      },
+      "later_pending": [
+        "GLM-H07-103",
+        "GLM-H08-022",
+        "GLM-H12-101",
+        "GLM-H12-102"
+      ]
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "latest_native_delivery": "2026-12-02T14:30:00.052+08:00",
+      "native_interval_min": 30,
+      "formal_interval_min": 90,
+      "active": "DS-H12-101",
+      "reviewed": {
+        "DS-H10-020": {
+          "sha": "570c62701d660955cf65393b4568792bd0a1ccb2",
+          "tests": "Independent 32/32 and 15/15 cases",
+          "decision": "ACCEPTED"
+        },
+        "DS-H14-023": {
+          "sha": "08c8b3fc6383ea4d2f807cb0dba9418e9f9e49e9",
+          "tests": "Independent 29/29, byte-identical case artifact",
+          "decision": "REWORK: confidence gate, causality, metric exceptions and ablation"
+        },
+        "DS-H15-023": {
+          "sha": "adb34d8d6b933149fe5a5bc2204930a6882e07f1",
+          "tests": "Independent 53/53",
+          "decision": "REWORK: full-rank holdout and joint-time projection"
+        }
+      }
+    },
+    "publish": {
+      "bci_coordination": {
+        "branch": "codex/virtual-hand",
+        "local_sha": "c16914a96f709632987cfd29b94ad643e8f778dd",
+        "remote_sha": "c16914a96f709632987cfd29b94ad643e8f778dd",
+        "ready_release_commit": "235939b28d4ea4981d477117650f922e78bf0a6a",
+        "receipt": "Fast-forward push and exact remote readback"
+      },
+      "unity_r18": {
+        "branch": "codex/virtual-hand-cycle01-r18-integration",
+        "local_sha": "4a3b32180585f18728c2e25b9f7431be3dfe665c",
+        "remote_sha": "4a3b32180585f18728c2e25b9f7431be3dfe665c"
+      },
+      "bci_research_r16": {
+        "branch": "codex/virtual-hand-research-r16-20261201",
+        "local_sha": "99382ba291ea534a6133d247e9d9f9251cf4072b",
+        "remote_sha": "99382ba291ea534a6133d247e9d9f9251cf4072b"
+      },
+      "worker_branches": "Task-level acceptances await the existing integration/release steps. R19 has uncommitted sources and trajectories."
+    },
+    "chrome": {
+      "due": true,
+      "active_conversation": "https://chatgpt.com/g/g-p-6af13384f45c8191aaac913d8e03bac5-bci/c/6b067227-bfb0-83ec-9b7c-063f4442d2be",
+      "target_title": "检查虚拟手问题",
+      "automation_target_verified": true,
+      "board_target_verified": true,
+      "exchange_id": "cycle01-review-14-20261201",
+      "previous_exchange_status": "SENT_AWAITING_REPLY, exact message and reply unconfirmed in active historical conversation",
+      "new_send": false,
+      "highest_model_route_verified": false,
+      "blocker": "Binding the confirmed Chrome tab timed out. Earlier visible strength was 4 of 5, with no model confirmation. An alternate chat restore action was requested while the target was temporarily different, and its completion was not verified."
+    }
+  },
+  "hourly_20261201_195112": {
+    "trigger_key": "neuralife-60-120-chrome@2026-12-01T11:51:12.974Z",
+    "host_model": "gpt-6.2-sol",
+    "required_development_model": "gpt-5.6-sol medium",
+    "evidence_path": "evidence/reviews/codex-heartbeat-review-20261201-1951.md",
+    "blackboard_version_after_review": 851,
+    "tasks": 207,
+    "accepted": 66,
+    "ready_total": 23,
+    "ready_released": 0,
+    "ready_by_role": {
+      "glm": 13,
+      "deepseek": 1,
+      "codex": 9
+    },
+    "ready_release_reason": "The global queue has 23 READY. GLM has 13. DHS has one READY, two IN_PROGRESS and two REWORK. Its additional candidates lack isolated checkout/source freeze or have task dependencies pending. Existing work supersedes new release.",
+    "scheduler": {
+      "last_tick": "2026-12-01T19:50:04+08:00",
+      "exit_code": 0,
+      "last_central_handoff": "codex-full-review-chrome at 19:00:05 +08:00",
+      "central_model_completions": 0
+    },
+    "glm": {
+      "model": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "actual_native_acks": [
+        {
+          "session": "sess_312cec11-0f10-4ed2-b12b-48be483bd2cd",
+          "at": "19:20:13.424+08:00"
+        },
+        {
+          "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+          "at": "19:33:14.112+08:00"
+        },
+        {
+          "session": "sess_269831f8-157c-4755-837a-6952302ad637",
+          "at": "19:40:13.945+08:00"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "GLM-H08-021",
+          "state": "REWORK",
+          "sha": "20403d6",
+          "tests": "18/18 submitted",
+          "evidence": "Frame identities are immutable on snapshots and immediate repeated A/A is refused. The per-hand equality gate still admits A/B/A with a newer caller timestamp, and sequence zero explicitly bypasses identity. It also commits the watermark before validating observations, so a corrected retry of a malformed frame is silently dropped. Enforce monotonic authoritative epoch/sequence admission with nonzero identity, validate the whole frame first, and test delayed same- and old-epoch frames. Preserve the required non-keyboard PlayMode and DS oracle differential as explicit exit gates."
+        },
+        {
+          "id": "GLM-H02-106",
+          "state": "REWORK",
+          "sha": "1bb7227",
+          "tests": "15/15 submitted",
+          "evidence": "Reciprocal donor validity is now computed before mixing and no second composer was vendored. ComposeTargets still returns a complete 20-value zero-filled command if seed is omitted, overriding held opposition/spread and refused channels if consumed. Make a finite existing frame mandatory for full-vector output or expose an explicit write mask. A seed containing NaN is currently copied unchanged. Verify invalid targets leave prior values intact without caller opt-in."
+        },
+        {
+          "id": "GLM-H07-102",
+          "state": "REWORK",
+          "sha": "cda595e",
+          "tests": "17/17 submitted",
+          "evidence": "Held now requires a live matching object. The new epoch floor compares an ingress FingerContactEvent.Sequence to a supervisor-generated reset marker sequence; these counters advance independently and zero bypasses the floor. A valid producer that restarts at sequence 1 can be refused at boot/recovery and a high-sequence stale event can pass. Use an explicit upstream epoch at entry and keep producer/output order separate. Test producer restart and delayed prior-epoch events with higher sequence."
+        },
+        {
+          "id": "GLM-H08-102",
+          "state": "REWORK",
+          "sha": "e29b02f",
+          "tests": "14/14 submitted",
+          "evidence": "Duplicate valid timestamps are gated. The invalid-sample branch executes before the chronological check, so an old invalid sample can cancel a newer hold. A current object B observation still synthesizes normal Up for A, while the canonical state machine emits Cancel(ObjectSwitch). Bind the policy to the existing state machine and validate sample identity before either terminal path. Test stale invalid and object-switch causality."
+        },
+        {
+          "id": "GLM-H12-101",
+          "state": "REWORK",
+          "sha": "2d708b9",
+          "tests": "11/11 submitted",
+          "evidence": "Positioned Down checks the canonical key and deduplicates the same episode. Up accepts only a finger, so an Up from an old episode ends a newer hold, and a second Down overwrites the active finger immediately. Use the stored live episode ID on Down and all terminals, and demonstrate through the scene caller with typed authorization from existing contact logic."
+        },
+        {
+          "id": "GLM-H12-102",
+          "state": "REWORK",
+          "sha": "86bab28",
+          "tests": "9/9 submitted",
+          "evidence": "Single-release now checks episode/time and text replay is deduplicated. ReleaseAll still clears every hold even for NaN and pre-acquisition time, and the bridge still uses the duplicate KeyboardLab Aim/Confirm API. Use validated explicit cancel or epoch-reset semantics, distinguish normal release from abort, and share the canonical positioned contact and text path with H12-101 instead of vendoring the older layout."
+        }
+      ]
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "native_delivery": "19:30:00.049+08:00",
+      "active": {
+        "DS-H10-020": "5b2b105 clean baseline",
+        "DS-H15-023": "6830307 with uncommitted source-only rework; existing tests independently 26/26, projection still decodes first row"
+      },
+      "rework": {
+        "DS-H16-021": "417526f clean prior submission",
+        "DS-H17-021": "902029b clean prior submission"
+      },
+      "new_commits": 0
+    },
+    "publication": {
+      "unity": {
+        "branch": "codex/virtual-hand-cycle01-r16-capability",
+        "local": "86c6bd2c835d909143269427c99bbee3ce9c5c5f",
+        "remote": "86c6bd2c835d909143269427c99bbee3ce9c5c5f",
+        "status": "NO_NEW_ACCEPTED_COMMIT",
+        "integrated_r17_remote": "absent",
+        "astra_r17_remote": "8ed6e7540fa200c4a0e8c58ba790e85aac48d717"
+      },
+      "research": {
+        "branch": "codex/virtual-hand-research-r16-20261201",
+        "local": "3a7bdc1391b4f26cd0a5333f8533a57bcfd5219f",
+        "remote": "3a7bdc1391b4f26cd0a5333f8533a57bcfd5219f",
+        "status": "NO_NEW_ACCEPTED_COMMIT"
+      }
+    },
+    "chrome": {
+      "state": "NOT_DUE_THIS_TRIGGER",
+      "previous": "cycle01-review-13b-20261201",
+      "previous_state": "DECIDED"
+    }
+  },
+  "hourly_20261201_185342": {
+    "trigger_key": "neuralife-60-120-chrome@2026-12-01T10:53:42.000Z",
+    "host_model": "gpt-6.2-sol",
+    "required_development_model": "gpt-5.6-sol medium",
+    "evidence_path": "evidence/reviews/codex-heartbeat-review-20261201-1853.md",
+    "blackboard_version_after_review": 829,
+    "tasks": 207,
+    "accepted": 66,
+    "ready_total": 23,
+    "ready_released": 0,
+    "ready_by_role": {
+      "glm": 13,
+      "deepseek": 1,
+      "codex": 9
+    },
+    "ready_release_reason": "GLM has 13 READY and DS has two active, two rework, and one READY. Remaining uncovered DS candidates need an isolated checkout/source freeze or have unmet dependencies. The global queue exceeds six.",
+    "scheduler": {
+      "last_tick": "2026-12-01T19:00:04+08:00",
+      "exit_code": 0,
+      "last_central_handoff": "codex-full-review-chrome at 19:00:05 +08:00",
+      "central_model_completions": 0
+    },
+    "glm": {
+      "model": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "actual_native_acks": [
+        {
+          "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+          "at": "18:33:12.679+08:00"
+        },
+        {
+          "session": "sess_269831f8-157c-4755-837a-6952302ad637",
+          "at": "18:40:12.544+08:00"
+        },
+        {
+          "session": "sess_312cec11-0f10-4ed2-b12b-48be483bd2cd",
+          "at": "18:20:12.033+08:00"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "GLM-H06-102",
+          "state": "ACCEPTED",
+          "evidence": "Clean exact head 5b93379566ad860f83f57d815e1023ddea4bf3ae. Independent ArmReachGeometryTests 11/11, Unity exit 0. Finite shoulder/radius/endpoint refusal, per-sample in-annulus checks and inner/outer SeatedArmSolver boundary comparison verified. Accepted scoped analytic utility with existing solver unchanged."
+        },
+        {
+          "id": "GLM-H12-151",
+          "state": "ACCEPTED",
+          "evidence": "Clean exact head 45afe8860903eca80546eae08fc5dd6597301ca3. Independent VirtualKeyboardGeometryTests 13/13, Unity exit 0. Checked micrometre conversion and signed slab arithmetic, long-domain index validation, fixed 19 mm layout, scene/probe parity. Accepted geometry-only candidate with contact and text authority excluded."
+        },
+        {
+          "id": "GLM-H08-021",
+          "state": "REWORK",
+          "evidence": "Clean 88b900e, submitted 15/15. Fresh/Measured/device predicate and same-time cancellation change are visible. Snapshot still labels the same newest sample Fresh on every read and ProcessFrame uses caller time without consuming a frame identity, so repeated reads with increasing caller time can turn one observation into a Down. Use actual sample identity, ingress time and epoch for admission; validate non-keyboard PlayMode and the specified DS oracle differential, still marked deferred in the report."
+        },
+        {
+          "id": "GLM-H02-106",
+          "state": "REWORK",
+          "evidence": "Clean 5a6d799, submitted 12/12; duplicate composer removed. ComposeTargets initializes donorValid inside the same loop that consumes all donors. Thus index 0 ignores a valid index 1 donor while index 1 sees index 0; test reciprocal mirrored impulses and compute all donor validity before composition. Require an explicit seed or write mask at the public write boundary; absent seed still emits zero values for nonowned channels."
+        },
+        {
+          "id": "GLM-H07-102",
+          "state": "REWORK",
+          "evidence": "Clean 5ee3bde; independent Unity 15/15 exit 0. Initial gate and wrong-object terminals fixed. Submit still forwards Held without matching active (finger,ObjectId) and resets have no explicit event epoch admission. A Held from before loss can pass immediately after recovery despite no new Down. Guard live Held identity and reject producer entries from expired episode/source, then test post-recovery late Held."
+        },
+        {
+          "id": "GLM-H08-102",
+          "state": "REWORK",
+          "evidence": "Clean a10cd74, submitted 11/11. Step never checks FingerContactSample.Valid; same-timestamp duplicate (stale check is strictly less) can advance debounce and cause Down. An observation of object B can produce Held or terminate object A using A's ID. Put thresholds and suppression on the existing FingerContactStateMachine event path, check sample validity, object and unique frame identity before updating."
+        },
+        {
+          "id": "GLM-H12-101",
+          "state": "REWORK",
+          "evidence": "Clean 183d4d6 (board cites prior 239132c), independent Unity 9/9. Canonical keyboard geometry blob matches accepted H12-151. Press still accepts a free caller boolean with no event/episode ID, so sending the same authorized probe twice appends twice; heldByFinger is never populated. Consume typed authorized Down with explicit episode/key identity and wire it through a keyboard lab caller or scene. Show 26 keys plus duplicate and loss discriminators."
+        },
+        {
+          "id": "GLM-H12-102",
+          "state": "REWORK",
+          "evidence": "Clean 7f541bf, submitted 8/8. New episode ID blocks stale different-episode release but Release ignores timeSeconds, accepting NaN and pre-acquisition times. TypeGrantedPresses can replay the same granted result or accept a caller-constructed result and still use old Aim/Confirm from a duplicate KeyboardLab. Consume the canonical positioned contact path and validate timing, provenance and one text append per authorized episode."
+        }
+      ]
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "native_delivery": "18:30:00.046+08:00",
+      "projection_last_write": "18:30:36+08:00",
+      "active": {
+        "DS-H10-020": "5b2b105 clean baseline",
+        "DS-H15-023": "6830307 clean prior submission"
+      },
+      "rework": {
+        "DS-H16-021": "417526f clean prior submission",
+        "DS-H17-021": "902029b clean prior submission"
+      },
+      "new_commits": 0
+    },
+    "publication": {
+      "unity": {
+        "branch": "codex/virtual-hand-cycle01-r16-capability",
+        "parent": "e9a30c710f32e0d7acf1cc163eee62a8a7867d28",
+        "local": "86c6bd2c835d909143269427c99bbee3ce9c5c5f",
+        "remote": "86c6bd2c835d909143269427c99bbee3ce9c5c5f",
+        "status": "PUSH_VERIFIED",
+        "tests": "24/24 exit 0",
+        "integrated_r17_remote": "absent",
+        "astra_r17_remote": "8ed6e7540fa200c4a0e8c58ba790e85aac48d717"
+      },
+      "research": {
+        "branch": "codex/virtual-hand-research-r16-20261201",
+        "local": "3a7bdc1391b4f26cd0a5333f8533a57bcfd5219f",
+        "remote": "3a7bdc1391b4f26cd0a5333f8533a57bcfd5219f",
+        "status": "NO_NEW_RESEARCH_COMMIT"
+      }
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-13b-20261201",
+      "supersedes_unsent": "cycle01-review-13-20261201",
+      "state": "DECIDED",
+      "model_ui": "GPT-5.6 Sol selected, 5.6 Pro, reasoning slider rightmost; backend unverified",
+      "sent_at": "2026-12-01T18:58:43+08:00",
+      "reply_at": "2026-12-01T19:04:31+08:00",
+      "decision": "MODIFY",
+      "blackboard_message_ids": [
+        "MSG-CHROME-13B-R17-CONTACT-SCENE",
+        "MSG-CHROME-13B-GLM-H09-SAMPLING"
+      ]
+    }
+  },
+  "hourly_20261201_175141": {
+    "trigger_key": "neuralife-60-120-chrome@2026-12-01T09:51:41.129Z",
+    "host_model": "gpt-6.2-sol",
+    "required_development_model": "gpt-5.6-sol medium",
+    "scope": "supervision, independent evidence review and scoped publication",
+    "evidence_path": "evidence/reviews/codex-heartbeat-review-20261201-1751.md",
+    "blackboard_version_after_review": 800,
+    "tasks": 207,
+    "accepted": 64,
+    "ready_total": 23,
+    "ready_released": 0,
+    "ready_by_role": {
+      "glm": 13,
+      "deepseek": 1,
+      "codex": 9
+    },
+    "ready_release_reason": "The overall READY pool exceeds six. GLM has 13 READY and DeepSeek has two IN_PROGRESS and two REWORK with one READY. DeepSeek next candidates still lack checked-out isolated worktrees and frozen source receipts. Other candidates retain unmet prerequisites.",
+    "scheduler": {
+      "last_tick": "2026-12-01T17:55:04+08:00",
+      "windows_task_exit": 0,
+      "latest_central_handoffs": [
+        "codex-light-review",
+        "glm-engineering"
+      ],
+      "central_model_completions": 0
+    },
+    "glm": {
+      "model": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "native_acks": [
+        {
+          "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+          "at": "2026-12-01T17:33:11.446+08:00"
+        },
+        {
+          "session": "sess_269831f8-157c-4755-837a-6952302ad637",
+          "at": "2026-12-01T17:40:11.329+08:00"
+        }
+      ],
+      "in_progress": {
+        "id": "GLM-H08-102",
+        "head": "8c053ab",
+        "clean": false
+      },
+      "reviews": [
+        {
+          "id": "GLM-H08-021",
+          "state": "REWORK",
+          "evidence": "Commit 1155a53 clean and submitted XML 9/9. Tip indices, side refusal and previously held segment fix verified. FrameContactAdapter.ConsumePose still ignores Measured, Provenance and freshness; PoseReconstructionBuffer.Snapshot returns HeldCurrentSegment even when replaying the last valid joint. Thus stale/predicted pose can drive an EngineCollision event. CancelLostHand/ResetSegment call Step with the same time and the existing FSM rejects <= last time before testing validity, so a same-frame loss can leave an active episode alive. Add fresh authorized versus same-segment held/predicted traces and same-time loss/epoch revocation, plus required DS oracle differential/non-keyboard validation."
+        },
+        {
+          "id": "GLM-H07-102",
+          "state": "REWORK",
+          "evidence": "Commit c9a2403 clean and submitted XML 12/12. Submit removes active episode by finger only despite storing its object ID, so a late Up/Cancel for object A tears down an active object B on the same finger. The initial gate also accepts contact before first measured Report. Key terminal handling by episode ObjectId, guard initial admission, and prove wrong-object Up and Cancel both preserve a current episode before/after recovery."
+        },
+        {
+          "id": "GLM-H02-106",
+          "state": "REWORK",
+          "evidence": "Commit cc3f408 clean and submitted XML 9/9. ComposeTargets starts a zero-filled 20-value output with no per-channel write mask; five opposition/spread channels and each rejected finger are returned as zero, so a caller can overwrite existing controls. Coupling excludes only nonfinite neighbors and clips a finite out-of-contract input to 1, letting a refused source move another finger. Keep nonowned/rejected channels masked or preserve seeded control values, reject all out-of-contract donor targets, and consume the single existing R16 composer rather than shipping an additional copy."
+        },
+        {
+          "id": "GLM-H12-151",
+          "state": "REWORK",
+          "evidence": "Commit e4ea042 clean and submitted XML 9/9. Finite but unrepresentable metres reach an unchecked double-to-long conversion, and the normal slab calls Math.Abs(long.MinValue), which throws. The column is narrowed to int before validating a long range, so huge finite X can alias a key. Guard ranges before conversion and narrowing; use signed slab comparisons. Add maximum finite and exact minimum-micrometre regression cases. Existing 26-key mapping tests remain useful."
+        },
+        {
+          "id": "GLM-H06-102",
+          "state": "REWORK",
+          "evidence": "438763a clean, supersedes the 1887934 board short SHA. Exact-head independent Unity ArmReachGeometryTests 9/9 exit 0. Public SampleReachablePoses checks profile and count but not the shoulder position, then marks every output WithinReach=true even with NaN/Infinity shoulder coordinates or an overflowing radius. Add finite shoulder and computed-result rejection, and compare annulus boundaries with the production solver. Targeted XML/log are in local Windows TEMP as Neuralife-1751-GLM-H06-102.*."
+        },
+        {
+          "id": "GLM-H12-101",
+          "state": "REWORK",
+          "evidence": "67e8ee1 clean and submitted XML 10/10. KeyboardTextBuffer.Aim(char)/Confirm() lacks a fingertip position and authorized contact event path; the tests can insert the expected character directly. The 18 mm layout also differs from H12-151 frozen 19 mm geometry. Reuse the canonical geometry seam, preserve contact/authority checks and trace all 26 expected characters from positioned fingertip events, with missed and cancelled inputs staying out of the text."
+        },
+        {
+          "id": "GLM-H12-102",
+          "state": "REWORK",
+          "evidence": "a971eac clean and submitted XML 10/10. TenFingerInputArbiter Press(finger,char)/Release(finger) lacks episode time, epoch, event identity and key identity on release. An old release for the same finger can terminate a new hold after reacquire. It embeds a second KeyboardLab copy from ab60ab5 rather than the shared branch. Rebase to the accepted geometry/contact seam when available, use episode-aware terminal identity, and prove cross-hand conflict, delayed terminal, and lost/duplicate counts with independent event traces."
+        }
+      ]
+    },
+    "deepseek": {
+      "model": "tencent-tokenhub/deepseek-v4.1-flash",
+      "session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "native_delivery": "2026-12-01T17:30:00.059+08:00",
+      "active_tasks": {
+        "DS-H10-020": "5b2b105 clean",
+        "DS-H15-023": "6830307 clean; no rework commit yet"
+      },
+      "reviews": [
+        {
+          "id": "DS-H14-022",
+          "state": "ACCEPTED",
+          "evidence": "Commit 2448f402eada209631d1b143809acccf0dc1280a clean in fixed DHS route tencent-tokenhub/deepseek-v4.1-flash. Strict Python 28/28 exit 0. Independent canonical reproduction exactly equals committed JSON. Reworked ECE uses paired full out-of-fold truth, predictions and confidences; permutation folds now fit standardisation from training rows only. Synthetic results only."
+        },
+        {
+          "id": "DS-H16-021",
+          "state": "REWORK",
+          "evidence": "Commit 417526f clean; strict Python 22/22. Adversarial one-sample replay with dose=99 reports 99 generated events although it emits no event records; dose=-2 reports -2 and 1.9 silently truncates to 1. Generate stable per-event records, derive counts from those rows and reject invalid declared counts. Show nominal and ablation results with traceable event-level alignment, without inferring measured constructs."
+        },
+        {
+          "id": "DS-H17-021",
+          "state": "REWORK",
+          "evidence": "Commit 902029b clean; strict Python 28/28. Independent two-event replay adds 2 repetitions to 30 seconds and reports a scalar total and reach/session subtotal of 32. session_reset is only listed in findings, with no handling in run_policy, so a reset-marked event still advances from step history. Preserve units through every aggregate and implement/replay the within-session reset while preserving cumulative dose. Add mixed-unit and reset-followed-by-evidence regression cases."
+        }
+      ],
+      "additional_review": "DS-H13-021, 038e313 clean, 27/27 independent"
+    },
+    "publication": {
+      "research": {
+        "branch": "codex/virtual-hand-research-r16-20261201",
+        "parent": "580189bec9bd999dc446537d71553dd5bd8aca06",
+        "local": "3a7bdc1391b4f26cd0a5333f8533a57bcfd5219f",
+        "remote": "3a7bdc1391b4f26cd0a5333f8533a57bcfd5219f",
+        "push": "fast-forward verified",
+        "strict_tests": "163/163 exit 0"
+      },
+      "unity": {
+        "branch": "codex/virtual-hand-cycle01-r16-capability",
+        "remote": "e9a30c710f32e0d7acf1cc163eee62a8a7867d28",
+        "local": "e9a30c710f32e0d7acf1cc163eee62a8a7867d28",
+        "push": "No newly accepted scoped Unity candidate.",
+        "local_r17": "493ffd2e29cfd1e929dbfba254e91a9d1596e271",
+        "local_r17_publication": "No existing remote R17 integration branch.",
+        "astra_r17_remote": "8ed6e7540fa200c4a0e8c58ba790e85aac48d717"
+      }
+    },
+    "chrome": {
+      "status": "NOT_DUE_THIS_TRIGGER",
+      "pending_id": "cycle01-review-13-20261201",
+      "pending_status": "PREPARED_NOT_SENT"
+    }
+  },
+  "hourly_20261201_164740": {
+    "trigger_key": "neuralife-60-120-chrome@2026-12-01T08:47:40.532Z",
+    "host_model": "gpt-6.2-sol",
+    "required_development_model": "gpt-5.6-sol medium",
+    "scope": "supervision, evidence review and publication",
+    "evidence_path": "evidence/reviews/codex-heartbeat-review-20261201-1647.md",
+    "blackboard_version_after_review": 762,
+    "tasks": 207,
+    "accepted": 63,
+    "ready_total": 31,
+    "ready_released": 0,
+    "ready_release_reason": "Existing eligible queue already exceeds six across the execution roles; both have an active task.",
+    "scheduler": {
+      "last_tick": "2026-12-01T16:55:04+08:00",
+      "windows_task_exit": 0,
+      "central_handoffs": 3,
+      "central_model_completions": 0
+    },
+    "glm": {
+      "model": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "observed_native_ack": [
+        "2026-12-01T16:33:09.956+08:00",
+        "2026-12-01T16:40:09.405+08:00"
+      ],
+      "active_task": "GLM-H07-102",
+      "review": {
+        "task": "GLM-H08-021",
+        "commit": "d12a588d08c2565bd783359d5e05dc01aa6621d8",
+        "result": "REWORK",
+        "submitted_tests": "6/6",
+        "finding": "Wrong public fingertip indices and incomplete validity gate."
+      }
+    },
+    "deepseek": {
+      "model": "tencent-tokenhub/deepseek-v4.1-flash",
+      "session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "observed_native_delivery": "2026-12-01T15:21:00.016+08:00",
+      "active_task": "DS-H16-021",
+      "reviews": [
+        {
+          "task": "DS-H14-022",
+          "commit": "0190e0a81f74533d00a4e40053524430f0818e96",
+          "result": "REWORK",
+          "independent_tests": "28/28 exit 0",
+          "finding": "Calibration breaks prediction alignment and truncates inputs."
+        },
+        {
+          "task": "DS-H15-023",
+          "commit": "6830307c1795ab8e8253ef968532ede650f75d0a",
+          "result": "REWORK",
+          "independent_tests": "26/26 exit 0",
+          "finding": "No evaluated holdout and projection is of a latent scalar instead of joint trajectories."
+        }
+      ]
+    },
+    "github": {
+      "research": {
+        "branch": "codex/virtual-hand-research-r16-20261201",
+        "previous": "d0c30fae5a44418e6f3a79fbbbce7a8a57208be5",
+        "local": "580189bec9bd999dc446537d71553dd5bd8aca06",
+        "remote": "580189bec9bd999dc446537d71553dd5bd8aca06",
+        "status": "PUSHED_AND_VERIFIED",
+        "tests": "86/86"
+      },
+      "unity": {
+        "status": "REMOTE_VERIFIED_NO_NEW_PUSH",
+        "r16_local_and_remote": "e9a30c710f32e0d7acf1cc163eee62a8a7867d28",
+        "elena_local_and_remote": "da3b8b1d9bf2d7072ac131aae679d4afa9d009d6",
+        "astra_local_and_remote": "b026822b34394cb25fc307a97db025b8ebdc4770"
+      }
+    },
+    "chrome": {
+      "due": true,
+      "exchange_id": "cycle01-review-13-20261201",
+      "status": "PREPARED_NOT_SENT",
+      "blocker": "Existing user-requested reply still generating in required Chrome thread; 5.6 Pro display observed, Sol and maximum effort not verified for a new message.",
+      "packet": "logs/chrome/cycle01-review-13-20261201.packet.md"
+    }
+  },
+  "last_full_review": {
+    "exchange_id": "cycle01-review-12-20261201",
+    "blackboard_version": 523,
+    "local_evidence_review_completed_at": "2026-12-01T13:48:32+08:00",
+    "local_evidence_path": "evidence/reviews/codex-heartbeat-review-20261201-1349.md",
+    "chrome_chain": "PASS",
+    "blackboard_sha256": "8b2d8780dadd518c35920af8e00c63735e9103f8d9df8b4ab8dceda7c683a43a",
+    "closed_at": "2026-12-01T13:58:08+08:00",
+    "decision": "MODIFY",
+    "tasks_updated": [
+      "GLM-H11-020",
+      "GLM-H13-021",
+      "DS-H09-020",
+      "DS-H15-022"
+    ],
+    "ready_released": 0,
+    "decision_path": "evidence/automation/cycle01-review-12-decision.md",
+    "model_evidence": "GPT-5.6 Sol / 5.6 Pro maximum in Chrome UI; backend route not visible",
+    "reply_record_scope": "Visible completed reply summarized; receipt and local decision verified"
+  },
+  "previous_full_review": {
+    "local_evidence_review_completed_at": "2026-12-01T11:27:08+08:00",
+    "blackboard_version": 454,
+    "exchange_id": "cycle01-review-11-20261201",
+    "chrome_chain": "PASS",
+    "local_evidence_path": "evidence/reviews/codex-heartbeat-review-20261201-1119.md",
+    "tasks_updated": [
+      "GLM-H01-022",
+      "GLM-H02-022",
+      "GLM-H11-020",
+      "DS-H11-021",
+      "DS-H12-021",
+      "DS-H15-022"
+    ],
+    "ready_released": [
+      "GLM-H02-022",
+      "GLM-H11-020",
+      "DS-H11-021",
+      "DS-H12-021",
+      "DS-H15-022"
+    ],
+    "ready_total": 35,
+    "decision": "MODIFY",
+    "closed_at": "2026-12-01T11:32:56+08:00",
+    "blackboard_sha256": "dcb2cac66d0e301aa7aa4cf165abc4c59c117c378bb57f12eadcde96004ccd7c",
+    "decision_path": "evidence/automation/cycle01-review-11-decision.md",
+    "plan_refined": [
+      "GLM-H13-021",
+      "GLM-H07-013",
+      "GLM-H08-021",
+      "CODEX-H18-023"
+    ],
+    "model_evidence": "Chrome UI GPT-5.6 Sol selected, Pro 5/5. Backend route independently unverified.",
+    "reply_record_scope": "Real UI completed, response summarized/verified across scroll; no server completion timestamp."
+  },
+  "full_review_20261201_0241": {
+    "local_evidence_review_completed_at": "2026-12-01T02:44:39+08:00",
+    "closed_at": "2026-12-01T02:52:05+08:00",
+    "blackboard_version": 335,
+    "blackboard_sha256": "1c1782452cece83cabd56c199c96d08671bc095aea96cebe2ad1db8269ae12ce",
+    "exchange_id": "cycle01-review-07-20261201",
+    "chrome_chain": "PASS",
+    "commentary_model_evidence": "GPT-5.6 Sol selected in Chrome; 5.6 Pro, maximum 5/5. Backend route metadata unavailable.",
+    "reply_record_scope": "Observed completed reply and preserved technical summary. Backend metadata unavailable.",
+    "decision": "MODIFY",
+    "tasks_updated": [
+      "GLM-H08-023",
+      "CODEX-H08-002",
+      "GLM-H02-021",
+      "GLM-H13-021",
+      "DS-H08-022",
+      "GLM-H08-021"
+    ],
+    "decision_path": "evidence/automation/cycle01-review-07-decision.md",
+    "local_evidence_path": "evidence/reviews/codex-heartbeat-review-20261201-0241.md"
+  },
+  "full_review_20261201_0043": {
+    "local_evidence_review_completed_at": "2026-12-01T00:47:26+08:00",
+    "closed_at": "2026-12-01T00:52:01+08:00",
+    "blackboard_version": 317,
+    "blackboard_sha256": "485025ce3a740eca5f05531df150a87bb1b010d9fa609a79e44bf75fece01174",
+    "exchange_id": "cycle01-review-06-20261201",
+    "chrome_chain": "PASS",
+    "commentary_model_evidence": "GPT-5.6 Sol selected in Chrome; 5.6 Pro, maximum 5/5. Backend route metadata unavailable.",
+    "reply_record_scope": "Completed reply observed and technical summary saved; not a verbatim rendering. Backend model metadata unavailable.",
+    "decision": "MODIFY",
+    "tasks_updated": [
+      "GLM-H02-021",
+      "GLM-H07-013",
+      "GLM-H05-020",
+      "GLM-H13-021",
+      "DS-H07-022"
+    ],
+    "decision_path": "evidence/automation/cycle01-review-06-decision.md",
+    "local_evidence_path": "evidence/reviews/codex-heartbeat-review-20261201-0043.md"
+  },
+  "full_review_20261130_2136": {
+    "local_evidence_review_completed_at": "2026-11-30T21:38:04+08:00",
+    "closed_at": "2026-11-30T21:45:22+08:00",
+    "blackboard_version": 292,
+    "blackboard_sha256": "e9c4abff504507c8dee1e9decf43f11ff7a668208b04c08d86dbbf0b4a27449d",
+    "exchange_id": "cycle01-review-05-20261130",
+    "chrome_chain": "PASS",
+    "commentary_model_evidence": "GPT-5.6 Sol selected in Chrome; 5.6 Pro, maximum 5/5. Backend route metadata unavailable.",
+    "reply_record_scope": "Completed real reply observed and technical transcript saved. Some collapsed code blocks were absent from accessibility text.",
+    "decision": "MODIFY",
+    "tasks_updated": [
+      "GLM-H02-021",
+      "GLM-H07-013",
+      "GLM-H05-020",
+      "GLM-H06-021"
+    ],
+    "decision_path": "evidence/automation/cycle01-review-05-decision.md",
+    "local_evidence_path": "evidence/reviews/codex-heartbeat-review-20261130-2136.md"
+  },
+  "full_review_20261130_1934": {
+    "local_evidence_review_completed_at": "2026-11-30T19:36:17+08:00",
+    "closed_at": "2026-11-30T19:43:53+08:00",
+    "blackboard_version": 274,
+    "blackboard_sha256": "7dc7c902a55b93a97be39954fa8676487c331cf330f4a89a0220c2f99ab62d1f",
+    "exchange_id": "cycle01-review-04-20261130",
+    "chrome_chain": "PASS",
+    "commentary_model_evidence": "GPT-5.6 Sol selected in Chrome; 5.6 Pro, maximum 5/5. Backend route metadata unavailable.",
+    "reply_record_scope": "Completed real reply observed and technical transcript saved. Some collapsed code blocks were absent from accessibility text.",
+    "decision": "MODIFY",
+    "tasks_updated": [
+      "GLM-H08-023",
+      "GLM-H13-021",
+      "GLM-H06-021"
+    ],
+    "decision_path": "evidence/automation/cycle01-review-04-decision.md",
+    "local_evidence_path": "evidence/reviews/codex-heartbeat-review-20261130-1934.md"
+  },
+  "full_review_20261130_1732": {
+    "local_evidence_review_completed_at": "2026-11-30T17:40:28+08:00",
+    "closed_at": "2026-11-30T17:44:58+08:00",
+    "blackboard_version": 257,
+    "blackboard_sha256": "540c4817d08c5e59415846b86911d79a2bc32bd1fb6cee851996aa9fd18e14ad",
+    "exchange_id": "cycle01-review-03-20261130",
+    "chrome_chain": "PASS",
+    "commentary_model_evidence": "GPT-5.6 Sol selected in Chrome; 5.6 Pro, maximum 5/5. Backend route metadata unavailable.",
+    "reply_record_scope": "Completed real reply observed, technical transcript saved. Some code blocks were absent from accessibility text.",
+    "decision": "MODIFY",
+    "tasks_updated": [
+      "GLM-H08-023",
+      "GLM-H02-021",
+      "GLM-H13-021",
+      "DS-H05-022",
+      "CODEX-H08-002"
+    ],
+    "decision_path": "evidence/automation/cycle01-review-03-decision.md",
+    "local_evidence_path": "evidence/reviews/codex-heartbeat-review-20261130-1732.md"
+  },
+  "full_review_20261130_1532": {
+    "local_evidence_review_completed_at": "2026-11-30T15:37:04+08:00",
+    "closed_at": "2026-11-30T15:48:05+08:00",
+    "blackboard_version": 181,
+    "blackboard_sha256": "01350d9a2f2953c1e35723fc8cb1e3c3e76ff889042b5b0b95d91ce6e98f34df",
+    "exchange_id": "cycle01-review-02-20261130",
+    "chrome_chain": "PASS",
+    "commentary_model_evidence": "GPT-5.6 Sol selected in Chrome. 5.6 Pro and maximum 5/5 displayed. No backend model metadata.",
+    "reply_matches_user_paste": true,
+    "decision": "MODIFY",
+    "tasks_updated": [
+      "GLM-H13-021",
+      "GLM-H08-022",
+      "DS-H08-022",
+      "DS-H05-022",
+      "GLM-H05-102",
+      "CODEX-H18-023"
+    ],
+    "decision_path": "evidence/automation/cycle01-review-02-decision.md",
+    "contact_differential_rerun": "14/14 PASS, commit e62b907. Task remains pending review.",
+    "control_plane_tests": "73/73 PASS"
+  },
+  "last_60_minute_check": {
+    "checked_at": "2026-12-02T05:08:22+08:00",
+    "blackboard_version": 1054,
+    "blackboard_sha256": "ebf463de53e46654005e19fd817b8f2abd71313444072af68837f911808bba68",
+    "board_tasks": 207,
+    "states": {
+      "ACCEPTED": 74,
+      "BLOCKED": 1,
+      "CANCELLED": 1,
+      "IN_PROGRESS": 1,
+      "READY": 11,
+      "REVIEW_PENDING": 13,
+      "REWORK": 2,
+      "TODO": 104
+    },
+    "evidence_path": "evidence/reviews/codex-heartbeat-review-20261202-0505.md"
+  },
+  "check_20261201_0648": {
+    "codex_scheduled_check": {
+      "actual_model": "gpt-6.2-sol",
+      "required_model": "gpt-5.6-sol medium",
+      "route_status": "MISMATCH",
+      "scope": "supervision, evidence checks and workflow maintenance"
+    },
+    "blackboard": {
+      "version": 362,
+      "sha256": "2c789e8936a047bdb9ea7a05e2eda0ecfde4bfebec6a59a6605fb30fc7bef8ec",
+      "tasks": 203,
+      "accepted": 26,
+      "ready": 31,
+      "rework": 4,
+      "review_pending": 0,
+      "in_progress": 0,
+      "blocked": 1,
+      "todo": 140,
+      "cancelled": 1,
+      "missing_dependencies": 0,
+      "dependency_cycles": 0
+    },
+    "scheduler": {
+      "last_tick_at": "2026-12-01T06:45:04+08:00",
+      "last_task_result": 0,
+      "missed_runs": 0,
+      "central_run_id": "deepseek-research-review@2026-12-01T06:21:17+08:00",
+      "central_ledger_latest_result": "LOCAL_HANDOFF_READY",
+      "central_model_runs_completed": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "native_delivery_ack_at": "2026-12-01T06:33:16.171+08:00",
+      "turn_end_at": "2026-12-01T06:42:18.912+08:00",
+      "review": {
+        "GLM-H05-020": "25c0de7 REWORK, Unity targeted 1/1 and independent 676 FK rows within frozen thresholds",
+        "GLM-H07-013": "8989ff3 REWORK, independent 37/37",
+        "GLM-H13-021": "cd485b4 REWORK, independent 27/27"
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "schedule_id": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "session": "session-4e583f1e-5fd4-4c92-a1bf-4a41d4154aa3",
+      "native_delivery_observed_at": "2026-12-01T06:21:00+08:00",
+      "last_session_file_write_at": "2026-12-01T06:35:11.473+08:00",
+      "task": "DS-H07-022",
+      "task_state": "READY",
+      "head": "4849338",
+      "worktree_clean": false,
+      "local_untracked_files": 4,
+      "independent_test": "79/79 exit 0",
+      "reproduced_artifact_sha256": "1960840f0275e6c8f6f536fa5f66fce2ec68818423f354bbdc15e46255f72dc9",
+      "gateway_failure_unchanged": true,
+      "new_blocker": "Git worktree index.lock Permission denied; no task commit."
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-09-20261201",
+      "state": "DECIDED"
+    },
+    "ready_releases": 0,
+    "readiness": {
+      "CODEX-H05-002": "Manifest comparator wording conflict and asset observation still require closure.",
+      "CODEX-INTEGRATION-001": "Frozen integration base and evidence receipt still unavailable."
+    }
+  },
+  "check_20261201_0551": {
+    "codex_scheduled_check": {
+      "actual_model": "gpt-6.2-sol",
+      "required_model": "gpt-5.6-sol medium",
+      "route_status": "MISMATCH",
+      "scope": "supervision, evidence checks and workflow maintenance"
+    },
+    "blackboard": {
+      "version": 354,
+      "sha256": "f98b6a9978e6decac25256c24c83bde1a3a77950bd7af0f6ff0ddd019aae7603",
+      "tasks": 203,
+      "accepted": 26,
+      "ready": 31,
+      "rework": 3,
+      "review_pending": 1,
+      "in_progress": 0,
+      "blocked": 1,
+      "todo": 140,
+      "cancelled": 1,
+      "missing_dependencies": 0,
+      "dependency_cycles": 0
+    },
+    "scheduler": {
+      "last_tick_at": "2026-12-01T05:50:04+08:00",
+      "last_task_result": 0,
+      "missed_runs": 0,
+      "central_run_id": "codex-full-review-chrome@2026-12-01T04:51:17+08:00",
+      "central_ledger_latest_result": "LOCAL_HANDOFF_READY",
+      "central_model_runs_completed": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "native_delivery_ack_at": "2026-12-01T05:33:14.711+08:00",
+      "turn_end_at": "2026-12-01T05:38:27.395+08:00",
+      "review_pending": {
+        "GLM-H05-020": {
+          "head": "25c0de7",
+          "worktree_clean": true,
+          "submitted_xml": "15/15 targeted, 168/168 full",
+          "precheck": "Whole-quaternion gate and separate baseline/mutation files are present. Independently verify disk mutation, frozen tolerance, transform provenance and approved rig scope next review."
+        }
+      },
+      "unchanged_rework": {
+        "GLM-H02-021": "7c79c1c",
+        "GLM-H07-013": "a54a506",
+        "GLM-H13-021": "7bd9f2e"
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "schedule_id": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "session": "session-034b2d2c-ff56-4633-b78c-ffe7cd129b71",
+      "last_native_delivery_observed_at": "2026-12-01T04:51:00+08:00",
+      "last_session_file_write_at": "2026-12-01T04:51:56.705+08:00",
+      "task": "DS-H07-022",
+      "task_state": "READY",
+      "head": "4849338",
+      "worktree_clean": true,
+      "approval_status": "PENDING",
+      "gateway_failure_unchanged": true,
+      "next_scheduled_at": "2026-12-01T06:21:00+08:00"
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-08-20261201",
+      "state": "DECIDED"
+    },
+    "ready_releases": 0,
+    "readiness": {
+      "CODEX-H05-002": "Latest revised H05 export needs independent artifact and production-source acceptance.",
+      "CODEX-INTEGRATION-001": "Integration baseline and evidence receipt still unfrozen."
+    }
+  },
+  "check_20261201_0450": {
+    "codex_scheduled_check": {
+      "actual_model": "gpt-6.2-sol",
+      "required_model": "gpt-5.6-sol medium",
+      "route_status": "MISMATCH",
+      "scope": "supervision, evidence checks and workflow maintenance"
+    },
+    "blackboard": {
+      "version": 347,
+      "sha256": "513ef82903f3730c3100e1dee04e7ada8047f5ed44f8532679ebd784eef18a5b",
+      "tasks": 203,
+      "accepted": 26,
+      "ready": 31,
+      "rework": 4,
+      "review_pending": 0,
+      "in_progress": 0,
+      "blocked": 1,
+      "todo": 140,
+      "cancelled": 1,
+      "missing_dependencies": 0,
+      "dependency_cycles": 0
+    },
+    "scheduler": {
+      "last_tick_at": "2026-12-01T04:50:04+08:00",
+      "last_task_result": 0,
+      "missed_runs": 0,
+      "central_run_id": "glm-engineering@2026-12-01T03:51:17+08:00",
+      "central_ledger_latest_result": "LOCAL_HANDOFF_READY",
+      "central_model_runs_completed": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "native_delivery_ack_at": "2026-12-01T04:33:13.213+08:00",
+      "turn_end_at": "2026-12-01T04:36:06.599+08:00",
+      "review": {
+        "GLM-H02-021": "7c79c1c REWORK, independent 27/27",
+        "GLM-H07-013": "a54a506 REWORK, independent 31/31",
+        "GLM-H13-021": "7bd9f2e REWORK, independent 23/23",
+        "GLM-H05-020": "1f0de21 REWORK, independent focused 2/2 plus quaternion component-flip case"
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "schedule_id": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "session": "session-034b2d2c-ff56-4633-b78c-ffe7cd129b71",
+      "native_delivery_observed_at": "2026-12-01T04:51:00+08:00",
+      "last_session_file_write_at": "2026-12-01T04:51:40.689+08:00",
+      "task": "DS-H07-022",
+      "task_state": "READY",
+      "head": "4849338",
+      "worktree_clean": true,
+      "gateway_failure_unchanged": true
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-08-20261201",
+      "state": "DECIDED"
+    },
+    "ready_releases": 0,
+    "readiness": {
+      "CODEX-H05-002": "Production asset observation and whole-quaternion mutation gate remain unverified.",
+      "CODEX-INTEGRATION-001": "Frozen integration base and evidence receipt remain unverified."
+    }
+  },
+  "check_20261201_0347": {
+    "codex_scheduled_check": {
+      "actual_model": "gpt-6.2-sol",
+      "required_model": "gpt-5.6-sol medium",
+      "route_status": "MISMATCH",
+      "scope": "supervision, evidence checks and workflow maintenance"
+    },
+    "blackboard": {
+      "version": 339,
+      "sha256": "684604e43ed763a9713693dfe7d977aae64321cea1dfcdeb235eac3f058981f4",
+      "tasks": 203,
+      "accepted": 26,
+      "ready": 31,
+      "rework": 2,
+      "review_pending": 2,
+      "in_progress": 0,
+      "blocked": 1,
+      "todo": 140,
+      "cancelled": 1,
+      "missing_dependencies": 0,
+      "dependency_cycles": 0
+    },
+    "scheduler": {
+      "last_tick_at": "2026-12-01T03:45:04+08:00",
+      "last_task_result": 0,
+      "missed_runs": 0,
+      "central_run_id": "deepseek-research-review@2026-12-01T03:21:17+08:00",
+      "central_ledger_latest_result": "LOCAL_HANDOFF_READY",
+      "central_model_runs_completed": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "native_delivery_ack_at": "2026-12-01T03:33:11.824+08:00",
+      "turn_end_at": "2026-12-01T03:35:12.364+08:00",
+      "review_pending": {
+        "GLM-H07-013": {
+          "head": "a54a506",
+          "submitted_xml": "31/31 targeted, 184/184 full",
+          "precheck": "Pending is cleared in TickOnce; verify no replay, overrun policy, time/source epoch and mapped consumption against actual H03."
+        },
+        "GLM-H13-021": {
+          "head": "7bd9f2e",
+          "submitted_xml": "23/23 targeted, 208/208 full",
+          "precheck": "Injectable time exists; the three arrival API names still have no non-test call site beyond definitions. Review runtime wiring."
+        }
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "schedule_id": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "session": "session-7bb571b4-7728-4f86-80aa-34ff8a20f361",
+      "native_delivery_observed_at": "2026-12-01T03:21:00+08:00",
+      "last_session_file_write_at": "2026-12-01T03:21:55.93+08:00",
+      "task": "DS-H07-022",
+      "task_state": "READY",
+      "head": "4849338",
+      "worktree_clean": true,
+      "gateway_failure_unchanged": true,
+      "next_scheduled_at": "2026-12-01T04:51:00+08:00"
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-07-20261201",
+      "state": "DECIDED"
+    },
+    "ready_releases": 0,
+    "readiness": {
+      "CODEX-H05-002": "Comparable production rig evidence remains unavailable.",
+      "CODEX-INTEGRATION-001": "Integration baseline and receipt remain unfrozen."
+    }
+  },
+  "check_20261201_0241": {
+    "codex_scheduled_check": {
+      "actual_model": "gpt-6.2-sol",
+      "required_model": "gpt-5.6-sol medium",
+      "route_status": "MISMATCH",
+      "scope": "supervision, evidence checks and workflow maintenance"
+    },
+    "blackboard": {
+      "version": 330,
+      "sha256": "54efb5180eb1e859bd75bd507b1b7cd7a2a289a99b0153802fdb8050acd1fb29",
+      "tasks": 203,
+      "accepted": 26,
+      "ready": 31,
+      "rework": 4,
+      "review_pending": 0,
+      "in_progress": 0,
+      "blocked": 1,
+      "todo": 140,
+      "cancelled": 1,
+      "missing_dependencies": 0,
+      "dependency_cycles": 0
+    },
+    "scheduler": {
+      "last_tick_at": "2026-12-01T02:40:04+08:00",
+      "last_task_result": 0,
+      "missed_runs": 0,
+      "central_ledger_latest_result": "LOCAL_HANDOFF_READY",
+      "central_model_runs_completed": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "native_delivery_ack_at": "2026-12-01T02:33:10.338+08:00",
+      "turn_end_at": "2026-12-01T02:37:49.57+08:00",
+      "review": {
+        "GLM-H08-023": "d5c5439 ACCEPTED, Unity 3/3 and eight zero-divergence comparisons",
+        "GLM-H02-021": "8bf963c REWORK, independent 23/23",
+        "GLM-H13-021": "3b99b49 REWORK, independent 21/21"
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "schedule_id": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "session": "session-f08c2557-3242-4020-9db5-a763a76bbb1b",
+      "native_delivery_observed_at": "2026-12-01T01:51:00+08:00",
+      "last_session_file_write_at": "2026-12-01T01:52:03.554+08:00",
+      "task": "DS-H07-022",
+      "task_state": "READY",
+      "head": "4849338",
+      "worktree_clean": true,
+      "gateway_failure_unchanged": true
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-07-20261201",
+      "state": "DECIDED"
+    },
+    "ready_releases": 0,
+    "readiness": {
+      "CODEX-H18-023": "GLM-H08-021 and CODEX-H08-003 remain TODO.",
+      "CODEX-H05-002": "Comparable production rig evidence unavailable.",
+      "CODEX-INTEGRATION-001": "Integration baseline and receipt not frozen."
+    }
+  },
+  "check_20261201_0140": {
+    "codex_scheduled_check": {
+      "actual_model": "gpt-6.2-sol",
+      "required_model": "gpt-5.6-sol medium",
+      "route_status": "MISMATCH",
+      "scope": "supervision, evidence checks and workflow maintenance"
+    },
+    "blackboard": {
+      "version": 322,
+      "sha256": "81b098c4f1095b6ec736b53272cbf141d1b56d79503367b5861158346d90447c",
+      "tasks": 203,
+      "accepted": 24,
+      "ready": 31,
+      "rework": 4,
+      "review_pending": 2,
+      "in_progress": 0,
+      "blocked": 1,
+      "todo": 140,
+      "cancelled": 1,
+      "missing_dependencies": 0,
+      "dependency_cycles": 0
+    },
+    "scheduler": {
+      "last_tick_at": "2026-12-01T01:40:04+08:00",
+      "last_task_result": 0,
+      "missed_runs": 0,
+      "central_ledger_latest_result": "LOCAL_HANDOFF_READY",
+      "central_model_runs_completed": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "native_delivery_ack_at": "2026-12-01T01:33:08.882+08:00",
+      "turn_end_at": "2026-12-01T01:38:03.474+08:00",
+      "review": {
+        "GLM-H08-023": "16c3f2e REWORK; independent press/hold/release zero divergences, cross-object both modes fail",
+        "GLM-H02-021": "8bf963c REVIEW_PENDING; submitted targeted 23/23 and full 176/176"
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "schedule_id": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "session": "session-39150bd2-d6d3-4be1-ac27-c24f20288ce4",
+      "last_native_delivery_observed_at": "2026-12-01T00:21:00+08:00",
+      "task": "DS-H07-022",
+      "task_state": "READY",
+      "head": "4849338",
+      "worktree_clean": true,
+      "next_scheduled_at": "2026-12-01T01:51:00+08:00",
+      "gateway_failure_unchanged": true
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-06-20261201",
+      "state": "DECIDED"
+    },
+    "ready_releases": 0,
+    "local_evidence_path": "evidence/reviews/codex-hourly-review-20261201-0140.md"
+  },
+  "check_20261201_0043": {
+    "codex_scheduled_check": {
+      "actual_model": "gpt-6.2-sol",
+      "required_model": "gpt-5.6-sol medium",
+      "route_status": "MISMATCH",
+      "scope": "supervision, evidence checks and workflow maintenance"
+    },
+    "blackboard": {
+      "version": 311,
+      "sha256": "0e622eede6f353e717deea3543950e6f8d9b7630107dc5f4e17e7359ab871534",
+      "tasks": 203,
+      "accepted": 24,
+      "ready": 31,
+      "rework": 5,
+      "review_pending": 1,
+      "in_progress": 0,
+      "blocked": 1,
+      "todo": 140,
+      "cancelled": 1,
+      "missing_dependencies": 0,
+      "dependency_cycles": 0
+    },
+    "scheduler": {
+      "last_tick_at": "2026-12-01T00:40:04+08:00",
+      "last_task_result": 0,
+      "missed_runs": 0,
+      "central_ledger_latest_result": "LOCAL_HANDOFF_READY",
+      "central_model_runs_completed": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "native_delivery_ack_at": "2026-12-01T00:33:07.298+08:00",
+      "turn_end_at": "2026-12-01T00:35:34.692+08:00",
+      "review": {
+        "GLM-H07-013": "82cd86c REWORK, independent 27/27",
+        "GLM-H05-020": "bc0a7c REWORK, independent targeted 1/1"
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "schedule_id": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "session": "session-39150bd2-d6d3-4be1-ac27-c24f20288ce4",
+      "native_delivery_observed_at": "2026-12-01T00:21:00+08:00",
+      "last_session_file_write_at": "2026-12-01T00:21:50.826+08:00",
+      "task": "DS-H07-022",
+      "task_state": "READY",
+      "head": "4849338",
+      "worktree_clean": true,
+      "approval_status": "PENDING",
+      "gateway_failure_unchanged": true
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-06-20261201",
+      "state": "DECIDED"
+    },
+    "ready_releases": 0,
+    "readiness": {
+      "CODEX-H05-002": "Comparable production outputs not yet available; FK fixture evidence and observed rig baseline must be separately labeled.",
+      "CODEX-INTEGRATION-001": "Integration baseline and receipt must be frozen."
+    }
+  },
+  "check_20261130_2233": {
+    "codex_scheduled_check": {
+      "actual_model": "gpt-6.2-sol",
+      "required_model": "gpt-5.6-sol medium",
+      "route_status": "MISMATCH",
+      "scope": "supervision and evidence checks"
+    },
+    "blackboard": {
+      "version": 295,
+      "sha256": "8cfff30bcf179b6a0f63d6d252bce83f2932dd7bf798fae31906199a853f0810",
+      "tasks": 197,
+      "accepted": 23,
+      "ready": 25,
+      "rework": 4,
+      "review_pending": 2,
+      "in_progress": 1,
+      "blocked": 1,
+      "todo": 140,
+      "cancelled": 1,
+      "missing_dependencies": 0,
+      "dependency_cycles": 0
+    },
+    "scheduler": {
+      "last_tick_at": "2026-11-30T22:30:04+08:00",
+      "last_task_result": 0,
+      "missed_runs": 0,
+      "central_ledger_latest_result": "HANDOFF_READY",
+      "central_model_runs_completed": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "native_delivery_ack_at": "2026-11-30T22:33:04.285+08:00",
+      "previous_turn_end_at": "2026-11-30T22:09:45.769+08:00",
+      "in_progress": {
+        "task": "GLM-H02-021",
+        "head": "7f853c3",
+        "worktree_observed": "clean at previous submission"
+      },
+      "review_pending": {
+        "task": "GLM-H05-020",
+        "head": "870c783",
+        "submitted_xml": "10/10 targeted and 163/163 full",
+        "artifact_precheck": "Control artifact carries 26 concatenated multi-line JSON objects, not valid line-delimited JSON. Artifact has controls only. Verify production joint-output parity and chosen artifact format in full review."
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "schedule_id": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "session": "session-e304c1d6-0adf-4b73-a7e0-7a066a11ebeb",
+      "native_delivery_at": "2026-11-30T21:21:00.087+08:00",
+      "task": "DS-H07-022",
+      "task_state": "READY",
+      "head": "4849338",
+      "worktree_clean": true,
+      "approval_status": "PENDING",
+      "approval_asked_at": "2026-11-30T21:21:46.815+08:00",
+      "next_scheduled_at": "2026-11-30T22:51:00+08:00",
+      "gateway_failure_unchanged": true
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-05-20261130",
+      "state": "DECIDED",
+      "pending_exchange": null
+    },
+    "ready_releases": 0,
+    "readiness": {
+      "CODEX-H05-002": "Require parseable Unity outputs including observed joint positions and rotations.",
+      "CODEX-INTEGRATION-001": "Explicit integration baseline and receipt gate not yet frozen."
+    }
+  },
+  "check_20261130_2136": {
+    "codex_scheduled_check": {
+      "actual_model": "gpt-6.2-sol",
+      "required_model": "gpt-5.6-sol medium",
+      "route_status": "MISMATCH",
+      "scope": "supervision, evidence review and workflow maintenance"
+    },
+    "blackboard": {
+      "version": 292,
+      "sha256": "e9c4abff504507c8dee1e9decf43f11ff7a668208b04c08d86dbbf0b4a27449d",
+      "tasks": 197,
+      "accepted": 23,
+      "ready": 25,
+      "rework": 6,
+      "review_pending": 1,
+      "blocked": 1,
+      "todo": 140,
+      "cancelled": 1,
+      "missing_dependencies": 0,
+      "dependency_cycles": 0
+    },
+    "scheduler": {
+      "last_tick_at": "2026-11-30T21:35:04+08:00",
+      "last_task_result": 0,
+      "missed_runs": 0,
+      "central_ledger_latest_result": "HANDOFF_READY",
+      "central_model_runs_completed": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "native_delivery_ack_at": "2026-11-30T21:33:22.727+08:00",
+      "turn_end_at": "2026-11-30T21:34:54.922+08:00",
+      "review": {
+        "GLM-H02-021": "7f853c3 REWORK, independent 19/19",
+        "GLM-H07-013": "dc36d34 REWORK, independent 18/18",
+        "GLM-H05-020": "33e5f9a REWORK, exporter duplicates oracle",
+        "GLM-H06-021": "43d6006 REWORK, wrist alignment output unobserved"
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "schedule_id": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "session": "session-e304c1d6-0adf-4b73-a7e0-7a066a11ebeb",
+      "native_delivery_at": "2026-11-30T21:21:00.087+08:00",
+      "task": "DS-H07-022",
+      "task_state": "READY",
+      "head": "4849338",
+      "target_worktree_confirmed": true,
+      "approval_asked_at": "2026-11-30T21:21:46.815+08:00",
+      "approval_status": "PENDING",
+      "error": "Same shared Blackboard gateway lock outside the task workspace"
+    },
+    "ready_releases": 0
+  },
+  "check_20261130_2034": {
+    "codex_scheduled_check": {
+      "actual_model": "gpt-6.2-sol",
+      "required_model": "gpt-5.6-sol medium",
+      "route_status": "MISMATCH",
+      "scope": "supervision, evidence review and workflow maintenance"
+    },
+    "blackboard": {
+      "version": 279,
+      "sha256": "49abed1f20e446dc7e73183a3a0bd818eb31a01ddbf49a29b4673ab5b58cacc3",
+      "tasks": 197,
+      "accepted": 23,
+      "ready": 25,
+      "rework": 4,
+      "review_pending": 3,
+      "blocked": 1,
+      "todo": 140,
+      "cancelled": 1,
+      "missing_dependencies": 0,
+      "dependency_cycles": 0
+    },
+    "scheduler": {
+      "last_tick_at": "2026-11-30T20:35:04+08:00",
+      "last_task_result": 0,
+      "missed_runs": 0,
+      "central_ledger_latest_result": "HANDOFF_READY",
+      "central_model_runs_completed": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "native_delivery_ack_at": "2026-11-30T20:33:21.365+08:00",
+      "previous_turn_end_at": "2026-11-30T20:26:14.821+08:00",
+      "review_pending": {
+        "GLM-H02-021": "7f853c3, submitted 172/172 full XML at 20:35:02",
+        "GLM-H06-021": "43d6006, submitted 16/16 targeted XML"
+      },
+      "independent_review": "next full review"
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "schedule_id": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "session": "session-8a64cbee-1561-404f-bf14-5e7855e76809",
+      "native_delivery_at": "2026-11-30T19:51:00.088+08:00",
+      "task": "DS-H07-022",
+      "task_state": "READY",
+      "head": "4849338",
+      "target_worktree_confirmed": true,
+      "shared_gateway_failure_at": "2026-11-30T19:51:50.327+08:00",
+      "shared_gateway_error": "Errno 13 Permission denied on shared state/blackboard.lock",
+      "approval_asked_at": "2026-11-30T19:51:56.222+08:00",
+      "approval_status": "PENDING",
+      "board_feedback": "MSG-DS-H07-022-BOARD-LOCK-20261130",
+      "next_scheduled_at": "2026-11-30T21:21:00+08:00"
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-04-20261130",
+      "state": "DECIDED",
+      "pending_exchange": null
+    },
+    "ready_releases": 0
+  },
+  "check_20261130_1934": {
+    "codex_scheduled_check": {
+      "actual_model": "gpt-6.2-sol",
+      "required_model": "gpt-5.6-sol medium",
+      "route_status": "MISMATCH",
+      "scope": "supervision, evidence review and workflow maintenance"
+    },
+    "blackboard": {
+      "version": 274,
+      "sha256": "7dc7c902a55b93a97be39954fa8676487c331cf330f4a89a0220c2f99ab62d1f",
+      "tasks": 197,
+      "accepted": 23,
+      "ready": 25,
+      "rework": 6,
+      "review_pending": 1,
+      "blocked": 1,
+      "todo": 140,
+      "cancelled": 1,
+      "missing_dependencies": 0,
+      "dependency_cycles": 0
+    },
+    "scheduler": {
+      "last_tick_at": "2026-11-30T19:35:04+08:00",
+      "last_task_result": 0,
+      "missed_runs": 0,
+      "central_ledger_latest_result": "HANDOFF_READY",
+      "central_model_runs_completed": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "native_delivery_ack_at": "2026-11-30T19:33:20.059+08:00",
+      "results": {
+        "GLM-H16-021": "d3c49e9 ACCEPTED, fresh 27/27",
+        "GLM-H06-021": "b4af94d REWORK, fresh 14/14",
+        "GLM-H13-021": "2d0fc62 REWORK, production path missing",
+        "GLM-H08-023": "ed422bf REWORK, both comparer modes fail both scenarios"
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "schedule_id": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "last_verified_model_session": "session-c71d01e6-d237-4373-b78d-fdefe08064f0",
+      "last_native_delivery_at": "2026-11-30T18:21:00.077+08:00",
+      "task": "DS-H07-022",
+      "task_state": "READY",
+      "next_scheduled_at": "2026-11-30T19:51:00+08:00",
+      "target_worktree_confirmed": true,
+      "next_run_evidence": "Pending first scheduled delivery after rebind. The session created on workspace registration has no model request and is excluded from runs."
+    },
+    "ready_releases": 0
+  },
+  "check_20261130_1830": {
+    "codex_scheduled_check": {
+      "actual_model": "gpt-6.2-sol",
+      "required_model": "gpt-5.6-sol medium",
+      "route_status": "MISMATCH",
+      "scope": "supervision, evidence review and workflow maintenance"
+    },
+    "blackboard": {
+      "version": 261,
+      "sha256": "8e95d60ef66d1d9f2eb58a6a2b68279b92881763efb505ed17bd72baa39a9e8a",
+      "tasks": 197,
+      "accepted": 22,
+      "ready": 25,
+      "rework": 5,
+      "review_pending": 2,
+      "in_progress": 1,
+      "blocked": 1,
+      "todo": 140,
+      "cancelled": 1,
+      "messages": 36,
+      "missing_dependencies": 0,
+      "dependency_cycles": 0
+    },
+    "scheduler": {
+      "last_tick_at": "2026-11-30T18:35:04+08:00",
+      "last_task_result": 0,
+      "missed_runs": 0,
+      "central_ledger_latest_result": "HANDOFF_READY",
+      "central_model_runs_completed": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "latest_delivery_ack_at": "2026-11-30T18:33:18.795+08:00",
+      "previous_turn_end_at": "2026-11-30T18:04:19.437+08:00",
+      "in_progress": {
+        "task": "GLM-H08-023",
+        "base_head": "bd7125f",
+        "observed_worktree": "uncommitted contact state machine edits and trace exporter"
+      },
+      "review_pending": {
+        "task": "GLM-H16-021",
+        "head": "d3c49e9",
+        "submitted_xml": "27/27 PASS",
+        "independent_review": "next full review"
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "schedule_id": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "session": "session-c71d01e6-d237-4373-b78d-fdefe08064f0",
+      "native_delivery_at": "2026-11-30T18:21:00.077+08:00",
+      "approval_asked_at": "2026-11-30T18:21:54.393+08:00",
+      "task": "DS-H07-022",
+      "task_state": "READY",
+      "provisioned_accepted_baseline": "4849338090b6af2437bccb8aeb45a36db9e53eaa",
+      "recovery": "Existing rule saved through the workspace chooser at 18:35:49.312. Persisted target.create.cwd now points exactly to ds-h07-022. Interval, expiry and automation ID preserved. Prior approvals untouched.",
+      "next_scheduled_at": "2026-11-30T19:51:00+08:00",
+      "next_run_evidence": "PENDING; confirm scoped write access and board gateway in actual next turn."
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-03-20261130",
+      "state": "DECIDED",
+      "pending_exchange": null
+    },
+    "ready_releases": 0
+  },
+  "check_20261130_1732": {
+    "codex_scheduled_check": {
+      "actual_model": "gpt-6.2-sol",
+      "required_model": "gpt-5.6-sol medium",
+      "route_status": "MISMATCH",
+      "scope": "supervision, evidence review and workflow maintenance"
+    },
+    "blackboard": {
+      "version": 257,
+      "tasks": 197,
+      "accepted": 22,
+      "ready": 25,
+      "rework": 7,
+      "review_pending": 1,
+      "blocked": 1,
+      "todo": 140,
+      "cancelled": 1,
+      "missing_dependencies": 0,
+      "dependency_cycles": 0
+    },
+    "scheduler": {
+      "last_tick_at": "2026-11-30T17:40:04+08:00",
+      "last_task_result": 0,
+      "missed_runs": 0,
+      "central_ledger_latest_result": "HANDOFF_READY",
+      "central_model_runs_completed": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "native_delivery_ack_at": "2026-11-30T17:33:17.225+08:00",
+      "native_turn_end_observed_at": "2026-11-30T17:36:58.551+08:00",
+      "task": "GLM-H07-013",
+      "commit": "6bcbf41",
+      "submitted_tests": "167/167 EditMode",
+      "result": "REWORK"
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "session": "session-92b6f0a5-b982-4f87-a299-5cdb100630af",
+      "native_delivery_at": "2026-11-30T16:51:00.087+08:00",
+      "approval_asked_at": "2026-11-30T16:51:47.558+08:00",
+      "task": "DS-H07-022",
+      "task_state": "READY",
+      "provisioned_accepted_baseline": "4849338090b6af2437bccb8aeb45a36db9e53eaa",
+      "blocker": "Native session workspace denies write outside its root. Correct isolated worktree created. Execution write access remains unverified."
+    },
+    "ready_releases": 0
+  },
+  "check_20261130_1632": {
+    "blackboard_version": 215,
+    "blackboard_sha256": "bdb00a25a8b56967f0465fd3658bd33c7d857fddf262eab794a84961091f6a42",
+    "human_projection_consistent": true,
+    "task_states": {
+      "ACCEPTED": 19,
+      "BLOCKED": 1,
+      "CANCELLED": 1,
+      "IN_PROGRESS": 1,
+      "READY": 27,
+      "REVIEW_PENDING": 7,
+      "TODO": 141
+    },
+    "ready_by_owner": {
+      "glm": 8,
+      "deepseek": 11,
+      "codex": 8
+    },
+    "audit": {
+      "tasks": 197,
+      "missing_dependency_ids": 0,
+      "dependency_cycles": 0,
+      "ready_queue_including_in_progress": 28
+    },
+    "readiness": {
+      "new_releases": 0,
+      "CODEX-H05-002": "Unity fixture output gate unresolved",
+      "CODEX-INTEGRATION-001": "Integration base and receipt gate unresolved"
+    },
+    "codex_scheduled_check": {
+      "actual_model": "gpt-6.2-sol",
+      "required_model": "gpt-5.6-sol medium",
+      "route_status": "MISMATCH",
+      "scope": "operational supervision, evidence review and workflow maintenance"
+    },
+    "scheduler": {
+      "status": "RUNNING",
+      "last_tick_at": "2026-11-30T16:35:04+08:00",
+      "last_task_result": 0,
+      "next_trigger_at": "2026-11-30T16:40:03+08:00",
+      "central_model_runs_completed": 0,
+      "central_ledger_latest_result": "HANDOFF_READY"
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "native_delivery_ack_at": "2026-11-30T16:03:14.828+08:00",
+      "native_turn_end_observed_at": "2026-11-30T16:06:06.244+08:00",
+      "active": {
+        "task": "GLM-H05-020",
+        "head": "3311ccd"
+      },
+      "candidate_evidence_xml_checked": {
+        "GLM-H02-011": "774089a; 39/39 targeted, 160/160 full",
+        "GLM-H02-021": "cf9fc38; 12/12 targeted, 165/165 full",
+        "GLM-H01-021": "95deb32; 12/12 targeted",
+        "GLM-H13-021": "8bf2c92; 10/10 targeted",
+        "GLM-H16-021": "1af1bed; 17/17 targeted"
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "native_schedule": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "schedule_status": "active",
+      "native_delivery_at": "2026-11-30T15:21:00.061+08:00",
+      "native_delivery_session": "session-55f6684b-0fd5-42fb-a209-afe1386d0401",
+      "native_session_turn_ended": true,
+      "next_native_delivery_at": "2026-11-30T16:51:00+08:00",
+      "latest_visible_development_session": "session-21c6ee16-07b4-426c-bd65-48aad8904d76",
+      "latest_visible_development_session_turn_ended": true,
+      "candidate": {
+        "task": "DS-H05-022",
+        "commit": "40b7b4b542da96a2d4d4f5239ef73f6f4e1e39f4",
+        "state": "REVIEW_PENDING",
+        "submitted_tests": "63/63 targeted, 171/171 full",
+        "verified_result_json_sha256": "536789f1be2f908627a3323b01cd160ae6336bdb86e319f5b24f0734dae28ae2",
+        "turn_to_commit_receipt": "not established"
+      }
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-02-20261130",
+      "state": "DECIDED",
+      "pending_exchange": null,
+      "next_full_review": "next alternating heartbeat"
+    }
+  },
+  "check_20261130_1542": {
+    "blackboard_version": 173,
+    "blackboard_sha256": "e5d0b90892b5f2968c441d28bb60cec602c0921cf9c813c93adf34ec644383bd",
+    "human_projection_consistent": true,
+    "task_states": {
+      "ACCEPTED": 18,
+      "BLOCKED": 1,
+      "CANCELLED": 1,
+      "IN_PROGRESS": 1,
+      "READY": 23,
+      "REVIEW_PENDING": 1,
+      "REWORK": 3,
+      "TODO": 149
+    },
+    "audit": {
+      "tasks": 197,
+      "missing_dependency_ids": 0,
+      "dependency_cycles": 0
+    },
+    "codex_scheduled_check": {
+      "actual_model": "gpt-6.2-sol",
+      "required_model": "gpt-5.6-sol",
+      "route_status": "MISMATCH",
+      "scope": "operational supervision, evidence review and workflow maintenance"
+    },
+    "scheduler": {
+      "status": "RUNNING",
+      "last_tick_at": "2026-11-30T15:40:04+08:00",
+      "last_task_result": 0,
+      "next_trigger_at": "2026-11-30T15:45:03+08:00",
+      "missed_windows_triggers": 0,
+      "central_model_runs_completed": 0,
+      "native_receipt_reconciliation": "PENDING"
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max observed in native automation resume",
+      "native_delivery_at": "2026-11-30T14:55:33.192+08:00",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "in_progress": "GLM-H16-021",
+      "review": {
+        "task": "GLM-H13-021",
+        "commit": "8232acc",
+        "targeted": "9/9 PASS",
+        "exit_code": 0,
+        "result": "REWORK. Typed no-driver, single loss boundary, segment on recovery and per-hand isolation."
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "native_delivery_at": "2026-11-30T15:21:00.061+08:00",
+      "native_session": "session-55f6684b-0fd5-42fb-a209-afe1386d0401",
+      "native_session_turn_ended": true,
+      "review": {
+        "task": "DS-H05-022",
+        "commit": "e8c70df8e31b6b32ada475ca73d325514f7c3e1e",
+        "targeted": "46/46 PASS",
+        "exit_code": 0,
+        "result": "REWORK. Known-reachable target labeled unreachable after local stall, plus incorrect CCD clamp accounting. Commit precedes 15:21 delivery."
+      }
+    },
+    "mechanism": {
+      "todo_release": "Blackboard now rejects TODO to READY for non-Codex roles. 73/73 mechanism tests passed.",
+      "chrome_validator": "Handles incomplete records as BLOCKED. 5/5 Chrome mechanism tests passed.",
+      "heartbeat_prompt": "Updated in place to read live task counts and recover pending exchanges."
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-02-20261130",
+      "state": "DECIDED",
+      "selected_model": "GPT-5.6 Sol",
+      "selected_effort": "Pro 5 of 5",
+      "route_evidence": "Chrome composer and model picker",
+      "backend_route_metadata": "UNAVAILABLE"
+    }
+  },
+  "previous_60_minute_check": {
+    "checked_at": "2026-12-01T13:49:37.362+08:00",
+    "board_version": 523,
+    "blackboard_sha256": "8b2d8780dadd518c35920af8e00c63735e9103f8d9df8b4ab8dceda7c683a43a",
+    "states": {
+      "ACCEPTED": 32,
+      "READY": 26,
+      "TODO": 134,
+      "BLOCKED": 1,
+      "REWORK": 11,
+      "IN_PROGRESS": 2,
+      "CANCELLED": 1
+    },
+    "board_tasks": 207,
+    "dependency_cycles": 0,
+    "missing_dependencies": 0,
+    "codex_scope": "supervision and acceptance evidence only; required formal development route not verified",
+    "windows": {
+      "last_run": "2026-12-01T13:50:04+08:00",
+      "result": 0,
+      "missed": 0,
+      "central_outcome": "LOCAL_HANDOFF_READY"
+    },
+    "glm": {
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "latest_verified_delivery_ack": "2026-12-01T13:33:05.675+08:00",
+      "cadence_observed_minutes": 30,
+      "in_progress": "GLM-H11-020",
+      "head": "34457cc",
+      "worktree_clean": false
+    },
+    "deepseek": {
+      "session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "scheduled_delivery": "2026-12-01T13:51:00.009+08:00",
+      "in_progress": "DS-H14-020",
+      "head": "ffde0f0",
+      "worktree_clean": false,
+      "route": "tencent-tokenhub/deepseek-v4.1-flash"
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-12-20261201",
+      "state": "DECIDED"
+    },
+    "review_evidence_path": "evidence/reviews/codex-heartbeat-review-20261201-1349.md"
+  },
+  "last_check": {
+    "blackboard_version": 91,
+    "blackboard_sha256": "a8b397f8e9c350a451eed02f6c35fd416a71c50208d591ec545c75d51bddc759",
+    "human_projection_consistent": true,
+    "task_queue": {
+      "total": 57,
+      "accepted": 11,
+      "todo": 42,
+      "in_progress": 1,
+      "blocked": 2,
+      "cancelled": 1,
+      "new_wave2_tasks": 15,
+      "board_messages": 21
+    },
+    "scheduler": {
+      "status": "RUNNING",
+      "schema": 3,
+      "pid": 37532,
+      "windows_task": "Neuralife-VirtualHand-Scheduler",
+      "last_tick_at": "2026-11-30T13:00:14+08:00",
+      "cycle_start_preserved": "2026-11-30T10:51:17+08:00",
+      "cycle_deadline_preserved": "2026-12-03T10:51:17+08:00",
+      "scheduled_handoffs_recorded": 6,
+      "central_worker_model_runs_completed": 0,
+      "native_model_cost_verified": false,
+      "resource_locks": 0,
+      "role_locks": 0,
+      "recorded_cost_cny": 0.0,
+      "accounting_issue": "RESOLVED: LOCAL_HANDOFF_READY records migrate to HANDOFF_READY and no longer increment model usage, cost, duration, execution caps or runs_completed. Historical three records were corrected during the same-cycle scheduler restart."
+    },
+    "codex": {
+      "required_route": "openai/gpt-5.6-sol medium",
+      "current_heartbeat_model": "gpt-6.2-sol",
+      "current_heartbeat_route_status": "MISMATCH; operational supervision and evidence review only",
+      "final_stage_model": "gpt-5.6-sol",
+      "route_status": "FINAL_STAGE_MATCH_WITH_EARLIER_RUNTIME_SWITCH_RECORDED",
+      "single_route_completion_credited": false,
+      "technical_completion": {
+        "task": "CODEX-H18-001",
+        "state": "ACCEPTED",
+        "commit": "5b2b1055d7062261f364ce488df6feb8ae75abdd",
+        "contract_tests": "38/38 PASS",
+        "research_regression": "108/108 PASS",
+        "valid_fixture_checksum": "1938019732b357b42d2f006b92d68a72b9439ba7aca34451c5b6e3cadfd875c2"
+      }
+    },
+    "glm": {
+      "required_route": "new-provider/glm-5.3-flash max",
+      "accepted_task": "GLM-H03-011",
+      "accepted_commit": "f822f258a7d425f557ed6299df1860b38226ad84",
+      "fresh_targeted_test": "14/14 PASS",
+      "fresh_full_test": "166/167; sole failure is pre-existing AvatarBlueOutlineRenderTests pixel baseline outside diff",
+      "next_task": "GLM-H18-012",
+      "next_worktree": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h18-frame-contract",
+      "next_baseline": "f822f258a7d425f557ed6299df1860b38226ad84",
+      "native_receipt": {
+        "session_id": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+        "delivered_at": "2026-11-30T11:55:41.693+08:00",
+        "last_observed_activity_at": "2026-11-30T12:20:46+08:00",
+        "verified_provider_model": "new-provider/glm-5.3-flash",
+        "reasoning": "max configured; actual effort not independently recovered from this log",
+        "task_submission_at": "2026-11-30T12:16:02+08:00",
+        "receipt_source": "C:/Users/Ait/.zcode/v2/logs/2026-11-30.log",
+        "second_delivery_at": "2026-11-30T12:55:42.972+08:00",
+        "next_task_state_at_check": "IN_PROGRESS; claimed by glm at 12:56:07 +08, board v84; worktree clean at accepted baseline when checked"
+      }
+    },
+    "deepseek": {
+      "required_route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "accepted_tasks": {
+        "DS-H08-001": "ec872883bc72e99f5f07bd9398f8bc7972854858",
+        "DS-H12-001": "ac334de9c641d98c28776247a2ad9395ec5f85ed",
+        "DS-H15-001": "ffde0f01d4158937801e985e6c3ff281f0f94f45"
+      },
+      "fresh_tests": {
+        "DS-H08-001": "101/101 targeted; 209/209 full PASS",
+        "DS-H12-001": "136/136 targeted; 244/244 full PASS",
+        "DS-H15-001": "83/83 targeted; 191/191 full PASS"
+      },
+      "next_task": "DS-H02-021",
+      "next_worktree": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h02-independence",
+      "next_baseline": "7463ccd2798ad41a2e494155e4af152eeec3efb1",
+      "native_receipt": {
+        "schedule_id": "schedule-a4a67442-8942-4567-b0f0-567338ab985f",
+        "delivery_source": "C:/Users/Ait/.dsh/storages/schedule.json",
+        "session_id": "session-303abf0a-fc19-463b-8775-696328367510",
+        "delivered_at": "2026-11-30T12:21:00.086+08:00",
+        "provider_model": "tencent-tokenhub/deepseek-v4.1-flash",
+        "last_event_at": "2026-11-30T12:23:25.685+08:00",
+        "status": "APPROVAL_PENDING",
+        "blocked_task": "DS-H07-021",
+        "blocker": "Sandbox escalation requested for rebase; candidate 83cefa0 still on the prior baseline. Blackboard moved task to BLOCKED and pointed next wake toward DS-H02-021."
+      }
+    },
+    "chrome": {
+      "status": "DECIDED",
+      "exchange_id": "cycle01-review-01-20261130",
+      "destination_message_id": "0a221661-5eaf-41fd-ae0b-abf8b7e00551",
+      "configured_model": "6 Pro / 5 of 5",
+      "actual_model_evidence": "Connector omitted route metadata and browser verification timed out.",
+      "actual_reply_message_id": "52579ec4-d46a-5eec-8c11-a6f650ac115e",
+      "successful_exchanges": 1,
+      "route_verified_exchanges": 0,
+      "decision": "MODIFY",
+      "board_version_after_plan_update": 91,
+      "new_task": "CODEX-H18-023",
+      "worktree": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/codex-h18-evidence-replay"
+    },
+    "review_findings": {
+      "contact_object_switch_parity": "GLM confirmed switch emits Up(old); DeepSeek oracle emits Cancel(old, OBJECT_SWITCH). Blackboard feedback MSG-H08-CONFIRMED-SWITCH-PARITY-20261130. Both local baselines preserved.",
+      "fresh_regressions": "H18 38/38; DS contact 209/209; DS metrics 244/244; DS synergy 191/191. Code-level parity remains gated.",
+      "glm_commit_hygiene": "git show --check f822f25 exits 2 for generated metadata and raw-log whitespace. Future evidence should be redacted, with raw logs kept local."
+    },
+    "control_plane_tests_from_prior_check": "73/73 PASS"
+  },
+  "full_review_20261201_0450": {
+    "local_evidence_review_completed_at": "2026-12-01T04:53:02+08:00",
+    "closed_at": "2026-12-01T05:03:32+08:00",
+    "blackboard_version": 352,
+    "blackboard_sha256": "6969c2326871d5e496c2a821e1c683ebde2f788b224d98d70b63af88fe81699d",
+    "exchange_id": "cycle01-review-08-20261201",
+    "chrome_chain": "PASS",
+    "commentary_model_evidence": "GPT-5.6 Sol selected in Chrome; 5.6 Pro, maximum 5/5. Backend route metadata unavailable.",
+    "reply_record_scope": "Completed answer observed. Main reply read via accessibility and final integration section verified in visible UI. Technical summary preserved, backend metadata unavailable.",
+    "decision": "MODIFY",
+    "tasks_updated": [
+      "GLM-H02-021",
+      "GLM-H07-013",
+      "GLM-H13-021",
+      "GLM-H05-020"
+    ],
+    "decision_path": "evidence/automation/cycle01-review-08-decision.md",
+    "local_evidence_path": "evidence/reviews/codex-heartbeat-review-20261201-0450.md"
+  },
+  "check_20261201_0753": {
+    "codex_scheduled_check": {
+      "actual_model": "gpt-6.2-sol",
+      "required_model": "gpt-5.6-sol medium",
+      "route_status": "MISMATCH",
+      "scope": "supervision, evidence checks and workflow maintenance"
+    },
+    "blackboard": {
+      "version": 374,
+      "sha256": "121dcd8f018600a3a9ac45f7136348c455cff9e4e5326b4c4fd679bd9876bf76",
+      "tasks": 203,
+      "accepted": 26,
+      "ready": 31,
+      "rework": 2,
+      "review_pending": 2,
+      "in_progress": 0,
+      "blocked": 1,
+      "todo": 140,
+      "cancelled": 1,
+      "missing_dependencies": 0,
+      "dependency_cycles": 0
+    },
+    "scheduler": {
+      "last_tick_at": "2026-12-01T07:50:04+08:00",
+      "last_task_result": 0,
+      "missed_runs": 0,
+      "central_run_id": "codex-full-review-chrome@2026-12-01T06:51:17+08:00",
+      "central_ledger_latest_result": "LOCAL_HANDOFF_READY",
+      "central_model_runs_completed": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "native_delivery_ack_at": "2026-12-01T07:33:17.777+08:00",
+      "turn_end_at": "2026-12-01T07:39:02.652+08:00",
+      "review_pending": {
+        "GLM-H07-013": {
+          "head": "1701abc",
+          "worktree_clean": true,
+          "submitted_xml": "80/80 targeted, 233/233 full",
+          "precheck": "Declared IDs now retained in frame view; verify actual provider origin/epoch rather than only test-assigned sourceSwitchReason, unchanged frozen frame and no duplicate bridge."
+        },
+        "GLM-H13-021": {
+          "head": "658fef8",
+          "worktree_clean": true,
+          "submitted_xml": "30/30 targeted, 215/215 full",
+          "precheck": "Separate HandSourceAuthorityHost instantiates per-hand hooks; verify actual scene/host consumers, authority use in real rig path, clock and source-epoch invariants at full review."
+        }
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "schedule_id": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "session": "session-620cad13-ef52-4e14-a0f3-4dbecba61841",
+      "native_delivery_observed_at": "2026-12-01T07:51:00+08:00",
+      "last_session_file_write_at": "2026-12-01T07:53:15.512+08:00",
+      "task": "DS-H07-022",
+      "task_state": "READY",
+      "head": "4849338",
+      "local_untracked_files": 4,
+      "code_test_and_result_hashes_unchanged": true,
+      "approval_status": "PENDING",
+      "gateway_failure_unchanged": true,
+      "git_index_error": "index.lock Permission denied",
+      "last_verified_result": "79/79 and byte-identical full artifact from previous independent review."
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-09-20261201",
+      "state": "DECIDED"
+    },
+    "ready_releases": 0,
+    "readiness": {
+      "CODEX-H05-002": "Await corrected comparator at manifest radian threshold and rig evidence.",
+      "CODEX-INTEGRATION-001": "Integration baseline and tracked receipts remain unfrozen."
+    }
+  },
+  "hourly_before_20261201_1020": {
+    "codex_scheduled_check": {
+      "actual_model": "gpt-6.2-sol",
+      "required_model": "gpt-5.6-sol medium",
+      "route_status": "MISMATCH",
+      "scope": "supervision, evidence checks and workflow maintenance"
+    },
+    "blackboard": {
+      "version": 374,
+      "sha256": "121dcd8f018600a3a9ac45f7136348c455cff9e4e5326b4c4fd679bd9876bf76",
+      "tasks": 203,
+      "accepted": 26,
+      "ready": 31,
+      "rework": 2,
+      "review_pending": 2,
+      "in_progress": 0,
+      "blocked": 1,
+      "todo": 140,
+      "cancelled": 1,
+      "missing_dependencies": 0,
+      "dependency_cycles": 0
+    },
+    "scheduler": {
+      "last_tick_at": "2026-12-01T07:50:04+08:00",
+      "last_task_result": 0,
+      "missed_runs": 0,
+      "central_run_id": "codex-full-review-chrome@2026-12-01T06:51:17+08:00",
+      "central_ledger_latest_result": "LOCAL_HANDOFF_READY",
+      "central_model_runs_completed": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "native_delivery_ack_at": "2026-12-01T07:33:17.777+08:00",
+      "turn_end_at": "2026-12-01T07:39:02.652+08:00",
+      "review_pending": {
+        "GLM-H07-013": {
+          "head": "1701abc",
+          "worktree_clean": true,
+          "submitted_xml": "80/80 targeted, 233/233 full",
+          "precheck": "Declared IDs now retained in frame view; verify actual provider origin/epoch rather than only test-assigned sourceSwitchReason, unchanged frozen frame and no duplicate bridge."
+        },
+        "GLM-H13-021": {
+          "head": "658fef8",
+          "worktree_clean": true,
+          "submitted_xml": "30/30 targeted, 215/215 full",
+          "precheck": "Separate HandSourceAuthorityHost instantiates per-hand hooks; verify actual scene/host consumers, authority use in real rig path, clock and source-epoch invariants at full review."
+        }
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "schedule_id": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "session": "session-620cad13-ef52-4e14-a0f3-4dbecba61841",
+      "native_delivery_observed_at": "2026-12-01T07:51:00+08:00",
+      "last_session_file_write_at": "2026-12-01T07:53:15.512+08:00",
+      "task": "DS-H07-022",
+      "task_state": "READY",
+      "head": "4849338",
+      "local_untracked_files": 4,
+      "code_test_and_result_hashes_unchanged": true,
+      "approval_status": "PENDING",
+      "gateway_failure_unchanged": true,
+      "git_index_error": "index.lock Permission denied",
+      "last_verified_result": "79/79 and byte-identical full artifact from previous independent review."
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-09-20261201",
+      "state": "DECIDED"
+    },
+    "ready_releases": 0,
+    "readiness": {
+      "CODEX-H05-002": "Await corrected comparator at manifest radian threshold and rig evidence.",
+      "CODEX-INTEGRATION-001": "Integration baseline and tracked receipts remain unfrozen."
+    }
+  },
+  "full_review_20261201_0648": {
+    "local_evidence_review_completed_at": "2026-12-01T06:51:43+08:00",
+    "closed_at": "2026-12-01T06:59:42+08:00",
+    "blackboard_version": 368,
+    "blackboard_sha256": "6c799aae4e5310a1bd18b96fc7b5ed74c43dfe3b9a7f37229c370fe0107f694a",
+    "exchange_id": "cycle01-review-09-20261201",
+    "chrome_chain": "PASS",
+    "commentary_model_evidence": "GPT-5.6 Sol selected in Chrome; 5.6 Pro, maximum 5/5. Backend route metadata unavailable.",
+    "reply_record_scope": "Completed reply observed, later clipped sections verified in visible UI. Technical summary stored; no backend route access.",
+    "decision": "MODIFY",
+    "tasks_updated": [
+      "GLM-H02-021",
+      "GLM-H05-020",
+      "GLM-H07-013",
+      "GLM-H13-021",
+      "DS-H07-022"
+    ],
+    "decision_path": "evidence/automation/cycle01-review-09-decision.md",
+    "local_evidence_path": "evidence/reviews/codex-heartbeat-review-20261201-0648.md"
+  },
+  "hourly_20261201_215414": {
+    "trigger_key": "neuralife-60-120-chrome@2026-12-01T13:54:14.875Z",
+    "host_model": "gpt-6.2-sol",
+    "required_development_model": "gpt-5.6-sol medium",
+    "evidence_path": "evidence/reviews/codex-heartbeat-review-20261201-2154.md",
+    "blackboard_version_after_review": 896,
+    "blackboard_sha256": "be0ce95d60ea19cb3e622eef98ffbe7013383a5b40aac146328f16e9610ee082",
+    "tasks": 207,
+    "accepted": 66,
+    "ready_total": 17,
+    "ready_released": 0,
+    "ready_by_role": {
+      "codex": 9,
+      "glm": 7,
+      "deepseek": 1
+    },
+    "ready_release_reason": "17 READY already filed. Most have pending worktree/source freeze. Three present Codex worktrees are subject to formal development route. Existing DHS-H13 checkout was prepared in place and active work is preserved.",
+    "ready_worktree_prepared": {
+      "task": "DS-H13-022",
+      "branch": "agent/deepseek-h13-022",
+      "head": "3a7bdc1391b4f26cd0a5333f8533a57bcfd5219f"
+    },
+    "scheduler": {
+      "last_tick": "2026-12-01T22:05:04+08:00",
+      "exit_code": 0,
+      "central_handoff_only": true,
+      "zcode_route": "new-provider/glm-5.3-flash max",
+      "zcode_acknowledged": "2026-12-01T21:40:16.87+08:00",
+      "deepseek_route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "deepseek_delivered": "2026-12-01T22:00:00.052+08:00",
+      "deepseek_session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28"
+    },
+    "reviews": {
+      "glm_rework": [
+        "GLM-H04-022",
+        "GLM-H06-020",
+        "GLM-H09-020",
+        "GLM-H12-021",
+        "GLM-H07-101",
+        "GLM-H07-102",
+        "GLM-H08-102",
+        "GLM-H12-101",
+        "GLM-H12-102"
+      ],
+      "glm_pending": [
+        "GLM-H02-106",
+        "GLM-H08-021"
+      ],
+      "deepseek_rework": [
+        "DS-H15-023"
+      ],
+      "deepseek_strict_tests": "140/140 exit 0; canonical JSON matches",
+      "deepseek_active": "DS-H10-020; 5b2b105 clean",
+      "glm_resubmitted_during_review": {
+        "task": "GLM-H06-020",
+        "head": "f7330e8",
+        "tests": "committed XML 11/11",
+        "decision": "REVIEW_PENDING",
+        "gap": "real existing-rig and first-person consumer comparison"
+      },
+      "glm_h08_021_latest_xml": "22/22 Passed"
+    },
+    "publication": {
+      "unity_r17": {
+        "local": "259ea6125b76beded449734e8637c255992c3f0a",
+        "remote": "259ea6125b76beded449734e8637c255992c3f0a"
+      },
+      "unity_r16": {
+        "local": "86c6bd2c835d909143269427c99bbee3ce9c5c5f",
+        "remote": "86c6bd2c835d909143269427c99bbee3ce9c5c5f"
+      },
+      "research": {
+        "local": "3a7bdc1391b4f26cd0a5333f8533a57bcfd5219f",
+        "remote": "3a7bdc1391b4f26cd0a5333f8533a57bcfd5219f"
+      },
+      "outcome": "read-back matched; no qualifying new code commit or READY/spec release",
+      "control_root": "local gated audit and snapshots; no known authorized tracked control ref"
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-14-20261201",
+      "state": "SENT_AWAITING_REPLY",
+      "sent_at": "2026-12-01T22:00:50+08:00",
+      "model_display": "GPT-5.6 Sol selected, 5.6 Pro, UI maximum, backend route unverified",
+      "last_observed_pending_at": "2026-12-01T22:07:25+08:00"
+    }
+  },
+  "hourly_20261201_230116": {
+    "trigger_key": "neuralife-60-120-chrome@2026-12-01T15:01:16.384Z",
+    "host_model": "gpt-6.2-sol",
+    "required_development_model": "gpt-5.6-sol medium",
+    "evidence_path": "evidence/reviews/codex-heartbeat-review-20261201-2301.md",
+    "blackboard_version_after_review": 949,
+    "blackboard_sha256": "818df64bc9fe836bcb365e3b7a1135eb6fe217960eeb7d40f8d256a3f4dc796a",
+    "tasks": 207,
+    "accepted": 66,
+    "ready_released": 0,
+    "ready_total": 10,
+    "ready_by_role": {
+      "codex": 9,
+      "deepseek": 1
+    },
+    "ready_gate": "GLM active rework queue; no unfrozen TODO released. DS-H14-023 needs dependency clock_sync.py in isolated baseline. Codex pending route for development.",
+    "scheduler": {
+      "last_tick": "2026-12-01T23:05:04+08:00",
+      "exit_code": 0,
+      "central_handoff_only": true,
+      "glm_ack": "2026-12-01T22:40:18.049+08:00",
+      "glm_route": "new-provider/glm-5.3-flash max",
+      "dhs_delivery": "2026-12-01T23:00:00.04+08:00",
+      "dhs_session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "dhs_route": "tencent-tokenhub/deepseek-v4.1-flash"
+    },
+    "reviews": {
+      "glm_rework_applied": 16,
+      "dhs_rework_applied": 1,
+      "dhs_target": "7645322",
+      "dhs_verified_tests": "135/135 exit 0, JSON exact semantic equality",
+      "dhs_repro": "declared_dose visual=1.9 admitted against one generated event",
+      "glm_keep_pending": [
+        "GLM-H06-020",
+        "GLM-H08-021",
+        "GLM-H02-106"
+      ],
+      "dhs_active": "DS-H10-020 5b2b105 clean",
+      "dhs_wip": "DS-H17-021 902029b dirty"
+    },
+    "publication": {
+      "unity_r17": {
+        "local": "259ea6125b76beded449734e8637c255992c3f0a",
+        "remote": "259ea6125b76beded449734e8637c255992c3f0a"
+      },
+      "unity_r16": {
+        "local": "86c6bd2c835d909143269427c99bbee3ce9c5c5f",
+        "remote": "86c6bd2c835d909143269427c99bbee3ce9c5c5f"
+      },
+      "research": {
+        "local": "3a7bdc1391b4f26cd0a5333f8533a57bcfd5219f",
+        "remote": "3a7bdc1391b4f26cd0a5333f8533a57bcfd5219f"
+      },
+      "receipt": "fetch matched; no push eligible"
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-14-20261201",
+      "state": "SENT_AWAITING_REPLY",
+      "recovery": "REPLY_BODY_UNVERIFIED",
+      "checked_at": "2026-12-01T23:10:38+08:00",
+      "blocker": "CUA stopped: browser URL could not be determined reliably; earlier UI showed completion but no adjacent answer body",
+      "sent_again": false
+    }
+  },
+  "hourly_20261202_000547": {
+    "trigger_key": "neuralife-60-120-chrome@2026-12-01T16:05:47.195Z",
+    "host_model": "gpt-6.2-sol",
+    "required_development_model": "gpt-5.6-sol medium",
+    "evidence_path": "evidence/reviews/codex-heartbeat-review-20261202-0005.md",
+    "blackboard_version_after_review": 996,
+    "blackboard_sha256": "5e0156f05481a010be085abec8204531b0a3a6b17e3947b62f67e047ccd4e676",
+    "tasks": 207,
+    "accepted": 68,
+    "ready_released": 1,
+    "ready_total": 11,
+    "ready_by_role": {
+      "codex": 9,
+      "deepseek": 2
+    },
+    "ready_release": {
+      "task": "DS-H14-023",
+      "base": "0f8a80b95a618d3f17d66ae34ada365b03490441",
+      "release_metadata": "62f956ac74747462440adffff7deb912a1ef5f9c",
+      "op_id": "hb0005-ds-h14-023-ready",
+      "version": 986
+    },
+    "ready_gate": "Two DHS ready checkouts and reworks. Remaining candidates need named dependency, source freeze or proper route/worktree.",
+    "scheduler": {
+      "last_tick": "2026-12-02T00:25:04+08:00",
+      "exit_code": 0,
+      "central_handoff_only": true,
+      "glm_route": "new-provider/glm-5.3-flash max",
+      "glm_ack": "2026-12-02T00:20:20.835+08:00",
+      "dhs_route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "dhs_delivery": "2026-12-02T00:00:00.041+08:00",
+      "dhs_session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28"
+    },
+    "reviews": {
+      "accepted": [
+        "GLM-H09-020",
+        "GLM-H12-021"
+      ],
+      "rework_applied": [
+        "DS-H17-021",
+        "GLM-H04-022",
+        "GLM-H14-021",
+        "GLM-H09-101",
+        "GLM-H16-101",
+        "GLM-H09-102"
+      ],
+      "glm_followup_pending": {
+        "task": "GLM-H04-022",
+        "head": "363888c",
+        "committed_xml": "13/13 Passed"
+      },
+      "dhs_verified_tests": "143/143 exit 0 and canonical JSON matched; reset and safety hold conflict reproduced"
+    },
+    "publication": {
+      "unity_r16": {
+        "local": "e36842b981e2edd8649b7130733d1d5022847de1",
+        "remote": "e36842b981e2edd8649b7130733d1d5022847de1",
+        "test": "EditMode 29/29 and PlayMode 2/2 exit 0"
+      },
+      "unity_r17": {
+        "local": "259ea6125b76beded449734e8637c255992c3f0a",
+        "remote": "259ea6125b76beded449734e8637c255992c3f0a"
+      },
+      "research": {
+        "local": "62f956ac74747462440adffff7deb912a1ef5f9c",
+        "remote": "62f956ac74747462440adffff7deb912a1ef5f9c",
+        "code": "0f8a80b95a618d3f17d66ae34ada365b03490441",
+        "test": "214/214 exit 0"
+      },
+      "receipt": "two authorized publication branches updated fast-forward and read back"
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-14-20261201",
+      "state": "SENT_AWAITING_REPLY",
+      "checked_at": "2026-12-02T00:28:52+08:00",
+      "blocker": "Computer Use stopped because it could not verify the current browser URL",
+      "sent_again": false
+    }
+  },
+  "hourly_20261202_020619": {
+    "trigger_id": "neuralife-60-120-chrome@2026-12-01T18:06:19.252Z",
+    "completed_at": "2026-12-02T02:14:07+08:00",
+    "evidence_path": "evidence/reviews/codex-heartbeat-review-20261202-0206.md",
+    "queue_audit_path": "evidence/reviews/hb-20261202-0206/queue-audit.json",
+    "host_route": "gpt-6.2-sol",
+    "formal_development_route": "gpt-5.6-sol medium",
+    "development_route_match": false,
+    "board": {
+      "version": 1027,
+      "sha256": "e092063a4e298bd5b2d8b521b5d95a8c21d1a3f41a3a57ccebcde0eacefa48d5",
+      "tasks": 207,
+      "state_counts": {
+        "ACCEPTED": 71,
+        "BLOCKED": 1,
+        "CANCELLED": 1,
+        "IN_PROGRESS": 1,
+        "READY": 11,
+        "REVIEW_PENDING": 13,
+        "REWORK": 4,
+        "TODO": 105
+      },
+      "ready_by_owner": {
+        "codex": 9,
+        "glm": 0,
+        "deepseek": 2
+      },
+      "new_ready_count": 0,
+      "ready_release_blockers": "Per-candidate audit; source and dependency gates retained."
+    },
+    "scheduler": {
+      "windows_last_run": "2026-12-02T02:10:04+08:00",
+      "exit": 0,
+      "last_local_handoffs": "2026-12-02T01:55:04+08:00",
+      "handoffs_are_model_invocations": false
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "ack_at": "2026-12-02T02:03:23.858+08:00",
+      "reviewed": {
+        "GLM-H09-102": {
+          "source": "32080b0",
+          "test": "15/15",
+          "decision": "REWORK"
+        },
+        "GLM-H14-021": {
+          "source": "a1fb31d",
+          "test": "project locked; no independent XML",
+          "decision": "REWORK"
+        }
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "delivered_at": "2026-12-02T02:00:00.039+08:00",
+      "native_interval_min": 30,
+      "planned_interval_min": 90,
+      "reviewed": {
+        "DS-H10-020": {
+          "source": "5b2b105",
+          "decision": "IN_PROGRESS; no source delta"
+        },
+        "DS-H15-023": {
+          "source": "75ff808",
+          "test": "146/146 plus independent falsification",
+          "decision": "REWORK"
+        },
+        "DS-H17-021": {
+          "source": "73e0b97",
+          "decision": "REWORK; unchanged"
+        }
+      }
+    },
+    "publish": {
+      "result": "readback only, no new reviewed publishable delta",
+      "unity_r16": {
+        "local_sha": "589ed8101a4eea28f9b8aba417413227be4abc49",
+        "remote_sha": "589ed8101a4eea28f9b8aba417413227be4abc49"
+      },
+      "unity_r17": {
+        "local_sha": "fc52eedb7186d846e9f7192d455b4a71edac8cac",
+        "remote_sha": "fc52eedb7186d846e9f7192d455b4a71edac8cac",
+        "note": "Previous manual publication."
+      },
+      "bci_game_research_r16": {
+        "local_sha": "d663e5fe273e532ae3c3f8206118bbe180dca949",
+        "remote_sha": "d663e5fe273e532ae3c3f8206118bbe180dca949"
+      }
+    },
+    "chrome": {
+      "due": true,
+      "exchange_id": "cycle01-review-14-20261201",
+      "status": "SENT_AWAITING_REPLY",
+      "blocker": "Chrome extension tab binding timed out; Windows could not verify the browser URL and stopped CUA.",
+      "backend_verified": false,
+      "new_send": false,
+      "reply_verified": false,
+      "decision_applied": false
+    }
+  },
+  "hourly_20261202_030719": {
+    "trigger_id": "neuralife-60-120-chrome@2026-12-01T19:07:19.844Z",
+    "completed_at": "2026-12-02T03:14:30+08:00",
+    "evidence_path": "evidence/reviews/codex-heartbeat-review-20261202-0307.md",
+    "host_route": "gpt-6.2-sol",
+    "formal_development_route": "gpt-5.6-sol medium",
+    "development_route_match": false,
+    "board": {
+      "version": 1036,
+      "sha256": "186a0206da9ee6375d9c08a837b457c0de950cfd2a089cae3935621aa3580932",
+      "task_count": 207,
+      "state_counts": {
+        "ACCEPTED": 72,
+        "BLOCKED": 1,
+        "CANCELLED": 1,
+        "IN_PROGRESS": 1,
+        "READY": 12,
+        "REVIEW_PENDING": 13,
+        "REWORK": 3,
+        "TODO": 104
+      },
+      "ready_by_owner": {
+        "codex": 9,
+        "glm": 1,
+        "deepseek": 2
+      },
+      "new_ready": [
+        "GLM-H15-020"
+      ],
+      "new_ready_count": 1,
+      "release_blockers": "evidence/reviews/hb-20261202-0307/queue-audit.json"
+    },
+    "scheduler": {
+      "windows_last_run": "2026-12-02T03:10:04+08:00",
+      "exit": 0,
+      "local_handoffs": {
+        "glm": "02:55:04",
+        "codex": "03:00:04",
+        "deepseek": "01:55:04"
+      },
+      "handoffs_are_model_invocations": false
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "ack_at": "2026-12-02T03:03:05+08:00",
+      "reviewed": {
+        "GLM-H14-021": {
+          "source": "40546ec",
+          "tests": "17/17",
+          "decision": "ACCEPTED"
+        },
+        "GLM-H09-102": {
+          "source": "9eacae0",
+          "tests": "17/17",
+          "decision": "REWORK"
+        },
+        "GLM-H15-020": {
+          "decision": "READY",
+          "branch": "agent/glm-h15-020",
+          "baseline": "0c08e82483e4bcb3275bf373b15536161467571f"
+        }
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "delivery": "2026-12-02T03:00:00.049+08:00",
+      "native_interval_min": 30,
+      "reviewed": {
+        "DS-H10-020": {
+          "source": "5b2b105",
+          "decision": "IN_PROGRESS; no source delta"
+        },
+        "DS-H15-023": {
+          "source": "75ff808",
+          "decision": "REWORK; unchanged"
+        },
+        "DS-H17-021": {
+          "source": "73e0b97",
+          "decision": "REWORK; dirty worktree"
+        },
+        "DS-H15-022": {
+          "source": "80bce34",
+          "tests": "164/164",
+          "decision": "Previously accepted, now published"
+        }
+      }
+    },
+    "publish": {
+      "unity_r16": {
+        "local_sha": "3fd84cb1cd3f610dbeee52e70274c45d88ab57ae",
+        "remote_sha": "3fd84cb1cd3f610dbeee52e70274c45d88ab57ae",
+        "receipt": "git push success and exact git ls-remote"
+      },
+      "unity_r17": {
+        "local_sha": "fc52eedb7186d846e9f7192d455b4a71edac8cac",
+        "remote_sha": "fc52eedb7186d846e9f7192d455b4a71edac8cac",
+        "receipt": "readback; previously published"
+      },
+      "bci_game_research_r16": {
+        "local_sha": "74233407632e603e2b43624ef4c59151e2b1ebbb",
+        "remote_sha": "74233407632e603e2b43624ef4c59151e2b1ebbb",
+        "receipt": "git push success and exact git ls-remote"
+      }
+    },
+    "chrome": {
+      "due": false,
+      "exchange_id": "cycle01-review-14-20261201",
+      "status": "SENT_AWAITING_REPLY",
+      "new_send": false
+    }
+  },
+  "hourly_20261202_040521": {
+    "trigger_id": "neuralife-60-120-chrome@2026-12-01T20:05:21.101Z",
+    "completed_at": "2026-12-02T04:11:23+08:00",
+    "evidence_path": "evidence/reviews/codex-heartbeat-review-20261202-0405.md",
+    "host_route": "gpt-6.2-sol",
+    "formal_development_route": "gpt-5.6-sol medium",
+    "development_route_match": false,
+    "board": {
+      "version": 1047,
+      "sha256": "7750537cf2b442a7925b405ab58ad0d78a1cbb34080b3a6b2fd753f75e22f622",
+      "total": 207,
+      "states": {
+        "ACCEPTED": 74,
+        "BLOCKED": 1,
+        "CANCELLED": 1,
+        "IN_PROGRESS": 1,
+        "READY": 11,
+        "REVIEW_PENDING": 13,
+        "REWORK": 2,
+        "TODO": 104
+      },
+      "ready_by_owner": {
+        "codex": 9,
+        "glm": 0,
+        "deepseek": 2
+      },
+      "new_ready_count": 0,
+      "blockers": "evidence/reviews/hb-20261202-0405/queue-audit.json"
+    },
+    "scheduler": {
+      "windows_last_completed": "2026-12-02T04:05:04+08:00",
+      "exit": 0,
+      "local_handoffs": {
+        "glm": "03:55:04",
+        "codex": "03:55:04",
+        "deepseek": "03:25:04"
+      },
+      "handoffs_are_model_invocations": false
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "ack": "2026-12-02T04:03:06.786+08:00",
+      "reviewed": {
+        "GLM-H09-102": {
+          "source": "ff9072c",
+          "test": "20/20",
+          "decision": "ACCEPTED"
+        },
+        "GLM-H15-020": {
+          "source": "9861c7b",
+          "test": "14/14",
+          "decision": "REWORK"
+        }
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "delivered": "2026-12-02T04:00:00.05+08:00",
+      "native_interval_minutes": 30,
+      "reviewed": {
+        "DS-H17-021": {
+          "source": "bbe885f",
+          "test": "149/149; compatibility 238/238",
+          "decision": "ACCEPTED"
+        },
+        "DS-H15-023": {
+          "source": "75ff808",
+          "decision": "REWORK; uncommitted algorithm change"
+        },
+        "DS-H10-020": {
+          "source": "5b2b105",
+          "decision": "IN_PROGRESS; no implementation commit"
+        }
+      }
+    },
+    "publish": {
+      "unity_r16": {
+        "local_sha": "b7390661ad74648c1418ea87223af7f0422222d4",
+        "remote_sha": "b7390661ad74648c1418ea87223af7f0422222d4",
+        "receipt": "push and exact readback"
+      },
+      "bci_game_research_r16": {
+        "local_sha": "99382ba291ea534a6133d247e9d9f9251cf4072b",
+        "remote_sha": "99382ba291ea534a6133d247e9d9f9251cf4072b",
+        "receipt": "push and exact readback"
+      },
+      "unity_r17": {
+        "local_sha": "fc52eedb7186d846e9f7192d455b4a71edac8cac",
+        "remote_sha": "fc52eedb7186d846e9f7192d455b4a71edac8cac",
+        "receipt": "exact readback only"
+      }
+    },
+    "chrome": {
+      "due": true,
+      "exchange_id": "cycle01-review-14-20261201",
+      "status": "SENT_AWAITING_REPLY",
+      "blocker": "Debugger unattached on exact URL in Chrome",
+      "new_send": false,
+      "real_reply_verified": false,
+      "backend_route_verified": false,
+      "decisions_applied": false
+    }
+  },
+  "hourly_20261202_050521": {
+    "trigger_id": "neuralife-60-120-chrome@2026-12-01T21:05:21.716Z",
+    "completed_at": "2026-12-02T05:08:22+08:00",
+    "evidence_path": "evidence/reviews/codex-heartbeat-review-20261202-0505.md",
+    "host_route": "gpt-6.2-sol",
+    "formal_development_route": "gpt-5.6-sol medium",
+    "development_route_match": false,
+    "board": {
+      "version": 1054,
+      "sha256": "ebf463de53e46654005e19fd817b8f2abd71313444072af68837f911808bba68",
+      "total": 207,
+      "states": {
+        "ACCEPTED": 74,
+        "BLOCKED": 1,
+        "CANCELLED": 1,
+        "IN_PROGRESS": 1,
+        "READY": 11,
+        "REVIEW_PENDING": 13,
+        "REWORK": 2,
+        "TODO": 104
+      },
+      "ready_by_owner": {
+        "codex": 9,
+        "glm": 0,
+        "deepseek": 2
+      },
+      "new_ready_count": 0,
+      "release_blockers": "evidence/reviews/hb-20261202-0505/queue-audit.json"
+    },
+    "scheduler": {
+      "windows_last_run": "2026-12-02T05:05:04+08:00",
+      "exit": 0,
+      "local_handoffs": {
+        "glm": "04:55:05",
+        "deepseek": "04:55:05",
+        "codex": "05:00:05"
+      },
+      "handoffs_are_model_invocations": false
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "ack_at": "2026-12-02T05:03:08.255+08:00",
+      "reviewed": {
+        "GLM-H15-020": {
+          "source": "f99f609",
+          "tests": "19/19",
+          "decision": "REWORK"
+        }
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "delivery": "2026-12-02T05:00:00.045+08:00",
+      "native_interval_min": 30,
+      "reviewed": {
+        "DS-H15-023": {
+          "source": "d4aa732",
+          "tests": "152/152 plus independent probes",
+          "decision": "REWORK"
+        },
+        "DS-H10-020": {
+          "source": "5b2b105",
+          "decision": "IN_PROGRESS; source unchanged"
+        }
+      }
+    },
+    "publish": {
+      "mode": "exact readback; no reviewed publishable delta",
+      "unity_r16": {
+        "local_sha": "b7390661ad74648c1418ea87223af7f0422222d4",
+        "remote_sha": "b7390661ad74648c1418ea87223af7f0422222d4"
+      },
+      "unity_r17": {
+        "local_sha": "fc52eedb7186d846e9f7192d455b4a71edac8cac",
+        "remote_sha": "fc52eedb7186d846e9f7192d455b4a71edac8cac"
+      },
+      "bci_game_research_r16": {
+        "local_sha": "99382ba291ea534a6133d247e9d9f9251cf4072b",
+        "remote_sha": "99382ba291ea534a6133d247e9d9f9251cf4072b"
+      }
+    },
+    "chrome": {
+      "due": false,
+      "exchange_id": "cycle01-review-14-20261201",
+      "status": "SENT_AWAITING_REPLY",
+      "new_send": false
+    }
+  },
+  "hourly_20261202_0624": {
+    "trigger_id": "neuralife-60-120-chrome@2026-12-01T22:08:22.747Z",
+    "completed_at": "2026-12-02T06:24:02+08:00",
+    "evidence_path": "evidence/reviews/hb-20261202-0624/codex-heartbeat-review.md",
+    "host_route": "gpt-6.2-sol",
+    "formal_development_route": "gpt-5.6-sol medium",
+    "development_route_match": false,
+    "board": {
+      "version": 1065,
+      "sha256": "f96688e778d1332ec944e0fda3cb627c0f6964185b8ffedd6eddc00c90853034",
+      "total": 207,
+      "states": {
+        "ACCEPTED": 74,
+        "READY": 11,
+        "REVIEW_PENDING": 13,
+        "REWORK": 3,
+        "IN_PROGRESS": 0,
+        "BLOCKED": 1,
+        "CANCELLED": 1,
+        "TODO": 104
+      },
+      "ready_by_owner": {
+        "codex": 9,
+        "deepseek": 2,
+        "glm": 0
+      },
+      "new_ready_count": 0,
+      "queue_audit": "evidence/reviews/hb-20261202-0624/queue-audit.json"
+    },
+    "scheduler": {
+      "windows_last_completed": "2026-12-02T06:20:04+08:00",
+      "exit": 0,
+      "next": "2026-12-02T06:25:03+08:00",
+      "local_handoffs_are_model_invocations": false
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash max",
+      "session": "sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19",
+      "latest_ack": "2026-12-02T06:03:08.255+08:00",
+      "reviewed": {
+        "GLM-H15-020": {
+          "source": "574354f370bc1c7e7751fd634686812d07f8a349",
+          "independent_test": "23/23 EditMode EXIT=0",
+          "decision": "REWORK",
+          "blocker": "refused entry counterfactual can be rewritten; report stale"
+        }
+      }
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "latest_delivery": "2026-12-02T06:00:46+08:00",
+      "native_interval_min": 30,
+      "reviewed": {
+        "DS-H10-020": {
+          "source": "369e80b",
+          "independent_test": "25/25 unittest EXIT=0",
+          "decision": "REWORK",
+          "blocker": "duplicate/decreasing timestamps accepted; gap metrics bridge segments and yield efficiency 2.0; report count mismatch"
+        },
+        "DS-H15-023": {
+          "source": "d4aa732",
+          "decision": "REWORK; no newer commit verified"
+        }
+      }
+    },
+    "publish": {
+      "unity_r17": {
+        "local_sha": "fc52eedb7186d846e9f7192d455b4a71edac8cac",
+        "remote_sha": "fc52eedb7186d846e9f7192d455b4a71edac8cac",
+        "status": "already published; no new R17 source delta"
+      },
+      "unity_r16": {
+        "remote_sha": "b7390661ad74648c1418ea87223af7f0422222d4",
+        "status": "exact readback"
+      },
+      "bci_game_research_r16": {
+        "remote_sha": "99382ba291ea534a6133d247e9d9f9251cf4072b",
+        "status": "exact readback"
+      },
+      "new_pushes": 0
+    },
+    "chrome": {
+      "due": true,
+      "exchange_id": "cycle01-review-14-20261201",
+      "status": "SENT_AWAITING_REPLY",
+      "new_send": false,
+      "real_reply_verified": false,
+      "backend_route_verified": false,
+      "blocker": "Exact Chrome tab is visible, but CUA getTab timed out after 30s; no new reply read."
+    },
+    "r17_review": {
+      "head": "fc52eedb7186d846e9f7192d455b4a71edac8cac",
+      "geometry_tests": "12/12 PASS",
+      "bindpose_verification": "138/138 and 4 source asset hashes; EXIT=0",
+      "nunit_xml_counts": "R17 EditMode 508/508, PlayMode 83/83; R16 471/471 and 81/81",
+      "astra_integrated": true
+    },
+    "scheduler_prompt_time": "2026-12-02T06:08:22.747+08:00"
+  },
+  "hourly_20261202_0707": {
+    "trigger_id": "neuralife-60-120-chrome@2026-12-01T23:07:23.704Z",
+    "completed_at": "2026-12-02T07:13:49+08:00",
+    "evidence_path": "evidence/reviews/hb-20261202-0713/codex-heartbeat-review.md",
+    "board_version": 1073,
+    "glm": "GLM-H15-020 code repair 24/24; REWORK solely for 23-vs-24 evidence mismatch",
+    "deepseek": "DS-H10-020 remains REWORK; DS-H13-022 in progress without new code delta",
+    "ready_total": 10,
+    "ready_by_owner": {
+      "codex": 9,
+      "deepseek": 1,
+      "glm": 0
+    },
+    "ready_released": 0,
+    "scheduler": "07:10:04 +08 exit 0; local handoffs not model calls",
+    "chrome": "not due; existing exchange still awaiting verified reply",
+    "publish": "Unity R17 remote exact fc52eedb7186d846e9f7192d455b4a71edac8cac; no push"
+  },
+  "hourly_20261202_0809": {
+    "trigger_id": "neuralife-60-120-chrome@2026-12-02T00:09:24.713Z",
+    "completed_at": "2026-12-02T08:17:36+08:00",
+    "evidence_path": "evidence/reviews/hb-20261202-0810/codex-heartbeat-review.md",
+    "board_version": 1080,
+    "glm": "GLM-H15-020 accepted after 24/24 evidence alignment; no push by task spec",
+    "deepseek": "H10/H15 unchanged REWORK; H13 one untracked file, inadequate baseline differentiation and no required artifacts",
+    "ready_total": 10,
+    "ready_released": 0,
+    "ready_by_owner": {
+      "codex": 9,
+      "deepseek": 1,
+      "glm": 0
+    },
+    "scheduler": "08:15:04 +08 exit 0; local handoffs are not model calls",
+    "github": "R17 remote exact fc52eedb7186d846e9f7192d455b4a71edac8cac; no push-authorized delta",
+    "chrome": "pending reply unresolved; exact tab binding timed out twice; no new message"
+  },
+  "hourly_20261202_1814": {
+    "trigger_id": "neuralife-60-120-chrome@2026-12-02T10:14:13.960Z",
+    "scheduled_at": "2026-12-02T18:14:13.960+08:00",
+    "coverage_cutoff": "2026-12-02T18:04:56+08:00",
+    "evidence_path": "evidence/reviews/hb-20261202-1814.md",
+    "host_route": "gpt-6.2-sol",
+    "formal_development_route": "gpt-5.6-sol medium",
+    "development_route_match": false,
+    "board": {
+      "version": 1468,
+      "tasks": 217,
+      "sha256": "6d1a7a7c4bc4ad04ed96f412207b6a9a6a62c879c90ee38279bbd334733adc6e",
+      "human_projection_consistent": true,
+      "task_states": {
+        "ACCEPTED": 96,
+        "BLOCKED": 7,
+        "CANCELLED": 8,
+        "IN_PROGRESS": 4,
+        "READY": 8,
+        "REWORK": 21,
+        "TODO": 73
+      },
+      "published_version": 1468,
+      "verified_published_sha256": "6d1a7a7c4bc4ad04ed96f412207b6a9a6a62c879c90ee38279bbd334733adc6e",
+      "ready_by_role": {
+        "glm": 0,
+        "deepseek": 1,
+        "codex": 7
+      },
+      "new_ready": 0,
+      "eligible_worker_backlog": {
+        "glm": 13,
+        "deepseek": 8
+      },
+      "new_ready_shortfall": "No remaining eligible frozen isolated worker TODO; required gates and working scopes listed in evidence."
+    },
+    "scheduler": {
+      "status": "RUNNING",
+      "name": "Neuralife-VirtualHand-Scheduler",
+      "windows_last_run": "2026-12-02T18:25:04+08:00",
+      "exit": 0,
+      "last_tick": "2026-12-02T18:25:05+08:00",
+      "next_scheduled": "2026-12-02T18:30:03+08:00",
+      "handoff_scope": "Local HANDOFF_READY only",
+      "actual_model_runs_completed_in_central": 0,
+      "deadline": "2026-12-03T10:51:17+08:00",
+      "extra_budget_cny": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "native_sessions": [
+        "sess_312cec11-0f10-4ed2-b12b-48be483bd2cd",
+        "sess_269831f8-157c-4755-837a-6952302ad637"
+      ],
+      "native_latest_checked": "2026-12-02T18:18:05.207+08:00",
+      "reviewed": [
+        {
+          "id": "GLM-H08-022",
+          "sha": "75016cba0d535bc255cf828e3471be3cbff7bae3",
+          "tests": "25/25",
+          "status": "REWORK"
+        },
+        {
+          "id": "GLM-H01-102",
+          "sha": "6f1e2915fd9eca7fbb2c4adf6a5e8acabee57a5d",
+          "tests": "9/9",
+          "status": "REWORK"
+        },
+        {
+          "id": "GLM-H02-107",
+          "sha": "59b553d86d8bbf0bf3b767006b5fc8dc0320f0cb",
+          "tests": "18/18",
+          "status": "REWORK"
+        },
+        {
+          "id": "GLM-H10-102",
+          "sha": "580f0858c4f06025866418ae49cd226a01d1c8ee",
+          "tests": "30/30",
+          "status": "ACCEPTED"
+        },
+        {
+          "id": "GLM-H12-101",
+          "sha": "019759399dcd14b7568cfade7a219f8f318f9aaf",
+          "tests": "13/13 worker XML",
+          "status": "REWORK"
+        },
+        {
+          "id": "GLM-H12-102",
+          "sha": "6e06a0886d2ab73d172a6b93ea5e72f41705567f",
+          "tests": "27/27",
+          "status": "REWORK"
+        },
+        {
+          "id": "GLM-H12-105",
+          "sha": "1891b18b0217ed4dc9ec56be5e7c65ed6b29b24f",
+          "tests": "10/10",
+          "status": "REWORK"
+        },
+        {
+          "id": "GLM-H16-102",
+          "sha": "0d69ab837bcd6d87b1eacadb64e03e3af13ba1c6",
+          "tests": "8/8",
+          "status": "REWORK"
+        },
+        {
+          "id": "GLM-H17-101",
+          "sha": "0b36bf4f2117d001351c52a8bc8789d9dcdf4860",
+          "tests": "9/9",
+          "status": "REWORK"
+        },
+        {
+          "id": "GLM-H17-102",
+          "sha": "4cb2c0d92848fa250c347ab7efb1efffba4f51fa",
+          "tests": "15/15",
+          "status": "REWORK"
+        },
+        {
+          "id": "GLM-H17-103",
+          "sha": "7bb88b2aad997b64f881eebb0ee92e2dd7978913",
+          "tests": "13/13",
+          "status": "REWORK"
+        },
+        {
+          "id": "GLM-H17-104",
+          "sha": "e143bb068a994c51627e01419f66434e6c421caf",
+          "tests": "8/8",
+          "status": "REWORK"
+        },
+        {
+          "id": "GLM-H17-105",
+          "sha": "22a1edfc2e8d97d358a84b597317051676901639",
+          "tests": "6/6",
+          "status": "REWORK"
+        },
+        {
+          "id": "GLM-H17-108",
+          "sha": "3b0960539a827b48863e1858e66e286ff8747e9a",
+          "tests": "11/11",
+          "status": "REWORK"
+        }
+      ],
+      "in_progress": [
+        "GLM-H07-103",
+        "GLM-H17-109"
+      ]
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "scope": "native fixed session selection and delivery; candidate commit and test evidence reviewed separately",
+      "session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "schedule": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "native_delivery": "2026-12-02T18:00:00.056+08:00",
+      "native_interval_minutes": 30,
+      "intended_minutes": 90,
+      "in_progress": "DS-H12-101",
+      "reviewed": [
+        {
+          "id": "DS-H10-021",
+          "sha": "76f14e4dc75584f5451b3c682d14b96a07e25830",
+          "tests": "37/37",
+          "status": "REWORK"
+        },
+        {
+          "id": "DS-H15-023",
+          "sha": "94ff334f43700bc959fa62379693f0f54ef50bbd",
+          "tests": "65/65",
+          "status": "REWORK"
+        }
+      ]
+    },
+    "r19": {
+      "production_remote": "4a3b32180585f18728c2e25b9f7431be3dfe665c",
+      "physical_remote": "885f5a78d4a706ed5f7273a0da03e4af5cdc6223",
+      "stage2": "IN_PROGRESS, no independent committed candidate at check"
+    },
+    "publish": {
+      "bci": {
+        "branch": "codex/virtual-hand",
+        "commit": "2e1f3dce379aacf36dc45163239420d2854f16b2",
+        "remote": "2e1f3dce379aacf36dc45163239420d2854f16b2",
+        "state": "PUSHED_AND_VERIFIED"
+      },
+      "research": {
+        "branch": "codex/virtual-hand-research-r16-20261201",
+        "remote": "99382ba291ea534a6133d247e9d9f9251cf4072b",
+        "state": "READBACK_ONLY_BOTH_CANDIDATES_REWORK"
+      },
+      "unity": {
+        "branch": "codex/virtual-hand-reviewed-20261201",
+        "local_baseline": "d2f74a96f2166cec8c11cf79015f6d83a189f967",
+        "remote": "d2f74a96f2166cec8c11cf79015f6d83a189f967",
+        "source_sha": "580f0858c4f06025866418ae49cd226a01d1c8ee",
+        "state": "BLOCKED_COMPILE",
+        "exit": 1,
+        "reason": "Older authorized review branch lacks Neuralife.VirtualHand.Interaction.Grasp.GraspTransition.",
+        "temporary_worktree": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261202/hb-1814-publish-review"
+      }
+    },
+    "chrome": {
+      "due": true,
+      "cadence_evidence": "Two hourly trigger slots from last completed 16:13 slot; the interim 17:14 slot has no durable supervisor completion",
+      "state": "BLOCKED_PUBLICATION",
+      "new_send": false,
+      "reply_verified": false,
+      "exchange_id": null,
+      "previous_verified_exchange": "cycle01-review-15-20261202-1613",
+      "history_pending": "cycle01-review-14-20261201",
+      "reason": "Unity review compile failed and no DeepSeek code admitted. Published the control metadata only."
+    },
+    "completed_at": "2026-12-02T18:28:42.882+08:00"
+  },
+  "last_120_minute_attempt_at": "2026-12-02T22:37:10.179+08:00",
+  "last_120_minute_attempt_status": "COMPLETED_AND_VERIFIED",
+  "hourly_20261202_1914": {
+    "trigger_id": "neuralife-60-120-chrome@2026-12-02T11:14:14.915Z",
+    "scheduled_at": "2026-12-02T19:14:14.915+08:00",
+    "coverage_cutoff": "2026-12-02T19:22:00+08:00",
+    "evidence_path": "evidence/reviews/hb-20261202-1914.md",
+    "host_route": "gpt-6.2-sol",
+    "formal_development_route": "gpt-5.6-sol medium",
+    "development_route_match": false,
+    "scheduler": {
+      "mode": "one_shot",
+      "windows_next_run": "2026-12-02T19:35:03.0000000+08:00",
+      "status": "RUNNING",
+      "last_tick": "2026-12-02T19:30:05+08:00",
+      "windows_last_run": "2026-12-02T19:30:04.0000000+08:00",
+      "usage": {
+        "cost": 0,
+        "duration_seconds": 0,
+        "runs_completed": 0,
+        "tokens_in": 0,
+        "tokens_out": 0
+      },
+      "exit": 0,
+      "run_statuses": [
+        {
+          "status": "HANDOFF_READY",
+          "count": 177
+        }
+      ],
+      "name": "Neuralife-VirtualHand-Scheduler",
+      "handoff_scope": "Only HANDOFF_READY, model receipts separate",
+      "actual_model_runs_completed_in_central": 0,
+      "deadline": "2026-12-03T10:51:17+08:00",
+      "extra_budget_cny": 0
+    },
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "native_sessions": [
+        "sess_269831f8-157c-4755-837a-6952302ad637",
+        "sess_312cec11-0f10-4ed2-b12b-48be483bd2cd"
+      ],
+      "native_latest_checked": "2026-12-02T19:17:59.508+08:00",
+      "reviewed": [
+        {
+          "id": "GLM-H07-103",
+          "sha": "43fcaf1f9dd588e25d6d87f98897cfb4fb7c7834",
+          "tests": "8/8",
+          "status": "REWORK"
+        },
+        {
+          "id": "GLM-H08-022",
+          "sha": "2f3d094185441bb2d139344d5220c03e85a944e2",
+          "tests": "27/27",
+          "status": "REWORK"
+        },
+        {
+          "id": "GLM-H12-101",
+          "sha": "e9e9f1656ccb231cd8c8de1a6d52dcb7918aa98d",
+          "tests": "16/16",
+          "status": "REWORK"
+        },
+        {
+          "id": "GLM-H12-102",
+          "sha": "bfef5883baf0798f37cadf37a353652a85a1123b",
+          "tests": "30/30",
+          "status": "ACCEPTED"
+        },
+        {
+          "id": "GLM-H12-105",
+          "sha": "dbde35353b30e5ef2f0fb4385409f4bbf8b027c3",
+          "tests": "12/12",
+          "status": "REWORK"
+        },
+        {
+          "id": "GLM-H17-109",
+          "sha": "63a60f4fa406f8b534dc1df19a65bd6cfcebe0c2",
+          "tests": "7/7",
+          "status": "REWORK"
+        }
+      ],
+      "late_pending": [
+        "GLM-H17-101",
+        "GLM-H01-102",
+        "GLM-H02-107",
+        "GLM-H16-102"
+      ]
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "scope": "verified native model selection and delivery to existing session; separately checked commits and reproducible tests",
+      "session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "schedule": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "native_delivery": "2026-12-02T19:00:00.108+08:00",
+      "native_interval_minutes": 30,
+      "intended_minutes": 90,
+      "in_progress": "DS-H07-101",
+      "reviewed": [
+        {
+          "id": "DS-H12-101",
+          "sha": "3d9b3d275b9b59fdbd8c1a5fb63ca692f60b6970",
+          "tests": "41/41",
+          "status": "REWORK"
+        }
+      ]
+    },
+    "r19": {
+      "production_remote": "4a3b32180585f18728c2e25b9f7431be3dfe665c",
+      "physical_remote": "885f5a78d4a706ed5f7273a0da03e4af5cdc6223",
+      "stage2_sha": "fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6",
+      "stage2_remote": "fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6",
+      "stage2_status": "REWORK",
+      "integration_candidate": "codex/virtual-hand-integration-candidate-20261202@fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6",
+      "stage2_tests": {
+        "editmode": "23/23",
+        "playmode": "14/14",
+        "repeat_r19_playmode": "2/2"
+      },
+      "h09": {
+        "status": "ACCEPTED",
+        "candidate": "fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6",
+        "gate": "3a0b2720b25763f41e5fbc211624767bd4056c95",
+        "tests": "7/7",
+        "fresh_checks": [
+          "12/12",
+          "12/12"
+        ]
+      },
+      "h10": "BLOCKED",
+      "unified_admission": "BLOCKED",
+      "sandbox": "BLOCKED"
+    },
+    "publish": {
+      "bci": {
+        "branch": "codex/virtual-hand",
+        "state": "PUSHED_AND_VERIFIED",
+        "commit": "e237cc4d4bcc35eb7bd20def34fa981b7049d72a",
+        "remote": "e237cc4d4bcc35eb7bd20def34fa981b7049d72a"
+      },
+      "research": {
+        "branch": "codex/virtual-hand-research-r16-20261201",
+        "state": "READBACK_ONLY_CANDIDATE_REWORK",
+        "remote": "99382ba291ea534a6133d247e9d9f9251cf4072b"
+      },
+      "unity": {
+        "branch": "codex/virtual-hand-reviewed-20261201",
+        "remote": "d2f74a96f2166cec8c11cf79015f6d83a189f967",
+        "state": "READBACK_ONLY_INCOMPATIBLE_H12_FOUNDATION",
+        "reason": "H12-102 unit scope passed; three changed Assets paths are absent in both existing release baselines. Stage 2 integration requires the same-step authority fix."
+      }
+    },
+    "chrome": {
+      "due": false,
+      "state": "HOURLY_ONLY",
+      "new_send": false,
+      "reply_verified": false,
+      "exchange_id": null,
+      "previous_verified_exchange": "cycle01-review-15-20261202-1613",
+      "last_successful_send_at": "2026-12-02T16:36:08.585+08:00",
+      "last_successful_reply_at": "2026-12-02T16:45:21.517+08:00",
+      "history_pending": "cycle01-review-14-20261201"
+    },
+    "board": {
+      "board_version": 1513,
+      "board_sha256": "45aaccfab5bff746898657f4565fde8339f6c1bef1bbae0c5638db25c6af8b97",
+      "tasks": 217,
+      "owner_ready": {
+        "glm": 0,
+        "deepseek": 1,
+        "codex": 7
+      },
+      "states": {
+        "ACCEPTED": 98,
+        "READY": 8,
+        "TODO": 73,
+        "BLOCKED": 7,
+        "REWORK": 18,
+        "CANCELLED": 8,
+        "REVIEW_PENDING": 4,
+        "IN_PROGRESS": 1
+      },
+      "role_states": {
+        "glm": {
+          "READY": 0,
+          "REWORK": 10,
+          "IN_PROGRESS": 0,
+          "REVIEW_PENDING": 4
+        },
+        "deepseek": {
+          "READY": 1,
+          "REWORK": 7,
+          "IN_PROGRESS": 1,
+          "REVIEW_PENDING": 0
+        },
+        "codex": {
+          "READY": 7,
+          "REWORK": 1,
+          "IN_PROGRESS": 0,
+          "REVIEW_PENDING": 0
+        }
+      },
+      "eligible_worker_backlog": {
+        "glm": 10,
+        "deepseek": 8,
+        "codex": 7
+      },
+      "important_tasks": {
+        "GLM-H12-102": {
+          "state": "ACCEPTED",
+          "version": 44,
+          "spec_version": 1,
+          "spec_path": "state/task_specs/GLM-H12-102.v1.json"
+        },
+        "CODEX-H09-001": {
+          "state": "ACCEPTED",
+          "version": 9,
+          "spec_version": 2,
+          "spec_path": "state/task_specs/CODEX-H09-001.v2.json"
+        },
+        "EXT-R19-STAGE2-INHAND": {
+          "state": "REWORK",
+          "version": 8,
+          "spec_version": 3,
+          "spec_path": "state/task_specs/EXT-R19-STAGE2-INHAND.v3.json"
+        },
+        "CODEX-H10-001": {
+          "state": "BLOCKED",
+          "version": 6,
+          "spec_version": 5,
+          "spec_path": "state/task_specs/CODEX-H10-001.v5.json"
+        },
+        "CODEX-R19-INTEGRATION-001": {
+          "state": "BLOCKED",
+          "version": 7,
+          "spec_version": 6,
+          "spec_path": "state/task_specs/CODEX-R19-INTEGRATION-001.v6.json"
+        },
+        "EXT-FREE-HAND-SANDBOX": {
+          "state": "BLOCKED",
+          "version": 2,
+          "spec_version": 2,
+          "spec_path": "state/task_specs/EXT-FREE-HAND-SANDBOX.v2.json"
+        }
+      },
+      "human_projection_consistent": true,
+      "published_version": 1513,
+      "verified_published_sha256": "45aaccfab5bff746898657f4565fde8339f6c1bef1bbae0c5638db25c6af8b97",
+      "new_ready": 0,
+      "new_ready_shortfall": "No eligible frozen isolated worker TODO; H03 device and H18 robot asset prerequisites remain unverified."
+    },
+    "completed_at": "2026-12-02T19:33:12.799460+08:00"
+  },
+  "hourly_20261202_2020": {
+    "trigger_id": "neuralife-60-120-chrome@2026-12-02T12:20:46.286Z",
+    "scheduled_at": "2026-12-02T20:20:46.286+08:00",
+    "review_cutoff": "2026-12-02T20:20:46.286+08:00",
+    "evidence_path": "evidence/reviews/hb-20261202-2020.md",
+    "host_route": "gpt-6.2-sol",
+    "formal_development_route": "gpt-5.6-sol medium",
+    "development_route_match": false,
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "native_sessions": [
+        "sess_269831f8-157c-4755-837a-6952302ad637",
+        "sess_312cec11-0f10-4ed2-b12b-48be483bd2cd"
+      ],
+      "native_latest_checked": "2026-12-02T20:22:00.108+08:00",
+      "reviewed": [
+        {
+          "id": "GLM-H01-102",
+          "rev": 8,
+          "sha": "d8dc86ea45911c1be47ad70a52403e3efa8d6b8e",
+          "tests": "10/10",
+          "result": "ACCEPTED",
+          "why": "左右实装 prefab 各 20 通道、21 条绑定。两个 prefab 引用同一 ElenaNativeRig_R。导出两次均与已提交表逐字节一致。",
+          "next": "使用现有轴角和骨路径作为 H02 冻结输入；保持共享资产来源单列。"
+        },
+        {
+          "id": "GLM-H02-107",
+          "rev": 8,
+          "sha": "95e3988eff8bd7338b6ca3cd2a4e28d655ea7aa2",
+          "tests": "18/18",
+          "result": "ACCEPTED",
+          "why": "导出器已归回冻结测试文件。两侧各 5 个有符号观测、15/15 原屈伸路径。覆盖真实骨 localRotation 和耦合，不将控制通道直接当解剖自由度。",
+          "next": "用既有诊断读数验证后续关节开发，保持唯一路由。"
+        },
+        {
+          "id": "GLM-H07-103",
+          "rev": 11,
+          "sha": "a351b5a45c00b3c26e0f202d78417b5aed8b67f7",
+          "tests": "9/9",
+          "result": "REWORK",
+          "why": "独立测试左失 12、右失 0，旧时钟 1 拒绝。实际场景仍自动用双侧同失 fixture。拒绝帧仍传给 filter.ProcessWithRotations 并更新 lastFrameTime，测试把坏帧放在最后。",
+          "next": "在生产台架入口验证异步遮挡，先判来源/时戳再提交滤波状态。复跑坏帧之后的合法输出与未投坏帧对照，导出粗细时间、raw/filtered、分母和旧段证据。"
+        },
+        {
+          "id": "GLM-H08-022",
+          "rev": 19,
+          "sha": "26846db26d1fe05a776446d4a3030c1e97078286",
+          "tests": "28/28",
+          "result": "REWORK",
+          "why": "共享 FSM 注入已经实现。FrameContactHostConsumer 只由测试 AddComponent/Initialize，真实场景没有初始化、碰撞观察写入或调用点。",
+          "next": "用现有生产 Host、在用缓冲、碰撞观测及单一 FSM 批次验证正常、失效和双侧隔离。"
+        },
+        {
+          "id": "GLM-H12-101",
+          "rev": 43,
+          "sha": "14da26eed277e42268cc79ca6046cfdcde5112e4",
+          "tests": "32/32 EditMode + 2/2 PlayMode",
+          "result": "REWORK",
+          "why": "FIFO 有界，定向测试明确要求票据淘汰后旧 seq 可再次取得资格。键压缩至 16 位 epoch/seq，且无外部 Submit 的运行期生产调用。",
+          "next": "在同一 Host 已准入的每侧真实输入快照中绑定完整 epoch/sequence。验证超窗口重放仍拒绝，同手或跨侧的高位变化不碰撞。"
+        },
+        {
+          "id": "GLM-H12-105",
+          "rev": 14,
+          "sha": "cf51cf0c35d2d6f24b0ee5ce7c121a8450056f01",
+          "tests": "13/13",
+          "result": "REWORK",
+          "why": "Host 只枚举同 GameObject 的回调。钢琴场景仍无该 Host 与实装授权探针接线。新增测试直接调用 HostTick，绕过 Host Update，碰撞探针被恒定标实。",
+          "next": "把钢琴接至现有 Host 的授权接触生产入口。以实际场景 Test Play 证明来源、双手和弦、重复敲击及失追。"
+        },
+        {
+          "id": "GLM-H16-102",
+          "rev": 7,
+          "sha": "318a6fa92aad0a7c67e3ad019d0bb0da1996163d",
+          "tests": "10/10",
+          "result": "REWORK",
+          "why": "停止后镜像提示已有门。AssistanceCommand 和 FinalOutput 仍各复制同一 PostCommand 值，保留在日志中的同一可变 record 也直接返回。",
+          "next": "从现有 governor 提取实际辅助增量并分字段。返回不可改历史的结果或防御副本，测 null/零辅助、延时提示及修改读快照。"
+        },
+        {
+          "id": "GLM-H17-101",
+          "rev": 8,
+          "sha": "e5af79f8a5fb35ff07566d2ae920650e69cbc8fb",
+          "tests": "12/12 原 SHA + 12/12 发布树",
+          "result": "ACCEPTED",
+          "why": "QML 同场对照完成 7 步，两路径非法次数为 0，失权和旧段无响应。角色、输入范围与轮回边沿覆盖。范围为软件回放适配。",
+          "next": "复用当前 Qt 回放适配和原玩法入口，后续真实输入接线单验。"
+        },
+        {
+          "id": "GLM-H17-102",
+          "rev": 11,
+          "sha": "02a6662e3714001c924e52d004d074f3d40727c0",
+          "tests": "11/11",
+          "result": "REWORK",
+          "why": "有限值和旧段门现在覆盖真实 QML 合法路径。最新交付仍落在冻结任务之外的 sokoban_admission.py 及测试文件；未用实际 QML 证明暂停/失权/丢帧 0 动作。",
+          "next": "对齐冻结 qt_sokoban_hand 路径或先批准规格版本替代，补实际非法输入对照。关闭单元测试运行结束后的资源回收告警。"
+        },
+        {
+          "id": "GLM-H17-103",
+          "rev": 8,
+          "sha": "0afc6b5bee71768d9ec0e0e5dca83dbcea1a3555",
+          "tests": "15/15",
+          "result": "REWORK",
+          "why": "跨手和丢帧停留已关闭。独立重跑真实 QML 返回 target.hit distance=15.6、aim=(79,290)、target=(83,305)、pixelsPerLogicalUnit=1.05176，仍高于 1 px。",
+          "next": "统一目标、光标和布局缩放再对两个实际画布回读残差。文档转述的 MappingTests 不能替代该结果。"
+        },
+        {
+          "id": "GLM-H17-104",
+          "rev": 8,
+          "sha": "5e8cc452e32ade2056d4706cf63e7d4faa64d934",
+          "tests": "11/11",
+          "result": "REWORK",
+          "why": "fail-closed 和暂停已有覆盖。直接喂连续闭合 0.9，epoch/seq (5,1),(6,2),(6,3)，第三次仍产生 confirm，期间没有张开。",
+          "next": "只在 epoch 变更时清一次边沿状态，保留 held 值。至少回放两个持续闭合帧、再张开、再闭合，并核对真实 Qt 抓取次数。"
+        },
+        {
+          "id": "GLM-H17-105",
+          "rev": 8,
+          "sha": "237e39553a7ec2e4eb5c78f56d28532516b12a89",
+          "tests": "9/9",
+          "result": "REWORK",
+          "why": "正无穷可进入 press 和耗时。提示 2.0、选择 3.0、press 2.5 仍发出动作，仅把耗时设空。",
+          "next": "同时验证提示、选择、动作的有限同一因果钟，非法事件无 QML 动作。保留首帧合法移动和固定时钟账本。"
+        },
+        {
+          "id": "GLM-H17-108",
+          "rev": 8,
+          "sha": "78429e90760857259d40d279068cba65fb475dd4",
+          "tests": "15/15",
+          "result": "REWORK",
+          "why": "镜像拒绝通过。两个所谓 RealBindingPath 用例均仅调用 gate.Evaluate；重复时间戳不能替代真实墙壁阻挡及箱格变化。",
+          "next": "在现有 SokobanFullBodyBinding 和实际关卡执行合法推进及墙阻，保留来源、状态、箱格及原用法。"
+        },
+        {
+          "id": "GLM-H17-109",
+          "rev": 8,
+          "sha": "1673d8cf9b4d5064255fe864710f95890c7cba17",
+          "tests": "10/10",
+          "result": "REWORK",
+          "why": "已有时间和来源标签初筛，但 Contains(replay) 会批准不可信的含 replay 文本。SetInputSource 测试安装后直接读 wired，没从实际管理器运行抓取或轨迹。",
+          "next": "限制来源为现有经授权回放契约。实际管理器 Tick/PlayMode 比较成功、失权、拒绝、旧源切换。"
+        }
+      ],
+      "ready_released": [
+        "GLM-H02-103"
+      ]
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "schedule": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "native_delivery": "2026-12-02T20:00:00.064+08:00",
+      "delivery_verified": true,
+      "scope": "native cached model selection and delivery together with exact clean Git tests, per-inference upstream receipts not independently verified",
+      "native_interval_minutes": 30,
+      "intended_minutes": 90,
+      "reviewed": [
+        {
+          "id": "DS-H07-101",
+          "rev": 7,
+          "sha": "b69ff8c158db3ecf61c6f188df61755cb6a5ef3c",
+          "tests": "46/46",
+          "result": "REWORK",
+          "why": "输入 0.008 到 0.486 s 缺口，30 Hz 游标跳过第一个恢复样本，直接重置 1 次、重采样 0 次。当前 Kalman 对角近似遗漏交叉协方差及测量更新速度方差，独立同 Q/R 对照末点相差 0.01675 m。",
+          "next": "用原区间标记每个被跨过的断点，标记不可测分母。保留完整 2x2 协方差或以明确近似和真 Kalman 对照命名；用真实运行回执附加会话来源。"
+        }
+      ],
+      "after_cutoff": [
+        "DS-H14-101"
+      ]
+    },
+    "scheduler": {
+      "handoffs": 180,
+      "usage": {
+        "cost": 0,
+        "duration_seconds": 0,
+        "runs_completed": 0,
+        "tokens_in": 0,
+        "tokens_out": 0
+      },
+      "windows_next_run": "2026-12-02T20:55:03.0000000+08:00",
+      "status": "RUNNING",
+      "exit": 0,
+      "windows_last_run": "2026-12-02T20:50:04.0000000+08:00",
+      "now": "2026-12-02T20:37:33.2556981+08:00",
+      "last_tick": "2026-12-02T20:50:05+08:00",
+      "mode": "one_shot",
+      "actual_model_runs_completed_in_central": 0,
+      "deadline": "2026-12-03T10:51:17+08:00",
+      "extra_budget_cny": 0,
+      "handoffs_scope": "local coordination only"
+    },
+    "publication": {
+      "bci": {
+        "branch": "codex/virtual-hand",
+        "parent": "e237cc4d4bcc35eb7bd20def34fa981b7049d72a",
+        "commit": "d1ed04af59fcdaa6646c94b05fe93b1a1465aac8",
+        "remote": "d1ed04af59fcdaa6646c94b05fe93b1a1465aac8",
+        "state": "PUSHED_AND_VERIFIED_CODE_AND_CONTROL",
+        "paths": [
+          "tools/virtual_hand/qt_hanoi_hand.py",
+          "tests/virtual_hand/test_qt_hanoi_hand.py",
+          "verified Blackboard v1567 and controlled evidence"
+        ],
+        "code_commit": "14efe6b376b0f55168089213daaf10f9a842726d",
+        "code_remote": "14efe6b376b0f55168089213daaf10f9a842726d",
+        "control_scope": "Blackboard v1573, follow-up tasks, independent QML counterexamples, evidence and queue only"
+      },
+      "research": {
+        "branch": "codex/virtual-hand-research-r16-20261201",
+        "remote": "99382ba291ea534a6133d247e9d9f9251cf4072b",
+        "state": "READBACK_ONLY_DS_H07_REWORK"
+      },
+      "unity": {
+        "branch": "codex/virtual-hand-reviewed-20261201",
+        "remote": "d2f74a96f2166cec8c11cf79015f6d83a189f967",
+        "state": "READBACK_ONLY_MISSING_DEPENDENCIES",
+        "missing": [
+          "Elena_Left_Skeleton.json",
+          "Elena_Right_Skeleton.json",
+          "HandJointLab.cs",
+          "HandJointLabDisplay.cs"
+        ],
+        "r18": "4a3b32180585f18728c2e25b9f7431be3dfe665c",
+        "stage2": "fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6"
+      }
+    },
+    "chrome": {
+      "due": true,
+      "state": "COMPLETED_AND_VERIFIED",
+      "model_ui": "GPT-5.6 Sol",
+      "strength_ui": "5.6 Pro, option 5 of 5",
+      "scope": "selected model UI and observed response, no upstream model metadata captured",
+      "exchange_id": "cycle01-review-16-20261202-2020",
+      "url": "https://chatgpt.com/g/g-p-6af13384f45c8191aaac913d8e03bac5-bci/c/6b067227-bfb0-83ec-9b7c-063f4442d2be",
+      "title": "检查虚拟手问题",
+      "send_from": "2026-12-02T20:39:11.918+08:00",
+      "visible_by": "2026-12-02T20:39:13.627+08:00",
+      "new_send": true,
+      "reply_verified": true,
+      "sent_receipt": "logs/chrome/cycle01-review-16-20261202-2020-sent.md",
+      "reply_first_observed": "2026-12-02T20:45:55.625+08:00",
+      "displayed_think_time": "5m 11s",
+      "reply_evidence": "logs/chrome/cycle01-review-16-20261202-2020-reply-visible.md",
+      "decision": "evidence/automation/cycle01-review-16-20261202-2020-decision.md",
+      "decision_reproduction": "evidence/automation/cycle01-review-16-20261202-2020-hanoi-probe.json",
+      "decision_operations": "evidence/automation/cycle01-review-16-20261202-2020-ops.json",
+      "changes": [
+        "GLM-H17-116 registration and READY at published source pin",
+        "EXT-R19-STAGE2-INHAND retained REWORK with v4 single PhysicsStep commit and lifecycle tests",
+        "Region 00 recorded real reply and local checks"
+      ],
+      "verified_facts": [
+        "new-epoch NaN consumed seq1 and led seq2 held closure to emit confirm in real QML",
+        "invalid axis=1.5 seq99 blocked two subsequent legitimate QML samples",
+        "published Stage 2 worker and independent audit tests have different filters",
+        "exact staged binding can ratchet without physics step at fb6cae52"
+      ]
+    },
+    "board": {
+      "board_version": 1573,
+      "board_sha256": "c8e9de0ab10939818b0ea30e725ab626c0a65b64db555f395255565df8a9ab59",
+      "tasks": 218,
+      "owner_ready": {
+        "glm": 2,
+        "deepseek": 1,
+        "codex": 7
+      },
+      "states": {
+        "ACCEPTED": 101,
+        "READY": 10,
+        "TODO": 72,
+        "BLOCKED": 7,
+        "REWORK": 19,
+        "CANCELLED": 8,
+        "IN_PROGRESS": 1
+      },
+      "role_states": {
+        "glm": {
+          "READY": 2,
+          "REWORK": 11,
+          "IN_PROGRESS": 0,
+          "REVIEW_PENDING": 0
+        },
+        "deepseek": {
+          "READY": 1,
+          "REWORK": 7,
+          "IN_PROGRESS": 1,
+          "REVIEW_PENDING": 0
+        },
+        "codex": {
+          "READY": 7,
+          "REWORK": 1,
+          "IN_PROGRESS": 0,
+          "REVIEW_PENDING": 0
+        }
+      },
+      "eligible_worker_backlog": {
+        "glm": 13,
+        "deepseek": 8,
+        "codex": 7
+      },
+      "important_tasks": {
+        "GLM-H17-116": {
+          "state": "READY",
+          "version": 2,
+          "spec_version": 1,
+          "spec_path": "state/task_specs/GLM-H17-116.v1.json"
+        },
+        "GLM-H02-103": {
+          "state": "READY",
+          "version": 3,
+          "spec_version": 2,
+          "spec_path": "state/task_specs/GLM-H02-103.v2.json"
+        },
+        "GLM-H12-102": {
+          "state": "ACCEPTED",
+          "version": 44,
+          "spec_version": 1,
+          "spec_path": "state/task_specs/GLM-H12-102.v1.json"
+        },
+        "CODEX-H09-001": {
+          "state": "ACCEPTED",
+          "version": 9,
+          "spec_version": 2,
+          "spec_path": "state/task_specs/CODEX-H09-001.v2.json"
+        },
+        "EXT-R19-STAGE2-INHAND": {
+          "state": "REWORK",
+          "version": 9,
+          "spec_version": 4,
+          "spec_path": "state/task_specs/EXT-R19-STAGE2-INHAND.v4.json"
+        },
+        "CODEX-H10-001": {
+          "state": "BLOCKED",
+          "version": 6,
+          "spec_version": 5,
+          "spec_path": "state/task_specs/CODEX-H10-001.v5.json"
+        },
+        "CODEX-R19-INTEGRATION-001": {
+          "state": "BLOCKED",
+          "version": 7,
+          "spec_version": 6,
+          "spec_path": "state/task_specs/CODEX-R19-INTEGRATION-001.v6.json"
+        },
+        "EXT-FREE-HAND-SANDBOX": {
+          "state": "BLOCKED",
+          "version": 2,
+          "spec_version": 2,
+          "spec_path": "state/task_specs/EXT-FREE-HAND-SANDBOX.v2.json"
+        }
+      },
+      "new_ready": 2,
+      "released": [
+        "GLM-H02-103",
+        "GLM-H17-116"
+      ],
+      "capacity_shortfall": {
+        "GLM-H02-101/102": "Check reuse of already accepted axes, freeze actual gap and file ownership.",
+        "GLM-H02-104": "Freeze reachable target geometry and actual contact test.",
+        "GLM-H02-105": "Freeze existing high-dimensional consumer and ownership.",
+        "GLM-H03-101": "Device, SDK and authorization conditions.",
+        "DS-H18-102": "Model and license."
+      },
+      "published_version": 1573,
+      "published_sha256": "c8e9de0ab10939818b0ea30e725ab626c0a65b64db555f395255565df8a9ab59",
+      "dependency_cycles": 0,
+      "ready_violations": 0
+    },
+    "hourly_completed_at": "2026-12-02T20:41:10.598673+08:00",
+    "completed_at": "2026-12-02T20:52:00.452130+08:00"
+  },
+  "hourly_20261202_2119": {
+    "trigger_id": "neuralife-60-120-chrome@2026-12-02T13:19:17.223Z",
+    "scheduled_at": "2026-12-02T21:19:17.223+08:00",
+    "coverage_cutoff": "2026-12-02T21:27:37.9313658+08:00",
+    "evidence_path": "evidence/reviews/hb-20261202-2119.md",
+    "host_route": "gpt-6.2-sol",
+    "formal_development_route": "gpt-5.6-sol medium",
+    "development_route_match": false,
+    "glm": {
+      "route": "new-provider/glm-5.3-flash",
+      "effort": "max",
+      "native": [
+        {
+          "latest": {
+            "session": "sess_312cec11-0f10-4ed2-b12b-48be483bd2cd",
+            "route": "new-provider/glm-5.3-flash",
+            "effort": "max",
+            "completed": "2026-12-02T13:25:20.021Z"
+          },
+          "matched": {
+            "GLM-H02-103": {
+              "session": "sess_312cec11-0f10-4ed2-b12b-48be483bd2cd",
+              "route": "new-provider/glm-5.3-flash",
+              "effort": "max",
+              "completed": "2026-12-02T13:23:34.052Z"
+            },
+            "GLM-H17-116": {
+              "session": "sess_312cec11-0f10-4ed2-b12b-48be483bd2cd",
+              "route": "new-provider/glm-5.3-flash",
+              "effort": "max",
+              "completed": "2026-12-02T13:23:41.689Z"
+            }
+          }
+        },
+        {
+          "latest": {
+            "session": "sess_269831f8-157c-4755-837a-6952302ad637",
+            "route": "new-provider/glm-5.3-flash",
+            "effort": "max",
+            "completed": "2026-12-02T13:25:23.995Z"
+          },
+          "matched": {
+            "GLM-H12-101": {
+              "session": "sess_269831f8-157c-4755-837a-6952302ad637",
+              "route": "new-provider/glm-5.3-flash",
+              "effort": "max",
+              "completed": "2026-12-02T13:20:47.341Z"
+            }
+          }
+        }
+      ],
+      "reviewed": [
+        {
+          "id": "GLM-H02-103",
+          "sha": "f5a73bef4281f471150e8623cf711736ce84c2ee",
+          "status": "REWORK",
+          "tests": "11/11 and 2 independently reproduced negative probes",
+          "unusual_test_exit": "XML result passed before teardown hung; exact isolated editor terminated, exit -1."
+        },
+        {
+          "id": "GLM-H17-116",
+          "sha": "0423859716cd974ad635a6fe30fffea8eae37aa2",
+          "status": "REWORK",
+          "tests": "16/16 and four real QML probes"
+        }
+      ]
+    },
+    "deepseek": {
+      "route": "tencent-tokenhub/deepseek-v4.1-flash",
+      "scope": "native cached selection and delivery plus pinned candidate; independent per-request gateway billing receipts unavailable",
+      "session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "schedule": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "reviewed_delivery": "2026-12-02T21:00:00.059+08:00",
+      "last_native_delivery": {
+        "scheduledAt": "2026-12-02T13:30:00Z",
+        "deliveredAt": "2026-12-02T13:30:00.023Z",
+        "targetSessionId": "session-955fad9e-4b6e-4bc1-888c-950e24002e28"
+      },
+      "native_interval_minutes": 30,
+      "intended_minutes": 90,
+      "reviewed": {
+        "id": "DS-H14-101",
+        "sha": "1058a3f1c24d832993eaf84cc5d72e245cfb7813",
+        "branch": "agent/deepseek-h14-101-r19",
+        "worktree": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h14-101",
+        "tests": {
+          "command": "python -B -X dev -W error::ResourceWarning -m unittest research.virtual_hand.test_ds_h14_101",
+          "passed": 39,
+          "total": 39,
+          "exit": 0,
+          "log_sha": "d999be9a3299f0a9361d3c285a4c1c0d17ba0e718eb20a7881edde2e5e909a00"
+        },
+        "staged_summary": {
+          "reproducible": true,
+          "parsed_matches_committed": true,
+          "label": "declared synthetic",
+          "canonical_sha": "2138868757a665dba6257b5d0ead2efeedb010615aec7c71056f9e80b0851b6e"
+        },
+        "disposition": "REWORK",
+        "pre_review_revision": 7,
+        "clean_at_check": true,
+        "counterexamples": [
+          {
+            "case": "unrelated hashed text and separately supplied synthetic trial arrays",
+            "evidence_grade": "real",
+            "empirical_standing": true,
+            "digest_ok": true,
+            "rows": 9,
+            "signals_read_from_file": 0
+          },
+          {
+            "case": "reuse same trial in train and test",
+            "overlap": 1,
+            "row": {
+              "fold": 0,
+              "train": 9,
+              "test": 1,
+              "macro_f1": 1,
+              "emg_rmse": 0,
+              "status": "ok",
+              "denominator": 1
+            }
+          }
+        ]
+      }
+    },
+    "r19": {
+      "status": "REWORK",
+      "clean_committed_candidate": "fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6",
+      "worktree_delta_porcelain_lines": 109,
+      "worktree_count_time": "2026-12-02T21:22:57+08:00",
+      "executor_step_gate_open": true,
+      "h10": "BLOCKED",
+      "freehandsandbox": "BLOCKED"
+    },
+    "scheduler": {
+      "windows_next_run": "2026-12-02T21:40:03.0000000+08:00",
+      "status": "RUNNING",
+      "exit": 0,
+      "windows_last_run": "2026-12-02T21:35:05.0000000+08:00",
+      "mode": "one_shot",
+      "handoffs": 184,
+      "last_tick": "2026-12-02T21:35:05+08:00",
+      "usage": {
+        "cost": 0,
+        "duration_seconds": 0,
+        "runs_completed": 0,
+        "tokens_in": 0,
+        "tokens_out": 0
+      },
+      "name": "Neuralife-VirtualHand-Scheduler",
+      "actual_model_runs_completed_in_central": 0,
+      "handoff_scope": "local HANDOFF_READY only",
+      "cycle_deadline": "2026-12-03T10:51:17+08:00",
+      "extra_budget_cny": 0
+    },
+    "publication": {
+      "bci": {
+        "branch": "codex/virtual-hand",
+        "parent": "d1ed04af59fcdaa6646c94b05fe93b1a1465aac8",
+        "commit": "4c78cbdacfc5d7d989d9cca8f69f14746de9f0c5",
+        "remote": "4c78cbdacfc5d7d989d9cca8f69f14746de9f0c5",
+        "state": "PUSHED_AND_VERIFIED_CONTROL_ONLY"
+      },
+      "research": {
+        "branch": "codex/virtual-hand-research-r16-20261201",
+        "candidate": "1058a3f1c24d832993eaf84cc5d72e245cfb7813",
+        "remote": "99382ba291ea534a6133d247e9d9f9251cf4072b",
+        "state": "READBACK_ONLY_REWORK"
+      },
+      "unity": {
+        "branch": "codex/virtual-hand-reviewed-20261201",
+        "remote": "d2f74a96f2166cec8c11cf79015f6d83a189f967",
+        "production": "4a3b32180585f18728c2e25b9f7431be3dfe665c",
+        "r19": "885f5a78d4a706ed5f7273a0da03e4af5cdc6223",
+        "stage2": "fb6cae52cc4a7815d7f662d5a7c0fc1865bd19b6",
+        "state": "READBACK_ONLY_REWORK_AND_MISSING_COMPOSER_ON_REVIEW_BRANCH"
+      }
+    },
+    "chrome": {
+      "due": false,
+      "state": "HOURLY_ONLY",
+      "new_send": false,
+      "exchange_id": null,
+      "previous_verified_exchange": "cycle01-review-16-20261202-2020",
+      "previous_reply_observed": "2026-12-02T20:45:55.625+08:00"
+    },
+    "release": {
+      "new_ready": 0,
+      "holds": {
+        "GLM-H01-103": "定位已观察的变形、要改的具体网格/绑定以及可复算的局部畸变基线。当前真实骨架检查未给出这一修复的输入和证据。",
+        "GLM-H02-101": "已有 MCP 屈伸、Spread 观测。先冻结两轴联动的实际缺口、骨轴及与已验收 HandJointLab 的复用范围。",
+        "GLM-H02-102": "R18 已有 PIP 屈伸路径。先确认 PIP 在其他轴固定或输入缺测时的生产缺口和合法接入。",
+        "GLM-H02-104": "需冻结现有拇指骨的 CMC/MCP/IP 定位、对掌目标与可验证的触达几何或接触输入。",
+        "GLM-H02-105": "需定位 26 关节真实入口与现有控制写入链的高维保真缺口，并冻结公共 Rig 接缝。",
+        "GLM-H03-101": "实际设备、SDK、权限和回调验证条件待核。",
+        "GLM-H05-101": "先核对已验收 GoldenFixtureAdapter、DS-H05-002 金标准和现有 H05 并行复算，冻结真实轴补偿缺口与调用点，避免再造姿态写入。",
+        "GLM-H06-101": "已有 H06 连续性和不变量台架。需定位腕/前臂的实际轴和段长读出，利用现有腕臂求解与已授权位姿。",
+        "DS-H18-102": "仿真机型、资产版本、可用许可及接口消费者尚未冻结。"
+      },
+      "reason": "Existing READY and executable REWORK cover capacity; candidate-specific scope freezes and gates listed."
+    },
+    "board": {
+      "board_version": 1592,
+      "board_sha256": "757b315f8dd86565547ac3c3e4b6805932a5c0306f3a38069164b5dd76400866",
+      "tasks": 218,
+      "owner_ready": {
+        "glm": 0,
+        "deepseek": 1,
+        "codex": 7
+      },
+      "states": {
+        "ACCEPTED": 101,
+        "READY": 8,
+        "TODO": 72,
+        "BLOCKED": 7,
+        "REWORK": 17,
+        "CANCELLED": 8,
+        "REVIEW_PENDING": 3,
+        "IN_PROGRESS": 2
+      },
+      "role_states": {
+        "glm": {
+          "READY": 0,
+          "REWORK": 9,
+          "REVIEW_PENDING": 3,
+          "IN_PROGRESS": 1
+        },
+        "deepseek": {
+          "READY": 1,
+          "REWORK": 7,
+          "REVIEW_PENDING": 0,
+          "IN_PROGRESS": 1
+        },
+        "codex": {
+          "READY": 7,
+          "REWORK": 1,
+          "REVIEW_PENDING": 0,
+          "IN_PROGRESS": 0
+        }
+      },
+      "eligible_worker_backlog": {
+        "glm": 9,
+        "deepseek": 8,
+        "codex": 7
+      },
+      "remaining_review_pending": [
+        {
+          "id": "GLM-H08-022",
+          "version": 22,
+          "at": "2026-12-02T21:32:44+08:00"
+        },
+        {
+          "id": "GLM-H07-103",
+          "version": 14,
+          "at": "2026-12-02T21:35:20+08:00"
+        },
+        {
+          "id": "GLM-H12-101",
+          "version": 46,
+          "at": "2026-12-02T21:29:02+08:00"
+        }
+      ],
+      "active": [
+        {
+          "id": "GLM-H12-105",
+          "version": 16,
+          "at": "2026-12-02T21:35:24+08:00"
+        },
+        {
+          "id": "DS-H18-101",
+          "version": 6,
+          "at": "2026-12-02T21:30:09+08:00"
+        }
+      ],
+      "reviewed": {
+        "GLM-H02-103": {
+          "state": "REWORK",
+          "version": 6
+        },
+        "GLM-H17-116": {
+          "state": "REWORK",
+          "version": 5
+        },
+        "DS-H14-101": {
+          "state": "REWORK",
+          "version": 8
+        }
+      },
+      "published_version": 1592,
+      "published_sha256": "757b315f8dd86565547ac3c3e4b6805932a5c0306f3a38069164b5dd76400866",
+      "new_ready": 0
+    },
+    "completed_at": "2026-12-02T21:38:46.235032+08:00"
+  },
+  "last_chrome_exchange_id": "cycle01-review-17-20261202-2219",
+  "hourly_20261202_2219": {
+    "trigger_id": "neuralife-60-120-chrome@2026-12-02T14:19:18.036Z",
+    "scheduled_at": "2026-12-02T22:19:18.036+08:00",
+    "review_cutoff": "2026-12-02T22:20:00+08:00",
+    "candidate_snapshot_version": 1607,
+    "evidence_path": "evidence/reviews/hb-20261202-2219.md",
+    "host_route": "gpt-6.2-sol",
+    "formal_development_route": "gpt-5.6-sol medium",
+    "development_route_match": false,
+    "glm": {
+      "native": [
+        {
+          "latest": {
+            "session": "sess_269831f8-157c-4755-837a-6952302ad637",
+            "route": "new-provider/glm-5.3-flash",
+            "effort": "max",
+            "completed": "2026-12-02T14:21:37.495Z"
+          },
+          "matched": {
+            "GLM-H12-105": {
+              "session": "sess_269831f8-157c-4755-837a-6952302ad637",
+              "route": "new-provider/glm-5.3-flash",
+              "effort": "max",
+              "completed": "2026-12-02T14:05:45.052Z"
+            },
+            "GLM-H17-102": {
+              "session": "sess_269831f8-157c-4755-837a-6952302ad637",
+              "route": "new-provider/glm-5.3-flash",
+              "effort": "max",
+              "completed": "2026-12-02T14:09:02.661Z"
+            },
+            "GLM-H17-103": {
+              "session": "sess_269831f8-157c-4755-837a-6952302ad637",
+              "route": "new-provider/glm-5.3-flash",
+              "effort": "max",
+              "completed": "2026-12-02T14:10:59.308Z"
+            },
+            "GLM-H17-104": {
+              "session": "sess_269831f8-157c-4755-837a-6952302ad637",
+              "route": "new-provider/glm-5.3-flash",
+              "effort": "max",
+              "completed": "2026-12-02T14:12:37.653Z"
+            },
+            "GLM-H17-105": {
+              "session": "sess_269831f8-157c-4755-837a-6952302ad637",
+              "route": "new-provider/glm-5.3-flash",
+              "effort": "max",
+              "completed": "2026-12-02T14:13:55.948Z"
+            },
+            "GLM-H16-102": {
+              "session": "sess_269831f8-157c-4755-837a-6952302ad637",
+              "route": "new-provider/glm-5.3-flash",
+              "effort": "max",
+              "completed": "2026-12-02T14:16:27.983Z"
+            }
+          },
+          "matches": {
+            "('new-provider/glm-5.3-flash', 'max')": 249
+          }
+        },
+        {
+          "latest": {
+            "session": "sess_312cec11-0f10-4ed2-b12b-48be483bd2cd",
+            "route": "new-provider/glm-5.3-flash",
+            "effort": "max",
+            "completed": "2026-12-02T14:20:20.941Z"
+          },
+          "matched": {},
+          "matches": {
+            "('new-provider/glm-5.3-flash', 'max')": 52
+          }
+        }
+      ],
+      "accepted": [
+        "GLM-H17-103"
+      ],
+      "new_ready": [
+        "GLM-H17-117"
+      ],
+      "scoped_rework_cas": 8,
+      "later_candidates": [
+        {
+          "id": "GLM-H17-108",
+          "version": 11,
+          "state": "REVIEW_PENDING"
+        },
+        {
+          "id": "GLM-H17-109",
+          "version": 11,
+          "state": "REVIEW_PENDING"
+        }
+      ],
+      "h12_active_at_close": "REVIEW_PENDING"
+    },
+    "deepseek": {
+      "session": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "scheduled_task": "schedule-8851e86b-dd72-4432-af10-1962055fbb97",
+      "schedule_state": "active",
+      "rrule": "DTSTART;TZID=Asia/Shanghai:20261201T163000\nRRULE:FREQ=MINUTELY;INTERVAL=30",
+      "target": "session-955fad9e-4b6e-4bc1-888c-950e24002e28",
+      "latest_delivery": {
+        "scheduledAt": "2026-12-02T14:30:00.000Z",
+        "deliveredAt": "2026-12-02T14:30:00.050Z",
+        "messageId": "9c9be837-22c4-48c1-9c57-23a79794b81b",
+        "targetSessionId": "session-955fad9e-4b6e-4bc1-888c-950e24002e28"
+      },
+      "model": {
+        "provider": "tencent-tokenhub",
+        "model": "deepseek-v4.1-flash"
+      },
+      "formal_interval_minutes": 90,
+      "native_interval_minutes": 30,
+      "per_inference_receipt_verified": false,
+      "reviewed": [
+        "DS-H18-101"
+      ],
+      "status": "fixed native session resumed; research evidence remains under rework"
+    },
+    "scheduler": {
+      "latest_observed_pulse": "2026-12-02T22:45:04+08:00",
+      "latest_observed_loop_exit": "2026-12-02T22:45:04+08:00",
+      "loop_exit": "LOOP_CLOSED",
+      "local_ledger": {
+        "QUEUED": 186,
+        "RUNNING": 186,
+        "SUCCEEDED": 3,
+        "WAITING_LOCK": 29,
+        "HANDOFF_READY": 183
+      },
+      "local_handoff_proves_native_invocation": false,
+      "extra_budget_authorized_cny": 0
+    },
+    "publication": {
+      "code_sha": "f65d09a54a9f235294d66a2f07f328bbd0255d4a",
+      "coordination_sha": "6b5b02aa6ba97ce8be1af31b69ca9716fc296ce4",
+      "git_remote_head_verified": true,
+      "research_remote": "99382ba291ea534a6133d247e9d9f9251cf4072b",
+      "unity_production": "4a3b32180585f18728c2e25b9f7431be3dfe665c",
+      "stage2_external": "609115bf5e736ed4c1bb374303a0d481959432da",
+      "stage2_status": "REWORK"
+    },
+    "chrome": {
+      "exchange_id": "cycle01-review-17-20261202-2219",
+      "mode": "GPT-5.6 Sol 5.6 Pro, level 5/5",
+      "sent_at": "2026-12-02T22:37:10.179+08:00",
+      "observed_reply_at": "2026-12-02T22:41:53.363+08:00",
+      "ui_generation_label": "2m 41s",
+      "sent_visible": true,
+      "reply_visible": true,
+      "decision_path": "evidence/automation/cycle01-review-17-20261202-2219-decision.md",
+      "sent_receipt": "logs/chrome/cycle01-review-17-20261202-2219-sent.md",
+      "reply_receipt": "logs/chrome/cycle01-review-17-20261202-2219-reply-visible.md"
+    },
+    "board": {
+      "published_version": 1638,
+      "live_version_at_close": 1640,
+      "snapshot_sha256": "5d0ee1f0721e498ec06fea700de982f4e8645969fcb7c2bb0ec2ee91c2509870",
+      "tasks": 219,
+      "states": {
+        "ACCEPTED": 102,
+        "READY": 8,
+        "TODO": 72,
+        "BLOCKED": 7,
+        "REWORK": 17,
+        "IN_PROGRESS": 3,
+        "CANCELLED": 8,
+        "REVIEW_PENDING": 2
+      },
+      "owner_ready": {
+        "glm": 1,
+        "deepseek": 1,
+        "codex": 6
+      },
+      "active_workspace_ready_violations": 0,
+      "gateway_review_operations": 22,
+      "gateway_followup_operations": 5,
+      "review_pending_at_snapshot": [
+        {
+          "id": "GLM-H17-108",
+          "version": 11,
+          "at": "2026-12-02T22:20:57+08:00"
+        },
+        {
+          "id": "GLM-H17-109",
+          "version": 11,
+          "at": "2026-12-02T22:42:32+08:00"
+        }
+      ]
+    },
+    "hourly_completed_at": "2026-12-02T22:47:09.133+08:00",
+    "completed_at": "2026-12-02T22:47:09.133+08:00"
+  }
+}

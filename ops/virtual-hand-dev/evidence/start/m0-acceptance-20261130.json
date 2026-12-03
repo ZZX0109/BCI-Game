@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "generated_at": "2026-11-30T10:49:19+08:00",
+  "tests": {
+    "command": "python -m unittest discover -s tests -v",
+    "exit_code": 0,
+    "passed": 71,
+    "failed": 0,
+    "errors": 0,
+    "duration_seconds": 16.409
+  },
+  "static_checks": {
+    "command": "python -m py_compile bin/scheduler.py bin/worker.py bin/blackboardctl.py bin/role_blackboard.py bin/routecheck.py bin/manual_dispatch.py bin/chrome_exchange.py",
+    "exit_code": 0
+  },
+  "worker_doctor": {
+    "status": "READY_DORMANT",
+    "profile_ok": true,
+    "required_roles_ready": ["codex", "glm", "deepseek"],
+    "external_model_called": false
+  },
+  "scheduler_design": {
+    "glm_60m": "worker",
+    "deepseek_90m": "worker",
+    "codex_60m": "ledger_only_delegated_to_codex_app_heartbeat",
+    "codex_120m_chrome": "ledger_only_delegated_to_codex_app_heartbeat",
+    "duplicate_codex_or_chrome_calls": false,
+    "formal_cycle_hours": 72,
+    "automatic_run_caps": {"glm": 72, "deepseek": 48, "codex_light": 72, "codex_full": 36, "total": 228},
+    "zero_additional_paid_budget": true,
+    "first_positive_cost_causes_safe_stop": true
+  },
+  "codex_app_heartbeat": {
+    "id": "neuralife-60-120-chrome",
+    "status": "ACTIVE",
+    "rrule_description": "hourly",
+    "automation_toml_sha256": "4f67a009c545b1b8f4f8ceb3cbfc43a3e9237e4b28a17745120797d15de4cd3e"
+  },
+  "windows_task": {
+    "name": "Neuralife-VirtualHand-Scheduler",
+    "installed": true,
+    "state_during_acceptance": "Disabled",
+    "expected_before_signed_start": true
+  },
+  "safety": {
+    "push": false,
+    "merge": false,
+    "dependency_install": false,
+    "unity_upgrade": false,
+    "formal_source_deleted": false,
+    "external_model_called_during_acceptance": false
+  }
+}

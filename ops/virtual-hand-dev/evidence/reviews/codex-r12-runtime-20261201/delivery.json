@@ -1,0 +1,19 @@
+{
+  "r11_baseline": "34457cc26c26af2785824053ca2e6cb9390220d4",
+  "r12_local_branch": "codex/virtual-hand-cycle01-r12",
+  "r12_local_commit": "cbf1bd36ac3e0cced0368825d3999dcd44c919cd",
+  "kimi_route": "tencent-tokenhub/kimi-k3",
+  "kimi_session": "session-9e9cdc67-7b5c-4d49-b744-a325e9d059cf",
+  "kimi_original_commit": "7c91eb7c4044cd3bf6ac5a856e77ebf86ebeb1ab",
+  "publication_branch": "codex/kimi-k3-control-audit-release",
+  "publication_commit": "40917b31412c5627dccb615b9cb6ceaa1b252f15",
+  "remote_verified": true,
+  "unity": "2022.3.62f3c1 D3D11",
+  "editmode": "377/377 exit 0",
+  "playmode": "73/76 exit 2, three exact R11 baseline failures",
+  "r12_new_playmode": "4/4",
+  "kimi_targeted": "6/6",
+  "kimi_negative_controls": "8/8",
+  "channels_per_hand": "20/20 left and right, measured transform evidence",
+  "regenerated_matrices": "Coverage.json, ControlInfluenceMatrix.csv and NegativeControls.csv byte-identical to Kimi baseline audit"
+}

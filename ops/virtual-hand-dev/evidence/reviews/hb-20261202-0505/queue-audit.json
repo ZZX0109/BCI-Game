@@ -1,0 +1,1614 @@
+{
+  "at": "2026-12-02T05:08:22+08:00",
+  "board_version": 1054,
+  "states": {
+    "ACCEPTED": 74,
+    "BLOCKED": 1,
+    "CANCELLED": 1,
+    "IN_PROGRESS": 1,
+    "READY": 11,
+    "REVIEW_PENDING": 13,
+    "REWORK": 2,
+    "TODO": 104
+  },
+  "ready_by_owner": {
+    "codex": 9,
+    "glm": 0,
+    "deepseek": 2
+  },
+  "new_ready_count": 0,
+  "max_release": 6,
+  "candidates": [
+    {
+      "id": "CODEX-H05-002",
+      "owner": "codex",
+      "state": "READY",
+      "blockers": [
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H05-002.v1.json"
+    },
+    {
+      "id": "CODEX-H12-002",
+      "owner": "codex",
+      "state": "READY",
+      "blockers": [
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H12-002.v1.json"
+    },
+    {
+      "id": "CODEX-H18-020",
+      "owner": "codex",
+      "state": "READY",
+      "blockers": [
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H18-020.v1.json"
+    },
+    {
+      "id": "CODEX-H18-021",
+      "owner": "codex",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-020": "READY"
+          }
+        },
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H18-021.v1.json"
+    },
+    {
+      "id": "CODEX-H06-001",
+      "owner": "codex",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H06-020": "REVIEW_PENDING"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H06-001.v1.json"
+    },
+    {
+      "id": "CODEX-H08-003",
+      "owner": "codex",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H08-021": "REVIEW_PENDING"
+          }
+        },
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H08-003.v1.json"
+    },
+    {
+      "id": "CODEX-H17-001",
+      "owner": "codex",
+      "state": "TODO",
+      "blockers": [
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H17-001.v1.json"
+    },
+    {
+      "id": "CODEX-H18-022",
+      "owner": "codex",
+      "state": "READY",
+      "blockers": [
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H18-022.v1.json"
+    },
+    {
+      "id": "CODEX-H18-023",
+      "owner": "codex",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H08-003": "TODO",
+            "GLM-H08-021": "REVIEW_PENDING"
+          }
+        },
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H18-023.v1.json"
+    },
+    {
+      "id": "CODEX-H04-001",
+      "owner": "codex",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "DS-H04-020": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H04-001.v1.json"
+    },
+    {
+      "id": "CODEX-H07-002",
+      "owner": "codex",
+      "state": "READY",
+      "blockers": [
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H07-002.v1.json"
+    },
+    {
+      "id": "CODEX-H09-001",
+      "owner": "codex",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H08-003": "TODO",
+            "GLM-H09-021": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H09-001.v1.json"
+    },
+    {
+      "id": "CODEX-H10-001",
+      "owner": "codex",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H09-001": "TODO",
+            "DS-H10-020": "IN_PROGRESS",
+            "GLM-H10-020": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H10-001.v1.json"
+    },
+    {
+      "id": "CODEX-H11-001",
+      "owner": "codex",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H08-003": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H11-001.v1.json"
+    },
+    {
+      "id": "CODEX-H12-003",
+      "owner": "codex",
+      "state": "READY",
+      "blockers": [
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H12-003.v1.json"
+    },
+    {
+      "id": "CODEX-H12-004",
+      "owner": "codex",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H11-001": "TODO",
+            "CODEX-H12-002": "READY",
+            "CODEX-H12-003": "READY",
+            "GLM-H12-020": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H12-004.v1.json"
+    },
+    {
+      "id": "CODEX-H13-001",
+      "owner": "codex",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-020": "READY",
+            "GLM-H13-020": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H13-001.v1.json"
+    },
+    {
+      "id": "CODEX-H14-001",
+      "owner": "codex",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-023": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H14-001.v1.json"
+    },
+    {
+      "id": "CODEX-H16-001",
+      "owner": "codex",
+      "state": "TODO",
+      "blockers": [
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H16-001.v1.json"
+    },
+    {
+      "id": "CODEX-H17-002",
+      "owner": "codex",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H17-001": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H17-002.v1.json"
+    },
+    {
+      "id": "CODEX-H18-024",
+      "owner": "codex",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-023": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H18-024.v1.json"
+    },
+    {
+      "id": "CODEX-H18-026",
+      "owner": "codex",
+      "state": "READY",
+      "blockers": [
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H18-026.v1.json"
+    },
+    {
+      "id": "CODEX-H18-027",
+      "owner": "codex",
+      "state": "READY",
+      "blockers": [
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H18-027.v1.json"
+    },
+    {
+      "id": "CODEX-H18-028",
+      "owner": "codex",
+      "state": "READY",
+      "blockers": [
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H18-028.v1.json"
+    },
+    {
+      "id": "CODEX-H18-102",
+      "owner": "codex",
+      "state": "TODO",
+      "blockers": [
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H18-102.v1.json"
+    },
+    {
+      "id": "CODEX-H18-103",
+      "owner": "codex",
+      "state": "TODO",
+      "blockers": [
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H18-103.v1.json"
+    },
+    {
+      "id": "CODEX-H18-104",
+      "owner": "codex",
+      "state": "TODO",
+      "blockers": [
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline.",
+        "Formal development requires gpt-5.6-sol medium."
+      ],
+      "spec": "state/task_specs/CODEX-H18-104.v1.json"
+    },
+    {
+      "id": "GLM-H03-020",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-020": "READY",
+            "CODEX-H18-021": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H03-020.v1.json"
+    },
+    {
+      "id": "GLM-H03-021",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-020": "READY",
+            "CODEX-H18-021": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H03-021.v1.json"
+    },
+    {
+      "id": "GLM-H03-022",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-020": "READY",
+            "CODEX-H18-021": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H03-022.v1.json"
+    },
+    {
+      "id": "GLM-H12-020",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H12-002": "READY",
+            "GLM-H13-020": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H12-020.v1.json"
+    },
+    {
+      "id": "GLM-H13-020",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-020": "READY",
+            "GLM-H03-020": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H13-020.v1.json"
+    },
+    {
+      "id": "GLM-H09-021",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H08-021": "REVIEW_PENDING"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H09-021.v1.json"
+    },
+    {
+      "id": "GLM-H10-020",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "DS-H10-020": "IN_PROGRESS",
+            "GLM-H09-021": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H10-020.v1.json"
+    },
+    {
+      "id": "GLM-H08-022",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H08-021": "REVIEW_PENDING"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H08-022.v1.json"
+    },
+    {
+      "id": "GLM-H09-022",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H09-021": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H09-022.v1.json"
+    },
+    {
+      "id": "GLM-H10-021",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "DS-H10-021": "TODO",
+            "GLM-H09-022": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H10-021.v1.json"
+    },
+    {
+      "id": "GLM-H11-021",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H09-021": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H11-021.v1.json"
+    },
+    {
+      "id": "GLM-H12-022",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H08-022": "TODO",
+            "GLM-H11-021": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H12-022.v1.json"
+    },
+    {
+      "id": "GLM-H17-021",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H08-022": "TODO",
+            "GLM-H15-020": "REWORK"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H17-021.v1.json"
+    },
+    {
+      "id": "GLM-H01-101",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H01-101.v1.json"
+    },
+    {
+      "id": "GLM-H01-102",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H01-101": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H01-102.v1.json"
+    },
+    {
+      "id": "GLM-H01-103",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H01-102": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H01-103.v1.json"
+    },
+    {
+      "id": "GLM-H01-104",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H01-104.v1.json"
+    },
+    {
+      "id": "GLM-H02-101",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H01-102": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H02-101.v1.json"
+    },
+    {
+      "id": "GLM-H02-102",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H01-102": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H02-102.v1.json"
+    },
+    {
+      "id": "GLM-H02-103",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H01-102": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H02-103.v1.json"
+    },
+    {
+      "id": "GLM-H02-104",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H01-102": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H02-104.v1.json"
+    },
+    {
+      "id": "GLM-H02-105",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H01-102": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H02-105.v1.json"
+    },
+    {
+      "id": "GLM-H02-107",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H02-107.v1.json"
+    },
+    {
+      "id": "GLM-H03-101",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-020": "READY"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H03-101.v1.json"
+    },
+    {
+      "id": "GLM-H03-102",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H03-101": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H03-102.v1.json"
+    },
+    {
+      "id": "GLM-H03-103",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H03-101": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H03-103.v1.json"
+    },
+    {
+      "id": "GLM-H04-101",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-020": "READY",
+            "DS-H04-020": "TODO",
+            "GLM-H03-021": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H04-101.v1.json"
+    },
+    {
+      "id": "GLM-H04-102",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "DS-H04-021": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H04-102.v1.json"
+    },
+    {
+      "id": "GLM-H05-101",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H01-102": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H05-101.v1.json"
+    },
+    {
+      "id": "GLM-H05-102",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H05-101": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H05-102.v1.json"
+    },
+    {
+      "id": "GLM-H05-103",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H01-104": "TODO",
+            "GLM-H05-101": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H05-103.v1.json"
+    },
+    {
+      "id": "GLM-H06-101",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H01-102": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H06-101.v1.json"
+    },
+    {
+      "id": "GLM-H06-103",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H06-101": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H06-103.v1.json"
+    },
+    {
+      "id": "GLM-H06-104",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H06-101": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H06-104.v1.json"
+    },
+    {
+      "id": "GLM-H07-103",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H07-101": "REVIEW_PENDING",
+            "GLM-H07-102": "REVIEW_PENDING"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H07-103.v1.json"
+    },
+    {
+      "id": "GLM-H08-101",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H05-101": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H08-101.v1.json"
+    },
+    {
+      "id": "GLM-H08-103",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H08-101": "TODO",
+            "GLM-H08-102": "REVIEW_PENDING"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H08-103.v1.json"
+    },
+    {
+      "id": "GLM-H09-103",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H09-101": "REVIEW_PENDING"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H09-103.v1.json"
+    },
+    {
+      "id": "GLM-H11-102",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H11-021": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H11-102.v1.json"
+    },
+    {
+      "id": "GLM-H11-103",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H09-103": "TODO",
+            "GLM-H11-101": "REVIEW_PENDING"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H11-103.v1.json"
+    },
+    {
+      "id": "GLM-H12-103",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H12-101": "REVIEW_PENDING",
+            "GLM-H12-102": "REVIEW_PENDING"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H12-103.v1.json"
+    },
+    {
+      "id": "GLM-H12-104",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H12-003": "READY"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H12-104.v1.json"
+    },
+    {
+      "id": "GLM-H12-105",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H08-021": "REVIEW_PENDING"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H12-105.v1.json"
+    },
+    {
+      "id": "GLM-H13-101",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H12-020": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H13-101.v1.json"
+    },
+    {
+      "id": "GLM-H13-102",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "DS-H12-101": "TODO",
+            "GLM-H08-102": "REVIEW_PENDING",
+            "GLM-H13-101": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H13-102.v1.json"
+    },
+    {
+      "id": "GLM-H13-103",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H03-102": "TODO",
+            "GLM-H13-102": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H13-103.v1.json"
+    },
+    {
+      "id": "GLM-H13-104",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H13-020": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H13-104.v1.json"
+    },
+    {
+      "id": "GLM-H14-101",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "DS-H14-101": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H14-101.v1.json"
+    },
+    {
+      "id": "GLM-H14-102",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "DS-H14-023": "READY"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H14-102.v1.json"
+    },
+    {
+      "id": "GLM-H15-101",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H15-020": "REWORK"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H15-101.v1.json"
+    },
+    {
+      "id": "GLM-H15-102",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "DS-H15-023": "REWORK",
+            "GLM-H15-101": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H15-102.v1.json"
+    },
+    {
+      "id": "GLM-H16-102",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H15-101": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H16-102.v1.json"
+    },
+    {
+      "id": "GLM-H16-103",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H16-001": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H16-103.v1.json"
+    },
+    {
+      "id": "GLM-H17-101",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H17-101.v1.json"
+    },
+    {
+      "id": "GLM-H17-102",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H17-102.v1.json"
+    },
+    {
+      "id": "GLM-H17-103",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H08-021": "REVIEW_PENDING"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H17-103.v1.json"
+    },
+    {
+      "id": "GLM-H17-104",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H17-104.v1.json"
+    },
+    {
+      "id": "GLM-H17-105",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H08-021": "REVIEW_PENDING"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H17-105.v1.json"
+    },
+    {
+      "id": "GLM-H17-106",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H11-103": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H17-106.v1.json"
+    },
+    {
+      "id": "GLM-H17-107",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H12-105": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H17-107.v1.json"
+    },
+    {
+      "id": "GLM-H17-108",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H17-108.v1.json"
+    },
+    {
+      "id": "GLM-H17-109",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H17-109.v1.json"
+    },
+    {
+      "id": "GLM-H17-110",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H06-103": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H17-110.v1.json"
+    },
+    {
+      "id": "GLM-H17-111",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H17-108": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H17-111.v1.json"
+    },
+    {
+      "id": "GLM-H17-112",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H17-110": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H17-112.v1.json"
+    },
+    {
+      "id": "GLM-H17-113",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H17-110": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H17-113.v1.json"
+    },
+    {
+      "id": "GLM-H17-114",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H02-107": "TODO",
+            "GLM-H08-103": "TODO",
+            "GLM-H12-101": "REVIEW_PENDING"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H17-114.v1.json"
+    },
+    {
+      "id": "GLM-H17-115",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "GLM-H09-103": "TODO",
+            "GLM-H11-103": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H17-115.v1.json"
+    },
+    {
+      "id": "GLM-H18-101",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-023": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H18-101.v1.json"
+    },
+    {
+      "id": "GLM-H18-102",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-022": "READY"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H18-102.v1.json"
+    },
+    {
+      "id": "GLM-H18-103",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-020": "READY",
+            "GLM-H03-101": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H18-103.v1.json"
+    },
+    {
+      "id": "GLM-H18-104",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-024": "TODO",
+            "GLM-H18-101": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H18-104.v1.json"
+    },
+    {
+      "id": "GLM-H18-105",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-023": "TODO",
+            "GLM-H09-021": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H18-105.v1.json"
+    },
+    {
+      "id": "GLM-H18-106",
+      "owner": "glm",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-020": "READY",
+            "DS-H18-102": "TODO",
+            "GLM-H05-102": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/GLM-H18-106.v1.json"
+    },
+    {
+      "id": "DS-H03-020",
+      "owner": "deepseek",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-021": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/DS-H03-020.v1.json"
+    },
+    {
+      "id": "DS-H04-020",
+      "owner": "deepseek",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-020": "READY",
+            "CODEX-H18-021": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/DS-H04-020.v1.json"
+    },
+    {
+      "id": "DS-H04-021",
+      "owner": "deepseek",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "DS-H04-020": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/DS-H04-021.v1.json"
+    },
+    {
+      "id": "DS-H10-021",
+      "owner": "deepseek",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "DS-H10-020": "IN_PROGRESS"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/DS-H10-021.v1.json"
+    },
+    {
+      "id": "DS-H13-022",
+      "owner": "deepseek",
+      "state": "READY",
+      "blockers": [],
+      "spec": "state/task_specs/DS-H13-022.v1.json"
+    },
+    {
+      "id": "DS-H14-023",
+      "owner": "deepseek",
+      "state": "READY",
+      "blockers": [],
+      "spec": "state/task_specs/DS-H14-023.v1.json"
+    },
+    {
+      "id": "DS-H18-023",
+      "owner": "deepseek",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-023": "TODO"
+          }
+        },
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/DS-H18-023.v1.json"
+    },
+    {
+      "id": "DS-H04-101",
+      "owner": "deepseek",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-020": "READY",
+            "DS-H04-020": "TODO"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/DS-H04-101.v1.json"
+    },
+    {
+      "id": "DS-H07-101",
+      "owner": "deepseek",
+      "state": "TODO",
+      "blockers": [
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/DS-H07-101.v1.json"
+    },
+    {
+      "id": "DS-H12-101",
+      "owner": "deepseek",
+      "state": "TODO",
+      "blockers": [
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/DS-H12-101.v1.json"
+    },
+    {
+      "id": "DS-H14-101",
+      "owner": "deepseek",
+      "state": "TODO",
+      "blockers": [
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/DS-H14-101.v1.json"
+    },
+    {
+      "id": "DS-H16-101",
+      "owner": "deepseek",
+      "state": "TODO",
+      "blockers": [
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/DS-H16-101.v1.json"
+    },
+    {
+      "id": "DS-H18-101",
+      "owner": "deepseek",
+      "state": "TODO",
+      "blockers": [
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/DS-H18-101.v1.json"
+    },
+    {
+      "id": "DS-H18-102",
+      "owner": "deepseek",
+      "state": "TODO",
+      "blockers": [
+        {
+          "close_named_dependencies": {
+            "CODEX-H18-020": "READY"
+          }
+        },
+        "Freeze actual code paths and quantitative tests.",
+        "Provision and verify a clean checkout from the frozen baseline."
+      ],
+      "spec": "state/task_specs/DS-H18-102.v1.json"
+    }
+  ]
+}

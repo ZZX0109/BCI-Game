@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="9" result="Passed" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-01 03:23:47Z" end-time="2026-12-01 03:23:47Z" duration="0.0392818">
+  <test-suite type="TestSuite" id="1424" name="Game04-VirtualHand" fullname="Game04-VirtualHand" runstate="Runnable" testcasecount="371" result="Passed" start-time="2026-12-01 03:23:47Z" end-time="2026-12-01 03:23:47Z" duration="0.039282" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1835" name="Neuralife.VirtualHand.Tests.dll" fullname="C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h01-022/Library/ScriptAssemblies/Neuralife.VirtualHand.Tests.dll" runstate="Runnable" testcasecount="346" result="Passed" start-time="2026-12-01 03:23:47Z" end-time="2026-12-01 03:23:47Z" duration="0.030149" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="6092" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1836" name="Neuralife" fullname="Neuralife" runstate="Runnable" testcasecount="344" result="Passed" start-time="2026-12-01 03:23:47Z" end-time="2026-12-01 03:23:47Z" duration="0.029438" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1837" name="VirtualHand" fullname="Neuralife.VirtualHand" runstate="Runnable" testcasecount="344" result="Passed" start-time="2026-12-01 03:23:47Z" end-time="2026-12-01 03:23:47Z" duration="0.027321" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1839" name="Tests" fullname="Neuralife.VirtualHand.Tests" runstate="Runnable" testcasecount="319" result="Passed" start-time="2026-12-01 03:23:47Z" end-time="2026-12-01 03:23:47Z" duration="0.023796" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1573" name="GLM_H01_022Tests" fullname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests" classname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-01 03:23:47Z" end-time="2026-12-01 03:23:47Z" duration="0.019116" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1580" name="ApplyCameraMode_InvokesCallbackOnlyForRecognizedInput_AndNeverDeletesGeometry" fullname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests.ApplyCameraMode_InvokesCallbackOnlyForRecognizedInput_AndNeverDeletesGeometry" methodname="ApplyCameraMode_InvokesCallbackOnlyForRecognizedInput_AndNeverDeletesGeometry" classname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests" runstate="Runnable" seed="1986673721" result="Passed" start-time="2026-12-01 03:23:47Z" end-time="2026-12-01 03:23:47Z" duration="0.006385" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1582" name="Determinism_SameInputs_SameDecision" fullname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests.Determinism_SameInputs_SameDecision" methodname="Determinism_SameInputs_SameDecision" classname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests" runstate="Runnable" seed="1981362975" result="Passed" start-time="2026-12-01 03:23:47Z" end-time="2026-12-01 03:23:47Z" duration="0.000257" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1576" name="FirstPerson_HandsAndWristsVisible_SeatedOrStanding" fullname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests.FirstPerson_HandsAndWristsVisible_SeatedOrStanding" methodname="FirstPerson_HandsAndWristsVisible_SeatedOrStanding" classname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests" runstate="Runnable" seed="1479426349" result="Passed" start-time="2026-12-01 03:23:47Z" end-time="2026-12-01 03:23:47Z" duration="0.000343" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1575" name="FirstPerson_HeadAlwaysOcluded_BothPosesBothSides" fullname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests.FirstPerson_HeadAlwaysOcluded_BothPosesBothSides" methodname="FirstPerson_HeadAlwaysOcluded_BothPosesBothSides" classname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests" runstate="Runnable" seed="652011603" result="Passed" start-time="2026-12-01 03:23:47Z" end-time="2026-12-01 03:23:47Z" duration="0.000239" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1577" name="FirstPerson_Sleeves_SeatedOccluded_StandingVisible" fullname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests.FirstPerson_Sleeves_SeatedOccluded_StandingVisible" methodname="FirstPerson_Sleeves_SeatedOccluded_StandingVisible" classname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests" runstate="Runnable" seed="1032177591" result="Passed" start-time="2026-12-01 03:23:47Z" end-time="2026-12-01 03:23:47Z" duration="0.000126" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1578" name="FirstPerson_TorsoVisible_BothPoses" fullname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests.FirstPerson_TorsoVisible_BothPoses" methodname="FirstPerson_TorsoVisible_BothPoses" classname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests" runstate="Runnable" seed="923308072" result="Passed" start-time="2026-12-01 03:23:47Z" end-time="2026-12-01 03:23:47Z" duration="0.000132" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1581" name="FullRegressionMatrix_Pinned" fullname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests.FullRegressionMatrix_Pinned" methodname="FullRegressionMatrix_Pinned" classname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests" runstate="Runnable" seed="2001351188" result="Passed" start-time="2026-12-01 03:23:47Z" end-time="2026-12-01 03:23:47Z" duration="0.002015" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1574" name="ThirdPerson_EveryPartVisible_BothPosesBothSides" fullname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests.ThirdPerson_EveryPartVisible_BothPosesBothSides" methodname="ThirdPerson_EveryPartVisible_BothPosesBothSides" classname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests" runstate="Runnable" seed="1065025749" result="Passed" start-time="2026-12-01 03:23:47Z" end-time="2026-12-01 03:23:47Z" duration="0.000536" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1579" name="UnrecognizedInputs_FailClosed_WithTypedReason" fullname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests.UnrecognizedInputs_FailClosed_WithTypedReason" methodname="UnrecognizedInputs_FailClosed_WithTypedReason" classname="Neuralife.VirtualHand.Tests.GLM_H01_022Tests" runstate="Runnable" seed="1073944022" result="Passed" start-time="2026-12-01 03:23:47Z" end-time="2026-12-01 03:23:47Z" duration="0.000126" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,11 @@
+{
+  "exchange_id": "cycle01-review-07-20261201",
+  "destination_thread": "6b07d1fe-ebb0-83ec-a314-1b40fc0f90f6",
+  "observed_finished_at": "2026-12-01T02:50:00+08:00",
+  "timestamp_precision": "minute of observation",
+  "source": "Chrome window accessibility view",
+  "reply_state": "回答已完成",
+  "displayed_thinking_duration": "1m 57s",
+  "local_record": "cycle01-review-07-20261201.reply.md",
+  "local_record_scope": "Technical summary of the completed reply, not verbatim; backend model and reply ID unavailable."
+}

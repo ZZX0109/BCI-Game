@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "enabled": true,
+  "formal_cycle_hours": 72,
+  "timezone": "Asia/Shanghai",
+  "profile": "virtual_hand_dev",
+  "required_roles": ["codex", "glm", "deepseek"],
+  "optional_roles": ["chrome"],
+  "optional_roles_enabled": [],
+  "route_evidence_max_age_hours": 24,
+  "max_retries": 3,
+  "lock_stale_seconds": 1800,
+  "retry_backoff_seconds": [60, 300, 900],
+  "automatic_run_caps": {
+    "codex-light-review": 72,
+    "codex-full-review-chrome": 36,
+    "glm-engineering": 72,
+    "deepseek-research-review": 48,
+    "total": 228
+  },
+  "worker_bridge": {
+    "enabled": true,
+    "program": "bin/worker.py",
+    "note": "Retained for explicit recovery only. Periodic GLM/DeepSeek execution is delegated to verified app-native automations; the central clock is watchdog/ledger-only."
+  },
+  "jobs": [
+    {"id": "codex-light-review", "role": "codex", "interval_minutes": 60, "resource": "coordination", "handler": "builtin:codex-light-review", "execution_mode": "ledger_only", "delegated_to": "codex_app_heartbeat"},
+    {"id": "codex-full-review-chrome", "role": "codex", "interval_minutes": 120, "resource": "chrome", "handler": "builtin:codex-full-review-chrome", "execution_mode": "ledger_only", "delegated_to": "codex_app_heartbeat"},
+    {"id": "glm-engineering", "role": "glm", "interval_minutes": 60, "resource": "unity", "handler": "builtin:glm-engineering", "execution_mode": "ledger_only", "delegated_to": "zcode_native_automation", "native_automation_id": "automation-73c3fc22-5950-4905-a42b-e77d5ecdfef8"},
+    {"id": "deepseek-research-review", "role": "deepseek", "interval_minutes": 90, "resource": "algorithm", "handler": "builtin:deepseek-research-review", "execution_mode": "ledger_only", "delegated_to": "deepseek_harness_native_automation", "native_automation_name": "Neuralife-DeepSeek-90m"}
+  ]
+}

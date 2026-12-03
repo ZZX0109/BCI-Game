@@ -1,0 +1,12 @@
+{
+  "exchange_id": "cycle01-review-03-20261130",
+  "destination_thread": "6b07d1fe-ebb0-83ec-a314-1b40fc0f90f6",
+  "observed_finished_at": "2026-11-30T17:42:44+08:00",
+  "source": "Chrome window accessibility view",
+  "reply_state": "回答已完成",
+  "displayed_thinking_duration": "3m 7s",
+  "reply_start": "以下裁决仅基于你给出的摘要，不代表源码审计或真机结论。",
+  "reply_end": "达到这两点后，IK 压力语料输出才能作为一个独立、可替换的姿态生成模块接入，而不会再次把输入、求解和接触问题混在一起。",
+  "local_record": "cycle01-review-03-20261130.reply.md",
+  "local_record_scope": "Transcribed technical content. Accessibility omitted some code blocks. No backend route or reply ID inferred."
+}

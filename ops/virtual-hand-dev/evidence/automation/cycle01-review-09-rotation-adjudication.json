@@ -1,0 +1,12 @@
+{
+  "scope": "CODEX-H05 evidence interpretation",
+  "parent_manifest_sha256": "2d3383ce5e18e00be642ea4c2bd7bee50d4bce6cd7a3de2d1fc55c9a5be512d8",
+  "parent_commit": "25c0de7960899b9dbe2b90505c68c20a47c89a49",
+  "legacy_conflict": "Per-component sign equivalence text conflicts with whole quaternion rotational equivalence and the frozen radian tolerance.",
+  "rotation_error": "sign-invariant geodesic radian angle after finite nonzero norm validation",
+  "rotation_tolerance_rad": 0.000001,
+  "fixture_position_tolerance_m": 0.000001,
+  "negative_control": "H05-004 ThumbMetacarpal one W sign flip: 2.353606678752907 rad",
+  "whole_flip_control_rad": 0,
+  "raw_artifact_hash_policy": "unchanged bytes and SHA-256; numerically sign-equivalent rotations may have different byte hashes"
+}

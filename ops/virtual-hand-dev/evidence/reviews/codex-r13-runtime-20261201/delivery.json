@@ -1,0 +1,14 @@
+{
+  "repository": "ZZX0109/UnityGame-for-BCI",
+  "branch": "codex/virtual-hand-cycle01-r13",
+  "commit": "d06a32b91fe6f9739e42b657743fce9264cf50f3",
+  "baseline": "cbf1bd36ac3e0cced0368825d3999dcd44c919cd",
+  "kimi": "910ba99d96def92b6d5da760223e959782fe614d",
+  "research": "c7c11610d700d016c75538e37550311d7448cb5e",
+  "remote_verified": true,
+  "unity": "2022.3.62f3c1 D3D11",
+  "editmode": "385/385",
+  "playmode": "75/78; exact three baseline failures",
+  "new_k13": "8 EditMode + 2 PlayMode passed",
+  "fixture_regeneration": "byte-identical frozen basis and expected Python cases"
+}

@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-01T09:03:55+08:00",
+  "decision": {
+    "actor": "codex",
+    "decided_at": "2026-12-01T09:15:45+08:00",
+    "outcome": "MODIFY",
+    "rationale": "Adopt one existing bilateral ingress and separate raw/filtered/display paths. Require explicit source reset proof; guard current rather than invented authority granularity. Use relative-quaternion vector norm atan2; a local run falsified dot-only comparator at actual frozen edge. See evidence/automation/cycle01-review-10-decision.md."
+  },
+  "id": "cycle01-review-10-20261201",
+  "interval_minutes": 120,
+  "packet": "# Neuralife 技术复核 R10 (cycle01-review-10-20261201)\n\n本轮仅讨论离线开发和合成数据。已验收冻结的 Unity FK golden corpus，角误差门限 1e-6 rad；既有骨架配置应用后 69 对齐变换中 41 个有旋转变化。后者是离线读回，尚无真机或游戏场景验收。拟由独立 Python 比对器对相同 fixture ID、关节、有效性、单位、源类型逐键比较，保留 q/-q 等价并拒绝一切超限。\n\nUnity 独立跑通输入桥 30、稳定滤波 39、来源仲裁 30 项测试，但走读发现三个实际链路缺口：一侧刚收到格式无效的包仍保留上帧主动控制；滤波器输出与原始带 ID 的数据同时传递，控制路径读取原始数据并绕过滤波；新仲裁组件在现有装配未挂载，两侧 hook 又会分别拉取同一个双手 provider，驱动禁用时还会隐藏显示保留姿态。准备分别整改后再集成；希望保留原始数据和显示预测作回放，只有可追溯的过滤测量参与主动接触。\n\n请给出两个可执行建议：(1) 单次双手采样如何在错误、遮挡、换源、时钟重置下分别更新显示和控制授权，附最短覆盖测试；(2) 独立 parity 比对器的拒绝规则及怎样避免把骨架配置活动错当成真实设备或接触能力。无需引入新依赖、设备或临床数据。\n",
+  "packet_sha256": "9a8f53b5e3ddbbc1b1c31f563747216096068c0e0314edbb3c3179779e406ba7",
+  "redaction_count": 0,
+  "reply": {
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-10-20261201.reply-receipt.json",
+      "sha256": "d59e1aa6b3ad2336c9e5cc2ebf6179a2355acc8a2a4006f65c83735121582d18"
+    },
+    "received_at": "2026-12-01T09:15:08+08:00",
+    "sha256": "034f403eb0cf275ad8e12e0887ad16acf61a264f93941f2cb04a59e185fc8e84",
+    "text": "# Chrome GPT 第十轮技术回复 · 2026-12-01\n\n首次消息已于 09:05 进入指定对话，页面随后显示“消息流中的错误”。一次同模型重试后，网页显示完整回复和“回答已完成”。页面选中 GPT-5.6 Sol，Pro 5/5。实际后台路由不可读。以下为可见回复的技术摘要。\n\n1. 复用现有 Host，一次双手采样，每手独立验证。原始测量保留给审计与回放，已接纳的滤波测量用于控制，旧姿态或预测供显示。明确格式错误撤销该手授权，必要局部关节遮挡只应影响依赖它的控制，来源切换及源时钟重置按手开启新段，宿主单调时钟倒退撤销两手授权。无新样本与格式错误分开处理，缓存重复不续期。建议验收正常双手、单侧格式错、局部遮挡、换源、时钟重置、重复和静默，并以绕过滤波的输入变异验证控制路径。\n\n2. Python 比对器独立读取冻结 manifest、语料、Unity 导出和声明必要的元数据。按样本、关节、有效性、来源、单位及坐标逐键验证；拒绝漏项、重复、未知标识、非法数值和零四元数。使用冻结位置容差和 1e-6 rad 旋转容差。建议测试 q/-q、单分量变异、门限下/等于/上及来源或身份变异。回复给出的点积转角示例已由 Codex 另行做数值否证。回复同时建议分开报告语料 FK、骨架配置活动、生产 Rig、接触与游戏；固定资产三骨的局部和世界变换各自核验。\n\n"
+  },
+  "schema": 1,
+  "source_sha256": "9a8f53b5e3ddbbc1b1c31f563747216096068c0e0314edbb3c3179779e406ba7",
+  "status": "DECIDED",
+  "task_id": "GLM-H02-021",
+  "transmission": {
+    "actual_model_display": "GPT-5.6 Sol selected, 5.6 Pro, level 5 of 5 (Chrome UI)",
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-10-20261201.transmission.json",
+      "sha256": "10a8feed8e2000197f8d50e9ee265bdfdc6cf875a3089520ed8d94feafaf5fac"
+    },
+    "sent_at": "2026-12-01T09:05:00+08:00",
+    "test_only": false,
+    "transmitted": true,
+    "transport": "human-verified"
+  }
+}

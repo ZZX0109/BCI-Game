@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-01T11:21:16+08:00",
+  "decision": {
+    "actor": "codex",
+    "decided_at": "2026-12-01T11:31:56+08:00",
+    "outcome": "MODIFY",
+    "rationale": "Verified disconnected authored prefab, direct controller write, and existing pending Cancel semantics locally. Keep existing GLM scopes and separation of write locations. Require explicit/reliable epoch changes rather than inferring reset from one older timestamp. Preserve H18 and contact semantics and gate actual PICO separately. Detailed acceptance and ownership in evidence/automation/cycle01-review-11-decision.md."
+  },
+  "id": "cycle01-review-11-20261201",
+  "interval_minutes": 120,
+  "packet": "# Neuralife cycle01 review 11 — integration questions\n\nThe latest isolated Unity integration verified bilateral 26-joint fixture replay through a segmented input source, a stability filter, layout mapping and exclusive drive into the authored Elena rigs. EditMode 371/371 and a lifecycle PlayMode 1/1 passed. Left index MCP/PIP moved about 20/38 degrees with neighbor/control fingers unchanged. The scene uses fixed wrists and explicit opt-in; the standard controller-mounted prefab and a real native tracker are still open.\n\nCurrent independent review found two interaction gaps. The native host can suppress a second loss with the same reason after an empty poll and lower source timestamp. A separate drive-owning router guards SetControls, while legacy UpdateControls and ResetControls can still write; its host is not yet mounted in the normal prefab. Local replay already uses a separate monotonic clock, per-side stream identity/lease and exclusive driver write ownership. Reference algorithms for future contact gating and authority handover have passed synthetic replay review.\n\n1. What is the smallest safe sequence to integrate the standard ControllerHandPair with one owning writer while preserving wrist fallback, single-side mirror and onBeforeRender behavior?\n2. What should be the contract for source epochs, loss/reacquisition and active contact, particularly for held, predicted and mirrored frames?\n3. Give 2–3 task-sized acceptance tests that prove the normal authored prefab path and distinguish PICO/device evidence from fixture evidence. Flag dependencies or cases that can be tested independently.\n",
+  "packet_sha256": "203f95f6fdc91848be99e4f1800eb5a4d5537de984eed6f3400332478370df45",
+  "redaction_count": 0,
+  "reply": {
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-11-20261201.reply-receipt.json",
+      "sha256": "f3391e34d31c55941ef5b1363725ee8ee53e3993d92df93c5016bf822e64e723"
+    },
+    "received_at": "2026-12-01T11:27:40.432+08:00",
+    "sha256": "ed1578c76315e55330e07cf4841eddfcc4f6118ad46a137f1a3e90e993d28a42",
+    "text": "# Neuralife Cycle01 Review 11 — Chrome 回复核对摘要\n\nChrome 现有聊天显示已完成本条回复，思考时长 2m18s。以下是对真实回复的摘要，未复制代码示例或引用以外的资料。\n\n- 下一阶段优先让常规 FirstPersonHands 成为实际双手运行路径。保留 ControllerHandPair 自身腕位回退、镜像和 Grip 构造；只提交手指候选，HandInputRouter 选择与授权，HandRigDriver 执行。覆盖 SetControls、UpdateControls、ResetControls 和驱动生命周期；读取者保持只读。\n- Update 只消耗新指令一次，BeforeRender 可轻量刷新腕位，不能把同一 SampleId 再次滤波、续租、判定手势或发接触。镜像用于呈现，不能得到独立测量、触点、键入或抓握授权。\n- 每侧使用明确流段身份，区分提供者、来源、跟踪原点、时钟域与流代次。短暂无样本可显示旧姿态，可在有效期内保留已有逻辑接触，不可重新生成接触或续期。显式丢失、已验证的时钟重置、流段切换或必要关节失效按既有终结语义处理；已确认接触 Lost 时 Cancel 一次，恢复时要求分离再进入。\n- 测试 A 使用 authored FirstPersonHands，校验实际组件和驱动、腕位回退、镜像标记、无跨手串扰、Update/BeforeRender 去重。测试 B 以脚本化事件驱动原运行链，验收一帧一次、一次 Lost/Cancel、预测和镜像零接触、恢复时重新武装。测试 C 验证夹具来源冒充设备时拒绝证据，并独立闸住 PICO 实机采集。\n- PICO 的真正采集记录应包含头显与固件、Unity 与 XR 运行时版本、提供者/SDK、应用构建、每侧来源 ID 与时戳、样本数与失追计数、原始采集指纹。当前研发条件只能独立做夹具部分，真机取决于硬件和已授权兼容适配。\n- 回复建议由 Codex 做主预制体、GLM 准备流段与设备证据校验、DeepSeek 的已验收 oracle 作独立比对。避免同一 Host/Driver 并发编辑。最终以本地文件/权限/分工核验为准。\n"
+  },
+  "schema": 1,
+  "source_sha256": "203f95f6fdc91848be99e4f1800eb5a4d5537de984eed6f3400332478370df45",
+  "status": "DECIDED",
+  "task_id": "GLM-H13-021",
+  "transmission": {
+    "actual_model_display": "GPT-5.6 Sol selected, 5.6 Pro, level 5 of 5 (Chrome UI)",
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-11-20261201.transmission.json",
+      "sha256": "84a417a0db0c0be5904e06f8b0a5de717af243ef3c0ba0fb4ab4d83392b3ac3b"
+    },
+    "sent_at": "2026-12-01T11:22:12.060+08:00",
+    "test_only": false,
+    "transmitted": true,
+    "transport": "human-verified"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "board_sha256": "7b65f52edbc43e86631222871acea846d3d6e419296db1e2e7dee21d08dbac73",
+  "committed_at": "2026-12-03T09:29:32+08:00",
+  "created_at": "2026-12-03T09:29:32+08:00",
+  "from_spec_version": 5,
+  "from_version": 1976,
+  "op_id": "kimi-k3-specver-codex-h10-001-20261203",
+  "schema": 1,
+  "spec_path": "state/task_specs/CODEX-H10-001.v6.json",
+  "status": "COMMITTED",
+  "task_id": "CODEX-H10-001",
+  "to_spec_version": 6,
+  "to_version": 1977
+}

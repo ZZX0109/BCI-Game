@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "heartbeat_seconds": 30,
+  "timeout_seconds": 21600,
+  "roles": {
+    "codex": {
+      "command": "codex",
+      "expected": {"provider": "openai", "model": "gpt-5.6-sol", "reasoning": "medium"}
+    },
+    "glm": {
+      "command": "powershell.exe",
+      "expected": {"provider": "new-provider", "model": "glm-5.3-flash", "reasoning": "max"}
+    },
+    "deepseek": {
+      "command": "C:\\Users\\Ait\\AppData\\Local\\Programs\\DeepSeek Harness\\DeepSeek Harness.exe",
+      "expected": {"provider": "tencent-tokenhub", "model": "deepseek-v4.1-flash", "reasoning": null}
+    }
+  }
+}

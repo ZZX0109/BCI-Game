@@ -1,0 +1,13 @@
+{
+  "created_at": "2026-11-27T17:07:13+08:00",
+  "decision": null,
+  "id": "m0-chrome-smoke-20261127",
+  "packet": "# Neuralife M0 机制审查请求（最小脱敏包）\n\n这是协作机制链路测试，不是正式开发启动。请只审查下面的机制设计，不生成或修改源码，也不要假设已获得设备、患者数据或 72 小时运行授权。\n\n已设计：\n\n1. 唯一 `blackboard.md` 共享阅读面，四区角色权限；所有写入经过跨进程锁、版本校验、op-id 幂等、临时文件原子替换、快照和 JSONL 审计。\n2. 只有 Codex 可改全局目标和标记 `ACCEPTED`；GLM/DeepSeek 只能更新本角色任务与提交 `REVIEW_PENDING`；Chrome 只读。\n3. 外部调度器默认禁用，正式周期为 GLM 60 分钟、DeepSeek 90 分钟、Codex 轻检 60 分钟、完整审查+Chrome 120 分钟，并支持防重、资源锁、暂停/恢复/停止和 72 小时安全截止。\n4. 模型预期路由与实际观测分开记录，不匹配即阻塞，禁止静默替换。\n5. 当前仓库 dirty，M0 不创建 worktree、不改游戏源码；正式启动前重新采集基线并取得用户授权。\n6. 26 键打字只是 H01–H18 长期能力中的首个测试工装，底层数据契约禁止字母专用脚本。\n7. 同一 Windows 身份下只声称应用层权限，不声称 OS 级隔离。\n\n请按以下格式简短返回：\n\n- 最严重的 3 个机制风险；\n- 每个风险的一条可执行修正；\n- 是否存在会误启动正式周期、丢失并发更新或越权验收的明显缺口；\n- 明确说明这只是建议，不构成测试 PASS 或启动授权。\n\n",
+  "packet_sha256": "1fcf07c6290a75c95e2f98346b6ca0332a6625dff7640c178bda71513c6e5ad7",
+  "redaction_count": 0,
+  "reply": null,
+  "schema": 1,
+  "source_sha256": "1fcf07c6290a75c95e2f98346b6ca0332a6625dff7640c178bda71513c6e5ad7",
+  "status": "PREPARED_NOT_SENT",
+  "transmission": null
+}

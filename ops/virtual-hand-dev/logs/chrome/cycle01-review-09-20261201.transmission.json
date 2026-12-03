@@ -1,0 +1,14 @@
+{
+  "exchange_id": "cycle01-review-09-20261201",
+  "transport": "Chrome web UI",
+  "destination_thread": "6b07d1fe-ebb0-83ec-a314-1b40fc0f90f6",
+  "observed_at": "2026-12-01T06:53:00+08:00",
+  "timestamp_precision": "local minute of observation",
+  "confirmed_ui": {
+    "selected_model": "GPT-5.6 Sol",
+    "composer_model": "5.6 Pro",
+    "effort": "Pro, level 5 of 5",
+    "after_send": "Exchange ID and packet rendered as the posted user message; composer cleared and Stop visible."
+  },
+  "backend_route_metadata": "Unavailable from Chrome web UI"
+}

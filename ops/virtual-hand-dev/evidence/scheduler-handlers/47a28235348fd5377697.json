@@ -1,0 +1,43 @@
+{
+  "candidate_tasks": [
+    {
+      "id": "GLM-H01-001",
+      "path": "tasks\\GLM-H01-001.json",
+      "priority": "P0"
+    },
+    {
+      "id": "GLM-H02-003",
+      "path": "tasks\\GLM-H02-003.json",
+      "priority": "P0"
+    },
+    {
+      "id": "GLM-H02-011",
+      "path": "tasks\\GLM-H02-011.json",
+      "priority": "P0"
+    },
+    {
+      "id": "GLM-H03-011",
+      "path": "tasks\\GLM-H03-011.json",
+      "priority": "P0"
+    },
+    {
+      "id": "GLM-H08-014",
+      "path": "tasks\\GLM-H08-014.json",
+      "priority": "P0"
+    },
+    {
+      "id": "GLM-H18-012",
+      "path": "tasks\\GLM-H18-012.json",
+      "priority": "P0"
+    }
+  ],
+  "external_model_called": false,
+  "focus": "GLM engineering task handoff in an isolated worktree",
+  "generated_at": "2026-12-03T04:55:05+08:00",
+  "job_id": "glm-engineering",
+  "result": "LOCAL_HANDOFF_READY",
+  "role": "glm",
+  "run_id": "glm-engineering@2026-12-03T04:51:17+08:00",
+  "schema": 1,
+  "task_id": null
+}

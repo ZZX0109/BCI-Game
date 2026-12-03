@@ -1,0 +1,137 @@
+{
+  "id": "GLM-H10-151",
+  "parent_task_id": "GLM-H10-101",
+  "h_module": "H10",
+  "owner": "glm",
+  "phase": "P2-ISOLATED-CAPABILITY",
+  "spec_version": 1,
+  "initial_state": "READY",
+  "priority": "P1",
+  "problem": "Build a runnable Unity lab for measuring object translation relative to the palm. Existing H10 parent needs an offline verified translation exercise before contact control integration.",
+  "current_code": "Use the pinned Game04 project, existing Runtime/Interaction directory and Tests/PlayMode/VirtualHand.PlayTests.asmdef. No in-hand production runtime at this baseline. Add an isolated MonoBehaviour and a PlayMode harness.",
+  "dependencies": [
+    "GLM-H05-020 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h10-151",
+  "git_baseline": "agent/glm-h10-151@97e0e52b14fb23acc252b1b13c2b3c23e680c6a6, clean at dispatch",
+  "targets": {
+    "files": [
+      "PLANNED:Assets/VirtualHand/Scripts/Runtime/Interaction/Lab/PalmTranslationLab.cs",
+      "PLANNED:Assets/VirtualHand/Tests/PlayMode/PalmTranslationLabTests.cs",
+      "PLANNED:evidence/GLM-H10-151/trace.json",
+      "PLANNED:evidence/GLM-H10-151/report.md"
+    ],
+    "classes": [
+      "PalmTranslationLab"
+    ],
+    "functions": [
+      "BeginTrial",
+      "RecordPose",
+      "CompleteTrial"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Assets/VirtualHand/Scripts/Runtime/Interaction/Lab/PalmTranslationLab.cs",
+      "Assets/VirtualHand/Tests/PlayMode/PalmTranslationLabTests.cs",
+      "evidence/GLM-H10-151/trace.json",
+      "evidence/GLM-H10-151/report.md"
+    ],
+    "modify": [
+      "New task-owned files only. Unity adds .meta files alongside new assets and scripts."
+    ],
+    "preserve": [
+      "Existing runtime paths, public contracts and saved scenes."
+    ]
+  },
+  "algorithm": {
+    "method": "Read actual object and palm Transform samples after scripted fixture motion. Compute palm-local position by applying inverse palm rotation to object-minus-palm position. Accumulate traveled length and start-to-end displacement. Apply the displacement objective after sampling; don't derive observation from the target.",
+    "rationale": "A moving wrist can create world-space translation with no in-hand movement. Relative observations are needed for a manipulation task and later replay."
+  },
+  "io": {
+    "inputs": [
+      "Explicit palm and object Transform references, monotonically indexed synthetic driver samples and target displacement."
+    ],
+    "outputs": [
+      "Live target/observed displacement in the local PlayMode view and versioned Unity readback evidence."
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "inhand-palm-motion/v1 JSON {schema,case_id,fixture_kind,samples:[{index,t_s,palm_position_m,palm_rotation_xyzw,object_position_m,object_rotation_xyzw,valid}],result:{status,relative_displacement_m,relative_path_length_m,relative_net_angle_rad}}. Positions are 3-vectors and rotations are xyzw unit quaternions. Time is monotonic seconds. Poses are Unity world with unit scale and no reflected basis. Result scalars are nonnegative. On a rejected trace use status=rejected and null result scalars. Fixture kind is synthetic."
+    ],
+    "units": [
+      "Meters, radians, seconds."
+    ],
+    "provenance": [
+      "Synthetic fixtures with explicit case identity; implementation readback and expected result recorded separately."
+    ],
+    "permissions": [
+      "Only offline synthetic inputs within the isolated worktree."
+    ]
+  },
+  "steps": [
+    "Add an explicitly configured lab component with start, observation and finish/reset methods.",
+    "Build a PlayMode fixture with independent palm/object transforms, visible markers and a movement target.",
+    "Record the raw transforms used at each step and compute palm-relative movement. Reject malformed trials before reporting success.",
+    "Export normal and negative cases with deterministic indexed data and document the test command."
+  ],
+  "edge_cases": [
+    "Missing references, invalid sample, duplicate time, reset mid-trial, and co-moving transforms."
+  ],
+  "experiments": [
+    "Palm stationary, 40 mm straight object motion",
+    "Palm and object co-move by 40 mm, expected zero relative motion",
+    "Move and rotate the palm while the object retains a constant local position",
+    "Move the object out and back, compare endpoint and path length",
+    "Reject invalid or repeated-time sample; reset discards the old trial"
+  ],
+  "tests": {
+    "unit": [
+      "Palm stationary, 40 mm straight object motion",
+      "Palm and object co-move by 40 mm, expected zero relative motion",
+      "Move and rotate the palm while the object retains a constant local position",
+      "Move the object out and back, compare endpoint and path length",
+      "Reject invalid or repeated-time sample; reset discards the old trial"
+    ],
+    "integration": [
+      "Execute PlayMode tests against transforms and UI created by the same lab fixture and verify that a wrong target/different position changes the result."
+    ],
+    "visual": [
+      "Capture the isolated local PlayMode view showing the palm marker, object and target. The scene fixture is generated by the test harness and should be independently runnable."
+    ]
+  },
+  "metrics": [
+    "Position error within 0.1 mm for known synthetic cases and exactly one result per trial.",
+    "A co-moving object stays below 0.1 mm, and a return trial preserves path length while ending within 0.1 mm of the starting point."
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 batchmode PlayMode -testFilter PalmTranslationLabTests"
+  ],
+  "artifacts": [
+    "Assets/VirtualHand/Scripts/Runtime/Interaction/Lab/PalmTranslationLab.cs",
+    "Assets/VirtualHand/Tests/PlayMode/PalmTranslationLabTests.cs",
+    "evidence/GLM-H10-151/trace.json",
+    "evidence/GLM-H10-151/report.md"
+  ],
+  "deliverables": [
+    "One local implementation commit with test command, exit code, model route/session, fixture and result checksum.",
+    "evidence/GLM-H10-151/report.md"
+  ],
+  "acceptance": [
+    "Position error within 0.1 mm for known synthetic cases and exactly one result per trial.",
+    "A co-moving object stays below 0.1 mm, and a return trial preserves path length while ending within 0.1 mm of the starting point.",
+    "Targeted tests pass. Evidence states the limits of synthetic validation."
+  ],
+  "downstream_dependencies": [
+    "GLM-H10-101 parent evaluation",
+    "GLM-H10-020 later consumes verified translations",
+    "DS-H10-151 independent cross-check"
+  ],
+  "rollback": [
+    "Revert only the local task commit or isolate the branch. Keep registered evidence."
+  ],
+  "forbidden_scope": [
+    "No main-worktree changes, push, merge, installation, Unity upgrade, device execution, patient trial, production control routing or claims of hardware capability."
+  ]
+}

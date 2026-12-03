@@ -1,0 +1,78 @@
+{
+  "press-hold-release": {
+    "input_sha256": "89846fe038589785f998eb7b93bc8075b1240064e112bdc4199f3547e0ba292b",
+    "samples": 5,
+    "thresholds_m": [
+      -0.005,
+      0.005
+    ],
+    "debounce": {
+      "enterSamples": 2,
+      "exitSamples": 2
+    },
+    "checks": {
+      "frozen-reference-full": {
+        "exit": 0,
+        "left": 7,
+        "right": 7,
+        "divergences": 0
+      },
+      "frozen-reference-edges": {
+        "exit": 0,
+        "left": 4,
+        "right": 4,
+        "divergences": 0
+      },
+      "unity-full": {
+        "exit": 0,
+        "left": 7,
+        "right": 7,
+        "divergences": 0
+      },
+      "unity-edges": {
+        "exit": 0,
+        "left": 4,
+        "right": 4,
+        "divergences": 0
+      }
+    }
+  },
+  "cross-object": {
+    "input_sha256": "7af9be1d15f1ce4c84f817596790e11089cf54f3a4d31135f7d5ab780a8607b6",
+    "samples": 3,
+    "thresholds_m": [
+      -0.005,
+      0.005
+    ],
+    "debounce": {
+      "enterSamples": 2,
+      "exitSamples": 1
+    },
+    "checks": {
+      "frozen-reference-full": {
+        "exit": 0,
+        "left": 3,
+        "right": 3,
+        "divergences": 0
+      },
+      "frozen-reference-edges": {
+        "exit": 0,
+        "left": 2,
+        "right": 2,
+        "divergences": 0
+      },
+      "unity-full": {
+        "exit": 0,
+        "left": 3,
+        "right": 3,
+        "divergences": 0
+      },
+      "unity-edges": {
+        "exit": 0,
+        "left": 2,
+        "right": 2,
+        "divergences": 0
+      }
+    }
+  }
+}

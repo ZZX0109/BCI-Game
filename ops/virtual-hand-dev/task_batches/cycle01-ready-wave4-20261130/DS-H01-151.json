@@ -1,0 +1,130 @@
+{
+  "id": "DS-H01-151",
+  "parent_task_id": "DS-H01-020",
+  "h_module": "H01",
+  "owner": "deepseek",
+  "phase": "P2-ISOLATED-CAPABILITY",
+  "spec_version": 1,
+  "initial_state": "READY",
+  "priority": "P1",
+  "problem": "Implement an independent executable bind-pose inventory auditor, targeting hierarchy and reflection faults that a generic anatomical constraint validator cannot diagnose.",
+  "current_code": "Read research/virtual_hand/anatomy_constraints.py for provenance conventions. New auditor consumes actual asset-inventory format and can run independently with synthetic records before GLM exports assets.",
+  "dependencies": [
+    "DS-H01-020 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h01-151",
+  "git_baseline": "agent/ds-h01-151@4b2b8aed137ce69f06e310f6d9089d6d03173788; clean at dispatch",
+  "targets": {
+    "files": [
+      "PLANNED:research/virtual_hand/bind_pose_inventory_audit.py",
+      "PLANNED:research/virtual_hand/test_bind_pose_inventory_audit.py",
+      "PLANNED:research/virtual_hand/fixtures/DS-H01-151-bind-pose-cases.json",
+      "PLANNED:research/virtual_hand/results/DS-H01-151.json",
+      "PLANNED:research/virtual_hand/DS-H01-151.md"
+    ],
+    "classes": [
+      "BindPoseInventoryAudit"
+    ],
+    "functions": [
+      "audit_inventory",
+      "evaluate_fault_cases"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "research/virtual_hand/bind_pose_inventory_audit.py",
+      "research/virtual_hand/test_bind_pose_inventory_audit.py",
+      "research/virtual_hand/fixtures/DS-H01-151-bind-pose-cases.json",
+      "research/virtual_hand/results/DS-H01-151.json",
+      "research/virtual_hand/DS-H01-151.md"
+    ],
+    "modify": [
+      "New isolated task files only (Unity .meta alongside new files when applicable)"
+    ],
+    "preserve": [
+      "Existing runtime behavior, game assets and public data contracts"
+    ]
+  },
+  "algorithm": {
+    "method": "Build hierarchy graph by side and path, independently check matrix finiteness, determinant and handedness, classify malformed rows and compute paired axis comparisons only for explicit path pairs.",
+    "rationale": "Provide a directly executable scoped result before cross-module integration."
+  },
+  "io": {
+    "inputs": [
+      "bind-pose-inventory/v1 and independently authored synthetic known-answer cases"
+    ],
+    "outputs": [
+      "Stable per-bone diagnostics with asset GUID, matrix margin, and typed fault counts"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "Contract bind-pose-inventory/v1: JSON {schema,asset,asset_guid,hands:[{side,bones:[{path,parent_path,local_position_m:[x,y,z],local_rotation_xyzw:[x,y,z,w],local_scale:[x,y,z],bind_pose_row_major:[16 numbers] or null}]}]}. Paths relative to prefab/side root; a root's parent_path is null. Records keyed by (asset_guid,side,path), traversal-independent sorted order. Null bind_pose is only allowed for a Transform without a directly matching renderer bone. If multiple renderers disagree on a directly matched bind matrix, report the renderer names as a typed conflict. This is asset evidence, separate from sensor data and live anatomy."
+    ],
+    "units": [
+      "Meters/degrees or exact declared micrometers; never silently convert"
+    ],
+    "provenance": [
+      "Asset-derived/manually driven/synthetic evidence must be tagged by source"
+    ],
+    "permissions": [
+      "Isolated source and local synthetic or existing repository assets only"
+    ]
+  },
+  "steps": [
+    "Parse JSON without implicit side or scale normalization.",
+    "Detect malformed matrices, dangling parents, cycles and unexpected reflected basis with diagnostic provenance.",
+    "Run known-answer cases and document how to consume future GLM inventory without changing the oracle.",
+    "Run targeted tests, save actual command, result and route/session evidence, and make one local commit."
+  ],
+  "edge_cases": [
+    "Missing bind matrix vs wrong length, determinant near zero, q and -q, cycles, duplicate paths and reflection without inferred mirrored pairing"
+  ],
+  "experiments": [
+    "Baseline identity and known rotation, left/right swap, malformed matrix, duplicate/cycle and injected reflection cases."
+  ],
+  "tests": {
+    "unit": [
+      "Baseline identity and known rotation, left/right swap, malformed matrix, duplicate/cycle and injected reflection cases."
+    ],
+    "integration": [
+      "Run the dependency-free CLI against included synthetic fixtures."
+    ],
+    "visual": [
+      "No device or patient evidence."
+    ]
+  },
+  "metrics": [
+    "Every included injected fault triggers the matching diagnostic. Valid traces pass without normalization or inferred reflection. Byte-identical result with permuted input rows."
+  ],
+  "reproduce_commands": [
+    "python -m unittest research.virtual_hand.test_bind_pose_inventory_audit -v"
+  ],
+  "artifacts": [
+    "research/virtual_hand/bind_pose_inventory_audit.py",
+    "research/virtual_hand/test_bind_pose_inventory_audit.py",
+    "research/virtual_hand/fixtures/DS-H01-151-bind-pose-cases.json",
+    "research/virtual_hand/results/DS-H01-151.json",
+    "research/virtual_hand/DS-H01-151.md"
+  ],
+  "deliverables": [
+    "One local commit from agent/ds-h01-151 with executable implementation, tests and reproducible evidence",
+    "research/virtual_hand/DS-H01-151.md"
+  ],
+  "acceptance": [
+    "Actual tencent-tokenhub/deepseek-v4.1-flash route and session evidenced.",
+    "Every included injected fault triggers the matching diagnostic. Valid traces pass without normalization or inferred reflection. Byte-identical result with permuted input rows.",
+    "Only targeted checks during this task, grouped regression at integration checkpoint."
+  ],
+  "downstream_dependencies": [
+    "GLM-H01-101",
+    "GLM-H01-151 cross-check"
+  ],
+  "rollback": [
+    "Isolate or revert the task commit on its branch without affecting other worktrees."
+  ],
+  "forbidden_scope": [
+    "No main-worktree changes, merge, push, packages, Unity upgrade, hardware work or human trials.",
+    "No physical, clinical or unsupported live-device claims."
+  ]
+}

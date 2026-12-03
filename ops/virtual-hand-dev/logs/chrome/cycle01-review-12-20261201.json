@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-01T13:52:29+08:00",
+  "decision": {
+    "actor": "codex",
+    "decided_at": "2026-12-01T13:58:08+08:00",
+    "outcome": "MODIFY",
+    "rationale": "Verified local R12 and R13 failures. Keep common geometry diagnostics for carry and open wait, separate pinch. Use one R13 writer and independent fixtures. No new public schema or active Rigidbody constraints. See evidence/automation/cycle01-review-12-decision.md."
+  },
+  "id": "cycle01-review-12-20261201",
+  "interval_minutes": 120,
+  "packet": "Neuralife cycle01 technical review 12 (cycle01-review-12-20261201).\n\nR13 d06a32b is the verified integration baseline. Locally, Unity EditMode passed 385/385 and PlayMode 75/78. The same three failures exist at R12: skin penetration while carrying a cube, no pinch contact patch, and open-hand penetration while waiting for the replay grasp. The synthetic synergy pipeline and authorized grasp/handover now run through the existing hand router in the standard prefab. Optical capture, real EEG, physical object constraints and device testing remain outside the verified scope.\n\nA new independent review covered 11 candidate changes. 101 Unity and 290 Python targeted checks passed, but minimal adversarial cases required rework. Tracking dedupe overwrites the previous reason before comparing same-time frames; an alternative authority host no-ops without a provider and would duplicate the R13 writer. A grab metric pairs trajectories by array index; planar margin omits declared target and validity. Keyboard oracle mismatches the frozen board-local u/v/n contract: key width 17000 µm, row offsets 0/4750/14250 µm, midpoint-away rounding, abs(n)<=6000 µm. In the assistance simulator the input string \"false\" and a missing tracking-valid flag both yield full authority. Current R13 additive synergy output retains user-only, raw assistance, projected output and no-assist counterfactual separately.\n\nGive a concise prioritization for the next software-only integration increment. Which of the three legacy PlayMode failures can share a diagnosis and which should be handled separately? Propose two or three acceptance tests that let GLM use the single R13 router and DeepSeek deliver independent time-aligned contact/geometry and fail-closed assistance fixtures without overlapping production files. Separate candidates that can run in parallel from those requiring the results; preserve frozen public contracts, avoid any installation or hardware/participant activity, and do not infer force or give a percentage completion estimate. Explain whether a software-only physical constraint seam can safely be designed now, and state what must be proved before any such change may advance.\n",
+  "packet_sha256": "407fd9aba7622a20a51f03f4e1215af79725c93c8589999293c3cf3bdc522488",
+  "redaction_count": 0,
+  "reply": {
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-12-20261201.reply-receipt.json",
+      "sha256": "6254a1b09380ca7b24befbcb4a6f7c64ba2058d9c934e8dfef36f6c58c04a768"
+    },
+    "received_at": "2026-12-01T13:56:28+08:00",
+    "sha256": "c751be359e6cc11c0f765986d01fefcfce97bee9121396e7fd0056dafc01ba99",
+    "text": "# Chrome GPT 第十二轮回复核对摘要\n\n已在指定会话的唯一第十二轮增量消息之后观察到完整回复，界面显示「思考了 1m 27s」及「回答已完成」。以下为可见回复摘要。\n\n- 以 R13 d06a32b 为集成基线，保留单一 Router；先比较旧帧身份再更新去重记录。每手独立 Epoch，测试重复帧、Update/BeforeRender 不重复消费、失效撤权和预测/镜像无接触权限。\n- 搬运中的蒙皮穿透和等待抓取时的开放手穿透共用几何诊断框架，但在持有和未持有阶段分别定位。无捏合接触补丁单独诊断指尖面、目标表面、法线与接触阈值。\n- DHS 独立验证有时间身份的抓握轨迹、支撑目标和有效触点。键盘严格沿用冻结的 u/v/n、17 mm 键宽、三行偏移和有符号法向窗；数组重排与缺失样本应该有明确结果。\n- 辅助门要求严格布尔、可信来源、有效时序和同一 Epoch。错误类型、缺失、过期或陈旧 Epoch 时不增加辅助。四路输出及无辅助反事实保留，用户命令继续受独立授信。\n- 物理接口可先以无副作用记录器设计，启用约束前须独立证明接触几何、时序、单一所有权、完整撤销和测量分离。真正 Unity 物理写入应在单一 FixedUpdate 路径，当前不启用。\n"
+  },
+  "schema": 1,
+  "source_sha256": "407fd9aba7622a20a51f03f4e1215af79725c93c8589999293c3cf3bdc522488",
+  "status": "DECIDED",
+  "task_id": "GLM-H13-021",
+  "transmission": {
+    "actual_model_display": "GPT-5.6 Sol selected, 5.6 Pro slider at maximum (Chrome UI)",
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-12-20261201.transmission.json",
+      "sha256": "807e143c6b976cb50ff7eb720b7464a8915d81dd0aabaa6fac3d35cac7ca9a15"
+    },
+    "sent_at": "2026-12-01T13:53:04.582+08:00",
+    "test_only": false,
+    "transmitted": true,
+    "transport": "human-verified"
+  }
+}

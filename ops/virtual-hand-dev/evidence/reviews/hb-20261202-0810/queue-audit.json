@@ -1,0 +1,55 @@
+{
+  "trigger": "neuralife-60-120-chrome@2026-12-02T00:09:24.713Z",
+  "completed_at": "2026-12-02T08:17:36+08:00",
+  "board_version": 1080,
+  "task_total": 207,
+  "states": {
+    "ACCEPTED": 75,
+    "READY": 10,
+    "REVIEW_PENDING": 13,
+    "REWORK": 2,
+    "IN_PROGRESS": 1,
+    "BLOCKED": 1,
+    "CANCELLED": 1,
+    "TODO": 104
+  },
+  "ready_by_owner": {
+    "codex": 9,
+    "deepseek": 1,
+    "glm": 0
+  },
+  "ready_released": 0,
+  "release_reason": "10 existing READY exceed the six-item capacity goal; no duplicate tasks released",
+  "glm": {
+    "task": "GLM-H15-020",
+    "commit": "a9c7a0c64fdc24a6b4d30374f1d40346453af1b",
+    "source_test_sha": "0ed1236f1ff0fdc4ba338866675a0ac5fbd02dad",
+    "tests": "24/24 EXIT=0",
+    "board": "ACCEPTED",
+    "push": "not permitted by task spec; remote agent branch absent"
+  },
+  "deepseek": {
+    "H10_020": "REWORK; head 369e80b, clean, no newer commit",
+    "H15_023": "REWORK; head d4aa732, clean, no newer commit",
+    "H13_022": "IN_PROGRESS; one untracked oracle; 15 self-summary cases; no task unittest/report/results/commit"
+  },
+  "scheduler": {
+    "last_run": "2026-12-02T08:15:04+08:00",
+    "exit": 0,
+    "next": "2026-12-02T08:20:03+08:00",
+    "local_handoffs_are_model_invocations": false
+  },
+  "publish": {
+    "unity_r17_remote": "fc52eedb7186d846e9f7192d455b4a71edac8cac",
+    "pushes": 0,
+    "reason": "no publishable, push-authorized integration delta"
+  },
+  "chrome": {
+    "exchange": "cycle01-review-14-20261201",
+    "exact_tab_visible": true,
+    "bind_attempts": 2,
+    "timeouts": 2,
+    "reply_verified": false,
+    "new_send": false
+  }
+}

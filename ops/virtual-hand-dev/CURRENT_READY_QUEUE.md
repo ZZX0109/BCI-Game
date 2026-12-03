@@ -1,78 +1,43 @@
-# 当前持续执行队列
+# 当前持续执行队列（cycle02）
 
-Blackboard v1638，219 项任务。本页使用同一张 [实时黑板](blackboard.md)。保留每个会话当前的一项主任务。同优先级先处理可执行返工。
+更新：2026-12-03 10:14 ｜ Blackboard 版本 1998（任务 220，消息 424）｜ 周期 cycle02（预算 0，授权来源=用户 2026-12-03 直接指令）
 
-## GLM
+READY 仅表示规格与依赖已冻结，可执行；TODO 不得自动领取。
 
-保持各会话一个主任务。优先键盘授权票据、H08 生产接触接线及 H07/H12 真实入口。GLM-H17-117 修 Qt Pointer 四项真实宿主反例，源已冻结。
+## Codex（验收与整合 · P0 优先序）
 
-| 任务 | 状态 | 优先级 | 未满足任务门 |
-| --- | --- | --- | --- |
-| [GLM-H12-101](state/task_specs/GLM-H12-101.v1.json) | IN_PROGRESS | P0 | — |
-| [GLM-H02-103](state/task_specs/GLM-H02-103.v2.json) | REWORK | P0 | — |
-| [GLM-H07-103](state/task_specs/GLM-H07-103.v2.json) | REWORK | P1 | — |
-| [GLM-H08-022](state/task_specs/GLM-H08-022.v1.json) | REWORK | P1 | — |
-| [GLM-H12-105](state/task_specs/GLM-H12-105.v2.json) | REWORK | P1 | — |
-| [GLM-H17-102](state/task_specs/GLM-H17-102.v2.json) | REWORK | P1 | — |
-| [GLM-H17-104](state/task_specs/GLM-H17-104.v2.json) | REWORK | P1 | — |
-| [GLM-H17-105](state/task_specs/GLM-H17-105.v2.json) | REWORK | P1 | — |
-| [GLM-H17-117](state/task_specs/GLM-H17-117.v1.json) | READY | P1 | — |
-| [GLM-H16-102](state/task_specs/GLM-H16-102.v1.json) | REWORK | P2 | — |
-| [GLM-H17-116](state/task_specs/GLM-H17-116.v1.json) | REWORK | P2 | — |
-| [GLM-H17-108](state/task_specs/GLM-H17-108.v2.json) | REVIEW_PENDING | P2 | — |
-| [GLM-H17-109](state/task_specs/GLM-H17-109.v2.json) | REVIEW_PENDING | P2 | — |
+| 顺序 | ID | 状态 | 内容 |
+|---|---:|---|---|
+| 1 | EXT-R19-STAGE2-INHAND | REVIEW_PENDING | 独立复跑 d4b1692 五项标准（同 Host 物理步单提交、20 修订单次限速、duplicate no-op、Transfer/Rebase/Composition/Release 清 pending、新持有者新物理步）后裁决 |
+| 2 | CODEX-H15-003 | ACCEPTED→候选登记 | 独立验收 32812d3（补 EditMode/PlayMode XML、左右手/手腕控制、source/epoch/revision/timestamp、revoke/loss/recovery、DEVICE 抢占、单写入、软件输入不伪装 DEVICE） |
+| 3 | CODEX-R19-INTEGRATION-001 | READY | 审查 R20 整合分支 codex/virtual-hand-r20-demo-integration（独立整合模型执行；基线 d4b1692；合并 32812d3，可选 327fe92） |
+| 4 | CODEX-H08-001 系列 | 按 SHA 触发 | 最终统一 SHA 上运行 H08 |
+| 5 | CODEX-H09-001 / CODEX-H11-001 | 按 SHA 触发 | H09、H11 |
+| 6 | CODEX-H10-001 | BLOCKED | H10（Stage 2 ACCEPTED 后解锁） |
+| 7 | 单 Host/Router/FSM/Coordinator/Executor 审计 | — | R20 整合审计 |
+| 8 | NeuralifeDemoHub 验收 → 解锁 EXT-FREE-HAND-SANDBOX | BLOCKED/P0 | FreeHandSandbox 保持 BLOCKED，不得因 DemoHub 出现即标完成 |
 
-READY 1，REWORK 9，待审 2，依赖满足的 READY/REWORK 共 10。
+## GLM（持续开发 · 冻结公共运行时只读）
 
-## DeepSeek
+| 顺序 | ID | 状态 | 内容 |
+|---|---:|---|---|
+| 1 | GLM-H12-101 | P0 | 真正逐指键盘：十根独立指尖、独立 finger identity、逐指 Down/Hold/Up、多指并发、左右拇指空格、旧 epoch/ticket 拒绝；经冻结消费者接口输出，不改 Host/Router |
+| 2 | GLM-H12-105 | P1 | 钢琴：使用同一逐指输入接口 |
+| 3 | GLM-H07-103 / GLM-H08-022 | P1 | 追踪与接触：不建立第二套 FSM |
+| 4 | H17 系列 | P1/P2 | Qt 游戏与应用真实入口返工；需改公共文件时标 HOLD 等待 Codex 接口 |
 
-沿用固定会话。H16-101 核对实际工具来源，H18-101 核实真实全文原卡。H12-102 仍可独立领取。
+## DeepSeek（独立算法与评价）
 
-| 任务 | 状态 | 优先级 | 未满足任务门 |
-| --- | --- | --- | --- |
-| [DS-H16-101](state/task_specs/DS-H16-101.v1.json) | IN_PROGRESS | P2 | — |
-| [DS-H12-101](state/task_specs/DS-H12-101.v1.json) | REWORK | P0 | — |
-| [DS-H12-102](state/task_specs/DS-H12-102.v1.json) | READY | P0 | — |
-| [DS-H07-101](state/task_specs/DS-H07-101.v1.json) | REWORK | P1 | — |
-| [DS-H14-101](state/task_specs/DS-H14-101.v1.json) | REWORK | P1 | — |
-| [DS-H15-023](state/task_specs/DS-H15-023.v1.json) | REWORK | P1 | — |
-| [DS-H18-101](state/task_specs/DS-H18-101.v1.json) | REWORK | P1 | — |
-| [DS-H10-021](state/task_specs/DS-H10-021.v2.json) | REWORK | P2 | — |
-| [DS-H14-023](state/task_specs/DS-H14-023.v1.json) | REWORK | P2 | — |
+| 顺序 | 内容 |
+|---:|---|
+| 1 | 独立复算 Stage 2 同一步 commit 数量 |
+| 2 | 掌内平移、旋转、滑移与换指评价 |
+| 3 | Unity/Python 一致性 |
+| 4 | 键盘误触、漏触和邻键消歧 |
+| 5 | 多模态和共享控制算法；故障注入；R20 最终轨迹独立验证 |
 
-READY 1，REWORK 7，待审 0，依赖满足的 READY/REWORK 共 8。
+DeepSeek 不直接修改 Unity 公共运行时或物理执行器。
 
-## Codex
+## 统计
 
-外部 609115b 有轨迹结构增量。Stage 2 v4 等同一步目标门。核对实际 Host 生命周期步号与旧目标失效。H15-003 由独立工作区推进。
-
-| 任务 | 状态 | 优先级 | 未满足任务门 |
-| --- | --- | --- | --- |
-| [CODEX-H15-003](state/task_specs/CODEX-H15-003.v1.json) | IN_PROGRESS | P0 | — |
-| [CODEX-H18-026](state/task_specs/CODEX-H18-026.v1.json) | READY | P0 | — |
-| [CODEX-H18-028](state/task_specs/CODEX-H18-028.v1.json) | READY | P0 | — |
-| [CODEX-H05-002](state/task_specs/CODEX-H05-002.v1.json) | READY | P1 | — |
-| [CODEX-H07-002](state/task_specs/CODEX-H07-002.v1.json) | READY | P1 | — |
-| [CODEX-H12-002](state/task_specs/CODEX-H12-002.v1.json) | READY | P1 | — |
-| [CODEX-H18-027](state/task_specs/CODEX-H18-027.v1.json) | READY | P1 | — |
-
-READY 6，REWORK 1，待审 0，依赖满足的 READY/REWORK 共 6。
-
-## 当前外部里程碑
-
-| 项目 | 状态 | 门 |
-| --- | --- | --- |
-| [EXT-R19-STAGE2-INHAND](state/task_specs/EXT-R19-STAGE2-INHAND.v4.json) | REWORK | 609115b 已复算 14 场景，v4 等固定步目标门和干净候选 |
-| [CODEX-H10-001](state/task_specs/CODEX-H10-001.v5.json) | BLOCKED | H09 已通过当前隔离候选，等 Stage 2 v4 |
-| [CODEX-R19-INTEGRATION-001](state/task_specs/CODEX-R19-INTEGRATION-001.v6.json) | BLOCKED | H08、H09、H10、H11 在同一 SHA 复跑 |
-| [EXT-FREE-HAND-SANDBOX](state/task_specs/EXT-FREE-HAND-SANDBOX.v2.json) | BLOCKED | P0，等统一整合及授权接缝 |
-| [EXT-R19-STAGE3-BIMANUAL](state/task_specs/EXT-R19-STAGE3-BIMANUAL.v1.json) | TODO | 等 Sandbox |
-| [EXT-R19-STAGE4-TOOLS](state/task_specs/EXT-R19-STAGE4-TOOLS.v1.json) | TODO | 等 Stage 3 |
-| [EXT-R19-STAGE5-DAILY](state/task_specs/EXT-R19-STAGE5-DAILY.v1.json) | TODO | 等 Stage 4 |
-| [EXT-R19-STAGE6-DEXTERITY](state/task_specs/EXT-R19-STAGE6-DEXTERITY.v1.json) | TODO | 等 Stage 5 和许可 |
-
-## 统计和证据
-
-- ACCEPTED 102，BLOCKED 7，CANCELLED 8，IN_PROGRESS 3，READY 8，REVIEW_PENDING 2，REWORK 17，TODO 72。
-- 本轮新增 1 项已释放的开发任务 GLM-H17-117。冻结的独立工作区和真实 QML 入口见 [22:19 复核](evidence/automation/cycle01-review-17-20261202-2219-decision.md)。
-- 周期截止 2026-12-03 10:51:17 +08，预算增加 0。
+{"ACCEPTED": 134, "BLOCKED": 9, "CANCELLED": 8, "IN_PROGRESS": 2, "READY": 15, "REVIEW_PENDING": 10, "REWORK": 2, "TODO": 40}

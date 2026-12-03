@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-01T00:45:00+08:00",
+  "decision": {
+    "actor": "codex",
+    "decided_at": "2026-12-01T00:51:27+08:00",
+    "outcome": "MODIFY",
+    "rationale": "Adopt per-accepted-sample replay and evidence domain split. Preserve frozen frame, existing task ownership, existing FK tolerances and pinned rig baseline. Keep isolated READY labs and defer influence-trace integration until real Unity outputs exist. Evidence evidence/automation/cycle01-review-06-decision.md."
+  },
+  "id": "cycle01-review-06-20261201",
+  "interval_minutes": 120,
+  "packet": "# cycle01-review-06-20261201\n\nNeuralife 虚拟手开发仅在隔离工作树内做软件验证。本次请以实际代码证据为前提，给出下一阶段可验收的方法。当前长期目标仍是完整高自由度虚拟手，不限键盘。当前主线为 26 关节点 → 逐关节控制 → 重定向 → 双手显示 → 逐指接触 → 键盘、钢琴与 VR。无设备、人体或临床数据。\n\n本轮可核实进展：\n- 真实双骨 IK 和现有腕部对齐器的连续性检查经独立 EditMode 21/21，通过相对身体骨架与手部变换的对照，可查出实际扭转及偏移。\n- Typed 26 节点桥在硬性检查错序 ID 后能调用生产 FillControls，独立 20/20。但目前没有实际提交调用者，另一个 builder 仍从数组下标生成 ID。需要保留公开 ID 与旧 enum 槽位语义，先接包无关回放。\n- 追踪滤波分支已接到 Host.Tick → 每侧过滤 → FillControls → HandRigDriver，并测试显式重复提交及 null。代码仍在每个 Unity tick 重复读取同一已接受帧，只提交一次也会被一再当作新测量；null 将时间戳水位重置，非有限时间可污染接受状态。另需避免 26 项公开数组直接进入按 enum 读取的消费者。当前只验证软件回放/合成诊断。\n- FK 与重定向分支现在有 26 行可解析 NDJSON。每行带真实返回的 20 个控制值，但 26 个位姿来自控制器的 fixture 前置 FK 输入；比较器重算同一个 FK adapter，未比较 NDJSON 读回的位姿，更未测量驱动后的骨架。担心单个样本的 26 个 6DoF 与 20 个控制值没有可逆映射，直接套用既有 oracle 会造成错误验收。\n- 接触差分现有误差定位到双方消耗不同冻结帧，先共享不可变输入并跑 full/edge。生产仲裁还需证明一次采样、时钟与来源切换，保持现行契约。新开放了物体抓握 lab 与双手调试场景，目前都不假定其已交付。\n\n请按依赖给出三个可直接写入任务的最小交付，分别是：\n1. 回放→typed 26→按 ID 映射→真实驱动的最小证据。请建议如何避免滤波跨 overrun、null、来源切换及重复 tick 时把旧数据标成新鲜，明确样本序号、accepted-time 与 displayed-pose 的语义。不增设设备前置。\n2. 将 fixture FK 数学一致性、生产 control 输出、实际 rig 测得位姿拆为三种可复算证据。给出可立即做的一项骨架位姿基线及必要的单位、坐标系、容差与变异验证；解释如何处理 26/20 非等价，同时兼容现有 oracle。\n3. 选一项不越过冻结契约的后续 GLM 与 DS 并行工作。给出数据输入输出、正常与失败用例、交付文件类型、可接受的限制。无需设计新算法框架。\n\n请首先裁决最迫切的缺陷，再给任务。引用如能查阅请附一手文档或论文链接并标注能够支持何结论；工程推断应单独标明。\n",
+  "packet_sha256": "2a020a941cff52f4f1e118a460792cbef36de4985edf80b5b6197569d12817f9",
+  "redaction_count": 0,
+  "reply": {
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-06-20261201.reply-receipt.json",
+      "sha256": "8f5da9b58f18938eebf35fa32ba5967983f64f99a96dd9f6aaa2ae0d0f74b94b"
+    },
+    "received_at": "2026-12-01T00:49:00+08:00",
+    "sha256": "3d0a3656aed7214ce4b44d9be30e296e415afbf763f20c40cd7c41f69c419ab6",
+    "text": "# Chrome ChatGPT 实际回复记录\n\n交换 cycle01-review-06-20261201，回复完成于 2026-12-01 00:49 +08 观察。网页标题为“cycle01-review-06：技术裁决与下一阶段交付方案”，思考时长 2m 8s。以下为实际回复的技术摘要，未保存完整界面排版。\n\n1. P0 建立按源样本消费的真实回放链。方案从冻结回放、源封装和 Typed 26 经过逐手接受判定、四元数过滤、FillControls 到 HandRigDriver 的变换观测。不新增设备前置。Sample、Tick、Drive、Display 分离。来源、流段、序号、采样时间和最近接受的接收时刻作为运行时信息，与冻结帧分开。没有新样本时显示可保持，滤波与 accepted time 均不更新。null 不清除抗重放水位，overrun 边界记录丢样，来源切换按新流段重建滤波状态。正常用例验证新样本一次消费；负对照包括重复 20 次、乱序、overrun、null、来源切换和测试侧旁路序号检查。\n2. P0 分开三份运动学证据。Fixture FK 使用冻结关节角、骨长、根坐标的数学域，以独立参考或解析用例验证真正读回的产物。Production Controls 使用实际输入和 FillControls 返回的 20 值。Actual Rig Pose 从真实骨骼变换采样，绑定版本和局部、世界坐标分别记录。26 帧对 20 控制不是可逆映射。采用钉死骨架、非对称 MCP/PIP/DIP 方案，使用 PIP 反号、骨长 +1%、根平移 1 cm、局部/世界混用作负对照。网页建议了适用于数学样例的初始软件容差，并明确非硬件准确度。\n3. P1 GLM 与 DS 并行做映射影响审查。GLM 从现有真实调用层导出观测记录和映射清单。DS 不复制生产算法，构造独立输入变异、计算影响矩阵与失败证据，查预期响应缺失或意外跨手耦合，不以满秩或可逆为门槛。Unity 真实驱动链验收前可准备样例，最终结果依赖该链路。\n\n页面列出 Unity 2022.3 计时、本地 Transform 成对读写与四元数插值文档。页面明确其建议基于脱敏摘要，并未查看仓库。本地源码差异、独立测试、冻结规格与后续实证由 Codex 另行核对。\n"
+  },
+  "schema": 1,
+  "source_sha256": "2a020a941cff52f4f1e118a460792cbef36de4985edf80b5b6197569d12817f9",
+  "status": "DECIDED",
+  "task_id": "GLM-H07-013",
+  "transmission": {
+    "actual_model_display": "GPT-5.6 Sol selected, 5.6 Pro, level 5 of 5 (Chrome UI)",
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-06-20261201.transmission.json",
+      "sha256": "89e38dc4bce0460049d2dd39c8e63e56efaf652810ac0809f4a0c31e967cf554"
+    },
+    "sent_at": "2026-12-01T00:46:00+08:00",
+    "test_only": false,
+    "transmitted": true,
+    "transport": "human-verified"
+  }
+}

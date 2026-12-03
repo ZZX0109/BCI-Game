@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "registered_at": "2026-12-03T09:35:00+08:00",
+  "registered_by": "kimi-k3 (user-delegated Blackboard administrator, acting for Codex)",
+  "authority_source": "2026-12-03 new-cycle Blackboard restructuring and continuous-development management directive, section five (public file ownership freeze)",
+  "freeze": {
+    "active": true,
+    "starts_at": "2026-12-03T09:35:00+08:00",
+    "ends_when": "CODEX-R19-INTEGRATION-001 reaches ACCEPTED (R20 unified integration complete)",
+    "sole_writer": "codex integration owner",
+    "rules": [
+      "Only the Codex integration owner may modify the files listed below until the freeze ends.",
+      "GLM must not directly modify these files; DeepSeek must not directly modify these files.",
+      "The independent Stage 2 model modifies only when Codex requests an explicit rework, and only inside the requested scope.",
+      "Any other model needing a public-interface change submits a minimal patch proposal or standalone patch; Codex decides whether to absorb it.",
+      "Violating commits are review-blocking defects and ground the owning task in REWORK."
+    ]
+  },
+  "files": [
+    {
+      "path": "Assets/VirtualHand/Scripts/Runtime/Input/HandInputRouter.cs",
+      "current_owner": "codex (single authority owner since GLM-H13-021 r13; extended by CODEX-H15-003 authorized manual ingress 32812d3+42d1230)",
+      "allowed_task_ids": ["CODEX-R19-INTEGRATION-001", "CODEX-H15-003", "EXT-FREE-HAND-SANDBOX"],
+      "frozen_since": "2026-12-03T09:35:00+08:00",
+      "freeze_end": "CODEX-R19-INTEGRATION-001 ACCEPTED",
+      "dependent_consumers": ["authorized manual ingress (CODEX-H15-003)", "piano bridge (GLM-H12-105)", "keyboard ingress (GLM-H12-101/102)", "replay providers", "FreeHandSandbox adapters"],
+      "notes": "32812d3 narrowed RouteInput(float) from public to internal (binary-breaking for out-of-tree consumers; in-tree callers compile)."
+    },
+    {
+      "path": "Assets/VirtualHand/Scripts/Runtime/Control/JointCommandComposer.cs",
+      "current_owner": "codex (baseline GLM-H02-022 accepted; manual-ingress per-side composition 32812d3)",
+      "allowed_task_ids": ["CODEX-R19-INTEGRATION-001", "CODEX-H15-003"],
+      "frozen_since": "2026-12-03T09:35:00+08:00",
+      "freeze_end": "CODEX-R19-INTEGRATION-001 ACCEPTED",
+      "dependent_consumers": ["HandInputRouter", "H02 command composition tasks", "manual ingress lanes"]
+    },
+    {
+      "path": "Assets/VirtualHand/Scripts/Runtime/Integration/VirtualHandHost.cs",
+      "current_owner": "codex (integration owner; H08-022 r8-r12 host dispatch chain, H12-101 authority chain, manual ingress TrySubmitAuthorizedInput)",
+      "allowed_task_ids": ["CODEX-R19-INTEGRATION-001", "CODEX-H15-003", "EXT-FREE-HAND-SANDBOX"],
+      "frozen_since": "2026-12-03T09:35:00+08:00",
+      "freeze_end": "CODEX-R19-INTEGRATION-001 ACCEPTED",
+      "dependent_consumers": ["FrameContactHostConsumer (GLM-H08-022)", "keyboard/piano bridges", "H04 pose buffer", "manual ingress", "H13 hand controllers"],
+      "notes": "GLM-H08-022 currently in REWORK: its remaining fixes are test-only; the switch-ledger rekey to (sourceIdentity,timestamp) becomes a minimal patch proposal for Codex to absorb or reject under this freeze."
+    },
+    {
+      "path": "Assets/VirtualHand/Scripts/Runtime/HandRigDriver.cs",
+      "current_owner": "codex (single finger writer; writer-claim exclusivity; manual ingress lifecycle fix 42d1230)",
+      "allowed_task_ids": ["CODEX-R19-INTEGRATION-001", "CODEX-H15-003"],
+      "frozen_since": "2026-12-03T09:35:00+08:00",
+      "freeze_end": "CODEX-R19-INTEGRATION-001 ACCEPTED",
+      "dependent_consumers": ["HandInputRouter", "ControllerHandPair", "FirstPersonHands chain"]
+    },
+    {
+      "path": "Assets/VirtualHand/Scripts/Runtime/Contact/FingerContactStateMachine.cs",
+      "current_owner": "codex (GLM-H08-014 accepted baseline; H08-023 contract)",
+      "allowed_task_ids": ["CODEX-R19-INTEGRATION-001", "CODEX-H08-003"],
+      "frozen_since": "2026-12-03T09:35:00+08:00",
+      "freeze_end": "CODEX-R19-INTEGRATION-001 ACCEPTED",
+      "dependent_consumers": ["FrameContactAdapter (GLM-H08-021)", "Host contact feeds", "H08-022 logger", "piano bridge", "FreeHandSandbox"]
+    },
+    {
+      "path": "Assets/VirtualHand/Scripts/Runtime/Interaction/Grasp/BimanualGraspCoordinator.cs",
+      "current_owner": "codex (R19 line; d4b1692 Stage 2 binding generation)",
+      "allowed_task_ids": ["CODEX-R19-INTEGRATION-001", "EXT-R19-STAGE2-INHAND"],
+      "frozen_since": "2026-12-03T09:35:00+08:00",
+      "freeze_end": "CODEX-R19-INTEGRATION-001 ACCEPTED",
+      "dependent_consumers": ["PhysicalGraspExecutor", "H11 handover tasks", "Stage 2 lab driver"]
+    },
+    {
+      "path": "Assets/VirtualHand/Scripts/Runtime/Interaction/Grasp/GraspConstraintCommandMapper.cs",
+      "current_owner": "codex (R14 preview command mapper 90ee67e)",
+      "allowed_task_ids": ["CODEX-R19-INTEGRATION-001"],
+      "frozen_since": "2026-12-03T09:35:00+08:00",
+      "freeze_end": "CODEX-R19-INTEGRATION-001 ACCEPTED",
+      "dependent_consumers": ["grasp labs", "Stage 2 executor"]
+    },
+    {
+      "path": "Assets/VirtualHand/Scripts/Runtime/Interaction/Grasp/Physics/PhysicalGraspExecutor.cs",
+      "current_owner": "codex (R19 7f20dc4; Stage 2 same-step hardening d4b1692)",
+      "allowed_task_ids": ["CODEX-R19-INTEGRATION-001", "EXT-R19-STAGE2-INHAND"],
+      "frozen_since": "2026-12-03T09:35:00+08:00",
+      "freeze_end": "CODEX-R19-INTEGRATION-001 ACCEPTED",
+      "dependent_consumers": ["BimanualGraspCoordinator", "R19 physical grasp lab", "Stage 2 in-hand lab", "FreeHandSandbox chain"]
+    },
+    {
+      "path": "Assets/VirtualHand/Neuralife.VirtualHand.Runtime.asmdef",
+      "current_owner": "codex (shared runtime assembly definition)",
+      "allowed_task_ids": ["CODEX-R19-INTEGRATION-001"],
+      "frozen_since": "2026-12-03T09:35:00+08:00",
+      "freeze_end": "CODEX-R19-INTEGRATION-001 ACCEPTED",
+      "dependent_consumers": ["all VirtualHand runtime code", "test asmdefs via InternalsVisibleTo"]
+    },
+    {
+      "path": "Assets/VirtualHand/Prefabs (shared bilateral Elena prefabs)",
+      "current_owner": "codex (R11/R12 integration accepted)",
+      "allowed_task_ids": ["CODEX-R19-INTEGRATION-001", "EXT-FREE-HAND-SANDBOX"],
+      "frozen_since": "2026-12-03T09:35:00+08:00",
+      "freeze_end": "CODEX-R19-INTEGRATION-001 ACCEPTED",
+      "dependent_consumers": ["FirstPersonHands", "R19 labs", "sandbox scene", "demo scenes"]
+    },
+    {
+      "path": "Assets/VirtualHand/Scripts/Runtime/Tracking (ITrackedJointSource.cs, TrackedJointSample.cs, shared input/contact protocol)",
+      "current_owner": "codex (GLM-H03-011 seam accepted; H18 contract S0.4.0)",
+      "allowed_task_ids": ["CODEX-R19-INTEGRATION-001"],
+      "frozen_since": "2026-12-03T09:35:00+08:00",
+      "freeze_end": "CODEX-R19-INTEGRATION-001 ACCEPTED",
+      "dependent_consumers": ["all tracking providers (MediaPipe/Ultraleap/XR)", "H04 buffer", "contact feeds", "replay seam"],
+      "notes": "GLM-H03-021 arbitration (kimi-k3 review 2026-12-03) confirmed provider-frame types must be added in task-owned files, never in these shared seam files."
+    }
+  ]
+}

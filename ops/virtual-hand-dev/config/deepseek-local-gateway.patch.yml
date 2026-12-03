@@ -1,0 +1,16 @@
+- id: llm-pi-ai
+  config:
+    providers:
+      tencent-tokenhub:
+        displayName: 腾讯 TokenHub（经本机 OFM 网关）
+        apiKeyEnv: DSH_LOCAL_GATEWAY_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:8326/v1
+        models:
+          - id: tencent-tokenhub/deepseek-v4.1-flash
+            name: DeepSeek-V4.1-Flash
+            contextWindow: 1000000
+- id: agent-default-model
+  config:
+    provider: tencent-tokenhub
+    model: tencent-tokenhub/deepseek-v4.1-flash

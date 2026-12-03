@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-01 06:22:35Z" end-time="2026-12-01 06:22:36Z" duration="0.0992845">
+  <test-suite type="TestSuite" id="1000" name="Game04-VirtualHand" fullname="Game04-VirtualHand" runstate="Runnable" testcasecount="74" result="Passed" start-time="2026-12-01 06:22:35Z" end-time="2026-12-01 06:22:36Z" duration="0.099285" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1097" name="Neuralife.VirtualHand.PlayTests.dll" fullname="C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h01-022/Library/ScriptAssemblies/Neuralife.VirtualHand.PlayTests.dll" runstate="Runnable" testcasecount="74" result="Passed" start-time="2026-12-01 06:22:35Z" end-time="2026-12-01 06:22:36Z" duration="0.092149" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="46444" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1098" name="Neuralife" fullname="Neuralife" runstate="Runnable" testcasecount="70" result="Passed" start-time="2026-12-01 06:22:35Z" end-time="2026-12-01 06:22:36Z" duration="0.091516" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1099" name="VirtualHand" fullname="Neuralife.VirtualHand" runstate="Runnable" testcasecount="70" result="Passed" start-time="2026-12-01 06:22:35Z" end-time="2026-12-01 06:22:36Z" duration="0.091359" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1100" name="PlayTests" fullname="Neuralife.VirtualHand.PlayTests" runstate="Runnable" testcasecount="55" result="Passed" start-time="2026-12-01 06:22:35Z" end-time="2026-12-01 06:22:36Z" duration="0.090943" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1006" name="GLM_H01_022PlayModeTests" fullname="Neuralife.VirtualHand.PlayTests.GLM_H01_022PlayModeTests" classname="Neuralife.VirtualHand.PlayTests.GLM_H01_022PlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-01 06:22:35Z" end-time="2026-12-01 06:22:36Z" duration="0.089801" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1008" name="ConflictingBinding_HeadNeverReshown_AndDisableRestores" fullname="Neuralife.VirtualHand.PlayTests.GLM_H01_022PlayModeTests.ConflictingBinding_HeadNeverReshown_AndDisableRestores" methodname="ConflictingBinding_HeadNeverReshown_AndDisableRestores" classname="Neuralife.VirtualHand.PlayTests.GLM_H01_022PlayModeTests" runstate="Runnable" seed="341154403" result="Passed" start-time="2026-12-01 06:22:35Z" end-time="2026-12-01 06:22:36Z" duration="0.064402" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <output><![CDATA[[HandRigDriver] HandProportions applied to 20 bones on ElenaHand_L.
+[HandRigDriver] native profile active (69 bones, 21 control bindings).
+[HandRigDriver] HandProportions applied to 20 bones on ElenaHand_R.
+[HandRigDriver] native profile active (69 bones, 21 control bindings).
+[FirstPersonVisibility] conflicting binding: 'Head' claimed by Torso and another partition with a different decision; occlusion wins (hidden).
+[FirstPersonVisibility] conflicting binding: 'Head' claimed by Torso and another partition with a different decision; occlusion wins (hidden).
+]]></output>
+              </test-case>
+              <test-case id="1009" name="DisabledDuringRequest_RecordsOnly_ThenAppliesOnce_OnEnable" fullname="Neuralife.VirtualHand.PlayTests.GLM_H01_022PlayModeTests.DisabledDuringRequest_RecordsOnly_ThenAppliesOnce_OnEnable" methodname="DisabledDuringRequest_RecordsOnly_ThenAppliesOnce_OnEnable" classname="Neuralife.VirtualHand.PlayTests.GLM_H01_022PlayModeTests" runstate="Runnable" seed="1735558765" result="Passed" start-time="2026-12-01 06:22:36Z" end-time="2026-12-01 06:22:36Z" duration="0.011536" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <output><![CDATA[[HandRigDriver] HandProportions applied to 20 bones on ElenaHand_L.
+[HandRigDriver] native profile active (69 bones, 21 control bindings).
+[HandRigDriver] HandProportions applied to 20 bones on ElenaHand_R.
+[HandRigDriver] native profile active (69 bones, 21 control bindings).
+]]></output>
+              </test-case>
+              <test-case id="1007" name="FirstPerson_SeatedAndStanding_ThroughAdapter_RealRendererState" fullname="Neuralife.VirtualHand.PlayTests.GLM_H01_022PlayModeTests.FirstPerson_SeatedAndStanding_ThroughAdapter_RealRendererState" methodname="FirstPerson_SeatedAndStanding_ThroughAdapter_RealRendererState" classname="Neuralife.VirtualHand.PlayTests.GLM_H01_022PlayModeTests" runstate="Runnable" seed="29220290" result="Passed" start-time="2026-12-01 06:22:36Z" end-time="2026-12-01 06:22:36Z" duration="0.006760" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <output><![CDATA[[HandRigDriver] HandProportions applied to 20 bones on ElenaHand_L.
+[HandRigDriver] native profile active (69 bones, 21 control bindings).
+[HandRigDriver] HandProportions applied to 20 bones on ElenaHand_R.
+[HandRigDriver] native profile active (69 bones, 21 control bindings).
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

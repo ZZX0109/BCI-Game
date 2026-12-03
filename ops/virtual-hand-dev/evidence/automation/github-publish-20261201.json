@@ -1,0 +1,61 @@
+[
+  {
+    "repo": "unity",
+    "ref": "refs/heads/codex/virtual-hand-reviewed-20261201",
+    "commit": "d2f74a96f2166cec8c11cf79015f6d83a189f967",
+    "base": "2e317d75709a1d87b862deb0d220ba71c7ee82de",
+    "worktree": "C:\\Users\\Ait\\Desktop\\Neuralife-worktrees\\VH72-dev-20261130\\publish-unity-verified-20261201",
+    "source_commits": [
+      "441de465208e50324afc7b3ff8788e85331baf9e",
+      "3311ccd977ecd2963031d4e53e2b735a35411679",
+      "f822f258a7d425f557ed6299df1860b38226ad84",
+      "e1a8405f413fcd6ebab985b979f45c9442c9a685",
+      "3f7536e584c554fe00cae631cdfbf9724e90162d",
+      "97e0e52b14fb23acc252b1b13c2b3c23e680c6a6",
+      "6562bad5aee797ab5b627fb55a175da2b94258c1",
+      "fd55b4106824512eedd009b7af112477dec05d90",
+      "d3c49e90842644818b3bedff14732c1c84f23992",
+      "08cfec439c14b68edde7deddb35b55282a6995c2",
+      "ab60ab5e0d9d34104314017a9f50c16cc5f41a6d",
+      "d5c543946d5e7fe1b9973d8dce968874134e4c59",
+      "d30632355cef31751effada25aac3a0f8c22b63c"
+    ],
+    "files": 157,
+    "excluded_commits": [
+      "774089a85d8a87cd4411c5154244a8e28e9a4e67"
+    ],
+    "publication_adjustment": "Standalone independent-control change omitted pending combined source-motion regression; pin the original Git fixture blobs after LF checkout.",
+    "remote_verified": true,
+    "tests": "362/362 Unity EditMode",
+    "also_pushed": "refs/heads/codex/virtual-hand@2e317d75709a1d87b862deb0d220ba71c7ee82de"
+  },
+  {
+    "repo": "research",
+    "ref": "refs/heads/codex/virtual-hand-research-20261201",
+    "commit": "c7c11610d700d016c75538e37550311d7448cb5e",
+    "base": "cd978e766fff43c7565454c8b70a430cb995ae4e",
+    "worktree": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/publish-research-final-20261201",
+    "source_commits": [
+      "5d18001c7e10d86c3a776e2e38754454031c7fa7",
+      "7463ccd2798ad41a2e494155e4af152eeec3efb1",
+      "fae55e9a8899be44fd34caf0da4a37dc1e612393",
+      "ec872883bc72e99f5f07bd9398f8bc7972854858",
+      "e62b9079645b910fcb3736b0b027406441a0d1b9",
+      "5b2b1055d7062261f364ce488df6feb8ae75abdd",
+      "a8ce86d4babb65f1894867b4bfaa0d58099dfe0b",
+      "4b2b8aed137ce69f06e310f6d9089d6d03173788",
+      "40b7b4b542da96a2d4d4f5239ef73f6f4e1e39f4",
+      "ffde0f01d4158937801e985e6c3ff281f0f94f45",
+      "ac334de9c641d98c28776247a2ad9395ec5f85ed",
+      "f2bf95cc0273c043409f8df16918ae058bab8f82",
+      "f364c5278fb3dcc5535e63656af3841cd52da6cd"
+    ],
+    "files": 93,
+    "excluded_commits": [
+      "af88a452fa93fccc38259192c6db418fa2d98cdb"
+    ],
+    "publication_adjustment": "Portable LF checkout for byte-pinned data; exclude the historical layout audit that requires the original external candidate checkout.",
+    "remote_verified": true,
+    "tests": "887 algorithm tests on source snapshot; 86 contract/tool tests on final fresh checkout"
+  }
+]

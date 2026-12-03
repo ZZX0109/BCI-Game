@@ -1,0 +1,21 @@
+{
+  "dispatcher": "user-proxy",
+  "evidence": {
+    "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\evidence\\dispatch\\GLM-H08-014-user-proxy.json",
+    "sha256": "f5c57162537bcb826430b974860edf70b01794a02f4c1600dbe464bbc3e05548"
+  },
+  "new_session": false,
+  "receipt_id": "dispatch-GLM-H08-014-20261130",
+  "registered_at": "2026-11-30T10:21:42+08:00",
+  "role": "glm",
+  "schema": 1,
+  "sent_at": "2026-11-30T09:22:59+08:00",
+  "session_id": "sess_32d0c4f2-3ec7-4a3e-a440-19002c6980e0",
+  "status": "DISPATCHED",
+  "task": {
+    "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\tasks\\GLM-H08-014.json",
+    "sha256": "b215f96dd237879023e89d4b277e9083d4a4d8c8d8a8ad003c62942abe2d6e80"
+  },
+  "task_id": "GLM-H08-014",
+  "transport": "zcode-ui-user-proxy"
+}

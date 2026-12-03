@@ -1,0 +1,16 @@
+{
+  "comparable_domain": "fixture FK serialized in production-controls export, no rig parity claimed",
+  "artifact_sha256": "adf160a440cc5467b681a64ccd3adb6bbcea1ee61de6d9553ed8f6e69f8ad953",
+  "joint_count": 676,
+  "max_angular_error_rad": 4.2146848510894035e-08,
+  "max_position_error_m": 8.130396770650138e-13,
+  "frozen_orientation_rad": 1e-06,
+  "frozen_position_m": 1e-06,
+  "negative_control": {
+    "fixture": "H05-004",
+    "joint": "ThumbMetacarpal",
+    "whole_sign_rad": 0.0,
+    "single_component_rad": 2.353606678752907,
+    "single_component_degrees": 134.85172932634453
+  }
+}

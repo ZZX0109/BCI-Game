@@ -1,0 +1,9 @@
+{
+  "note": "Do not put real tokens in this file. Set these environment variables, then run provision-auth. Only salted PBKDF2 hashes are stored in state/role_auth.json.",
+  "environment_variables": {
+    "codex": "NEURALIFE_CODEX_TOKEN=<at-least-16-random-characters>",
+    "glm": "NEURALIFE_GLM_TOKEN=<at-least-16-random-characters>",
+    "deepseek": "NEURALIFE_DEEPSEEK_TOKEN=<at-least-16-random-characters>",
+    "chrome": "NEURALIFE_CHROME_TOKEN=<at-least-16-random-characters>"
+  }
+}

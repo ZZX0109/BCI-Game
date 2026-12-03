@@ -1,0 +1,22 @@
+{
+  "id":"DS-H03-020","h_module":"H03","phase":"R2-PROVIDER-CONFORMANCE-ORACLE","owner":"deepseek","spec_version":1,"priority":"P0",
+  "problem":"Create an independent provider conformance oracle for XR Hands 26-joint, MediaPipe 21-landmark and Ultraleap layouts.",
+  "current_code":"Provider adapters are planned, but no independent mapping/transform/provenance oracle exists.",
+  "dependencies":["CODEX-H18-021 ACCEPTED"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h03-provider-conformance","git_baseline":"main research branch from accepted H18 contract integration",
+  "targets":{"files":["PLANNED:research/virtual_hand/provider_conformance.py","PLANNED:research/virtual_hand/test_provider_conformance.py","PLANNED:research/virtual_hand/DS-H03-020.md"],"classes":["ProviderOracle"],"functions":["map_frame","check_transform","compare"]},
+  "change_plan":{"add":["oracle, adversarial fixtures and report"],"modify":["no Unity source"],"preserve":["measured/inferred distinction"]},
+  "algorithm":{"method":"explicit joint maps and homogeneous transforms with provenance masks and invariant checks","rationale":"Independent science-side reference catches adapter self-tests."},
+  "io":{"inputs":["raw provider records and descriptors"],"outputs":["canonical expected frames and findings"]},
+  "data_contract":{"coordinates":["provider frame to canonical transform"],"units":["mm/m, quaternion, s"],"provenance":["DEVICE_ESTIMATE/KINEMATIC_INFERENCE separate"],"permissions":["synthetic"]},
+  "steps":["implement maps","transform oracle","adversarial fixtures","mutation tests","report","commit"],
+  "edge_cases":["handedness flip","21-to-26 missing joints","duplicate IDs","invalid quaternion","clock reversal","origin switch"],
+  "experiments":["identical synthetic hand through all layouts"],
+  "tests":{"unit":["maps/transforms/provenance"],"integration":["consume GLM exports later"],"visual":["none"]},
+  "metrics":["zero silent inferred joint","mutations always detected","deterministic outputs"],
+  "reproduce_commands":["python -m unittest research.virtual_hand.test_provider_conformance -v"],
+  "artifacts":["oracle","tests","fixtures","report"],"deliverables":["independent provider oracle"],
+  "acceptance":["actual DeepSeek provider/model recorded","old or new session allowed","tests pass","no provider package required"],
+  "downstream_dependencies":["GLM-H03-020","GLM-H03-021","GLM-H03-022"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no Unity edit","no dependency install","no hardware claim","no push/merge"]
+}

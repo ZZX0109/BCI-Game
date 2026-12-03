@@ -1,0 +1,31 @@
+H01 f163e5f
+valid Unity child (parent +90°, local +90°, mesh identity):
+['ROTATION_MATRIX_MISMATCH'] [('root', 0.0), ('root/child', 1.5707963267948963)]
+exit=0
+H02 6378d9c
+absent R readback indistinguishable from observed zero: True
+exit=0
+H06 80ac515
+zero target, minimum possible radius, classification: 0.020000000000000018 REACHABLE
+solution posture residual: 0.16349759127131747 converged: False
+exit=0
+H09metrics d3b34dc
+same-time centre/grip distance=0.020m; reported: {'sample_pairs': 1, 'final_offset_m': 0.22, 'dropped': True}
+exit=0
+H09margin 6ad71a4
+target: [0.005, 0.005, 0.0] status: ok margin: 0.008
+target: [0.05, 0.05, 0.0] status: ok margin: 0.008
+with only two valid points: ok
+exit=0
+H10 265fd30
+Unity position error vector norm: 0.00015588457268119897 reported: 9e-05 READBACK_AGREES
+malformed readback blocked independent evaluation: MALFORMED_SAMPLE
+exit=0
+H12 105cf97
+first four key IDs: ['Q', 'W', 'E', 'R']
+normal coordinate unavailable: VirtualKeyGeometryOracle.expected_candidate() takes 3 positional arguments but 4 were given
+exit=0
+H15 b98b18f
+tracking_valid='false' -> authority: 1.0
+tracking_valid missing -> authority: 1.0
+exit=0

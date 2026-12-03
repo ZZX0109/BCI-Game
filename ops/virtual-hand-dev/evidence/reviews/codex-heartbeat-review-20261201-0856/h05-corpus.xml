@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.0586226">
+  <test-suite type="TestSuite" id="1213" name="Game04-VirtualHand" fullname="Game04-VirtualHand" runstate="Runnable" testcasecount="172" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.058623" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1413" name="Neuralife.VirtualHand.Tests.dll" fullname="C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h05-unity-parity/Library/ScriptAssemblies/Neuralife.VirtualHand.Tests.dll" runstate="Runnable" testcasecount="147" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.049719" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24664" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1414" name="Neuralife" fullname="Neuralife" runstate="Runnable" testcasecount="145" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.049104" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1415" name="VirtualHand" fullname="Neuralife.VirtualHand" runstate="Runnable" testcasecount="145" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.046562" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1417" name="Tests" fullname="Neuralife.VirtualHand.Tests" runstate="Runnable" testcasecount="120" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.042953" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1310" name="GoldenFixtureParityTests" fullname="Neuralife.VirtualHand.Tests.GoldenFixtureParityTests" classname="Neuralife.VirtualHand.Tests.GoldenFixtureParityTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.039857" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1327" name="Rework7_FullCorpus_PassesAtFrozenRadianGate" fullname="Neuralife.VirtualHand.Tests.GoldenFixtureParityTests.Rework7_FullCorpus_PassesAtFrozenRadianGate" methodname="Rework7_FullCorpus_PassesAtFrozenRadianGate" classname="Neuralife.VirtualHand.Tests.GoldenFixtureParityTests" runstate="Runnable" seed="761187838" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.031092" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

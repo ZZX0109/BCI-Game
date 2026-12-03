@@ -1,0 +1,14 @@
+{
+  "asset": "Resources/Rig/ElenaFF/ElenaNativeRig_R",
+  "asset_sha256": "b4613801530dffa5517289bd058e979f6b8ef5109b26bda4bb15ff3af9606ef9",
+  "manifest_sha256": "2d3383ce5e18e00be642ea4c2bd7bee50d4bce6cd7a3de2d1fc55c9a5be512d8",
+  "stable_bone_ids": 69,
+  "rotated_bones": 41,
+  "max_drive_delta_rad": 1.6535377681616465,
+  "fk_rows": 26,
+  "actual_control_channels": [
+    20
+  ],
+  "h05004_global_flip_rad": 0.0,
+  "h05004_W_only_rad": 2.353606678752907
+}

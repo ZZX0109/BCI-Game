@@ -1,0 +1,4 @@
+-batchmode -force-d3d11 -projectPath "C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261201\publish-unity-heartbeat-1853" -runTests -testPlatform EditMode -testFilter PalmCalibrationProfileTests -testResults "C:\Users\Ait\AppData\Local\Temp/Neuralife-20261202-0107-Review/PalmCalibrationProfileTests.xml" -logFile "C:\Users\Ait\AppData\Local\Temp/Neuralife-20261202-0107-Review/PalmCalibrationProfileTests.log"
+PalmCalibrationProfileTests EXIT=0
+-batchmode -force-d3d11 -projectPath "C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261201\publish-unity-heartbeat-1853" -runTests -testPlatform EditMode -testFilter GLMH16101Tests -testResults "C:\Users\Ait\AppData\Local\Temp/Neuralife-20261202-0107-Review/GLMH16101Tests.xml" -logFile "C:\Users\Ait\AppData\Local\Temp/Neuralife-20261202-0107-Review/GLMH16101Tests.log"
+GLMH16101Tests EXIT=0

@@ -1,0 +1,22 @@
+{
+  "id":"GLM-H13-020","h_module":"H13","phase":"P3-XRI-INTERACTION-BRIDGE","owner":"glm","spec_version":1,"priority":"P1",
+  "problem":"Bridge XRI near, poke, direct, grab and ray interactions into Neuralife authority/contact rules without duplicate events.",
+  "current_code":"XRI is not installed and no bridge exists; H08 events are engine-neutral only.",
+  "dependencies":["GLM-H03-020 ACCEPTED","GLM-H08-014 ACCEPTED","CODEX-H18-020 ACCEPTED"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h13-xri","git_baseline":"Game04 isolated accepted provider/contact base",
+  "targets":{"files":["PLANNED:Assets/VirtualHand/Scripts/Runtime/Interaction/XRIHandBridge.cs","PLANNED:Assets/VirtualHand/Tests/XRIHandBridgeTests.cs"],"classes":["XRIHandBridge"],"functions":["MapEvent","SelectAuthority","Cancel"]},
+  "change_plan":{"add":["bridge/tests/non-keyboard scene"],"modify":["package manifest only after compatibility gate"],"preserve":["H08 authority and dedupe"]},
+  "algorithm":{"method":"canonicalize XRI interactor callbacks then deduplicate through H08 contact identity and authority","rationale":"XRI callbacks must not become a second truth source."},
+  "io":{"inputs":["XRI poke/direct/grab/ray callbacks"],"outputs":["canonical interaction events"]},
+  "data_contract":{"coordinates":["interaction attach/contact frames"],"units":["m, s"],"provenance":["engine callback retained"],"permissions":["Unity package/sample licence"]},
+  "steps":["compatibility proof","event mapping","authority/dedupe","non-keyboard PlayMode","full tests","report","commit"],
+  "edge_cases":["hand/controller coexistence","same-frame poke+select","loss mid-grab","two hands one object","ray/near switch"],
+  "experiments":["buttons, cube grab, two-hand scale/rotate"],
+  "tests":{"unit":["event mapping and dedupe"],"integration":["H08/H11 streams"],"visual":["non-keyboard PlayMode"]},
+  "metrics":["zero duplicate Down/Up","zero stuck selection","deterministic authority"],
+  "reproduce_commands":["targeted EditMode XRIHandBridgeTests","non-keyboard PlayMode","full tests"],
+  "artifacts":["bridge","tests","scene evidence"],"deliverables":["XRI bridge"],
+  "acceptance":["actual GLM route recorded","compatibility gate passed","tests pass","no duplicate truth source"] ,
+  "downstream_dependencies":["GLM-H12-020","H17 paradigms"],"rollback":["revert commit/dependency"],
+  "forbidden_scope":["no package upgrade before gate","no keyboard-only proof","no push/merge"]
+}

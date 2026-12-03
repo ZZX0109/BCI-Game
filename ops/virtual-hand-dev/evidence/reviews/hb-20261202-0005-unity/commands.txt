@@ -1,0 +1,6 @@
+-batchmode -force-d3d11 -projectPath "C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261201\publish-unity-heartbeat-1853" -runTests -testPlatform EditMode -testFilter GLM_H12_021Tests -testResults "C:\Users\Ait\AppData\Local\Temp/Neuralife-20261202-0005-Review/hid.xml" -logFile "C:\Users\Ait\AppData\Local\Temp/Neuralife-20261202-0005-Review/hid.log"
+hid EXIT=0
+-batchmode -force-d3d11 -projectPath "C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261201\publish-unity-heartbeat-1853" -runTests -testPlatform EditMode -testFilter PhysicalHandInteractorTests -testResults "C:\Users\Ait\AppData\Local\Temp/Neuralife-20261202-0005-Review/physical-edit.xml" -logFile "C:\Users\Ait\AppData\Local\Temp/Neuralife-20261202-0005-Review/physical-edit.log"
+physical-edit EXIT=0
+-batchmode -force-d3d11 -projectPath "C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261201\publish-unity-heartbeat-1853" -runTests -testPlatform PlayMode -testFilter PhysicalHandPlayModeTests -testResults "C:\Users\Ait\AppData\Local\Temp/Neuralife-20261202-0005-Review/physical-play.xml" -logFile "C:\Users\Ait\AppData\Local\Temp/Neuralife-20261202-0005-Review/physical-play.log"
+physical-play EXIT=0

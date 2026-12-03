@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "task_id": "GLM-H08-014",
+  "role": "glm",
+  "dispatch_kind": "manual_codex_user_dispatch",
+  "dispatcher": "user-proxy-for-codex",
+  "sent_at": "2026-11-30T09:22:59+08:00",
+  "session_id": "sess_32d0c4f2-3ec7-4a3e-a440-19002c6980e0",
+  "route": {
+    "provider": "new-provider",
+    "model": "glm-5.3-flash",
+    "effort": "max"
+  },
+  "dispatch_prompt": {
+    "path": "C:/Users/Ait/Desktop/Neuralife/ops/virtual-hand-dev/tasks/DISPATCH-GLM-H08-014.md",
+    "sha256": "00e3dfe7df059b4754946a5214fe76c57269f20c5b4e4f6e20e9667347a42353"
+  },
+  "session_source": {
+    "path": "C:/Users/Ait/.zcode/cli/rollout/model-io-sess_32d0c4f2-3ec7-4a3e-a440-19002c6980e0.jsonl",
+    "sha256_at_snapshot": "80d97f7ef701871986e367e9a7c865bf2f6b02046c20ab2e690c21f4b375e049",
+    "snapshot_at": "2026-11-30T10:15:20+08:00"
+  },
+  "observed_state": "IN_PROGRESS",
+  "evidence": {
+    "targeted_tests": "17/20 PASS; 3 FAIL",
+    "targeted_xml": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h08-contact-core/evidence/GLM-H08-014-targeted.xml",
+    "targeted_xml_sha256": "a250e4a09f8a6e7d51442445354a162bf5889af30441b8c68a9ff77ace38d8f9",
+    "commit": null
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "id": "GLM-H12-106",
+  "parent_task_id": "NONE",
+  "h_module": "H12",
+  "phase": "P4-TRUE-TEN-FINGERTIP-KEYBOARD-INGRESS",
+  "owner": "glm",
+  "spec_version": 1,
+  "priority": "P0",
+  "initial_state": "TODO",
+  "problem": "True ten-independent-fingertip keyboard ingress: every fingertip of both hands is an independent contact actor with its own finger identity on the virtual keyboard, replacing the current whole-hand-root representation and the fixed index-finger mapping.",
+  "current_code": "GLM-H12-101 (ACCEPTED) delivers the transactional KeyboardContactIngress/KeyboardLab episode ledger; GLM-H12-102 (ACCEPTED) delivers the independent ten-lane TenFingerInputArbiter on the canonical 19mm keyboard geometry. Current consumers represent a fingertip by the whole tracked hand root and map input to a fixed left/right index finger. The 2026-12-03 management directive requires the real per-fingertip ingress as the GLM first feature priority.",
+  "dependencies": [
+    "GLM-H12-101 ACCEPTED",
+    "GLM-H12-102 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h12-106",
+  "git_baseline": "accepted R17 fc52eed or a later Codex integration descendant; task-owned new files only",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/H12/FingertipKeyboardIngress.cs",
+      "Assets/VirtualHand/Scripts/H12/FingertipIdentity.cs",
+      "Assets/VirtualHand/Tests/Editor/FingertipKeyboardIngressTests.cs",
+      "evidence/GLM-H12-106/**"
+    ],
+    "classes": [
+      "FingertipKeyboardIngress",
+      "FingertipIdentity"
+    ],
+    "functions": [
+      "resolve fingertip contact candidates from the accepted per-finger canonical frame (distal joint ids 6/11/16/21/26 per side)",
+      "map each of the ten fingertips to its own episode lane with independent finger identity",
+      "feed the frozen KeyboardContactIngress/TenFingerInputArbiter consumer interfaces"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "task-owned per-fingertip ingress adapter and identity types, tests and evidence"
+    ],
+    "modify": [
+      "nothing: no edit of VirtualHandHost, HandInputRouter, JointCommandComposer, HandRigDriver, contact FSM, grasp or physics files (public file ownership freeze, state/public_file_ownership.json)"
+    ],
+    "preserve": [
+      "accepted KeyboardContactIngress/TenFingerInputArbiter contracts and the 19mm canonical keyboard geometry",
+      "provenance separation: software geometric candidates never labelled device contact"
+    ]
+  },
+  "algorithm": {
+    "method": "Consume the accepted per-finger canonical frames, take the five distal fingertips per hand as independent actors, resolve geometric contact candidates per fingertip against the frozen keyboard geometry, and feed the accepted ingress/arbiter with per-fingertip identity. Whole-hand root is never a fingertip substitute; no fixed index-finger mapping.",
+    "rationale": "The directive requires real ten-finger typing (independent concurrent fingertips, space and function keys), which is impossible while a hand root stands in for one fingertip."
+  },
+  "io": {
+    "inputs": [
+      "accepted canonical per-finger frames with official joint ids and provenance"
+    ],
+    "outputs": [
+      "per-fingertip contact episodes (down/held/up/cancel with finger identity) admitted by the frozen ingress/arbiter, emitted text, and typed refusals"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "keyboard-local and declared world frames; 19mm canonical key pitch v1"
+    ],
+    "units": [
+      "metres, seconds"
+    ],
+    "provenance": [
+      "fingertip geometric candidates stay software-labelled; MANUAL/REPLAY/DEVICE lanes keep their accepted epoch semantics"
+    ],
+    "permissions": [
+      "no public-file edits, no push/merge, no package install, no Unity upgrade"
+    ]
+  },
+  "steps": [
+    "Inspect the accepted GLM-H12-101/102 contracts and the canonical frame指尖 joint ids (distal 6/11/16/21/26). Freeze files/classes/functions/thresholds in the report.",
+    "Implement FingertipIdentity (hand side + finger) and the per-fingertip candidate resolver on task-owned files only.",
+    "Wire the ten independent lanes into the frozen KeyboardContactIngress/TenFingerInputArbiter consumer interfaces.",
+    "Add deterministic tests: ten-fingertip concurrency, independent episode identity per fingertip, thumb-to-little coverage on both hands, space and function keys, no hand-root substitution, no fixed-index mapping, stale/foreign identity refusals, zero ghost terminals.",
+    "Run targeted EditMode (and PlayMode where geometry is scene-bound), record exit codes and artifacts, one clean local commit, transition to REVIEW_PENDING."
+  ],
+  "edge_cases": [
+    "two fingertips of the same hand pressing concurrently",
+    "same fingertip repeated presses (no replayed-episode blackhole)",
+    "fingertip identity swap/stale epoch refusal",
+    "tracking loss of one finger only (no whole-hand episode poisoning)",
+    "thumb space bar and little-finger function keys"
+  ],
+  "experiments": [
+    "ten-finger concurrent press matrix versus per-lane independent expectation",
+    "mutation: drop/swap one fingertip's identity, replayed episode, stale epoch",
+    "comparison against the accepted arbiter oracle on identical inputs"
+  ],
+  "tests": {
+    "unit": [
+      "per-fingertip identity and lane isolation",
+      "concurrency, repeats, inverse terminal order, epoch reset, stale/foreign refusals"
+    ],
+    "integration": [
+      "task-owned input-to-output path through the frozen ingress/arbiter with deterministic replay"
+    ],
+    "visual": [
+      "optional capture labelled separately; never substitutes machine evidence"
+    ]
+  },
+  "metrics": [
+    "ten independent lanes with explicit denominators; zero ghost/duplicate terminals",
+    "all ten fingertips demonstrably usable (thumb through little, both hands) incl. space and function keys",
+    "no hand-root substitution and no fixed index mapping (asserted)"
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 batchmode EditMode -testFilter FingertipKeyboardIngressTests"
+  ],
+  "artifacts": [
+    "evidence/GLM-H12-106/results.json",
+    "evidence/GLM-H12-106/report.md",
+    "targeted XML receipts"
+  ],
+  "deliverables": [
+    "per-fingertip ingress adapter with independent finger identity on the frozen consumer interfaces",
+    "deterministic tests and receipts",
+    "source-freeze record and one clean local commit"
+  ],
+  "acceptance": [
+    "ten independent fingertips with independent identity, no hand-root substitution, no fixed index-finger mapping",
+    "concurrent presses, repeats, space and function keys verified with typed refusals and zero ghost terminals",
+    "no public-file modification (freeze honored)",
+    "Codex independent review confirms exact files, route, commit, tests and no forbidden-scope change"
+  ],
+  "downstream_dependencies": [
+    "GLM-H12-105 virtual piano and M7 true ten-finger keyboard milestone"
+  ],
+  "rollback": [
+    "revert the task-owned commit; nothing shared is touched"
+  ],
+  "forbidden_scope": [
+    "no push or merge",
+    "no dependency installation or Unity upgrade",
+    "no edit of VirtualHandHost/HandInputRouter/JointCommandComposer/HandRigDriver/contact FSM/grasp/physics files",
+    "no simulated result presented as real measurement",
+    "no human/device/clinical action"
+  ]
+}

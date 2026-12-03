@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="30" result="Passed" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.0766644">
+  <test-suite type="TestSuite" id="1239" name="Game04-VirtualHand" fullname="Game04-VirtualHand" runstate="Runnable" testcasecount="197" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.076664" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1465" name="Neuralife.VirtualHand.Tests.dll" fullname="C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h02-layout-bridge/Library/ScriptAssemblies/Neuralife.VirtualHand.Tests.dll" runstate="Runnable" testcasecount="172" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.067590" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="42424" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1466" name="Neuralife" fullname="Neuralife" runstate="Runnable" testcasecount="170" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.066870" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1467" name="VirtualHand" fullname="Neuralife.VirtualHand" runstate="Runnable" testcasecount="170" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.063169" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1469" name="Tests" fullname="Neuralife.VirtualHand.Tests" runstate="Runnable" testcasecount="145" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.060105" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1384" name="JointLayoutBridgeTests" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.056136" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1393" name="ArrayAlias_Rejected" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.ArrayAlias_Rejected" methodname="ArrayAlias_Rejected" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="731751905" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.008433" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1394" name="DeepCopy_NoAliasing_SourceMutationLeavesOutputStable" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.DeepCopy_NoAliasing_SourceMutationLeavesOutputStable" methodname="DeepCopy_NoAliasing_SourceMutationLeavesOutputStable" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="1386764869" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.003572" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1391" name="DuplicateId_RejectedByIdMismatch" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.DuplicateId_RejectedByIdMismatch" methodname="DuplicateId_RejectedByIdMismatch" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="1438038091" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000188" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1398" name="HandTrackingFrame_TryGetLegacyJointTable_FailureLeavesDestinationUntouched" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.HandTrackingFrame_TryGetLegacyJointTable_FailureLeavesDestinationUntouched" methodname="HandTrackingFrame_TryGetLegacyJointTable_FailureLeavesDestinationUntouched" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="248842686" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000353" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1397" name="HandTrackingFrame_TryGetLegacyJointTable_RoutesThroughBridge" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.HandTrackingFrame_TryGetLegacyJointTable_RoutesThroughBridge" methodname="HandTrackingFrame_TryGetLegacyJointTable_RoutesThroughBridge" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="166784607" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000324" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1389" name="Id27Serialized_Rejected" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.Id27Serialized_Rejected" methodname="Id27Serialized_Rejected" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="941932242" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000127" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1392" name="LegacyPalmFirstMutation_RejectedNotReinterpreted" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.LegacyPalmFirstMutation_RejectedNotReinterpreted" methodname="LegacyPalmFirstMutation_RejectedNotReinterpreted" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="744660629" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000142" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1387" name="LegacyTable_PopulatesEnumIndexedSlots_WithSentinelZeroEmpty" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.LegacyTable_PopulatesEnumIndexedSlots_WithSentinelZeroEmpty" methodname="LegacyTable_PopulatesEnumIndexedSlots_WithSentinelZeroEmpty" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="1233840720" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000135" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1390" name="MissingLittleTip_Rejected" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.MissingLittleTip_Rejected" methodname="MissingLittleTip_Rejected" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="1346352540" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000131" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1395" name="Retargeter_ConsumesAdapterOutput_WithoutDirectPublicIndexing" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.Retargeter_ConsumesAdapterOutput_WithoutDirectPublicIndexing" methodname="Retargeter_ConsumesAdapterOutput_WithoutDirectPublicIndexing" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="1171957084" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.001418" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1407" name="Rework5_BuildTypedPayload_RequiresExplicitIds" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.Rework5_BuildTypedPayload_RequiresExplicitIds" methodname="Rework5_BuildTypedPayload_RequiresExplicitIds" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="1607404963" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.001307" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1406" name="Rework5_SwappedDeclaredIdsThroughProducer_AreRefused" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.Rework5_SwappedDeclaredIdsThroughProducer_AreRefused" methodname="Rework5_SwappedDeclaredIdsThroughProducer_AreRefused" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="1527074233" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000963" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1405" name="Rework5_SyntheticProducerFeedsIngress_OutputDrivesConsumer" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.Rework5_SyntheticProducerFeedsIngress_OutputDrivesConsumer" methodname="Rework5_SyntheticProducerFeedsIngress_OutputDrivesConsumer" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="247106310" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.001322" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1408" name="Rework6_PollFromSource_ConsumesTypedAdapterBothSides" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.Rework6_PollFromSource_ConsumesTypedAdapterBothSides" methodname="Rework6_PollFromSource_ConsumesTypedAdapterBothSides" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="1284795832" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000987" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1409" name="Rework6_PollFromSource_MovesOutputWhenSourceChanges" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.Rework6_PollFromSource_MovesOutputWhenSourceChanges" methodname="Rework6_PollFromSource_MovesOutputWhenSourceChanges" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="1113723069" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000402" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1411" name="Rework6_SourceStopped_PollReturnsFalseFreshnessCleared" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.Rework6_SourceStopped_PollReturnsFalseFreshnessCleared" methodname="Rework6_SourceStopped_PollReturnsFalseFreshnessCleared" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="849913462" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000214" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1410" name="Rework6_WrongDeclaredID_InPollPayload_Refused" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.Rework6_WrongDeclaredID_InPollPayload_Refused" methodname="Rework6_WrongDeclaredID_InPollPayload_Refused" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="1766211380" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000316" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1414" name="Rework7_DeclaredPayloadFlowsthrough_PalmWristLittleTipMapping" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.Rework7_DeclaredPayloadFlowsthrough_PalmWristLittleTipMapping" methodname="Rework7_DeclaredPayloadFlowsthrough_PalmWristLittleTipMapping" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="2114361270" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000461" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1412" name="Rework7_OneSideSilent_OtherSideKeepsFresh_InvalidatesSilentControls" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.Rework7_OneSideSilent_OtherSideKeepsFresh_InvalidatesSilentControls" methodname="Rework7_OneSideSilent_OtherSideKeepsFresh_InvalidatesSilentControls" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="900186357" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000273" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1413" name="Rework7_StoppedSource_InvalidatesFreshControls" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.Rework7_StoppedSource_InvalidatesFreshControls" methodname="Rework7_StoppedSource_InvalidatesFreshControls" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="103551723" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000690" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1385" name="Roundtrip_AllTwentySixIds_ExactIdentity" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.Roundtrip_AllTwentySixIds_ExactIdentity" methodname="Roundtrip_AllTwentySixIds_ExactIdentity" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="1157419500" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.001174" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1386" name="Roundtrip_RandomizedValidityMasks_ExactIdentity" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.Roundtrip_RandomizedValidityMasks_ExactIdentity" methodname="Roundtrip_RandomizedValidityMasks_ExactIdentity" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="1673742719" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.019641" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1402" name="RuntimeIngress_AsymmetricSample_DrivesLiveRetargeter" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.RuntimeIngress_AsymmetricSample_DrivesLiveRetargeter" methodname="RuntimeIngress_AsymmetricSample_DrivesLiveRetargeter" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="1501138503" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.001639" asserts="0">
+                <properties />
+                <output><![CDATA[You are trying to create a MonoBehaviour using the 'new' keyword.  This is not allowed.  MonoBehaviours can only be added using AddComponent(). Alternatively, your script can inherit from ScriptableObject or no base class at all
+]]></output>
+              </test-case>
+              <test-case id="1401" name="RuntimeIngress_MislabelledPayload_RefusedNotReinterpreted" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.RuntimeIngress_MislabelledPayload_RefusedNotReinterpreted" methodname="RuntimeIngress_MislabelledPayload_RefusedNotReinterpreted" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="1799472311" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000924" asserts="0">
+                <properties />
+                <output><![CDATA[You are trying to create a MonoBehaviour using the 'new' keyword.  This is not allowed.  MonoBehaviours can only be added using AddComponent(). Alternatively, your script can inherit from ScriptableObject or no base class at all
+]]></output>
+              </test-case>
+              <test-case id="1400" name="RuntimeIngress_RefusedPayload_InvalidatesSide" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.RuntimeIngress_RefusedPayload_InvalidatesSide" methodname="RuntimeIngress_RefusedPayload_InvalidatesSide" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="274723155" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000453" asserts="0">
+                <properties />
+                <output><![CDATA[You are trying to create a MonoBehaviour using the 'new' keyword.  This is not allowed.  MonoBehaviours can only be added using AddComponent(). Alternatively, your script can inherit from ScriptableObject or no base class at all
+]]></output>
+              </test-case>
+              <test-case id="1399" name="RuntimeIngress_WristPalmAndValidity_EndToEnd" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.RuntimeIngress_WristPalmAndValidity_EndToEnd" methodname="RuntimeIngress_WristPalmAndValidity_EndToEnd" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="1710268706" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000661" asserts="0">
+                <properties />
+                <output><![CDATA[You are trying to create a MonoBehaviour using the 'new' keyword.  This is not allowed.  MonoBehaviours can only be added using AddComponent(). Alternatively, your script can inherit from ScriptableObject or no base class at all
+]]></output>
+              </test-case>
+              <test-case id="1388" name="Slot0NonEmpty_Rejected" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.Slot0NonEmpty_Rejected" methodname="Slot0NonEmpty_Rejected" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="994376104" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000138" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1403" name="ToLegacySlots_FailureIsAtomic_DestinationPreserved" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.ToLegacySlots_FailureIsAtomic_DestinationPreserved" methodname="ToLegacySlots_FailureIsAtomic_DestinationPreserved" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="813375157" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000166" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1404" name="ToPublicPayload_FailureIsAtomic_DestinationPreserved" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.ToPublicPayload_FailureIsAtomic_DestinationPreserved" methodname="ToPublicPayload_FailureIsAtomic_DestinationPreserved" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="1666577027" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000170" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1396" name="ValidateLayout_CanonicalSequence_Accepted" fullname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests.ValidateLayout_CanonicalSequence_Accepted" methodname="ValidateLayout_CanonicalSequence_Accepted" classname="Neuralife.VirtualHand.Tests.JointLayoutBridgeTests" runstate="Runnable" seed="122691434" result="Passed" start-time="2026-12-01 00:57:45Z" end-time="2026-12-01 00:57:45Z" duration="0.000096" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

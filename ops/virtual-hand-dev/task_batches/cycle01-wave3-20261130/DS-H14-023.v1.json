@@ -1,0 +1,141 @@
+{
+  "id": "DS-H14-023",
+  "h_module": "H14",
+  "phase": "R3-MULTIMODAL-FUSION-MISSINGNESS",
+  "owner": "deepseek",
+  "spec_version": 1,
+  "priority": "P2",
+  "problem": "Implement early, late and confidence-gated multimodal fusion with dropout and asynchronous latency evaluation.",
+  "current_code": "No baseline compares EEG, EMG and visual fusion without zero-filling missing modalities as measurements.",
+  "dependencies": [
+    "DS-H14-022 ACCEPTED",
+    "DS-H18-022 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h14-023",
+  "git_baseline": "Create or reuse a dedicated isolated research task branch from the latest Codex-accepted dependency head; never edit the dirty main worktree.",
+  "targets": {
+    "files": [
+      "PLANNED:research/virtual_hand/multimodal_fusion.py",
+      "PLANNED:research/virtual_hand/test_ds_h14_023.py",
+      "PLANNED:research/virtual_hand/DS-H14-023.md",
+      "PLANNED:research/virtual_hand/results/DS-H14-023.json"
+    ],
+    "classes": [
+      "MultimodalFusionBenchmark"
+    ],
+    "functions": [
+      "early_fuse",
+      "late_fuse",
+      "gated_fuse"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "executable algorithm or oracle, deterministic corpus, tests, scenario matrix and machine-readable results"
+    ],
+    "modify": [
+      "only scoped research and test files named by this specification"
+    ],
+    "preserve": [
+      "frozen H18 semantics, split safety, truth-grade separation and accepted oracle behavior"
+    ]
+  },
+  "algorithm": {
+    "method": "Compare each modality alone and three fusion strategies with explicit freshness and calibration gates.",
+    "rationale": "A narrow report or one happy-path oracle is insufficient for algorithm selection and engineering admission."
+  },
+  "io": {
+    "inputs": [
+      "declared synthetic or public-metadata traces with timestamps, labels and provenance"
+    ],
+    "outputs": [
+      "metrics, decisions, refusal reasons, baseline/ablation tables and deterministic result JSON"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "H18 canonical, palm-local or explicitly declared task frame"
+    ],
+    "units": [
+      "SI units, seconds, radians and probabilities where applicable"
+    ],
+    "provenance": [
+      "measured, predicted, inferred, assistance and final output remain distinct"
+    ],
+    "permissions": [
+      "synthetic and locally available public metadata only; no patient data or unapproved download"
+    ]
+  },
+  "steps": [
+    "verify dependencies and establish a clean isolated baseline",
+    "implement the method and at least two meaningful baselines",
+    "build the full scenario matrix and at least three ablation or fault families",
+    "run targeted tests and necessary local integration tests",
+    "emit deterministic machine-readable results and a methods/limitations report",
+    "after 3-to-5 compatible task candidates, participate in one grouped full research regression checkpoint",
+    "create one reviewable local commit and submit exact evidence to Blackboard"
+  ],
+  "edge_cases": [
+    "modality dropout",
+    "stale modality",
+    "conflicting prediction",
+    "clock drift",
+    "calibration shift"
+  ],
+  "experiments": [
+    "deterministic nominal and stress scenario matrix",
+    "at least two meaningful baseline comparisons",
+    "at least three ablations, missingness cases or injected faults"
+  ],
+  "tests": {
+    "unit": [
+      "closed-form, invariant, refusal and mutation tests"
+    ],
+    "integration": [
+      "cross-contract fixture compatibility and local task-chain integration"
+    ],
+    "visual": [
+      "no visual or human performance claim; plots are optional derived evidence only"
+    ]
+  },
+  "metrics": [
+    "macro-F1 and ECE",
+    "coverage-risk curve",
+    "latency and refusal reported separately"
+  ],
+  "reproduce_commands": [
+    "python -m unittest research.virtual_hand.test_ds_h14_023 -v",
+    "grouped full research/virtual_hand regression only at the 3-to-5-task checkpoint"
+  ],
+  "artifacts": [
+    "algorithm implementation",
+    "tests and deterministic corpus",
+    "machine-readable result table",
+    "methods, assumptions and limitations report"
+  ],
+  "deliverables": [
+    "one clean local commit, exact changed-file list, commands, exit codes and result counts"
+  ],
+  "acceptance": [
+    "actual tencent-tokenhub/deepseek-v4.1-flash route evidence recorded",
+    "existing or new session is allowed and session age is not an acceptance gate",
+    "implementation, baselines, scenario matrix and ablations are present",
+    "targeted tests pass; grouped full regression is required only at the configured checkpoint",
+    "synthetic results are never presented as device, patient or clinical performance"
+  ],
+  "downstream_dependencies": [
+    "GLM-H14-021",
+    "CODEX-H14-001"
+  ],
+  "rollback": [
+    "keep the task branch isolated and revert only this task commit if Codex rejects admission"
+  ],
+  "forbidden_scope": [
+    "no push or merge",
+    "no dependency installation",
+    "no Unity production edit",
+    "no dirty main-worktree edit",
+    "no patient/device/clinical claim",
+    "no dataset or model download without separate authorization"
+  ]
+}

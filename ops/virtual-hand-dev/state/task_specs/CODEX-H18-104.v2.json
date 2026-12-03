@@ -1,0 +1,110 @@
+{
+  "id": "CODEX-H18-104",
+  "parent_task_id": "NONE",
+  "h_module": "H18",
+  "phase": "LONG-TERM-TASK-GRAPH-INTEGRITY-GATE",
+  "owner": "codex",
+  "spec_version": 2,
+  "priority": "P0",
+  "planning_status": "FROZEN",
+  "problem": "The long-term pool needs a reproducible gate that detects dependency cycles and invalid parent relationships, separates parent and executable-leaf statistics, and identifies TODO tasks whose dependencies and specifications are genuinely ready.",
+  "current_code": "The canonical pool is represented by TASK metadata embedded in blackboard.md and versioned JSON specifications under state/task_specs. Existing pool audits do not emit a single dependency/parent/READY eligibility decision with mutation-tested refusal behavior.",
+  "dependencies": [
+    "CODEX-H18-001 ACCEPTED",
+    "CODEX-H18-020 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/codex-h18-104",
+  "git_baseline": "agent/codex-h18-104@6b5b02aa6ba97ce8be1af31b69ca9716fc296ce4; clean at claim",
+  "targets": {
+    "files": [
+      "ops/virtual-hand-dev/bin/audit_task_graph.py",
+      "ops/virtual-hand-dev/tests/test_audit_task_graph.py",
+      "ops/virtual-hand-dev/evidence/CODEX-H18-104-results.json",
+      "ops/virtual-hand-dev/evidence/CODEX-H18-104-test-report.md"
+    ],
+    "classes": ["TaskGraphAudit"],
+    "functions": ["load_tasks", "load_specs", "audit_graph", "render_markdown", "main"]
+  },
+  "change_plan": {
+    "add": [
+      "A deterministic read-only audit of current TASK metadata and versioned specs",
+      "Cycle, parent, accepted-evidence, spec-integrity and READY-eligibility findings",
+      "Separate parent and executable-leaf state counts so decomposition cannot inflate completion",
+      "Mutation tests for cycles, missing parents, stale specs and placeholder specifications"
+    ],
+    "modify": ["Only the four task-owned deliverables listed above"],
+    "preserve": ["blackboard controller semantics", "all historical task states and evidence", "role and cycle boundaries"]
+  },
+  "algorithm": {
+    "method": "Parse each canonical TASK comment exactly once, verify its referenced specification and hash, construct known dependency and parent edges, run deterministic DFS cycle detection, and classify TODO tasks as eligible only when every known dependency is ACCEPTED and the current spec contains no planning placeholders.",
+    "rationale": "READY release must be based on current state and frozen executable specifications, while parent tasks and leaves require separate denominators."
+  },
+  "io": {
+    "inputs": ["ops/virtual-hand-dev/blackboard.md", "ops/virtual-hand-dev/state/task_specs/*.json"],
+    "outputs": ["versioned JSON audit result", "human-readable Markdown decision report"]
+  },
+  "data_contract": {
+    "coordinates": ["task graph domain; directed dependency edges and directed parent-to-child edges"],
+    "units": ["integer task counts and exact string task/spec identifiers; timestamps are reported but not compared"],
+    "provenance": ["canonical TASK metadata is read from blackboard.md; executable detail is read from the exact referenced versioned spec and verified by SHA-256"],
+    "permissions": ["read-only inspection of Blackboard and task specs; transitions remain exclusively in the authenticated controller"]
+  },
+  "steps": [
+    "Parse TASK comments and reject duplicate IDs or malformed JSON",
+    "Resolve the current spec path, SHA-256 and task/spec identity",
+    "Build dependency and parent graphs and detect cycles/self/missing parents",
+    "Emit state counts separately for parent tasks and executable leaves",
+    "List eligible and blocked TODO candidates with exact reasons",
+    "Run synthetic mutation tests and the live pool audit",
+    "Commit only scoped files and submit for independent review"
+  ],
+  "edge_cases": [
+    "duplicate TASK comments",
+    "self dependency or parent",
+    "multi-node dependency or parent cycle",
+    "unknown external dependency text",
+    "missing or hash-mismatched spec",
+    "placeholder spec marked as executable",
+    "accepted task without evidence"
+  ],
+  "experiments": [
+    "nominal acyclic synthetic pool",
+    "one-field graph mutations for every structural refusal",
+    "two identical live runs compared byte-for-byte"
+  ],
+  "tests": {
+    "unit": ["nominal graph", "dependency cycle", "self/missing parent", "duplicate task", "hash mismatch", "placeholder spec", "accepted task without evidence"],
+    "integration": ["live Blackboard/spec audit is deterministic and completes without mutating inputs"],
+    "visual": ["not applicable: this is a non-visual control-plane audit; no screenshot is accepted as graph evidence"]
+  },
+  "metrics": [
+    "zero duplicate TASK IDs",
+    "zero dependency or parent cycles",
+    "parent and executable-leaf counts reported separately",
+    "every READY candidate names all satisfied dependencies and a frozen current spec",
+    "all blocking findings identify an exact task and reason"
+  ],
+  "reproduce_commands": [
+    "python -m unittest ops.virtual-hand-dev.tests.test_audit_task_graph -v",
+    "python ops/virtual-hand-dev/bin/audit_task_graph.py --blackboard C:/Users/Ait/Desktop/Neuralife/ops/virtual-hand-dev/blackboard.md --spec-root C:/Users/Ait/Desktop/Neuralife/ops/virtual-hand-dev/state/task_specs --json-out ops/virtual-hand-dev/evidence/CODEX-H18-104-results.json --markdown-out ops/virtual-hand-dev/evidence/CODEX-H18-104-test-report.md"
+  ],
+  "artifacts": ["evidence/CODEX-H18-104-results.json", "evidence/CODEX-H18-104-test-report.md"],
+  "deliverables": [
+    "read-only graph audit implementation",
+    "mutation-tested unit suite",
+    "machine-readable live result",
+    "human-readable completion and READY eligibility report",
+    "one local task commit"
+  ],
+  "acceptance": [
+    "all targeted tests pass",
+    "live audit is byte-deterministic across repeated runs",
+    "no Blackboard or task spec input is modified",
+    "cycle and parent defects are errors; legacy unknown textual dependencies remain explicit warnings",
+    "READY eligibility never includes a non-TODO task, a task with unsatisfied known dependencies, or a placeholder spec"
+  ],
+  "failure_handling": ["Return nonzero on structural errors, preserve the report, and do not mutate the pool automatically."],
+  "downstream_dependencies": ["safe TODO-to-READY releases", "long-term completion reporting"],
+  "rollback": ["revert the isolated task commit only"],
+  "forbidden_scope": ["no Blackboard direct write", "no automatic task transition", "no push or merge", "no dependency install", "no accepted-history rewrite"]
+}

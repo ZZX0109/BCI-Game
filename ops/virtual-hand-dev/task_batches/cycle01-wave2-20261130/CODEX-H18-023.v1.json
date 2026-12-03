@@ -1,0 +1,136 @@
+{
+  "id": "CODEX-H18-023",
+  "h_module": "H18",
+  "phase": "P1-CANONICAL-EVIDENCE-REPLAY",
+  "owner": "codex",
+  "spec_version": 1,
+  "priority": "P1",
+  "problem": "Implement a deterministic evidence manifest and replay verifier for already canonical joint frames and generic contact-event traces.",
+  "current_code": "Provider conformance addresses raw-to-canonical conversion. The audit has no runnable check of source versus execution mode, trace lineage, and schedule behavior once frames are canonical.",
+  "dependencies": [
+    "CODEX-H18-001 ACCEPTED",
+    "DS-H08-001 ACCEPTED; use synthetic contact traces before Unity integration",
+    "Unity event parity validation later depends on GLM-H08-021 and CODEX-H08-003"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/codex-h18-evidence-replay",
+  "git_baseline": "New isolated research worktree from accepted 5b2b105. Use DS-H08 an accepted fixture reference without assuming other branches are ancestors.",
+  "targets": {
+    "files": [
+      "PLANNED:contracts/virtual_hand/run_evidence.schema.json",
+      "PLANNED:tools/virtual_hand/verify_evidence_replay.py",
+      "PLANNED:tests/virtual_hand/test_evidence_replay.py",
+      "PLANNED:evidence/CODEX-H18-023.md"
+    ],
+    "classes": [
+      "EvidenceRun",
+      "ReplayVerifier"
+    ],
+    "functions": [
+      "validate_manifest",
+      "verify_trace",
+      "compare_logical_runs"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Evidence manifest schema, CLI, provider-free synthetic fixtures and tests"
+    ],
+    "modify": [
+      "No frozen public joint-frame v1 fields"
+    ],
+    "preserve": [
+      "Raw-to-canonical provider conformance remains CODEX-H18-021; contact decisions stay in the existing oracle and Unity pipeline"
+    ]
+  },
+  "algorithm": {
+    "method": "Validate canonical trace and manifest identities; join events to source frames and segments. Compare logical replay at different playback rates. For injected timing faults, compare structured refusal and cancel reasons to independent expected records.",
+    "rationale": "Replay timing and acquisition provenance are distinct. Logical playback should reproduce event meaning, while schedule faults may intentionally change outcomes."
+  },
+  "io": {
+    "inputs": [
+      "H18 canonical frames; emitted event traces; declared run manifest and expected event fixture"
+    ],
+    "outputs": [
+      "Lineage and evidence validation report; normalized logical trace; schedule-fault differences"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "H18 canonical origin and segment preserved"
+    ],
+    "units": [
+      "Source and canonical seconds plus receive and emission times in declared domains"
+    ],
+    "provenance": [
+      "Acquisition: synthetic, recorded-device, or current-device; execution: live injection, logical playback, or fault injection. Contact reference and unknown fields stated independently."
+    ],
+    "permissions": [
+      "Synthetic fixture material only; no patient data or external device access"
+    ]
+  },
+  "steps": [
+    "Freeze the evidence envelope outside the H18 payload",
+    "Implement source-to-event lineage and clock-domain guards",
+    "Verify complete source-time trace across 0.5x, 1x, 2x fixtures",
+    "Inject dropout/reorder/queue delay in separate fixture; compare expected refusal and cancel reasons",
+    "Record isolated tests and local commit"
+  ],
+  "edge_cases": [
+    "Unknown clock relation",
+    "A device-origin file replayed today",
+    "Duplicate frame or event ID",
+    "Segment reset with pending contact",
+    "Missing source identity",
+    "Timeout with no new frame",
+    "Synthetic data incorrectly marked measured"
+  ],
+  "experiments": [
+    "Repeat the same logical source trace three times",
+    "Use a separate delay, duplicate and no-callback schedule to test refusal and cancellation"
+  ],
+  "tests": {
+    "unit": [
+      "Required fields, clock comparability, source/event lineage and digest checks"
+    ],
+    "integration": [
+      "H18 valid and invalid fixtures; independent expected event fixture; allow later Unity trace parity extension"
+    ],
+    "visual": [
+      "No scene changes"
+    ]
+  },
+  "metrics": [
+    "100% required lineage fields present or explicitly unknown where allowed",
+    "Identical source-time identities, event types and pairing at 0.5x/1x/2x",
+    "Every injected refusal or cancel has a matched expected reason",
+    "No inferred device or end-to-end latency"
+  ],
+  "reproduce_commands": [
+    "python -m unittest discover -s tests/virtual_hand -q",
+    "python tools/virtual_hand/verify_evidence_replay.py --help"
+  ],
+  "artifacts": [
+    "Manifest schema",
+    "Verifier",
+    "Deterministic fixtures",
+    "Test report"
+  ],
+  "deliverables": [
+    "One reviewable local commit"
+  ],
+  "acceptance": [
+    "Preserve frozen H18 payload and absolute number limit",
+    "Verify with standard library and synthetic evidence",
+    "Document provider replay and dynamic-physics reproducibility limits"
+  ],
+  "downstream_dependencies": [
+    "CODEX-H08-003 contact differential evidence",
+    "CODEX-INTEGRATION-001 three-consumer regression"
+  ],
+  "rollback": [
+    "Leave isolated branch separate; revert only if admitted to integration"
+  ],
+  "forbidden_scope": [
+    "No dependency install, Unity upgrade, device or human test, source archive upload, push or merge"
+  ]
+}

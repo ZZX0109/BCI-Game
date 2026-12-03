@@ -1,0 +1,14 @@
+{
+  "exchange_id": "cycle01-review-04-20261130",
+  "transport": "Google Chrome, ChatGPT web UI",
+  "destination_thread": "6b07d1fe-ebb0-83ec-a314-1b40fc0f90f6",
+  "observed_at": "2026-11-30T19:39:00+08:00",
+  "timestamp_precision": "minute from conversation UI",
+  "confirmed_ui": {
+    "selected_model": "GPT-5.6 Sol",
+    "composer_model": "5.6 Pro",
+    "effort": "Pro, level 5 of 5",
+    "after_send": "Exchange ID posted with 今天 19:39 and 正在思考."
+  },
+  "backend_route_metadata": "Unavailable from Chrome web UI"
+}

@@ -1,0 +1,74 @@
+{
+  "id": "GLM-H08-023",
+  "parent_task_id": "GLM-H08-014",
+  "h_module": "H08",
+  "phase": "P2-CONTACT-EVENT-CONTRACT-ALIGNMENT",
+  "owner": "glm",
+  "spec_version": 1,
+  "priority": "P0",
+  "problem": "Align the accepted Unity contact state machine with the frozen differential contract after CODEX-H08-002 proved three observable semantic divergences.",
+  "current_code": "GLM-H08-014 emits Contact during pending enter, is silent during pending release, and reports object switch as Up; the accepted DS-H08-001 reference defines confirmed-state Contact mirrors, Held while release remains latched, and Cancel(reason=OBJECT_SWITCH).",
+  "dependencies": [
+    "GLM-H08-014 ACCEPTED",
+    "DS-H08-001 ACCEPTED",
+    "CODEX-H08-002 REVIEW_PENDING"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h08-023",
+  "git_baseline": "Create an isolated branch from GLM-H08-014 commit 3f7536e and consume the immutable differential fixtures from CODEX-H08-002 commit e62b907; never edit the dirty main worktree.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Runtime/Interaction/FingerContactStateMachine.cs",
+      "Assets/VirtualHand/Scripts/Runtime/Interaction/FingerContactEvent.cs",
+      "Assets/VirtualHand/Tests/FingerContactStateMachineTests.cs",
+      "PLANNED:Assets/VirtualHand/Tests/ContactDifferentialContractTests.cs",
+      "PLANNED:evidence/GLM-H08-023-test-report.md",
+      "PLANNED:evidence/GLM-H08-023-results.json"
+    ],
+    "classes": ["FingerContactStateMachine", "ContactDifferentialContractTests"],
+    "functions": ["Step", "EnterOrPend", "Emit"]
+  },
+  "change_plan": {
+    "add": ["Unity fixtures matching both CODEX-H08-002 deterministic scenarios", "machine-readable targeted results"],
+    "modify": ["contact mirror emission timing", "pending-release emission", "object-switch terminal reason representation if required"],
+    "preserve": ["generic two-hand ten-finger identity", "Schmitt thresholds", "same-frame idempotence", "tracking-loss cancellation", "truth-source separation"]
+  },
+  "algorithm": {
+    "method": "Treat Contact as a confirmed latched-state per-frame mirror; while exit debounce is incomplete emit Held plus Contact; close an identity switch with Cancel carrying OBJECT_SWITCH before starting the new pending episode.",
+    "rationale": "A pending enter is not confirmed contact, a debounced exit remains latched, and an object identity discontinuity is not a clean physical release."
+  },
+  "io": {
+    "inputs": ["FingerContactSample stream with hand, finger, object id, signed distance, timestamp and truth source", "CODEX-H08-002 canonical trace fixtures"],
+    "outputs": ["Contact/Down/Held/Up/Cancel event stream", "explicit cancellation reason", "canonical JSON traces"]
+  },
+  "data_contract": {
+    "coordinates": ["signed distance in caller-declared surface frame"],
+    "units": ["metres and seconds"],
+    "provenance": ["EngineCollision remains SYNTHETIC and must not be relabelled as measured force or device truth"],
+    "permissions": ["software-only deterministic fixtures; no device, human or clinical claim"]
+  },
+  "steps": [
+    "verify the three accepted dependency states and create/reuse only the specified isolated worktree",
+    "import or reproduce the two immutable canonical scenarios without changing expected traces",
+    "make Contact a confirmed-state mirror and cover enter debounce 1 and 2",
+    "emit Held while a confirmed episode remains latched during exit debounce",
+    "represent object switch as Cancel with OBJECT_SWITCH and then begin the new pending episode",
+    "run targeted Unity EditMode tests and the existing FingerContactStateMachine suite",
+    "export canonical traces and run the Python comparator from CODEX-H08-002",
+    "write exact commands, exit codes, counts, changed files and limitations; create one local commit and submit REVIEW_PENDING"
+  ],
+  "edge_cases": ["enter debounce one and two", "release rebound", "object switch while confirmed", "object switch while pending", "tracking loss during pending exit", "same timestamp duplicate", "ten simultaneous fingers"],
+  "experiments": ["debounce2 press-hold-release", "confirmed object switch", "mutations that restore old Up or silence behavior and must fail"],
+  "tests": {
+    "unit": ["no Contact before Down", "one Contact per confirmed frame", "pending release emits Held", "object switch emits Cancel with reason", "one terminal per Down"],
+    "integration": ["both exported Unity traces compare equivalent to DS fixtures with full and edge-only gates"],
+    "visual": ["none; this is a semantic state-machine task"]
+  },
+  "metrics": ["0 comparator divergences on both canonical scenarios", "0 grammar violations", "0 duplicate Down", "at most one terminal per Down"],
+  "reproduce_commands": ["Unity EditMode test filter for GLM-H08-023", "python tools/virtual_hand/compare_contact_traces.py <glm> <ds>", "grouped full EditMode regression only if frozen public event contract changes"],
+  "artifacts": ["runtime patch", "Unity tests", "canonical trace exports", "comparator outputs", "machine-readable results", "test report"],
+  "deliverables": ["one clean local commit", "exact changed-file list", "commands and exit codes", "actual provider/model/session evidence"],
+  "acceptance": ["both canonical scenarios are fully equivalent", "all targeted tests pass with non-vacuous assertions", "public reason semantics are documented and serialized", "no keyboard-specific logic and no force inference", "actual route is new-provider/glm-5.3-flash"],
+  "downstream_dependencies": ["CODEX-H08-002 final acceptance", "GLM-H08-021", "CODEX-H08-003"],
+  "rollback": ["revert only the single isolated task commit if differential or legacy regression fails"],
+  "forbidden_scope": ["no push or merge", "no dependency install or Unity upgrade", "no dirty main-worktree edit", "no threshold tuning to hide a semantic mismatch", "no device, patient or clinical claim"]
+}

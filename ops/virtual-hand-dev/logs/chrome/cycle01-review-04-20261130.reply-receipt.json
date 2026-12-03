@@ -1,0 +1,10 @@
+{
+  "exchange_id": "cycle01-review-04-20261130",
+  "destination_thread": "6b07d1fe-ebb0-83ec-a314-1b40fc0f90f6",
+  "observed_finished_at": "2026-11-30T19:42:16+08:00",
+  "source": "Chrome window accessibility view",
+  "reply_state": "回答已完成",
+  "displayed_thinking_duration": "2m 33s",
+  "local_record": "cycle01-review-04-20261130.reply.md",
+  "local_record_scope": "Technical transcript of the observed reply. Some collapsed code blocks were omitted from accessibility text. Backend model and reply ID unavailable."
+}

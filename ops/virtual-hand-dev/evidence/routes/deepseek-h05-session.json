@@ -1,0 +1,19 @@
+{
+  "role": "deepseek",
+  "provider": "tencent-tokenhub",
+  "model": "deepseek-v4.1-flash",
+  "effort": null,
+  "session_id": "session-927ec125-93d5-4ead-b3c6-78204b14ec29",
+  "task_id": "DS-H05-001",
+  "started_at": "2026-11-28T05:33:54.957Z",
+  "ended_at": "2026-11-28T06:13:56.000Z",
+  "status": "SUCCEEDED",
+  "session_created_for_task": true,
+  "goal_reused": false,
+  "source": {
+    "metadata_path": "C:/Users/Ait/.dsh/storages/session_projcache/sessions/session-927ec125-93d5-4ead-b3c6-78204b14ec29.json",
+    "metadata_sha256_at_verification": "6183d2c0964762991b681e74571c7ee2f2e4ab176da5c231f8cb96e6d9ff598f",
+    "event_stream_sha256_at_verification": "1ffda1055006f8402b547909185f9fafd9a68591068e80334b7bd3a32b7ae17b",
+    "accepted_commit": "5d18001"
+  }
+}

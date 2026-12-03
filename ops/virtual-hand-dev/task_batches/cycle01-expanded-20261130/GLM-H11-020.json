@@ -1,0 +1,22 @@
+{
+  "id":"GLM-H11-020","h_module":"H11","phase":"P3-BIMANUAL-COORDINATION-CORE","owner":"glm","spec_version":1,"priority":"P0",
+  "problem":"Build a generic bimanual coordination core for simultaneous ten-finger and two-hand object interaction without keyboard-specific logic.",
+  "current_code":"Per-finger contact exists, but no accepted pair identity, simultaneous event ordering or bimanual ownership core exists.",
+  "dependencies":["GLM-H03-011 ACCEPTED","GLM-H08-014 ACCEPTED","DS-H11-020 ACCEPTED"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h11-bimanual","git_baseline":"Game04 isolated branch from accepted H03/H08 integration base",
+  "targets":{"files":["PLANNED:Assets/VirtualHand/Scripts/Runtime/Interaction/BimanualCoordinator.cs","PLANNED:Assets/VirtualHand/Tests/BimanualCoordinatorTests.cs"],"classes":["BimanualCoordinator"],"functions":["Process","Arbitrate","CancelHand"]},
+  "change_plan":{"add":["coordination state machine and adversarial tests"],"modify":["consume H08 events only"],"preserve":["left/right and finger identity"]},
+  "algorithm":{"method":"timestamp ordered per-hand/per-finger event arbitration with explicit object authority and cancellation","rationale":"Parallel hands must not collapse into a single pointer."},
+  "io":{"inputs":["two-hand Contact/Down/Held/Up/Cancel streams"],"outputs":["ordered bimanual actions and ownership changes"]},
+  "data_contract":{"coordinates":["contact frame declared by H08"],"units":["m, s"],"provenance":["event source retained"],"permissions":["synthetic"]},
+  "steps":["freeze ordering","implement authority","test ten fingers/two objects/shared object/loss","run full tests","report","commit"],
+  "edge_cases":["same timestamp","crossing hands","one hand lost","authority transfer","duplicate Down","late Up"],
+  "experiments":["seeded adversarial event traces"],
+  "tests":{"unit":["ordering and authority invariants"],"integration":["H08 state machine traces"],"visual":["non-keyboard two-hand object PlayMode"]},
+  "metrics":["zero duplicate terminal events","zero identity swaps","deterministic same-time ordering"],
+  "reproduce_commands":["targeted EditMode BimanualCoordinatorTests","full EditMode"],
+  "artifacts":["core","tests","trace evidence"],"deliverables":["generic bimanual core"],
+  "acceptance":["actual GLM route recorded","tests pass","non-keyboard case passes","no key-specific logic"] ,
+  "downstream_dependencies":["GLM-H12-020","H17 paradigms"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no keyboard letters in core","no force claim","no push/merge"]
+}

@@ -1,0 +1,22 @@
+{
+  "id":"GLM-H03-021","h_module":"H03","phase":"P2-MEDIAPIPE-ADAPTER","owner":"glm","spec_version":1,"priority":"P1",
+  "problem":"Implement a Windows CPU MediaPipe hand-landmark adapter with explicit 21-to-26 inference and calibration boundaries.",
+  "current_code":"No MediaPipe package, adapter, calibration or 21-to-26 provenance path exists.",
+  "dependencies":["GLM-H03-011 ACCEPTED","CODEX-H18-020 ACCEPTED","CODEX-H18-021 ACCEPTED"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h03-mediapipe","git_baseline":"Game04 isolated provider-contract base",
+  "targets":{"files":["PLANNED:Assets/VirtualHand/Scripts/Runtime/Tracking/MediaPipeJointSource.cs","PLANNED:Assets/VirtualHand/Tests/MediaPipeJointSourceTests.cs"],"classes":["MediaPipeJointSource"],"functions":["MapLandmarks","Calibrate","Read"]},
+  "change_plan":{"add":["adapter/calibration/replay tests"],"modify":["dependencies only after gate"],"preserve":["measured versus inferred distinction"]},
+  "algorithm":{"method":"map 21 measured landmarks, infer only declared missing joints, then apply calibrated camera-to-tracking transform","rationale":"MediaPipe world landmarks are not room-scale VR truth."},
+  "io":{"inputs":["21 landmarks, handedness, confidence, timestamps, calibration"],"outputs":["neutral 26-slot samples with measured/inferred masks"]},
+  "data_contract":{"coordinates":["camera/world landmarks to declared tracking frame"],"units":["m after explicit scale"],"provenance":["DEVICE_ESTIMATE versus KINEMATIC_INFERENCE"],"permissions":["Apache/MIT notices and model terms"]},
+  "steps":["licence/Windows compatibility proof","adapter","21-to-26 mapping","calibration","CPU replay benchmark","tests/report/commit"],
+  "edge_cases":["left/right flip","multiple hands","occlusion","missing wrist","scale drift","native crash boundary"],
+  "experiments":["synthetic landmark replay at 30/60 fps"],
+  "tests":{"unit":["mapping and provenance"],"integration":["conformance replay"],"visual":["camera test only when available"]},
+  "metrics":["zero inferred-as-measured joints","deterministic calibration replay","latency reported not assumed"],
+  "reproduce_commands":["targeted EditMode MediaPipeJointSourceTests","full EditMode"],
+  "artifacts":["adapter","tests","CPU benchmark"],"deliverables":["MediaPipe adapter baseline"],
+  "acceptance":["actual GLM route recorded","tests pass","Windows/runtime limits documented","no absolute VR pose claim"] ,
+  "downstream_dependencies":["provider comparison","pure-vision typing"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no dependency install before gate","no GPU claim","no push/merge"]
+}

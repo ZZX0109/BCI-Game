@@ -1,0 +1,128 @@
+{
+  "id": "CODEX-H15-003",
+  "parent_task_id": "EXT-FREE-HAND-SANDBOX",
+  "h_module": "H15",
+  "owner": "codex",
+  "spec_version": 1,
+  "priority": "P0",
+  "initial_state": "TODO",
+  "phase": "P0-PRODUCTION-MANUAL-COMPOSER-INGRESS",
+  "problem": "Give FreeHandSandbox a real authorized manual/replay finger and wrist entry through the existing production write path, with a composed control result and unchanged qualified-device contact boundaries.",
+  "current_code": "At 885f5a7 JointCommandComposer.Compose exists in the runtime source, but no live Host or Router caller was found. The older isolated HandJointLab writes through HandRigDriver.SetControls and remains an isolated diagnostic.",
+  "dependencies": [
+    "CODEX-H15-002 ACCEPTED",
+    "GLM-H15-020 ACCEPTED",
+    "CODEX-H02-001 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261202/codex-h15-production-ingress",
+  "git_baseline": "codex/virtual-hand-authorized-manual-ingress@885f5a78d4a706ed5f7273a0da03e4af5cdc6223; clean at planning",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Runtime/Integration/VirtualHandHost.cs",
+      "Assets/VirtualHand/Scripts/Runtime/Input/HandInputRouter.cs",
+      "Assets/VirtualHand/Scripts/Runtime/Control/JointCommandComposer.cs when a minimal public seam is needed",
+      "Assets/VirtualHand/Tests/Editor/AuthorizedManualIngressTests.cs and .meta",
+      "evidence/CODEX-H15-003/**"
+    ],
+    "classes": [
+      "VirtualHandHost",
+      "HandInputRouter",
+      "JointCommandComposer"
+    ],
+    "functions": [
+      "Validate ingress scope and epoch",
+      "Compose",
+      "Route to existing writer exactly once"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "a guarded production-consumable bilateral manual/replay seam and evidence"
+    ],
+    "modify": [
+      "only Codex-owned ingress, source and compose surfaces listed above"
+    ],
+    "preserve": [
+      "current tracking arbitration, contact FSM, grasp coordinator, R19 physics, existing diagnostics and previous source/data contracts"
+    ]
+  },
+  "algorithm": {
+    "method": "Validate the active source, generation and timestamp; feed permitted layers into the existing composer with a measured monotone dt; call the existing Router writer once. Keep manual pose and existing provider identity separate from the contact eligibility verdict.",
+    "rationale": "A sandbox UI must share the production input, source authority and limits used by later consumers. The existing standalone composer has no runtime caller in the selected baseline."
+  },
+  "io": {
+    "inputs": [
+      "two sides × 20 finite controls, 6DoF wrist and explicit source/authorization/epoch/revision",
+      "existing observation eligibility, shared-control contribution and safety limits"
+    ],
+    "outputs": [
+      "resolved pose and joint commands, producer type, per-lane authority, drop/refusal and source counters",
+      "stable production write identity with event lineage"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "existing normalized controls and tracked source wrist context"
+    ],
+    "units": [
+      "metres, seconds, normalized control and normalized quaternion"
+    ],
+    "provenance": [
+      "save MANUAL, REPLAY, DEVICE, INFERENCE, ASSISTANCE and final output as separate lanes"
+    ],
+    "permissions": [
+      "sandbox software lanes require explicit authorization; preserve qualified production contact and object authority"
+    ]
+  },
+  "steps": [
+    "Trace actual Router, IntentSource, composer and Host call sites; freeze an input shape consumed by the current Router lifecycle.",
+    "Allow bilateral continuous controls and independent pose with explicit source/epoch; route existing approved fingerprint of writer ownership.",
+    "Record saturation/refusal, reset composer and clear authority on loss or epoch change, then verify recovery with fresh source identity.",
+    "Add targeted real scene integration through the actual Host/Router write entry and compare manual/replay result and negative controls."
+  ],
+  "edge_cases": [
+    "stale or repeated intent, loss/recovery, source arbitration in the same frame, q/-q, non-finite and out-of-range values, one-side shadow copies, mirrored and held displays"
+  ],
+  "experiments": [
+    "run a manual then replay sequence through the same Host; feed rejected inference, replay and assistance variants; inspect writer count and other-hand crosstalk"
+  ],
+  "tests": {
+    "unit": [
+      "bounds, monotone time, epoch lifecycle, decline reason"
+    ],
+    "integration": [
+      "actual router path writes each hand at most once per tick; validated source lineage and contact eligibility"
+    ],
+    "visual": [
+      "optional scene demonstration derived from same verified inputs"
+    ]
+  },
+  "metrics": [
+    "at most one production writer event per hand per update step; zero authorized contact from forged DEVICE",
+    "accepted frame source and configured aid can be decoded separately; stale epochs produce no command"
+  ],
+  "reproduce_commands": [
+    "focused Unity EditMode and PlayMode regression against exact source SHA, with filter and run receipts frozen before submission"
+  ],
+  "artifacts": [
+    "scoped diff, targeted XML, manual/replay expected output and trace of the actual writer"
+  ],
+  "deliverables": [
+    "clean local commit, input/authority API, test results and sandbox integration guide"
+  ],
+  "acceptance": [
+    "Existing system ingests permitted bilateral continuous control, wrist and replay through its single writer. Negative sources fail closed and diagnostics stay explicitly software-only.",
+    "Test evidence includes actual production source switch, contact declines, stale frames, lost/recovered and command counters with deterministic expected values."
+  ],
+  "downstream_dependencies": [
+    "EXT-FREE-HAND-SANDBOX",
+    "future GLM keyboard/piano/VR adapters"
+  ],
+  "rollback": [
+    "Revert isolated admission response; previous R18/R19 experiments and historic records stay available."
+  ],
+  "forbidden_scope": [
+    "Existing contact, ownership and executor instances remain single and external task-owned files are read-only.",
+    "Existing cycle budget and deadline govern development."
+  ]
+}

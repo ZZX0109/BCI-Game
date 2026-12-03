@@ -1,0 +1,86 @@
+{
+  "version": 567,
+  "items": [
+    {
+      "task": "GLM-H11-020",
+      "reviewed_commit": "1a229c8",
+      "task_version": 4,
+      "interaction": "codex-1413-glm-h11-020",
+      "status_exit": 0,
+      "message_exit": 0,
+      "state": "REWORK",
+      "message_written": true
+    },
+    {
+      "task": "DS-H14-020",
+      "reviewed_commit": "951bd95",
+      "task_version": 4,
+      "interaction": "codex-1413-ds-h14-020",
+      "status_exit": 0,
+      "message_exit": 0,
+      "state": "REWORK",
+      "message_written": true
+    },
+    {
+      "task": "DS-H15-022",
+      "reviewed_commit": "46dad85",
+      "task_version": 7,
+      "interaction": "codex-1413-ds-h15-022",
+      "status_exit": 0,
+      "message_exit": 0,
+      "state": "REWORK",
+      "message_written": true
+    },
+    {
+      "task": "DS-H12-151",
+      "reviewed_commit": "20226dd",
+      "task_version": 6,
+      "interaction": "codex-1413-ds-h12-151",
+      "status_exit": 0,
+      "message_exit": 0,
+      "state": "REWORK",
+      "message_written": true
+    },
+    {
+      "task": "DS-H09-152",
+      "reviewed_commit": "43eb542",
+      "task_version": 6,
+      "interaction": "codex-1413-ds-h09-152",
+      "status_exit": 0,
+      "message_exit": 0,
+      "state": "REWORK",
+      "message_written": true
+    },
+    {
+      "task": "GLM-H01-022",
+      "reviewed_commit": "9359ce6",
+      "interaction": "codex-1413-glm-h01-022",
+      "state": "ACCEPTED",
+      "message_written": true
+    },
+    {
+      "task": "GLM-H07-013",
+      "reviewed_commit": "776cd18",
+      "interaction": "codex-1413-followup-glm-h07-013",
+      "state": "ACCEPTED",
+      "state_exit": 0,
+      "message_written": true
+    },
+    {
+      "task": "DS-H09-020",
+      "reviewed_commit": "8138e1d",
+      "interaction": "codex-1413-followup-ds-h09-020",
+      "state": "ACCEPTED",
+      "state_exit": 0,
+      "message_written": true
+    },
+    {
+      "task": "DS-H10-151",
+      "reviewed_commit": "b959e0e",
+      "interaction": "codex-1413-followup-ds-h10-151",
+      "state": "REWORK",
+      "state_exit": 0,
+      "message_written": true
+    }
+  ]
+}

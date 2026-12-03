@@ -1,0 +1,136 @@
+{
+  "id": "GLM-H17-109",
+  "parent_task_id": "NONE",
+  "h_module": "H17",
+  "phase": "LONG-TERM-V112-109",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P2",
+  "initial_state": "TODO",
+  "planning_status": "PROPOSED_SOURCE_FREEZE_REQUIRED",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "在 Unity 夹娃娃的 IClawInputSource 接缝消费已有授权手输入回放。腕部连续轴控制移动，确认的接触边触发一次抓取，释放跟随真实任务结果。",
+  "current_code": "在 Game02-ClawMachine e00ba55，ClawGameManager.SetInputSource 选择 IClawInputSource.Read，Move 进入 GraspTaskController.SetAim，Grab 进入既有 StartGrab。默认键盘及 PICO 路径保留。",
+  "dependencies": [
+    "GLM-H17-020 ACCEPTED",
+    "GLM-H09-020 ACCEPTED",
+    "EXT-R19-PHYSICAL-GRASP ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H17-020；GLM-H09-020",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h17-109",
+  "git_baseline": "agent/glm-h17-109-claw-adapter@e00ba55a5c532d201c2dd6d12be96518bac76edd; clean dedicated Game02-ClawMachine checkout",
+  "targets": {
+    "files": [
+      "Assets/ClawMachine/Scripts/Input/AuthorizedHandReplayInputSource.cs and .meta",
+      "Assets/ClawMachine/Tests/PlayMode/AuthorizedHandReplayInputTests.cs and .meta",
+      "evidence/GLM-H17-109/**"
+    ],
+    "classes": [
+      "new AuthorizedHandReplayInputSource",
+      "existing IClawInputSource",
+      "existing ClawGameManager"
+    ],
+    "functions": [
+      "Read",
+      "SetInputSource",
+      "existing SetAim and StartGrab from real game loop"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Unity Game02-ClawMachine腕部连续轴、开合抓放"
+    ],
+    "modify": [
+      "Only inspected, task-owned files frozen before READY"
+    ],
+    "preserve": [
+      "public joint-frame/1.0.0 provenance, authority, measurement and assistance separation",
+      "legacy behavior and unrelated user changes"
+    ]
+  },
+  "algorithm": {
+    "method": "Unity Game02-ClawMachine腕部连续轴、开合抓放",
+    "rationale": "Candidate decomposition from the user-supplied v112 extension; exact implementation must be frozen against current source before execution."
+  },
+  "io": {
+    "inputs": [
+      "versioned joint/source/event data appropriate to the capability; freeze exact types and rates before READY"
+    ],
+    "outputs": [
+      "deterministic implementation or reference result plus evidence; freeze exact schema before READY"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "neuralife.virtual-hand.joint-frame/1.0.0 or an explicitly versioned adapter"
+    ],
+    "units": [
+      "SI units/radians unless the inspected provider contract explicitly states and converts otherwise"
+    ],
+    "provenance": [
+      "raw measurement, device estimate, inference, prediction, mirror, preset, assistance and final output remain distinct"
+    ],
+    "permissions": [
+      "no new hardware, dataset, asset or human use without license/access/authorization evidence"
+    ]
+  },
+  "steps": [
+    "根据 885f5a7 已入库的软件接触和腕/物体源记录核对输入字段。若原流不提供所需腕轴，使用已声明软件实验输入和明确授权的测试校准，并分开存档。",
+    "实现有限腕轴、时间/epoch/seq 和抓取去重。只把有效的选定手或显式模式写入 Move/Grab。失追、取消或暂停复位连续量。",
+    "用 SetInputSource 在真实场景验证手轴、一次抓取和合法停止或失败分支。实际 GraspTaskController 状态写入证据，保留原来键盘/设备选择。",
+    "冻结回放来源、包版本、测试指令和结果。"
+  ],
+  "edge_cases": [
+    "missing/invalid/stale input cancels safely without ghost events",
+    "left/right hand and crossed-hand identity remain explicit",
+    "predicted or assisted motion never becomes measured user motion",
+    "blocked hardware/license/ethics paths remain BLOCKED rather than simulated as passed"
+  ],
+  "experiments": [
+    "baseline vs new method on the same versioned input",
+    "failure injection appropriate to the capability",
+    "ablation only where it answers an implementation decision"
+  ],
+  "tests": {
+    "unit": [
+      "模长、非有限输入、重复抓取、失追和换源复位"
+    ],
+    "integration": [
+      "软件回放经真实 game loop 推进，实际抓取成功和回退/拒绝有状态证据。"
+    ],
+    "visual": [
+      "两轴移动、抓取、实体游戏状态反馈"
+    ]
+  },
+  "metrics": [
+    "每个已授权抓取确认仅一条 Grab，重复/失效/暂停 0 条。保留针对性两轴、真实结果和原输入回归。"
+  ],
+  "reproduce_commands": [
+    "PLANNED-FREEZE: exact command, tool version, test filter and output path must replace this marker before READY"
+  ],
+  "artifacts": [
+    "evidence/GLM-H17-109-test-report.md",
+    "evidence/GLM-H17-109-results.json"
+  ],
+  "deliverables": [
+    "Unity Game02-ClawMachine腕部连续轴、开合抓放",
+    "抓取状态与物体交互回归",
+    "source-freeze record and local commit/test receipts"
+  ],
+  "acceptance": [
+    "真实入口和双轴响应有可复算轨迹；成功与拒绝由实际游戏状态决定。回放和真实设备分别声明。",
+    "调用端消费现有确认授权，不导入第二套接触、抓握或虚拟手物权系统。"
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "revert the isolated local commit; do not reset, delete user files, or rewrite accepted history"
+  ],
+  "forbidden_scope": [
+    "只编辑软件 replay adapter 及其测试。保留默认输入、游戏规则、物理执行与设备契约。"
+  ]
+}

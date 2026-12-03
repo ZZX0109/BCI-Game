@@ -1,0 +1,141 @@
+{
+  "id": "CODEX-H12-004",
+  "h_module": "H12",
+  "phase": "P5-SPATIAL-TEXT-END-TO-END-GATE",
+  "owner": "codex",
+  "spec_version": 1,
+  "priority": "P2",
+  "problem": "Implement the grouped A-Z and continuous-text acceptance ladder over generic contact events.",
+  "current_code": "No end-to-end gate proves the virtual keyboard is a consumer rather than a keyboard-specific hand core.",
+  "dependencies": [
+    "GLM-H12-020 ACCEPTED",
+    "CODEX-H12-002 ACCEPTED",
+    "CODEX-H12-003 ACCEPTED",
+    "CODEX-H11-001 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/codex-h12-004",
+  "git_baseline": "Use a dedicated isolated Codex task branch from the latest accepted dependency head or a temporary copied control root for control-plane drills.",
+  "targets": {
+    "files": [
+      "PLANNED:tools/virtual_hand/check_text_entry_e2e.py",
+      "PLANNED:tests/virtual_hand/test_codex_h12_004.py",
+      "PLANNED:evidence/CODEX-H12-004.md",
+      "PLANNED:evidence/CODEX-H12-004-results.json"
+    ],
+    "classes": [
+      "TextEntryAcceptanceGate"
+    ],
+    "functions": [
+      "evaluate_text",
+      "audit_core",
+      "compare_nonkeyboard"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "independent gate or control implementation, adversarial fixtures, tests and machine-readable evidence"
+    ],
+    "modify": [
+      "only scoped files named by the immutable task specification"
+    ],
+    "preserve": [
+      "frozen contracts, role boundaries, current cycle deadline and accepted candidate branches"
+    ]
+  },
+  "algorithm": {
+    "method": "Evaluate deterministic text fixtures and scan the core for forbidden letter poses or fixed sequences, then replay a non-keyboard object.",
+    "rationale": "Codex must perform real integration, evidence validation and failure injection rather than only dispatching other models."
+  },
+  "io": {
+    "inputs": [
+      "accepted candidate artifacts, canonical fixtures, redacted receipts or copied control state as applicable"
+    ],
+    "outputs": [
+      "deterministic PASS/FAIL/BLOCKED result with exact evidence and refusal reason"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "H18 canonical or explicitly declared control-plane domain"
+    ],
+    "units": [
+      "SI units and declared clock domains where applicable"
+    ],
+    "provenance": [
+      "candidate, reference, replay and synthetic evidence remain distinct"
+    ],
+    "permissions": [
+      "local isolated code, synthetic fixtures and redacted operational metadata only"
+    ]
+  },
+  "steps": [
+    "verify dependencies and create a clean isolated baseline",
+    "implement the independent gate or control tool",
+    "build adversarial mutations and failure-injection fixtures",
+    "run targeted tests and task-chain integration checks",
+    "group compatible candidates and run broad regression only after 3-to-5 completed tasks or a frozen-contract change",
+    "write machine-readable evidence and one reviewable local commit"
+  ],
+  "edge_cases": [
+    "modifier",
+    "correction",
+    "two-hand concurrency",
+    "tracking loss",
+    "layout change"
+  ],
+  "experiments": [
+    "nominal accepted candidate",
+    "at least three adversarial mutations",
+    "dependency or evidence absence refusal"
+  ],
+  "tests": {
+    "unit": [
+      "schema, invariant and mutation tests"
+    ],
+    "integration": [
+      "cross-candidate or copied-control-state verification at the logical checkpoint"
+    ],
+    "visual": [
+      "no human or device claim; UI evidence only when explicitly required"
+    ]
+  },
+  "metrics": [
+    "CER/WPM/KSPC exact on fixtures",
+    "finger confusion only with truth",
+    "non-keyboard replay passes same stack"
+  ],
+  "reproduce_commands": [
+    "targeted tests for CODEX-H12-004",
+    "one grouped broad regression after 3-to-5 compatible task candidates"
+  ],
+  "artifacts": [
+    "gate or control implementation",
+    "adversarial fixtures",
+    "machine-readable result",
+    "review report"
+  ],
+  "deliverables": [
+    "one clean local commit with exact commands, exit codes and candidate SHAs"
+  ],
+  "acceptance": [
+    "independent expectations are not copied from the candidate implementation",
+    "targeted tests pass",
+    "broad regression is checkpointed rather than repeated after every small task",
+    "no route, device, clinical or execution evidence is inferred"
+  ],
+  "downstream_dependencies": [
+    "CODEX-H17-002",
+    "CODEX-INTEGRATION-001"
+  ],
+  "rollback": [
+    "keep the task branch isolated and revert only this task commit if admission fails"
+  ],
+  "forbidden_scope": [
+    "no push or merge",
+    "no dependency install or Unity upgrade",
+    "no dirty main-worktree edit",
+    "no cycle extension or budget expansion",
+    "no secret extraction",
+    "no human/device/clinical claim"
+  ]
+}

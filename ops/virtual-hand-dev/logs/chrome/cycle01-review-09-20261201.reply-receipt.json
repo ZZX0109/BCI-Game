@@ -1,0 +1,11 @@
+{
+  "exchange_id": "cycle01-review-09-20261201",
+  "destination_thread": "6b07d1fe-ebb0-83ec-a314-1b40fc0f90f6",
+  "observed_finished_at": "2026-12-01T06:58:00+08:00",
+  "timestamp_precision": "local minute of verification",
+  "source": "Chrome accessibility view and visible sections",
+  "reply_state": "回答已完成",
+  "displayed_thinking_duration": "2m 14s",
+  "local_record": "cycle01-review-09-20261201.reply.md",
+  "local_record_scope": "Technical summary of the observed reply. Later sections checked in rendered UI; no backend model or reply metadata."
+}

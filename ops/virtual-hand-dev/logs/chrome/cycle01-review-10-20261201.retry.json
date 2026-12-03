@@ -1,0 +1,9 @@
+{
+  "exchange_id": "cycle01-review-10-20261201",
+  "first_send_observed": "2026-12-01T09:05:00+08:00",
+  "first_failure": "消息流中的错误",
+  "retry_marker": "cycle01-review-10-20261201-retry",
+  "retry_observed_at": "2026-12-01T09:10:43+08:00",
+  "browser_display": "5.6 Pro, level 5 of 5, GPT-5.6 Sol; model unchanged",
+  "retry_status": "SENT_AWAITING_REPLY"
+}

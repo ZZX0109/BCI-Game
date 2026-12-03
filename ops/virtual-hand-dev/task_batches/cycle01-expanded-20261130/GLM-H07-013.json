@@ -1,0 +1,22 @@
+{
+  "id":"GLM-H07-013","h_module":"H07","phase":"P2-TRACKING-STABILITY-INTEGRATION","owner":"glm","spec_version":1,"priority":"P0",
+  "problem":"Integrate provider-neutral jitter, validity loss and reacquisition handling into the Unity frame seam with replay evidence.",
+  "current_code":"H03 exposes frames but no accepted Unity stability/loss policy exists.",
+  "dependencies":["GLM-H03-011 ACCEPTED","DS-H07-001 ACCEPTED","DS-H07-021 ACCEPTED or explicitly skipped by Codex"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h07-stability","git_baseline":"Game04 isolated branch from accepted H03 seam",
+  "targets":{"files":["PLANNED:Assets/VirtualHand/Scripts/Runtime/Tracking/TrackingStabilityFilter.cs","PLANNED:Assets/VirtualHand/Tests/TrackingStabilityFilterTests.cs"],"classes":["TrackingStabilityFilter"],"functions":["Update","Lose","Reacquire"]},
+  "change_plan":{"add":["filter/state machine/replay tests"],"modify":["frame seam integration only"],"preserve":["raw samples and provenance"]},
+  "algorithm":{"method":"selected causal filter plus explicit validity/loss/reacquisition state machine","rationale":"Smoothing may not fabricate measured data through occlusion."},
+  "io":{"inputs":["timestamped frames and validity"],"outputs":["filtered frames and explicit state"]},
+  "data_contract":{"coordinates":["canonical frame"],"units":["m, quaternion, s"],"provenance":["DEVICE_ESTIMATE and FILTERED separate"],"permissions":["synthetic replay"]},
+  "steps":["port accepted equations","implement states","add 60/90/120Hz replay","targeted/full tests","report","commit"],
+  "edge_cases":["zero/negative dt","q/-q","1-10 frame loss","one-hand loss","reacquisition spike","source switch"],
+  "experiments":["raw versus selected filter on accepted seeds"],
+  "tests":{"unit":["formula and state transitions"],"integration":["H03 replay frames"],"visual":["none"]},
+  "metrics":[">=30% stationary jitter reduction","<=2 frame added lag","zero measured labels during loss"],
+  "reproduce_commands":["targeted EditMode TrackingStabilityFilterTests","full EditMode"],
+  "artifacts":["source","tests","replay report"],"deliverables":["Unity stability pipeline"],
+  "acceptance":["actual GLM route recorded","tests pass","loss never relabelled as measured"],
+  "downstream_dependencies":["H12 typing","H09 contact"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no device performance claim","no package install","no push/merge"]
+}

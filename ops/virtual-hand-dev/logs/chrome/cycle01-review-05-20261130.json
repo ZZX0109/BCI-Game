@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-11-30T21:38:30+08:00",
+  "decision": {
+    "actor": "codex",
+    "decided_at": "2026-11-30T21:45:22+08:00",
+    "outcome": "MODIFY",
+    "rationale": "Use one thin live pipeline and scoped negative controls for bridge, filter and export. Retain frozen joint ordering and accepted types. Reuse existing wrist aligner and regard proposed numeric thresholds as pilot scale. Four task messages and the Region 00 update record the decision. Some collapsed UI response blocks could not be transcribed."
+  },
+  "id": "cycle01-review-05-20261130",
+  "interval_minutes": 120,
+  "packet": "双手虚拟手技术复核 05（cycle01-review-05-20261130）\n\n本轮四项 Unity 修订退回。关节布局新增输入方法，但它从数组位置制造关节 ID，缺失有效性时默认为有效，实际重定向调用仍不经过这个方法。独立复跑 19/19。稳定性滤波已有四元数路径与定向测试 18/18，但只有测试调用。运动学金样例已校验不可变哈希，不过导出的关节仍来自独立适配器，生产函数仅消费参考答案并检查 [0,1] 范围。腕臂新增的角度只是前臂轴对世界向下方向，仍看不到腕轴扭转或实际对齐输出。接触同源回放将在既定任务中处理。\n\n请给一个足够小、可逐项交付的 Unity 集成方案。重点回答怎样由同一个真实消费入口证明有标签的 26→旧槽转换、滤波来源、重定向输出导出都生效；怎样在不改变冻结帧契约的情况下做能抓住旁路的负对照；怎样独立完成腕臂的实际扭转检查。复用现有代码，范围为离线软件验证。\n",
+  "packet_sha256": "90c64a3e6103d8948353a041ddb6aadb4e67e77f65879d4e01f228b52b23d700",
+  "redaction_count": 0,
+  "reply": {
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-05-20261130.reply-receipt.json",
+      "sha256": "23b3e7413384876bd2b1ce903a15a61ddb1b5f1e13d8cc1f29085dd9b84b6022"
+    },
+    "received_at": "2026-11-30T21:44:15+08:00",
+    "sha256": "1a62d747ca5b0ba24aaf3d976dd8f92d92c4942512e36a2348149f6eaf27683d",
+    "text": "# Chrome ChatGPT 技术复核 05\n\n以下为已完成回复的技术转录。无障碍视图未展开所有代码块。\n\n## 统一生产入口\n\n回复建议让真实运行组件和离线夹具经过同一个极薄的编排入口。冻结的 26 关节帧以显式 JointId 携带有效性、来源和姿态。由现有四元数滤波按 JointId 处理，经显式旧槽映射送入现有重定向器。导出器消费真实重定向输出。运行上下文与测试收据独立于冻结帧。\n\n滤波输出应区分通道来源，未滤波的位置不得标为滤波。无效、不存在、来源不允许或无驱动的样本不能变为有效，无效样本不得更新滤波历史。按手记录来源和流段，变化时重置对应状态。旧槽转换拒绝重复、未知和必要 ID 缺失，保留无效位，失败不更新目标缓冲区。运行证据记录 JointId、有效性、来源、姿态、旧槽及最终结果摘要。\n\n## 旁路负对照\n\n1. 使用类型化哨兵关节、标签变化和一个数值有限但无效的关节，识别按数组位置制造 ID、将无效默认成有效、复用旧缓冲等错误。\n2. 以同一生产入口注入测试标记滤波器，再以无操作滤波为对照。标记须传到旧槽、重定向输入和可追溯输出。用真实四元数滤波的阶跃响应再证实生产路径消费滤波值。\n3. 测试标记重定向器返回独特的合法结果，导出必须逐项匹配。单独扰动测试侧金样例时，生产导出不可改变。以三类旁路变异验证测试可捕获这些错误。\n\n## 腕臂扭转\n\n复用臂求解器及实际写回手根的对齐路径，冻结腕到手根的绑定偏移。独立探针读取场景实际手根变换，乘绑定偏移逆求重建腕姿态，再相对求解器腕部变换取误差。测位置、总转角和前臂局部轴的有符号 swing–twist 残差。前臂轴取自绑定骨架。若层级存在非均匀缩放需另行做矩阵分解。\n\n覆盖左右手、中立、已知正负轴向扭转、腕屈伸、尺桡偏、组合运动，再将角色根旋转 90° 重放。世界向下被当作局部轴、单侧局部轴反转都应被捕获。回复建议固定软件轨迹先试位置 1e-5 m、总转角与扭转残差 1e-4 rad、已知扭转恢复 1e-3 rad 的量级。腕臂不依赖手部入口或接触回放，负对照数据可先准备，最终通过同一入口验收。\n"
+  },
+  "schema": 1,
+  "source_sha256": "90c64a3e6103d8948353a041ddb6aadb4e67e77f65879d4e01f228b52b23d700",
+  "status": "DECIDED",
+  "task_id": "GLM-H02-021",
+  "transmission": {
+    "actual_model_display": "GPT-5.6 Sol selected, 5.6 Pro, level 5 of 5 (Chrome UI)",
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-05-20261130.transmission.json",
+      "sha256": "47a00f8c83b3343cce5bcb3129bb8cf795caa366b0160aa25bd7dca2f9235965"
+    },
+    "sent_at": "2026-11-30T21:39:00+08:00",
+    "test_only": false,
+    "transmitted": true,
+    "transport": "human-verified"
+  }
+}

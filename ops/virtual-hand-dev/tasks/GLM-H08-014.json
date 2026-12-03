@@ -1,0 +1,22 @@
+{
+  "id":"GLM-H08-014","h_module":"H08","phase":"P2-FINGER-CONTACT-CORE","owner":"glm","spec_version":1,"priority":"P0",
+  "problem":"Implement a keyboard-agnostic bimanual ten-finger Contact/Down/Held/Up/Cancel software state machine with explicit provenance and tracking-loss behavior.",
+  "current_code":"Game04 has task-specific interaction paths but no verified pure per-finger generic event core with hysteresis, object switching and Cancel semantics.",
+  "dependencies":["GLM-H01-001 ACCEPTED; independent of pending H02 BeginMarker documentation review"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h08-contact-core","git_baseline":"agent/glm-h08-contact-core@441de465; isolated clean worktree",
+  "targets":{"files":["PLANNED:Assets/VirtualHand/Scripts/Runtime/Interaction/FingerContactEvent.cs","PLANNED:Assets/VirtualHand/Scripts/Runtime/Interaction/FingerContactStateMachine.cs","PLANNED:Assets/VirtualHand/Tests/FingerContactStateMachineTests.cs"],"classes":["FingerContactEvent","FingerContactStateMachine"],"functions":["Step","CancelHand","Reset"]},
+  "change_plan":{"add":["pure contact event types/state machine/tests/evidence"],"modify":["no existing router or task controller"],"preserve":["keyboard independence","left/right and finger identity","truth-source separation"]},
+  "algorithm":{"method":"per hand+finger+object deterministic Schmitt-trigger state machine with monotonic sequence, enter/exit hysteresis, debounce and explicit loss Cancel","rationale":"Generic events must precede keyboard or rehabilitation consumers."},
+  "io":{"inputs":["hand/finger/object, signed distance, point, normal, monotonic time, validity, truth source"],"outputs":["Contact/Down/Held/Up/Cancel events with sequence and provenance"]},
+  "data_contract":{"coordinates":["caller-declared frame; no hidden transform"],"units":["metres, seconds, normalized normal"],"provenance":["engine collision, external truth, inferred contact kept distinct"],"permissions":["synthetic software fixtures only"]},
+  "steps":["confirm route/baseline","implement new isolated core","add exhaustive tests","run targeted and full EditMode","write report","single local commit"],
+  "edge_cases":["ten simultaneous fingers","two hands same object","same-frame idempotence","object switch","tracking loss","out-of-order time","non-finite inputs"],
+  "experiments":["plane and sphere non-keyboard fixtures","jitter around enter/exit thresholds","loss/reacquisition"],
+  "tests":{"unit":["event order, debounce, hysteresis, idempotence, Cancel"],"integration":["full EditMode no new regression"],"visual":["not required"]},
+  "metrics":["zero duplicate Down","each Down has at most one Up or Cancel","left/right isolation","zero keyboard-specific symbols"],
+  "reproduce_commands":["git status --porcelain=v2 --branch","Unity EditMode targeted tests","Unity full EditMode suite"],
+  "artifacts":["source/tests","evidence/GLM-H08-014-test-report.md"],"deliverables":["generic event core","tests","single commit"],
+  "acceptance":["exact GLM route","all targeted tests pass","no full-suite new regression","loss emits Cancel not fabricated Up","no force/clinical claim"],
+  "downstream_dependencies":["DS-H08-001 parity","H12 typing","H17 rehabilitation consumers"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no existing router integration","no keyboard letters","no dependency install","no push/merge","no main worktree edit"]
+}

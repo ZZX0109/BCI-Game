@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "generated_at": "2026-11-30T10:49:19+08:00",
+  "scope": "workspaces needed by the first executable task chain",
+  "selection_policy": "IN_PROGRESS, then REWORK, then dependency-satisfied TODO; REVIEW_PENDING/ACCEPTED/BLOCKED/FAILED are skipped",
+  "checks": {
+    "shared_blackboard": {
+      "path": "blackboard.md",
+      "version": 19,
+      "human_projection_consistent": true,
+      "strict_role_auth": "PROVISIONED"
+    },
+    "glm_immediate": [
+      {
+        "task_id": "GLM-H08-014",
+        "state": "IN_PROGRESS",
+        "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h08-contact-core",
+        "exists": true,
+        "git_head": "3f7536e584c554fe00cae631cdfbf9724e90162d",
+        "status_porcelain": "",
+        "result": "PASS"
+      },
+      {
+        "task_id": "GLM-H02-003",
+        "state": "REWORK",
+        "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261128/glm-h02-joint-contract",
+        "exists": true,
+        "git_head": "441de465208e50324afc7b3ff8788e85331baf9e",
+        "status_porcelain": "",
+        "result": "PASS"
+      }
+    ],
+    "deepseek_chain": [
+      {"task_id": "DS-H05-002", "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h05-golden-fixtures", "git_head": "7463ccd2798ad41a2e494155e4af152eeec3efb1", "clean": true},
+      {"task_id": "DS-H07-001", "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h07-stability", "git_head": "3410a96b5b4e3e83ca13828e2aa74813d2f84d63", "clean": true},
+      {"task_id": "DS-H08-001", "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h08-contact", "git_head": "9824d7c52b1715e6085bb503c38ae6f28d5d793b", "clean": true},
+      {"task_id": "DS-H12-001", "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h12-metrics", "git_head": "4bfce602032da345e75c6f571271b72446d44f1f", "clean": true},
+      {"task_id": "DS-H15-001", "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h15-synergy", "git_head": "86cc6c31c830ac4b24d5664869641cc789e5dffe", "clean": true}
+    ],
+    "deferred_workdirs": {
+      "status": "NOT_REQUIRED_UNTIL_DEPENDENCIES_ACCEPTED",
+      "tasks": ["GLM-H02-011", "GLM-H18-012", "CODEX-H05-002", "CODEX-H08-002", "CODEX-H12-002", "CODEX-INTEGRATION-001"],
+      "policy": "Codex provisions or freezes the correct accepted integration base before these tasks become executable."
+    },
+    "manual_role_gateways": {
+      "glm": {"command": "powershell -File bin/glm-blackboard.ps1 status", "exit_code": 0},
+      "deepseek": {"command": "powershell -File bin/deepseek-blackboard.ps1 status", "exit_code": 0},
+      "plaintext_token_persisted": false
+    }
+  }
+}

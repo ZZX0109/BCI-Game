@@ -1,0 +1,22 @@
+{
+  "id":"GLM-H12-020","h_module":"H12","phase":"P5-SPATIAL-KEYBOARD-BASELINE","owner":"glm","spec_version":1,"priority":"P1",
+  "problem":"Build a spatial keyboard consumer of generic contact events for A-Z, two-hand concurrency and continuous text while keeping keyboard logic out of the tracking/contact core.",
+  "current_code":"No accepted spatial keyboard or unified CER/WPM/KSPC evidence path exists.",
+  "dependencies":["GLM-H11-020 ACCEPTED","GLM-H13-020 ACCEPTED","DS-H12-001 ACCEPTED","CODEX-H12-002 ready"],
+  "workdir":"C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h12-spatial-keyboard","git_baseline":"Game04 isolated accepted interaction base",
+  "targets":{"files":["PLANNED:Assets/VirtualHand/Scripts/Runtime/Interaction/SpatialKeyboardController.cs","PLANNED:Assets/VirtualHand/Tests/SpatialKeyboardControllerTests.cs","PLANNED:Assets/VirtualHand/Tests/PlayMode/SpatialKeyboardPlayModeTests.cs"],"classes":["SpatialKeyboardController"],"functions":["Consume","CommitKey","CancelKey"]},
+  "change_plan":{"add":["keyboard consumer/layout/tests"],"modify":["no generic contact core"],"preserve":["generic events and HID/visual truth separation"]},
+  "algorithm":{"method":"map canonical Down/Up/Cancel to layout keys with debounce, per-finger identity and independent metrics logging","rationale":"Typing validates the generic pipeline without defining it."},
+  "io":{"inputs":["canonical finger events and layout"],"outputs":["text events and metric logs"]},
+  "data_contract":{"coordinates":["keyboard-local surfaces"],"units":["m, s"],"provenance":["virtual contact truth distinct from HID and pure vision"],"permissions":["synthetic text"]},
+  "steps":["freeze layout/events","implement consumer","A-Z/two-hand/repeat/cancel tests","continuous text PlayMode","metrics export","report/commit"],
+  "edge_cases":["two simultaneous keys","held repeat","slide","same key two fingers","loss Cancel","backspace/space"],
+  "experiments":["A-Z","fixed phrases","high-overlap bimanual traces"],
+  "tests":{"unit":["event-to-key semantics"],"integration":["H11/H13 streams and H12 metrics"],"visual":["PlayMode keyboard"]},
+  "metrics":["CER/WPM/KSPC reproducible","zero duplicate commits","per-finger confusion only with truth"],
+  "reproduce_commands":["targeted EditMode SpatialKeyboardControllerTests","PlayMode SpatialKeyboardPlayModeTests","full tests"],
+  "artifacts":["controller","layout","tests","metric logs"],"deliverables":["spatial keyboard baseline"],
+  "acceptance":["actual GLM route recorded","A-Z and continuous text pass","two-hand concurrent cases pass","generic layers contain no letters"] ,
+  "downstream_dependencies":["pure-vision typing","full-paradigm acceptance"],"rollback":["revert isolated commit"],
+  "forbidden_scope":["no scripted key sequence","no HID claim","no clinical claim","no push/merge"]
+}

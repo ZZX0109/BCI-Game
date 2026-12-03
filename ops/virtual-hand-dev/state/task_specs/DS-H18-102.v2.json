@@ -1,0 +1,151 @@
+{
+  "id": "DS-H18-102",
+  "parent_task_id": "NONE",
+  "h_module": "H18",
+  "phase": "LONG-TERM-V112-102",
+  "owner": "deepseek",
+  "spec_version": 2,
+  "priority": "P2",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_FROZEN_READY",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "人体手到灵巧手仿真重定向、接触及轨迹导出基准",
+  "current_code": "冻结基线已包含 public26 joint registry、资源许可门、参考运动学与已验收多指约束 IK；尚无机器人专属模型、接触映射或轨迹导出器。",
+  "dependencies": [
+    "DS-H05-022 ACCEPTED at 40b7b4b542da96a2d4d4f5239ef73f6f4e1e39f4",
+    "CODEX-H18-020 ACCEPTED at d41abe7e614dfe300d85007029caa6481c425055"
+  ],
+  "raw_planning_dependencies": "DS-H05-022；CODEX-H18-020",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h18-102",
+  "git_baseline": "agent/deepseek-h18-102-retargeting@7a0ec574e5e5dd8a1d512995622f3a03fad0f74d; clean; merge parents d41abe7e614dfe300d85007029caa6481c425055 + 40b7b4b542da96a2d4d4f5239ef73f6f4e1e39f4; tree e19d64cc642884a93cebd96957d6e2783004c272",
+  "targets": {
+    "files": [
+      "research/virtual_hand/retargeting_benchmark.py",
+      "research/virtual_hand/test_ds_h18_102.py",
+      "research/virtual_hand/fixtures/h18_retargeting/*.json",
+      "research/virtual_hand/results/DS-H18-102.json",
+      "research/virtual_hand/DS-H18-102.md"
+    ],
+    "classes": [
+      "RetargetingProfile",
+      "DexterousRetargeter",
+      "RetargetingResult"
+    ],
+    "functions": [
+      "load_profile",
+      "retarget_frame",
+      "evaluate_trajectory",
+      "export_trajectory"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "task-owned deterministic retargeting benchmark, synthetic profiles, tests, result JSON and limitations report"
+    ],
+    "modify": [
+      "only the frozen task-owned research files listed above"
+    ],
+    "preserve": [
+      "public joint-frame/1.0.0 provenance, authority, measurement and assistance separation",
+      "accepted joint registry, licence gate, reference kinematics and constrained IK",
+      "legacy behavior and unrelated user changes"
+    ]
+  },
+  "algorithm": {
+    "method": "Map versioned human-hand public26 joints into a declared synthetic dexterous-hand profile, solve bounded joint targets with the accepted constrained-IK primitives, retain explicit contact identities, and export a deterministic trajectory with refusals and residuals.",
+    "rationale": "The frozen dependencies provide joint identity, licence gates and constrained kinematics. This task adds only the missing, independently testable retargeting benchmark without inventing a second Unity control path."
+  },
+  "io": {
+    "inputs": [
+      "versioned public26 joint frames with hand, source, epoch, revision and timestamp",
+      "task-owned synthetic dexterous-hand profiles whose axes, limits, units and contact sites are explicit"
+    ],
+    "outputs": [
+      "bounded simulated joint targets, retained contact mapping, trajectory records, residuals and typed refusals",
+      "deterministic JSON results separated into input, inferred target and final simulated output lanes"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "neuralife.virtual-hand.joint-frame/1.0.0 plus a versioned synthetic robot-profile frame adapter"
+    ],
+    "units": [
+      "metres, seconds and radians; every profile declares axis and handedness"
+    ],
+    "provenance": [
+      "raw measurement, replay, inference, retargeted command, assistance and final simulated output remain distinct"
+    ],
+    "permissions": [
+      "internal synthetic simulation profiles only; unapproved real robot models, assets, datasets and hardware are refused"
+    ]
+  },
+  "steps": [
+    "Verify the clean frozen merge baseline and exact accepted dependency ancestry.",
+    "Define the smallest versioned synthetic retargeting profile and typed refusal contract.",
+    "Implement bounded per-frame retargeting, contact identity preservation and deterministic trajectory export.",
+    "Add closed-form, mutation, unreachable, stale, hand-swap and missing-joint tests without installing dependencies.",
+    "Run the targeted suite, emit machine-readable results and limitations, create one local commit, then transition to REVIEW_PENDING."
+  ],
+  "edge_cases": [
+    "missing, invalid, stale or non-monotone input",
+    "left/right hand swap and mirrored axes",
+    "unreachable target, joint-limit conflict and contact-map mismatch",
+    "unknown or unlicensed robot profile",
+    "predicted or assisted motion presented as measurement"
+  ],
+  "experiments": [
+    "identity profile and analytically solvable bounded profiles",
+    "scale, axis, missing-contact and unreachable-target mutations",
+    "same input replayed twice to prove deterministic export"
+  ],
+  "tests": {
+    "unit": [
+      "profile validation, units, axes, joint bounds, contact identity, typed refusals and deterministic JSON"
+    ],
+    "integration": [
+      "read accepted public26 registry and constrained-IK dependency contracts from the frozen baseline"
+    ],
+    "visual": [
+      "optional derived plots are simulation-only and are not acceptance evidence for real hardware"
+    ]
+  },
+  "metrics": [
+    "joint residual in radians, contact-position residual in metres, limit violations, refusal counts and explicit denominators",
+    "zero claim of real-device, human or clinical performance"
+  ],
+  "reproduce_commands": [
+    "python -B -X dev -W error::ResourceWarning -m unittest research.virtual_hand.test_ds_h18_102 -v"
+  ],
+  "artifacts": [
+    "research/virtual_hand/results/DS-H18-102.json",
+    "research/virtual_hand/DS-H18-102.md",
+    "exact changed-file list, test command, exit code and local commit SHA"
+  ],
+  "deliverables": [
+    "deterministic retargeting implementation, synthetic profiles, tests and trajectory exporter",
+    "simulation metrics and failure record with source/permission labels",
+    "one task-scoped clean local commit and reproducible receipts"
+  ],
+  "acceptance": [
+    "Actual approved DeepSeek V4.1 Flash route and session are recorded; all targeted tests pass from the frozen baseline.",
+    "Only approved synthetic profiles are used; unlicensed or unknown models are typed-refused; simulated residuals are never presented as real robot performance.",
+    "Codex independently confirms exact ancestry, files, contracts, deterministic output and no forbidden-scope change."
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external licence/hardware gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later simulation integration"
+  ],
+  "rollback": [
+    "revert the isolated local task commit; the frozen merge baseline remains available and accepted histories are not rewritten"
+  ],
+  "forbidden_scope": [
+    "no push or merge beyond the already frozen local dependency baseline",
+    "no dependency installation or Unity upgrade",
+    "no main-worktree or Unity production edit",
+    "no real robot model, asset, dataset or hardware without separate licence/access authorization",
+    "no human/FES/clinical/robot-hardware action",
+    "no simulated result presented as real measurement or real-device performance"
+  ]
+}

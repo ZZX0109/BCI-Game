@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-01T02:44:58+08:00",
+  "decision": {
+    "actor": "codex",
+    "decided_at": "2026-12-01T02:51:36+08:00",
+    "outcome": "MODIFY",
+    "rationale": "Reuse accepted H03 two-hand polling with one typed bridge, preserve frozen canonical rejection, drive expiry from one independent monotonic arrival clock, and add stale-display cases to existing offline contact eligibility task. Production gating stays behind H04 and H08 integration dependencies. Evidence evidence/automation/cycle01-review-07-decision.md."
+  },
+  "id": "cycle01-review-07-20261201",
+  "interval_minutes": 120,
+  "packet": "# cycle01-review-07-20261201\n\nNeuralife 双手虚拟手增量复核，限 Unity 离线软件验证。保留冻结公开帧、来源及控制权契约，无设备或临床结论。\n\n已验收：逐指接触状态机与差分门。实际 Unity 导出定向 3/3，独立 comparator 14/14。两份带 SHA-256 的同源输入由 Unity 和独立冻结 Python oracle 消费，输出与冻结参考比较 8/8 零差异。按住/释放 full/edge 各 7/4 事件，物体切换 3/2，含 OBJECT_SWITCH Cancel。此范围只到事件语义，尚未验证生产控制权门。\n\n仍须返工：26→27 适配新增显式 ID，独立 23/23，但合成 Step 的实际调用只在测试，所谓双手只送右边。已验收的 H03 提供者另有正式逐手 TryGetJoints 轮询，本分支没有用它。来源仲裁独立 21/21，但目前只在测试调用；所谓到达钟是接受次数，所有流静默时永远不超时，秒数被换成计数，旧路径仍混用两个时钟域。稳定滤波和实际骨架证据仍按第六轮返工。DeepSeek 原生调用反复在共享任务写锁被工作区沙箱拦截，本次没有算法新交付。\n\n请按当前证据提出三个最小步骤：① 用既有 H03 正常生产轮询接唯一 26→27 桥，明确左右和下游观测如何证明绕不过去；② 用独立推进的单调到达时间，在全静默和重复帧压力下产生同一超时，定义一次 Lost/Recovered 与持续显示的区别；③ 逐指接触差分已验收后，下一项可并行的离线工作与生产接触权限接线的先后关系，写出一个会失败的反例。请尽量复用现有代码与任务，不新增依赖或改公共字段。可附支持具体 API 选择的一手资料，区分本地工程推断。\n",
+  "packet_sha256": "a759475347e070486b11e8b441abf76b24a9e870dc4873a2abbf6168cb7e752e",
+  "redaction_count": 0,
+  "reply": {
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-07-20261201.reply-receipt.json",
+      "sha256": "7b5b96275469e1797629bdb8dc3b4cf66e9b1829f2fabfd8fb4445778f50293e"
+    },
+    "received_at": "2026-12-01T02:50:00+08:00",
+    "sha256": "a7eee3610ef56a78eafc2b5056f780f5516cb8bc463378f801b9d76e79740ba7",
+    "text": "# Chrome ChatGPT 第七轮实际回复记录\n\n交换 cycle01-review-07-20261201。网页显示回答已完成，思考 1m 57s。本记录整理实际回复的关键工程决策，不包含逐字排版和部分表格。\n\n1. **P0 H03 生产轮询接唯一 Typed 26→Legacy 27 桥。** 复用现有逐手 TryGetJoints 环节，不新增生产轮询。双手输入各用独立哨兵，在旧槽、FillControls 输入和 HandRigDriver 读取点观测。顺序设计应以声明 ID 为准；验证错标或非法输入不会按数组位置接受，有限但无效姿态不能默认升为有效。检测旧 builder 的生产调用次数，避免加一个测试入口便宣称真实链路。\n2. **P0 生产仲裁与超时。** 以可注入单调时间比较最近一次有效接受的到达时点和现在，时钟在全静默时仍运行。重复、乱序和错误源不能更新接受时间。现有权威状态机独立产生一次 Lost 与新样本合格后一次 Recovered。无驱动权限时可以保留上次显示。\n3. **P1 可并行准备接触权限矩阵。** 用现有状态机和冻结 oracle，门禁只在必要关节有效、新鲜、来源和段匹配、授权 Live 时允许驱动。负例是在已接触后停止追踪，旧显示仍落在目标内部，超时取消一次，之后不得有 Held、Contact、Up 或自动延续。每指必要关节单独核对。离线准备可并行，实际接线等待正常生产桥和权威仲裁证据。复用现有入口、滤波和状态机，避免两个权威时间或状态写入者。\n4. **API 参考。** 网页列出 Unity 双精度 realtime 及 Microsoft Stopwatch.GetTimestamp 和 Frequency。网页把 API 参考与项目生产链证据分开。\n\n完整回复在指定 ChatGPT 会话。后台模型元数据未暴露。\n"
+  },
+  "schema": 1,
+  "source_sha256": "a759475347e070486b11e8b441abf76b24a9e870dc4873a2abbf6168cb7e752e",
+  "status": "DECIDED",
+  "task_id": "GLM-H13-021",
+  "transmission": {
+    "actual_model_display": "GPT-5.6 Sol selected, 5.6 Pro, level 5 of 5 (Chrome UI)",
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-07-20261201.transmission.json",
+      "sha256": "e1c0e6a7191d7389193f1e0593082eb6b7fdcde787b1cff19121efb716b2c188"
+    },
+    "sent_at": "2026-12-01T02:46:00+08:00",
+    "test_only": false,
+    "transmitted": true,
+    "transport": "human-verified"
+  }
+}

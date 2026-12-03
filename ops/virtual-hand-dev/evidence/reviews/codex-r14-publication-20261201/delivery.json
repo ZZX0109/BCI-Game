@@ -1,0 +1,56 @@
+{
+  "unity_remote": "ZZX0109/UnityGame-for-BCI",
+  "unity_branch": "codex/virtual-hand-cycle01-r14",
+  "unity_commit": "2fddcc2de642a4ef0ea24b2dc93f4bfc18f26805",
+  "unity_remote_readback_verified": true,
+  "research_remote": "ZZX0109/BCI-Game",
+  "research_branch": "codex/virtual-hand-research-r14-20261201",
+  "research_commit": "ae54a49df05d715fd05c004cc14681bc3e4d88f7",
+  "research_remote_readback_verified": true,
+  "luna_model": "gpt-5.6-luna",
+  "luna_reasoning_effort": "max",
+  "luna_sources": {
+    "carry_box": "424f22b768859b4cd1afa201f25000435b070403",
+    "manual_pinch": "26859bf1f110143f9fc724b476e601a73375e271",
+    "grasp_preview": "745f4846c8288230cfadb06e504931cb6802ce97"
+  },
+  "unity_2022.3.62f3c1_D3D11": {
+    "EditMode": {
+      "total": 404,
+      "passed": 404,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "PlayMode": {
+      "total": 81,
+      "passed": 81,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "r12_r13_prior_failures": {
+      "Carry_CompletesWithContinuousRestInsideDropZone": "Passed",
+      "RealReplay_CarriesAndHandsOffThroughSavedButtons": "Passed",
+      "ManualPinch_BothHandsHaveOpposingPadContact": "Passed"
+    }
+  },
+  "headless_editmode_attempt": {
+    "total": 404,
+    "passed": 403,
+    "failed": 1,
+    "exit_code": 2
+  },
+  "research_groups": {
+    "test_grasp_metrics_and_test_contact_oracle": {
+      "passed": 144,
+      "total": 144,
+      "exit_code": 0
+    }
+  },
+  "accepted_audit_tasks": [
+    "GLM-H01-022",
+    "GLM-H07-013",
+    "DS-H09-020"
+  ],
+  "reviewed_audit_tasks_total": 9,
+  "scope": "software and synthetic verification; previews emit commands without changing Rigidbody; hardware and clinical validation not run"
+}

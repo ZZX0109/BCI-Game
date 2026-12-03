@@ -1,0 +1,61 @@
+{
+  "id": "GLM-H02-003",
+  "h_module": "H02",
+  "phase": "P1-JOINT-ID-CONTRACT",
+  "owner": "glm",
+  "spec_version": 1,
+  "priority": "P0",
+  "problem": "Repair the Game04 tracked-joint numeric contract before any XR Hands integration: the current mirror places Palm=1 and Wrist=2 although Unity XR Hands 1.4.3 uses Wrist=1 and Palm=2, and aliases EndMarker to LittleTip=26 instead of 27.",
+  "current_code": "HandJointRetargeter.cs declares a 27-slot real-joint array (indices 0..26), but its public TrackedJoint enum claims 1:1 XRHandJointID compatibility while reversing Wrist/Palm and assigning EndMarker=26. Direct casts would silently reinterpret wrist/palm data and accept an end marker as LittleTip.",
+  "dependencies": ["GLM-H01-001 ACCEPTED at 4bd39bc", "Official Unity XR Hands 1.4.3 XRHandJointID source verified by Codex", "Public H18 cross-engine contract remains PROVISIONAL; this task fixes only the local adapter boundary"],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261128/glm-h02-joint-contract",
+  "git_baseline": "agent/glm-h02-joint-contract@4bd39bc; isolated from dirty main worktree",
+  "targets": {
+    "files": ["Assets/VirtualHand/Scripts/Runtime/Tracking/HandJointRetargeter.cs", "Assets/VirtualHand/Tests/HandSystemModuleTests.cs"],
+    "classes": ["TrackedJoint", "HandJointRetargeter", "HandSystemModuleTests"],
+    "functions": ["explicit XR joint ID conversion adapter", "explicit legacy numeric-layout conversion adapter", "ElenaBoneName", "ChainOf"]
+  },
+  "change_plan": {
+    "add": ["An explicit, testable conversion boundary for official XR Hands numeric IDs", "A versioned legacy conversion path for the pre-fix Palm=1/Wrist=2 layout", "Unit tests for all 26 real joints plus Invalid/EndMarker rejection"],
+    "modify": ["TrackedJoint numeric declarations and comments so the public contract is internally truthful", "Only the minimum retargeter/test code needed for safe conversion"],
+    "preserve": ["27 storage slots indexed 0..26", "All Elena bone names and finger chains", "20-control compatibility boundary", "existing keyboard/controller/replay behavior unless legacy schema is explicitly selected"]
+  },
+  "algorithm": {
+    "method": "Use explicit checked integer-to-domain conversion instead of unchecked enum casts. Official IDs map 1:1 for Wrist=1 through LittleTip=26; Invalid=0 and EndMarker=27 are sentinels and must never index pose arrays. A named/versioned legacy converter swaps only numeric IDs 1 and 2, maps 3..26 unchanged, and rejects other values.",
+    "rationale": "Explicit adapters prevent silent wrist/palm corruption, make persisted legacy data migration auditable, and retain a compact 27-slot representation without installing XR Hands."
+  },
+  "io": {
+    "inputs": ["official XRHandJointID integer and pose", "legacy Neuralife joint integer plus explicit legacy schema/version"],
+    "outputs": ["validated TrackedJoint for one of the 26 real joints", "false/rejection for Invalid, EndMarker, negative or out-of-range values"]
+  },
+  "data_contract": {
+    "coordinates": ["unchanged; this task converts identity only and must not transform pose coordinates"],
+    "units": ["integer joint IDs; pose metres/quaternions remain untouched"],
+    "provenance": ["DEVICE_ESTIMATE when converted from official XR provider", "legacy provenance retained by caller; conversion must not relabel measured/preset/inferred data"],
+    "permissions": ["local repository only; no patient data; no external upload; no package installation"]
+  },
+  "steps": [
+    "Confirm exact branch, baseline commit and clean worktree; record actual provider/model/reasoning",
+    "Re-read H01 audit and current enum consumers before editing",
+    "Implement the smallest explicit official-ID conversion boundary and the explicit versioned legacy converter",
+    "Correct sentinel semantics without expanding real-joint storage beyond indices 0..26",
+    "Add exhaustive table-driven tests covering all real joint IDs and invalid/sentinel values",
+    "Run targeted EditMode tests, then the existing full EditMode suite and retain the known renderer-baseline failure separately",
+    "Commit only task-scoped source/tests/evidence and report commands, exit codes and limitations"
+  ],
+  "edge_cases": ["Invalid=0", "Wrist=1", "Palm=2", "LittleTip=26", "EndMarker=27", "negative and greater-than-27 values", "old recordings with Palm=1/Wrist=2", "callers accidentally using EndMarker as an array index", "left/right identity must remain orthogonal to joint ID"],
+  "experiments": ["Exhaustive integer-domain conversion table", "Round-trip official IDs for all 26 real joints", "Legacy conversion proving that only 1 and 2 swap", "Regression check of existing retargeter bone mapping and finger flexion tests"],
+  "tests": {
+    "unit": ["26 official real joint IDs convert to the expected domain values", "Invalid/EndMarker/out-of-range IDs reject", "Wrist/Palm explicit assertions", "legacy converter swaps only 1/2 and rejects sentinels"],
+    "integration": ["Unity EditMode targeted HandSystemModuleTests pass", "full EditMode suite has no new failure beyond the pre-existing AvatarBlueOutlineRenderTests pixel-baseline failure"],
+    "visual": ["not applicable to numeric contract; no visual or hardware claim"]
+  },
+  "metrics": ["26/26 official real joints map correctly", "0 accepted sentinel/out-of-range IDs", "26/26 official mapping round-trips", "legacy mapping differs only at IDs 1 and 2", "0 new EditMode regressions"],
+  "reproduce_commands": ["git status --porcelain=v2 --branch", "git rev-parse HEAD", "rg -n \"TrackedJoint|BeginMarker|EndMarker|JointCount\" Assets/VirtualHand/Scripts Assets/VirtualHand/Tests", "Unity.exe -batchmode -nographics -projectPath <workdir> -runTests -testPlatform EditMode -testFilter Neuralife.VirtualHand.Tests.HandSystemModuleTests -testResults <temp.xml> -logFile <temp.log> -quit"],
+  "artifacts": ["task-scoped source patch", "task-scoped EditMode tests", "evidence/GLM-H02-003-test-report.md"],
+  "deliverables": ["checked official mapping adapter", "versioned legacy compatibility adapter", "exhaustive tests", "test report with known unrelated renderer failure separated", "single local task commit"],
+  "acceptance": ["Actual route is new-provider/glm-5.3-flash at highest reasoning", "Official Wrist=1/Palm=2/LittleTip=26 are explicit and tested", "EndMarker=27 and Invalid=0 cannot index real pose storage", "No silent reinterpretation of legacy stored/replay data", "All task-targeted tests pass", "Full EditMode suite introduces no new failure", "No dependency/package install, Unity upgrade, push, merge or main-worktree edit"],
+  "downstream_dependencies": ["GLM-H03 real XR provider integration", "H18 frozen cross-engine joint schema", "H05 Unity retargeting parity", "H08 contact and H12 typing consumers"],
+  "rollback": ["Revert the single local task commit in the isolated worktree", "No main branch or external data migration is performed by this task"],
+  "forbidden_scope": ["no XR Hands package installation", "no device or real-tracking claim", "no coordinate/filter/physics/keyboard changes", "no broad enum cast migration without explicit schema", "no edit outside task targets except evidence report", "no push or merge", "no patient data"]
+}

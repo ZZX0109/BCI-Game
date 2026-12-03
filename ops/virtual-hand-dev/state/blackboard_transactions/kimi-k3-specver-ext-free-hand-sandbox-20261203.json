@@ -1,0 +1,14 @@
+{
+  "board_sha256": "ef603e19483b1195870cfe733a3d7226523c7ce60f3fbeda5492edc5497f2b95",
+  "committed_at": "2026-12-03T09:30:48+08:00",
+  "created_at": "2026-12-03T09:30:48+08:00",
+  "from_spec_version": 2,
+  "from_version": 1978,
+  "op_id": "kimi-k3-specver-ext-free-hand-sandbox-20261203",
+  "schema": 1,
+  "spec_path": "state/task_specs/EXT-FREE-HAND-SANDBOX.v3.json",
+  "status": "COMMITTED",
+  "task_id": "EXT-FREE-HAND-SANDBOX",
+  "to_spec_version": 3,
+  "to_version": 1979
+}

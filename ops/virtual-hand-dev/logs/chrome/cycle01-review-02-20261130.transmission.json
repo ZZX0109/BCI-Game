@@ -1,0 +1,15 @@
+{
+  "exchange_id": "cycle01-review-02-20261130",
+  "transport": "Google Chrome, ChatGPT web UI",
+  "destination_thread": "6b07d1fe-ebb0-83ec-a314-1b40fc0f90f6",
+  "observed_by": "Codex via Windows Computer Use",
+  "observed_at": "2026-11-30T15:41:01+08:00",
+  "packet_sha256": "7839eed9650d87e4dce5004f56eb80b85e76a10db949672f9243cbb9984c2506",
+  "confirmed_ui": {
+    "model_option_selected": "GPT-5.6 Sol",
+    "composer_after_selection": "5.6 Pro",
+    "effort_control": "Pro, level 5 of 5",
+    "after_send": "Request visible as a posted user message and Stop button appeared"
+  },
+  "backend_route_metadata": "Unavailable from this UI"
+}

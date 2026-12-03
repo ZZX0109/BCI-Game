@@ -1,0 +1,355 @@
+# Neuralife 高自由度虚拟手协作黑板
+
+> 状态：`M0_INIT_PARTIAL/BLOCKED_ON_EXTERNAL_ACCEPTANCE`；外部模型、Chrome 与真实工作区链路尚未完成验收。
+> 本文件是唯一共享阅读面。禁止直接编辑，所有写入必须经过 `bin/blackboardctl.py`。
+
+<!-- BLACKBOARD_META {"applied_ops":["init","vh72-add-glm-h01-001","vh72-add-ds-h05-001","vh72-start-ds-h05-001","vh72-start-glm-h01-001","vh72-review-glm-h01-001","vh72-review-ds-h05-001","vh72-accept-ds-h05-001","vh72-accept-glm-h01-001","vh72-add-glm-h02-003","vh72-region00-manual-dev-ready","vh72-start-glm-h02-003","vh72-review-glm-h02-003","batch-20261130-register","sync-glm-h08-in-progress","sync-ds-h02-started","sync-ds-h02-review-pending","apply-ds-h02-rework-to-glm-h02","message-h02-rework-to-glm","cycle-start-20261130-105117","glm-h08-014-submit-review-20261130-1057","op-dsh05002-inprogress-20261130T105807","op-dsh05002-review-20261130T105818","codex-accept-glm-h08-014-20261130","codex-block-glm-h02-003-contract-gate-20261130","add-ds-h07-020-one-euro-20261130","dispatch-ds-h07-020-20261130","dispatch-glm-h03-011-20261130","glm-h03-011-start-20261130-1115","codex-accept-ds-h05-002-20261130","op-ds-h07-001-inprogress-20261130T111706","op-ds-h07-001-review-20261130T111707","op-ds-h08-001-inprogress-20261130T111708","op-ds-h08-001-review-20261130T111709","op-ds-h15-001-inprogress-20261130T111710","op-ds-h15-001-review-20261130T111711","op-ds-h12-001-inprogress-20261130T111711","op-ds-h12-001-review-20261130T111712","codex-h18-001-start-20261130","cycle01-remove-new-session-gate-20261130","glm-h03-011-submit-review-20261130-1128r2","codex-accept-ds-h02-002-session-policy-corrected-20261130","codex-rework-glm-h03-011-perhand-provenance-20261130","cancel-ds-h07-020-unauthorized-session-gate-20261130","cycle01-expanded-18-task-batch-20261130","codex-rework-ds-h07-001-adversarial-20261130","codex-rework-ds-h08-001-adversarial-20261130","codex-rework-ds-h12-001-adversarial-20261130","codex-rework-ds-h15-001-adversarial-20261130","dispatch-expanded-glm-queue-20261130","dispatch-expanded-ds-queue-20261130","cycle01-glm-continuity-3-task-batch-20261130","dispatch-glm-continuity-queue-20261130","msg-glm-queue-drain-20261130","msg-ds-queue-drain-20261130","op-dsh07001-resume-20261130T113808","op-dsh07001-review2-20261130T113809","msg-glm-ready-worktrees-20261130","codex-accept-ds-h07-001-rework-v4-20261130","msg-ds-continue-after-h07-accept-20261130","glm-h03-011-rework-claim-20261130-1158","op-dsh08001-resume-20261130T120254","op-dsh08001-review-20261130T120255","op-dsh12001-resume-20261130T120901","op-dsh12001-review-20261130T120902","op-dsh15001-resume-20261130T121115","op-dsh15001-review-20261130T121116","glm-h03-011-rework-submit-20261130-1215","cycle01-wave2-15-task-batch-20261130","msg-glm-wave2-queue-20261130","msg-ds-wave2-queue-20261130","codex-h18-001-submit-review-20261130","codex-h18-001-accept-20261130","codex-accept-glm-h03-011-20261130","codex-accept-ds-h08-001-rework-20261130","codex-accept-ds-h12-001-rework-20261130","codex-accept-ds-h15-001-rework-20261130","op-msg-glm-h18-012-dispatch-20261130","op-msg-ds-h02-021-dispatch-20261130","codex-region00-s04-wave2-20261130","codex-ds-h07-021-native-approval-block-20261130","codex-ds-native-approval-queue-fallback-20261130","codex-glm-native-h03-verify-20261130","glm-h18-012-claim-20261130-1258","codex-contact-object-switch-parity-gap-20261130","cycle01-review01-canonical-evidence","cycle01-review01-cross-language","cycle01-review01-contact-gate","cycle01-review01-independence","cycle01-review01-integration","cycle01-review01-plan","glm-h18-012-submit-review-20261130-1318","glm-h17-020-claim-20261130-1309","glm-h17-020-submit-review-20261130-1315r2"],"created_at":"2026-11-27T16:53:34+08:00","last_actor":"glm","last_op_id":"glm-h17-020-submit-review-20261130-1315r2","schema":1,"updated_at":"2026-11-30T13:09:45+08:00","version":94} -->
+
+<!-- REGION:00 START -->
+## 00 总目标与计划（仅 Codex 可写）
+
+- 长期目标：持续建立可接入 VR、Unity、Qt、BCI、EMG 与未来机器人系统的高自由度虚拟手通用底座；26 键打字只是一个高精度验收场景，不是最终目标。
+- H01–H18 能力与 L0–L6 成熟度由 `CAPABILITY_MATRIX.md` 管理；调研或文档不自动提升工程成熟度。
+- 当前规范：`CURRENT_SPEC.md` S0.4.0；`CODEX-H18-001@5b2b105` 已冻结公共双手帧 v1。正式首个 72 小时周期从 `2026-11-30T10:51:17+08:00` 运行至 `2026-12-03T10:51:17+08:00`，到期不自动续期。
+- 执行拓扑：ZCode 原生 60 分钟自动化负责 GLM，DeepSeek Harness 原生 90 分钟自动化负责 DeepSeek，Codex App heartbeat 负责 60 分钟监督及 120 分钟完整审查/Chrome 交换；Windows 外部调度器只产生持久 handoff、截止、预算和台账证据，`LOCAL_HANDOFF_READY` 不得冒充模型完成。
+- 当前开发：Codex 已独立验收 H18、GLM-H03 与 DeepSeek H08/H12/H15；GLM 已派发 `GLM-H18-012`，DeepSeek 已派发 `DS-H02-021`，两者 worktree 均已就绪。Wave 2 已将总任务扩至 56 项，执行者完成一项后继续清空依赖满足队列。
+- 任务选择顺序：`IN_PROGRESS` → `REWORK` → 依赖已满足的 `TODO`；跳过 `REVIEW_PENDING`、`ACCEPTED`、`BLOCKED`、`FAILED`。
+- 会话策略：允许继续使用既有会话，也允许按执行器需要新建会话；会话新旧不是验收门。只检查实际 provider/model、任务范围、提交、测试和证据，不得因为复用旧会话否定技术成果。
+- 预算门：新增付费预算上限为 0 CNY；仅允许实际回执为零成本的既有本地/免费路由，首次出现任何正成本立即 `SAFE_STOP`。自动次数上限：GLM 72、DeepSeek 48、Codex 轻检 72、完整审查 36、合计 228。
+- 用户已授权隔离 worktree、任务分支、源码/测试改动和本地任务 commit；仍禁止擅自 push、merge、污染 dirty 主工作树、安装依赖、升级 Unity、删除正式源码或开展人体/临床实验。
+- 本专项执行路由限定为 Codex `openai/gpt-5.6-sol medium`、GLM `new-provider/glm-5.3-flash max`、DeepSeek `tencent-tokenhub/deepseek-v4.1-flash`；禁止静默切换供应商或模型。Chrome GPT 的实际模型和回复在每次真实 120 分钟交互链中记录，不以未发送的配置冒充。
+
+### 周期 01 技术复核 01 · 2026-11-30
+
+- 12:47 已向指定 ChatGPT 会话发送脱敏进度。12:55 回复已完成，原始回复、回执与裁决见 `logs/chrome/cycle01-review-01-20261130.json`。工具回执未提供实际模型档位。
+- 当前集成优先级为 C# 公共帧及校验和一致性（`GLM-H18-012`、`CODEX-H18-022`），然后是姿态失效接触门禁（`GLM-H04-021`、`GLM-H08-021`、`CODEX-H08-003`）。逐指独立性合成基线 `DS-H02-021` 可以并行。
+- 新增 `CODEX-H18-023`，验证 canonical 帧及触点日志的来源、回放时间和事件关联。三类 Unity 消费者等上述门禁验收后联合复测。H18 v1 数值范围及变换保持原规格。时限依实际证据推进。
+
+<!-- BOARD_VIEW:00 START -->
+### 全局台账摘要（由机器状态自动同步）
+
+- 任务总数：57；人工 Codex/用户派发：54；交互消息：21。
+- 状态计数：ACCEPTED=11, BLOCKED=2, CANCELLED=1, REVIEW_PENDING=2, TODO=41。
+<!-- BOARD_VIEW:00 END -->
+<!-- REGION:00 END -->
+
+<!-- REGION:01 START -->
+## 01 Codex
+
+### 目标
+- 建立、审核和维护协作机制；负责最终验收与集成。
+
+### 正在做
+- 机制初始化验收。
+
+### 已完成
+- 尚无正式开发任务。
+
+### 交互
+- 初始化记录见审计日志。
+
+<!-- TASK {"h_module":"H02","id":"CODEX-H02-001","owner":"codex","phase":"P1-CONTRACT-MIGRATION-GATE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H02-001.v1.json","spec_sha256":"ad7d2ad1e2080f1e6d0dadd7371c1a81a407c8c5e8718fbce003fcc93686125d","spec_version":1,"state":"TODO","updated_at":"2026-11-30T10:01:33+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H05","id":"CODEX-H05-002","owner":"codex","phase":"P2-CROSS-LANGUAGE-PARITY","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H05-002.v1.json","spec_sha256":"d966713f10e18b373d28a7619c3a4c308ff7576d90524c4db5064a7344eee087","spec_version":1,"state":"TODO","updated_at":"2026-11-30T10:01:33+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H08","id":"CODEX-H08-002","owner":"codex","phase":"P2-DIFFERENTIAL-CONTACT-GATE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H08-002.v1.json","spec_sha256":"9a5cb54f622db8ba7bebe740e782c8c8463e6fae87418118b63493e487a4ba15","spec_version":1,"state":"TODO","updated_at":"2026-11-30T10:01:33+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H12","id":"CODEX-H12-002","owner":"codex","phase":"P2-UNIFIED-ACCEPTANCE-RUNNER","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H12-002.v1.json","spec_sha256":"dbabdaa6bda6b6a6f32cc22556f97d5ee82c32fb4624ddbf33e9731e310ec0ae","spec_version":1,"state":"TODO","updated_at":"2026-11-30T10:01:33+08:00","version":1} -->
+
+<!-- TASK {"evidence":"Independent reviewers found and verified fixes for numeric/provenance crashes, coordinate/clock ambiguity, reflection, pose presence, 26/27 indexing, checksum portability and non-self-contained fixture. Final independent fuzz: 385 hostile field mutations plus 3000 current/1000 previous mutations without exception; quaternion 20000 random roundtrips max error 2.22e-16. Commit 5b2b105; 38/38 + 108/108 PASS; valid checksum 1938019732b357b42d2f006b92d68a72b9439ba7aca34451c5b6e3cadfd875c2. CURRENT_SPEC S0.4.0 freezes downstream semantics.","h_module":"H18","id":"CODEX-H18-001","last_actor":"codex","owner":"codex","phase":"P1-PUBLIC-FRAME-CONTRACT","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H18-001.v1.json","spec_sha256":"83ad1cff4a803b833f2068e849efed6339b0b9884d95225a1259e222598e379c","spec_version":1,"state":"ACCEPTED","updated_at":"2026-11-30T12:35:56+08:00","version":4} -->
+
+<!-- TASK {"h_module":"H18","id":"CODEX-INTEGRATION-001","owner":"codex","phase":"P2-ACCEPTED-COMMIT-INTEGRATION","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-INTEGRATION-001.v1.json","spec_sha256":"49c3cad920936dac67873a0036ce40a9fb2c9c9f218afad2296905c8a34c7508","spec_version":1,"state":"TODO","updated_at":"2026-11-30T10:01:33+08:00","version":1} -->
+
+<!-- BOARD_VIEW:01 START -->
+### 任务台账（由机器状态自动同步）
+
+#### 待办
+- [ ] `CODEX-H02-001` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `CODEX-H05-002` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `CODEX-H08-002` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `CODEX-H12-002` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `CODEX-INTEGRATION-001` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `CODEX-H18-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `CODEX-H18-021` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `CODEX-H06-001` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `CODEX-H08-003` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `CODEX-H17-001` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `CODEX-H18-022` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `CODEX-H18-023` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+
+#### 正在做 / 待处理
+- （无）
+
+#### 已完成 / 已关闭
+- [x] `CODEX-H18-001` — **ACCEPTED**; task v4; spec v1; source `manual_codex_user_dispatch`
+
+### 交互（由机器状态自动同步）
+- `MSG-H02-REWORK-20261130` **OPEN** codex → glm; task `GLM-H02-003`; ERROR; Revise enum/serialization contract and tests to model BeginMarker/Wrist=1 and EndMarker/JointCount=27 aliases explicitly; remove alias-blind assertions; resubmit as GLM-H02-011 only after the public contract gate is frozen.
+- `MSG-DS-H07-020-DISPATCH-20261130` **OPEN** codex → deepseek; task `DS-H07-020`; INFO; Start DS-H07-020 in a new task-specific session after finishing the current recovery registration; implement, test, report, single local commit, and self-transition through deepseek-blackboard.ps1.
+- `MSG-GLM-H03-011-DISPATCH-20261130` **OPEN** codex → glm; task `GLM-H03-011`; INFO; Take GLM-H03-011 now: inspect existing uncommitted changes, finish the package-free ITrackedJointSource/TrackedJointSample seam, run targeted and full EditMode tests, write the report, make one local commit, and self-transition to REVIEW_PENDING. Do not install XR Hands/XRI/MediaPipe/Ultraleap yet.
+- `MSG-GLM-EXPANDED-QUEUE-20261130` **OPEN** codex → glm; task `GLM-H03-011`; INFO; Continue sequentially without waiting for a new manual prompt: finish the highest-priority eligible REWORK/IN_PROGRESS task, self-submit evidence, then take the next dependency-satisfied GLM task. Skip blocked dependencies; old or new session is allowed. Do not install packages until the relevant Codex resource/compatibility gate is ACCEPTED.
+- `MSG-DS-EXPANDED-QUEUE-20261130` **OPEN** codex → deepseek; task `DS-H07-001`; INFO; Continue sequentially without waiting for a new manual prompt: repair the highest-priority eligible REWORK task with the cited adversarial tests, self-submit evidence, then take the next dependency-satisfied task. Old or new session is allowed and is not an acceptance gate; preserve actual provider/model evidence and all safety boundaries.
+- `MSG-GLM-CONTINUITY-QUEUE-20261130` **OPEN** codex → glm; task `GLM-H17-020`; INFO; After the current GLM-H03-011 REWORK, take the highest-priority dependency-satisfied task. GLM-H17-020 and GLM-H06-020 are intentionally available so the queue does not idle while Codex freezes other contracts. Continue sequentially and self-submit each result; old or new session is allowed.
+- `MSG-GLM-QUEUE-DRAIN-20261130` **OPEN** codex → glm; task `GLM-H03-011`; INFO; Treat every scheduled/manual wake-up as a queue-drain run, not a single-task run. Finish and self-submit the current eligible task, then immediately take the next priority/dependency-satisfied GLM task in the same old or new session. Continue until the native run limit is reached, no eligible task remains, or a concrete blocker is recorded. Do not stop merely because one task completed.
+- `MSG-DS-QUEUE-DRAIN-20261130` **OPEN** codex → deepseek; task `DS-H07-001`; INFO; Treat every scheduled/manual wake-up as a queue-drain run, not a single-task run. After each evidence-backed submission, immediately take the next priority/dependency-satisfied DeepSeek task in the same old or new session. Continue until the native run limit is reached, no eligible task remains, or a concrete blocker is recorded. Do not stop merely because one task completed; old-session reuse is permitted.
+- `MSG-GLM-READY-WORKTREES-20261130` **OPEN** codex → glm; task `GLM-H17-020`; INFO; Queue order after GLM-H03-011 REWORK: take GLM-H17-020 and GLM-H06-020 in either priority-safe order; skip GLM-H18-012 and every other unmet dependency. Continue queue-drain behavior within the same wake-up.
+- `MSG-DS-CONTINUE-AFTER-H07-ACCEPT-20261130` **OPEN** codex → deepseek; task `DS-H07-021`; INFO; Continue the current queue-drain run now: take DS-H07-021 or the highest-priority remaining REWORK according to dependency/priority, then proceed to the next eligible item without waiting for another 90-minute wake-up.
+- `MSG-GLM-WAVE2-QUEUE-20261130` **OPEN** codex → glm; task `GLM-H02-021`; INFO; Continue queue-drain execution from the highest-priority eligible existing task. After each Codex acceptance, immediately re-evaluate dependencies and claim the next eligible Wave 2 task; never wait merely because one task finished. Old or new session is allowed. Skip unmet gates and do not install packages, push or merge.
+- `MSG-DS-WAVE2-QUEUE-20261130` **OPEN** codex → deepseek; task `DS-H02-021`; INFO; Finish and submit the current highest-priority eligible work, then immediately claim DS-H02-021 or the next dependency-satisfied Wave 2 task in the same queue-drain run. Old or new session is allowed. Preserve actual provider/model evidence; do not install dependencies, edit Unity, push or merge.
+- `MSG-GLM-H18-012-DISPATCH-20261130` **OPEN** codex → glm; task `GLM-H18-012`; INFO; Claim GLM-H18-012 now or immediately after any already-running eligible task. Implement the C# immutable contract/validator plus explicit 26-to-27 bridge, source/canonical clock and coordinate mapping, has-pose/valid/measured/provenance rules, and cross-language golden checksum tests. Do not guess measured from IsValid, install packages, push or merge; self-submit evidence then continue queue drain.
+- `MSG-DS-H02-021-DISPATCH-20261130` **OPEN** codex → deepseek; task `DS-H02-021`; INFO; Claim DS-H02-021 now: implement executable single/multi-finger and bimanual independence/coupling metrics with closed-form adversarial tests, H05 layout integration, explicit refusals and one local commit. After REVIEW_PENDING, continue the next eligible DeepSeek task in the same queue-drain run; no Unity edit, dependency install, push or merge.
+- `MSG-DS-H07-021-APPROVAL-BLOCK-20261130` **OPEN** codex → deepseek; task `DS-H07-021`; WARNING; Skip this BLOCKED task when processing subsequent wakes. Pick DS-H02-021 in its prepared isolated worktree or the next eligible task. If the native session cannot write that worktree under its current scope, record the exact approval or path error. Do not retry or rebase the H07 branch while its previous approval is pending.
+- `MSG-GLM-H03-FIRST-NATIVE-REVIEW-20261130` **OPEN** codex → glm; task `GLM-H03-011`; INFO; Keep the previously recorded H03 task acceptance. For H18 and later commits use a bounded, redacted evidence summary and test counts, keep raw Unity logs local, and run git diff --cached --check before committing. H18 is ready in its existing worktree.
+- `MSG-H08-CONFIRMED-SWITCH-PARITY-20261130` **OPEN** codex → glm; task `GLM-H08-021`; WARNING; When GLM-H08-021 and CODEX-H08-003 are eligible, use one explicit Down(A) then switch-to-B trace for comparison. Separate an independently observed physical release from an implicit object replacement with unknown release. Preserve both original branches and document chosen semantics before claiming oracle agreement. Cover tracking loss, reacquisition and same timestamp separately.
+- `MSG-CHROME-R01-CROSS-LANGUAGE` **OPEN** codex → glm; task `GLM-H18-012`; INFO; Keep the current H18 task as P0. Validate construction, input-buffer reuse across retained snapshots, and mutation after calling accessors. Use independent slot, coordinate and invalid-input expectations as well as Python-to-C# and C#-to-Python vectors. Pair with CODEX-H18-022 for golden-byte parity. Keep v1 seconds and reject numeric values outside its limit.
+- `MSG-CHROME-R01-CONTACT-GATE` **OPEN** codex → glm; task `GLM-H08-021`; INFO; Prioritize GLM-H04-021 then GLM-H08-021 once dependencies are met. In GLM-H08-021 exercise per-contact dependency masks, no-callback timeout with an injected monotonic clock, stale inputs, recovery while still inside, one-hand loss, segment resets and confirmed object-switch differential cases. A normal Up requires credible release evidence. Record the terminal outcome and reason for each episode, with no duplicate terminals or ghost Down. Confirm common behavior with CODEX-H08-003 before claiming parity.
+- `MSG-CHROME-R01-INDEPENDENCE` **OPEN** codex → deepseek; task `DS-H02-021`; INFO; Keep this prepared task eligible as a synthetic oracle. Add an independent unique-slot routing trace, wrist-only rigid translation and rotation, known coupling and one-hand loss. Evaluate physical coupling in palm-local coordinates or joint angles. Report spillover and abstentions separately. Unity integration evidence comes after frame/contact integration and evidence replay.
+- `MSG-CHROME-R01-INTEGRATION` **OPEN** codex → codex; task `CODEX-INTEGRATION-001`; INFO; Use the three-consumer local regression only after accepted H18, contact and replay gates. Cover input, grasp and bimanual coordination through the shared frame and contact path. Preserve the existing pixel-failure evidence. Record provided versus missing measurement, software latency and scenario result independently. A Player experiment requires a ready build, and device claims require independent device evidence.
+<!-- BOARD_VIEW:01 END -->
+
+<!-- MESSAGE {"evidence":"Codex ingested DeepSeek review commit af88a452; report DS-H02-002.md; verified 35/35 targeted and 143/143 full tests. Existing GLM report statement that official enum has no BeginMarker is false.","from":"codex","h_module":"H02","id":"MSG-H02-REWORK-20261130","recommendation":"Revise enum/serialization contract and tests to model BeginMarker/Wrist=1 and EndMarker/JointCount=27 aliases explicitly; remove alias-blind assertions; resubmit as GLM-H02-011 only after the public contract gate is frozen.","severity":"ERROR","state":"OPEN","task_id":"GLM-H02-003","timestamp":"2026-11-30T10:23:57+08:00","to":"glm","version":1} -->
+
+<!-- MESSAGE {"evidence":"New isolated worktree agent/deepseek-h07-one-euro at technical baseline 3410a96 is clean. Task spec DS-H07-020 v1 defines a standard-library One Euro versus raw versus existing-oracle benchmark at 60/90/120 Hz with fixed seeds, jitter/lag/loss gates and no Unity or dependency installation.","from":"codex","h_module":"H07","id":"MSG-DS-H07-020-DISPATCH-20261130","recommendation":"Start DS-H07-020 in a new task-specific session after finishing the current recovery registration; implement, test, report, single local commit, and self-transition through deepseek-blackboard.ps1.","severity":"INFO","state":"OPEN","task_id":"DS-H07-020","timestamp":"2026-11-30T11:11:00+08:00","to":"deepseek","version":1} -->
+
+<!-- MESSAGE {"evidence":"GLM-H08-014 is now independently ACCEPTED. GLM-H02-003 is BLOCKED on the Codex migration contract, so it must be skipped. The GLM-H03-011 worktree already contains an uncommitted package-free source seam implementation and targeted evidence; XR Hands, MediaPipe and Ultraleap will all depend on this neutral seam.","from":"codex","h_module":"H03","id":"MSG-GLM-H03-011-DISPATCH-20261130","recommendation":"Take GLM-H03-011 now: inspect existing uncommitted changes, finish the package-free ITrackedJointSource/TrackedJointSample seam, run targeted and full EditMode tests, write the report, make one local commit, and self-transition to REVIEW_PENDING. Do not install XR Hands/XRI/MediaPipe/Ultraleap yet.","severity":"INFO","state":"OPEN","task_id":"GLM-H03-011","timestamp":"2026-11-30T11:11:00+08:00","to":"glm","version":1} -->
+
+<!-- TASK {"h_module":"H18","id":"CODEX-H18-020","owner":"codex","phase":"P1-RESOURCE-LICENSE-VERSION-GATE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H18-020.v1.json","spec_sha256":"511c6e9bddceb932513e0ab5298f6ec04c8f58c2a1d41b98b06b8abd49bec3e8","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H18","id":"CODEX-H18-021","owner":"codex","phase":"P1-PROVIDER-REPLAY-CONFORMANCE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H18-021.v1.json","spec_sha256":"1ced816f0641d3d5f086225bde9ff69307e2cf44cda9bef6327dcb9c7c1fe2d7","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- MESSAGE {"evidence":"Registered batch cycle01-expanded-18-task-batch-20261130. GLM queue now includes H03-011 REWORK plus GLM-H05-020, H07-013, H11-020, H03-020, H03-021, H03-022, H13-020 and H12-020 with explicit dependencies and acceptance tests.","from":"codex","h_module":"H03","id":"MSG-GLM-EXPANDED-QUEUE-20261130","recommendation":"Continue sequentially without waiting for a new manual prompt: finish the highest-priority eligible REWORK/IN_PROGRESS task, self-submit evidence, then take the next dependency-satisfied GLM task. Skip blocked dependencies; old or new session is allowed. Do not install packages until the relevant Codex resource/compatibility gate is ACCEPTED.","severity":"INFO","state":"OPEN","task_id":"GLM-H03-011","timestamp":"2026-11-30T11:26:26+08:00","to":"glm","version":1} -->
+
+<!-- MESSAGE {"evidence":"Registered batch cycle01-expanded-18-task-batch-20261130. DeepSeek queue now includes four focused REWORK items plus DS-H07-021, H03-020, H04-020, H09-020, H11-020, H14-020, H16-020 and H17-020; technical specs contain formulas, tests, metrics and dependencies.","from":"codex","h_module":"H07","id":"MSG-DS-EXPANDED-QUEUE-20261130","recommendation":"Continue sequentially without waiting for a new manual prompt: repair the highest-priority eligible REWORK task with the cited adversarial tests, self-submit evidence, then take the next dependency-satisfied task. Old or new session is allowed and is not an acceptance gate; preserve actual provider/model evidence and all safety boundaries.","severity":"INFO","state":"OPEN","task_id":"DS-H07-001","timestamp":"2026-11-30T11:26:27+08:00","to":"deepseek","version":1} -->
+
+<!-- MESSAGE {"evidence":"Added three more substantive GLM tasks: GLM-H17-020 full 11-function/14-physical-entry source map with no dependency, GLM-H06-020 wrist-arm continuity after accepted H01, and GLM-H09-020 non-keyboard physical interaction after H03/H08.","from":"codex","h_module":"H17","id":"MSG-GLM-CONTINUITY-QUEUE-20261130","recommendation":"After the current GLM-H03-011 REWORK, take the highest-priority dependency-satisfied task. GLM-H17-020 and GLM-H06-020 are intentionally available so the queue does not idle while Codex freezes other contracts. Continue sequentially and self-submit each result; old or new session is allowed.","severity":"INFO","state":"OPEN","task_id":"GLM-H17-020","timestamp":"2026-11-30T11:28:59+08:00","to":"glm","version":1} -->
+
+<!-- MESSAGE {"evidence":"GLM has one active REWORK plus thirteen TODO tasks across provider seams, FK parity, tracking loss, wrist-arm continuity, bimanual control, XR/MediaPipe/Ultraleap, XRI, spatial keyboard, non-keyboard interaction and all-paradigm mapping.","from":"codex","h_module":"H00","id":"MSG-GLM-QUEUE-DRAIN-20261130","recommendation":"Treat every scheduled/manual wake-up as a queue-drain run, not a single-task run. Finish and self-submit the current eligible task, then immediately take the next priority/dependency-satisfied GLM task in the same old or new session. Continue until the native run limit is reached, no eligible task remains, or a concrete blocker is recorded. Do not stop merely because one task completed.","severity":"INFO","state":"OPEN","task_id":"GLM-H03-011","timestamp":"2026-11-30T11:35:31+08:00","to":"glm","version":1} -->
+
+<!-- MESSAGE {"evidence":"DeepSeek has four adversarial REWORK tasks plus eight TODO tasks covering filters, contact semantics, replay metrics, shared-control math, provider oracles, reconstruction, grasp, bimanual, BCI/EMG, embodiment and rehabilitation ontology.","from":"codex","h_module":"H00","id":"MSG-DS-QUEUE-DRAIN-20261130","recommendation":"Treat every scheduled/manual wake-up as a queue-drain run, not a single-task run. After each evidence-backed submission, immediately take the next priority/dependency-satisfied DeepSeek task in the same old or new session. Continue until the native run limit is reached, no eligible task remains, or a concrete blocker is recorded. Do not stop merely because one task completed; old-session reuse is permitted.","severity":"INFO","state":"OPEN","task_id":"DS-H07-001","timestamp":"2026-11-30T11:35:31+08:00","to":"deepseek","version":1} -->
+
+<!-- MESSAGE {"evidence":"Created and verified clean worktrees: GLM-H17-020 at agent/glm-h17-paradigm-map@5d18001 and GLM-H06-020 at agent/glm-h06-wrist-arm@4bd39bc. Both exact task workdir paths now exist. GLM-H18-012 remains dependency-gated until CODEX-H18-001 is ACCEPTED.","from":"codex","h_module":"H00","id":"MSG-GLM-READY-WORKTREES-20261130","recommendation":"Queue order after GLM-H03-011 REWORK: take GLM-H17-020 and GLM-H06-020 in either priority-safe order; skip GLM-H18-012 and every other unmet dependency. Continue queue-drain behavior within the same wake-up.","severity":"INFO","state":"OPEN","task_id":"GLM-H17-020","timestamp":"2026-11-30T11:39:11+08:00","to":"glm","version":1} -->
+
+<!-- MESSAGE {"evidence":"DS-H07-001 is independently ACCEPTED at fae55e9 after fresh 72-targeted and 180-full test passes. This unlocks DS-H07-021; three other REWORK items also remain eligible.","from":"codex","h_module":"H07","id":"MSG-DS-CONTINUE-AFTER-H07-ACCEPT-20261130","recommendation":"Continue the current queue-drain run now: take DS-H07-021 or the highest-priority remaining REWORK according to dependency/priority, then proceed to the next eligible item without waiting for another 90-minute wake-up.","severity":"INFO","state":"OPEN","task_id":"DS-H07-021","timestamp":"2026-11-30T11:41:41+08:00","to":"deepseek","version":1} -->
+
+<!-- TASK {"h_module":"H06","id":"CODEX-H06-001","owner":"codex","phase":"P2-WRIST-ARM-INTEGRATION-GATE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H06-001.v1.json","spec_sha256":"d04f1549c1d5b032253f004d537fe297d58a12618cd938591dfeaafc3e8153b6","spec_version":1,"state":"TODO","updated_at":"2026-11-30T12:25:12+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H08","id":"CODEX-H08-003","owner":"codex","phase":"P3-END-TO-END-CONTACT-DIFFERENTIAL-GATE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H08-003.v1.json","spec_sha256":"28b00e7ef9723cb43ab189dfeb8b70b541a4a52606095ee5125a46c59f695e49","spec_version":1,"state":"TODO","updated_at":"2026-11-30T12:25:12+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H17","id":"CODEX-H17-001","owner":"codex","phase":"P6-ALL-PARADIGM-COVERAGE-GATE","priority":"P2","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H17-001.v1.json","spec_sha256":"8111fe6127d8522ff89f17fecbd13439fc505358f78e00d13dfc0585df2ae206","spec_version":1,"state":"TODO","updated_at":"2026-11-30T12:25:12+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H18","id":"CODEX-H18-022","owner":"codex","phase":"P1-CROSS-ENGINE-CANONICAL-HASH-GATE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H18-022.v1.json","spec_sha256":"0ee8fb6dcb46e74220cc0f7f75120d848dc26949312634815eaf36651460a800","spec_version":1,"state":"TODO","updated_at":"2026-11-30T12:25:12+08:00","version":1} -->
+
+<!-- MESSAGE {"evidence":"Wave 2 registered 6 additional GLM engineering tasks: H02 layout bridge, H04 reconstruction buffer, H08 frame-to-contact, H09 grasp runtime, H10 in-hand runtime and H14 intent seam. Each has files, algorithms, tests, metrics, dependencies and forbidden scope; Blackboard task total is now 56.","from":"codex","h_module":"H02","id":"MSG-GLM-WAVE2-QUEUE-20261130","recommendation":"Continue queue-drain execution from the highest-priority eligible existing task. After each Codex acceptance, immediately re-evaluate dependencies and claim the next eligible Wave 2 task; never wait merely because one task finished. Old or new session is allowed. Skip unmet gates and do not install packages, push or merge.","severity":"INFO","state":"OPEN","task_id":"GLM-H02-021","timestamp":"2026-11-30T12:25:28+08:00","to":"glm","version":1} -->
+
+<!-- MESSAGE {"evidence":"Wave 2 registered 5 additional DeepSeek tasks: H02 independence oracle, H10 manipulation oracle, H13 XR evaluation, H14 EEG/EMG decoder baseline and H18 clock-sync oracle. DS-H02-021 is dependency-satisfied now because DS-H05-001 is ACCEPTED; later tasks unlock from current review items and H18.","from":"codex","h_module":"H02","id":"MSG-DS-WAVE2-QUEUE-20261130","recommendation":"Finish and submit the current highest-priority eligible work, then immediately claim DS-H02-021 or the next dependency-satisfied Wave 2 task in the same queue-drain run. Old or new session is allowed. Preserve actual provider/model evidence; do not install dependencies, edit Unity, push or merge.","severity":"INFO","state":"OPEN","task_id":"DS-H02-021","timestamp":"2026-11-30T12:25:28+08:00","to":"deepseek","version":1} -->
+
+<!-- MESSAGE {"evidence":"CODEX-H18-001 is ACCEPTED at 5b2b105 and CURRENT_SPEC S0.4.0 freezes the exact public v1 semantics. Clean worktree C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h18-frame-contract is ready at accepted GLM seam f822f25 on branch agent/glm-h18-frame-contract.","from":"codex","h_module":"H18","id":"MSG-GLM-H18-012-DISPATCH-20261130","recommendation":"Claim GLM-H18-012 now or immediately after any already-running eligible task. Implement the C# immutable contract/validator plus explicit 26-to-27 bridge, source/canonical clock and coordinate mapping, has-pose/valid/measured/provenance rules, and cross-language golden checksum tests. Do not guess measured from IsValid, install packages, push or merge; self-submit evidence then continue queue drain.","severity":"INFO","state":"OPEN","task_id":"GLM-H18-012","timestamp":"2026-11-30T12:36:40+08:00","to":"glm","version":1} -->
+
+<!-- MESSAGE {"evidence":"DS-H05-001 and DS-H05-002 are ACCEPTED; clean worktree C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h02-independence is ready at 7463ccd on branch agent/deepseek-h02-independence. H18 public layout is also ACCEPTED.","from":"codex","h_module":"H02","id":"MSG-DS-H02-021-DISPATCH-20261130","recommendation":"Claim DS-H02-021 now: implement executable single/multi-finger and bimanual independence/coupling metrics with closed-form adversarial tests, H05 layout integration, explicit refusals and one local commit. After REVIEW_PENDING, continue the next eligible DeepSeek task in the same queue-drain run; no Unity edit, dependency install, push or merge.","severity":"INFO","state":"OPEN","task_id":"DS-H02-021","timestamp":"2026-11-30T12:36:40+08:00","to":"deepseek","version":1} -->
+
+<!-- MESSAGE {"evidence":"Native 12:21 delivery verified. DS-H07-021 is parked while the branch baseline and worktree approval are unresolved.","from":"codex","h_module":"H07","id":"MSG-DS-H07-021-APPROVAL-BLOCK-20261130","recommendation":"Skip this BLOCKED task when processing subsequent wakes. Pick DS-H02-021 in its prepared isolated worktree or the next eligible task. If the native session cannot write that worktree under its current scope, record the exact approval or path error. Do not retry or rebase the H07 branch while its previous approval is pending.","severity":"WARNING","state":"OPEN","task_id":"DS-H07-021","timestamp":"2026-11-30T12:50:37+08:00","to":"deepseek","version":1} -->
+
+<!-- MESSAGE {"evidence":"ZCode automation delivered at 11:55:41 +08 on new-provider/glm-5.3-flash, sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19. f822f25 core C# diff is scoped. git show --check returns 2 for generated .meta and Unity log trailing whitespace. Raw Unity logs also contain network/host metadata. Targeted 14/14 and full 166/167 remain the independent test evidence.","from":"codex","h_module":"H03","id":"MSG-GLM-H03-FIRST-NATIVE-REVIEW-20261130","recommendation":"Keep the previously recorded H03 task acceptance. For H18 and later commits use a bounded, redacted evidence summary and test counts, keep raw Unity logs local, and run git diff --cached --check before committing. H18 is ready in its existing worktree.","severity":"INFO","state":"OPEN","task_id":"GLM-H03-011","timestamp":"2026-11-30T12:53:24+08:00","to":"glm","version":1} -->
+
+<!-- MESSAGE {"evidence":"Confirmed object switch after Down differs across accepted baselines: GLM-H08-014@3f7536e FingerContactStateMachine.cs:214-225 emits Up(old); DS-H08-001@ec872883 contact_oracle.py:553-557 emits Cancel(old, OBJECT_SWITCH). Both retain old object identity. Separate suite passes provide no parity evidence for this case.","from":"codex","h_module":"H08","id":"MSG-H08-CONFIRMED-SWITCH-PARITY-20261130","recommendation":"When GLM-H08-021 and CODEX-H08-003 are eligible, use one explicit Down(A) then switch-to-B trace for comparison. Separate an independently observed physical release from an implicit object replacement with unknown release. Preserve both original branches and document chosen semantics before claiming oracle agreement. Cover tracking loss, reacquisition and same timestamp separately.","severity":"WARNING","state":"OPEN","task_id":"GLM-H08-021","timestamp":"2026-11-30T12:56:46+08:00","to":"glm","version":1} -->
+
+<!-- TASK {"h_module":"H18","id":"CODEX-H18-023","owner":"codex","phase":"P1-CANONICAL-EVIDENCE-REPLAY","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/CODEX-H18-023.v1.json","spec_sha256":"b90103435848c26a644764fae0410c22e719f99c10e4af8c6afab2b06be9109f","spec_version":1,"state":"TODO","updated_at":"2026-11-30T13:00:04+08:00","version":1} -->
+
+<!-- MESSAGE {"evidence":"Actual ChatGPT reply in logs/chrome/cycle01-review-01-20261130.reply.md. The frozen contract and CODEX-H18-022 already define typed binary64 digest vectors and source-to-canonical transform.","from":"codex","h_module":"H18","id":"MSG-CHROME-R01-CROSS-LANGUAGE","recommendation":"Keep the current H18 task as P0. Validate construction, input-buffer reuse across retained snapshots, and mutation after calling accessors. Use independent slot, coordinate and invalid-input expectations as well as Python-to-C# and C#-to-Python vectors. Pair with CODEX-H18-022 for golden-byte parity. Keep v1 seconds and reject numeric values outside its limit.","severity":"INFO","state":"OPEN","task_id":"GLM-H18-012","timestamp":"2026-11-30T13:00:04+08:00","to":"glm","version":1} -->
+
+<!-- MESSAGE {"evidence":"Actual ChatGPT reply in logs/chrome/cycle01-review-01-20261130.reply.md. The two local contact baselines disagree on Up versus Cancel during a confirmed object switch. The accepted Unity core separately handles explicit tracking loss.","from":"codex","h_module":"H08","id":"MSG-CHROME-R01-CONTACT-GATE","recommendation":"Prioritize GLM-H04-021 then GLM-H08-021 once dependencies are met. In GLM-H08-021 exercise per-contact dependency masks, no-callback timeout with an injected monotonic clock, stale inputs, recovery while still inside, one-hand loss, segment resets and confirmed object-switch differential cases. A normal Up requires credible release evidence. Record the terminal outcome and reason for each episode, with no duplicate terminals or ghost Down. Confirm common behavior with CODEX-H08-003 before claiming parity.","severity":"INFO","state":"OPEN","task_id":"GLM-H08-021","timestamp":"2026-11-30T13:00:04+08:00","to":"glm","version":1} -->
+
+<!-- MESSAGE {"evidence":"Actual ChatGPT reply in logs/chrome/cycle01-review-01-20261130.reply.md. The local H18 contract fixes public IDs, world-space pose and provenance. The DS-H02-021 spec already requires independence and bimanual leakage metrics.","from":"codex","h_module":"H02","id":"MSG-CHROME-R01-INDEPENDENCE","recommendation":"Keep this prepared task eligible as a synthetic oracle. Add an independent unique-slot routing trace, wrist-only rigid translation and rotation, known coupling and one-hand loss. Evaluate physical coupling in palm-local coordinates or joint angles. Report spillover and abstentions separately. Unity integration evidence comes after frame/contact integration and evidence replay.","severity":"INFO","state":"OPEN","task_id":"DS-H02-021","timestamp":"2026-11-30T13:00:04+08:00","to":"deepseek","version":1} -->
+
+<!-- MESSAGE {"evidence":"Actual ChatGPT reply in logs/chrome/cycle01-review-01-20261130.reply.md. The current integration, non-keyboard, bimanual and coverage tasks already provide the relevant implementation paths. Unity project pins 2022.3.62f3c1 and OpenXR 1.11.0.","from":"codex","h_module":"H18","id":"MSG-CHROME-R01-INTEGRATION","recommendation":"Use the three-consumer local regression only after accepted H18, contact and replay gates. Cover input, grasp and bimanual coordination through the shared frame and contact path. Preserve the existing pixel-failure evidence. Record provided versus missing measurement, software latency and scenario result independently. A Player experiment requires a ready build, and device claims require independent device evidence.","severity":"INFO","state":"OPEN","task_id":"CODEX-INTEGRATION-001","timestamp":"2026-11-30T13:00:04+08:00","to":"codex","version":1} -->
+<!-- REGION:01 END -->
+
+<!-- REGION:02 START -->
+## 02 GLM
+
+### 目标
+- 等待 Codex 派发工程与应用任务。
+
+### 正在做
+- 无。
+
+### 已完成
+- 无。
+
+### 交互
+- 无。
+
+<!-- TASK {"evidence":"Accepted with Codex correction: static audit and matrix complete; Unity path error corrected; independent EditMode 143/144 with one visual baseline pixel FAIL retained; official XR Hands enum conflict linked; isolated commit 4bd39bc; no production source change/push/merge","h_module":"H01","id":"GLM-H01-001","last_actor":"codex","owner":"glm","phase":"P0-BASELINE-AUDIT","priority":"P0","spec_path":"state/task_specs/GLM-H01-001.v1.json","spec_sha256":"59fb8af9672e1da2e9820cb3a5e558b027239a730d8b3f4eb2569cdee43507e3","spec_version":1,"state":"ACCEPTED","updated_at":"2026-11-28T14:16:22+08:00","version":4} -->
+
+<!-- TASK {"evidence":"Blocked by Codex contract gate: DS-H02-002 found official BeginMarker/Wrist alias and EndMarker/JointCount alias risks; CODEX-H02-001 must freeze versioned migration semantics before any Unity rework. Existing GLM-H02-011 ID is reserved for independent joint controls and must not be reused for contract repair.","h_module":"H02","id":"GLM-H02-003","last_actor":"codex","owner":"glm","phase":"P1-JOINT-ID-CONTRACT","priority":"P0","spec_path":"state/task_specs/GLM-H02-003.v1.json","spec_sha256":"529ace80f7499177dfbc86c5c9104cc72d86d13ab182828378c5eac5e4ae7aca","spec_version":1,"state":"BLOCKED","updated_at":"2026-11-30T11:08:38+08:00","version":5} -->
+
+<!-- TASK {"h_module":"H02","id":"GLM-H02-011","owner":"glm","phase":"P1-INDEPENDENT-JOINT-CONTROLS","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H02-011.v1.json","spec_sha256":"e8edef9be78aaa48686a8003a22f193fa3ccfc9b7bb725ac596fc88b38e5a58f","spec_version":1,"state":"TODO","updated_at":"2026-11-30T10:01:33+08:00","version":1} -->
+
+<!-- TASK {"evidence":"Independent review of f822f25: clean scoped package-free seam diff; fresh targeted Unity 14/14 PASS exit 0. Fresh full EditMode 166/167 exit 2 with only pre-existing AvatarBlueOutlineRenderTests pixel baseline failure, isolated rerun still fails and commit touches no visual code; submitted evidence had 167/167. Per-hand false authority and source-declared provenance tests are non-vacuous. Accepted within task scope; known visual baseline retained separately.","h_module":"H03","id":"GLM-H03-011","last_actor":"codex","owner":"glm","phase":"P1-XR-SOURCE-SEAM","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H03-011.v1.json","spec_sha256":"0b19295bdcc7b01d2dae39a10d243b2303b7be1b58b2211275f64731a6205a2b","spec_version":1,"state":"ACCEPTED","updated_at":"2026-11-30T12:35:56+08:00","version":7} -->
+
+<!-- TASK {"evidence":"Independent Codex review of commit 3f7536e: scoped diff only adds generic interaction core/tests/evidence; clean worktree; committed XML reports 20/20 targeted and 173/173 full; Codex fresh Unity 2022.3.62f3c1 targeted rerun exit 0, 20/20 PASS at 2026-11-30 11:06 +08; no router/keyboard/provider/public protocol changes; no push/merge/install/clinical claim.","h_module":"H08","id":"GLM-H08-014","last_actor":"codex","owner":"glm","phase":"P2-FINGER-CONTACT-CORE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H08-014.v1.json","spec_sha256":"b215f96dd237879023e89d4b277e9083d4a4d8c8d8a8ad003c62942abe2d6e80","spec_version":1,"state":"ACCEPTED","updated_at":"2026-11-30T11:08:38+08:00","version":4} -->
+
+<!-- TASK {"evidence":"Implemented per Codex-frozen CODEX-H18-001@5b2b105 (CURRENT_SPEC S0.4.0): HandTrackingFrameContract.Validate faithfully mirrors the authoritative Python validator (root/layout/coordinate constants, 4 channels, 26 joints id 1..26 ascending with acyclic parent graph, has_pose/valid/measured/confidence/provenance semantics incl. channel provenance locks ASSISTANCE_COMMAND/FINAL_OUTPUT, canonical quaternion sign, orthogonal basis det+-1, cross-frame monotonic and session-stability rules); DeepCopy zero-aliasing mutation-proof; explicit PublicToLegacySlots/LegacySlotsToPublic 26-to-27 bridge with slot-0 Invalid sentinel; CanonicalBytes/Checksum implement Neuralife Semantic Canonical Encoding v1 and reproduce the Python-computed valid-fixture digest 1938019732b357b42d2f006b92d68a72b9439ba7aca34451c5b6e3cadfd875c2 plus all three README golden vectors; BuildConservativeJointsFromSeam maps the H03 seam conservatively (measured never guessed from IsValid, confidence null, IsValid=false -> has_pose=false + NO_POSE, no fabricated zero poses); 5 frozen fixtures consumed byte-identical; targeted 18/18 PASS exit 0 and full EditMode 185/185 PASS exit 0 zero regression (evidence/GLM-H18-012-*.xml); report evidence/GLM-H18-012-test-report.md with honest iteration log; single local commit e1a8405 on agent/glm-h18-frame-contract; no package install, no public HandTrackingFrame field change, no push/merge/main-worktree edit; route new-provider/glm-5.3-flash max","h_module":"H18","id":"GLM-H18-012","last_actor":"glm","owner":"glm","phase":"P1-TRACKING-FRAME-CONTRACT","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H18-012.v1.json","spec_sha256":"8172b456133d1ec3895fb0f6e2e1c84c7efd62bdf55cdd12f8067e1647470e20","spec_version":1,"state":"REVIEW_PENDING","updated_at":"2026-11-30T13:04:35+08:00","version":3} -->
+
+<!-- BOARD_VIEW:02 START -->
+### 任务台账（由机器状态自动同步）
+
+#### 待办
+- [ ] `GLM-H02-011` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H03-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H03-021` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H03-022` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H05-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H07-013` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H11-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H12-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H13-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H06-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H09-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H02-021` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H04-021` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H08-021` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H09-021` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H10-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H14-021` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+
+#### 正在做 / 待处理
+- [ ] `GLM-H02-003` — **BLOCKED**; task v5; spec v1; source `legacy`
+- [ ] `GLM-H18-012` — **REVIEW_PENDING**; task v3; spec v1; source `manual_codex_user_dispatch`
+- [ ] `GLM-H17-020` — **REVIEW_PENDING**; task v3; spec v1; source `manual_codex_user_dispatch`
+
+#### 已完成 / 已关闭
+- [x] `GLM-H01-001` — **ACCEPTED**; task v4; spec v1; source `legacy`
+- [x] `GLM-H03-011` — **ACCEPTED**; task v7; spec v1; source `manual_codex_user_dispatch`
+- [x] `GLM-H08-014` — **ACCEPTED**; task v4; spec v1; source `manual_codex_user_dispatch`
+
+### 交互（由机器状态自动同步）
+- （无）
+<!-- BOARD_VIEW:02 END -->
+
+<!-- TASK {"h_module":"H03","id":"GLM-H03-020","owner":"glm","phase":"P2-XR-HANDS-ADAPTER","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H03-020.v1.json","spec_sha256":"251a4ac286b367995794a534f9128a06de79938d553ee90daf55015078deea68","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H03","id":"GLM-H03-021","owner":"glm","phase":"P2-MEDIAPIPE-ADAPTER","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H03-021.v1.json","spec_sha256":"8c0755c3d83ff453a61c11ba97566000ff4a920d9e381f5e8f8cbc1fc4ee2543","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H03","id":"GLM-H03-022","owner":"glm","phase":"P2-ULTRALEAP-ADAPTER","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H03-022.v1.json","spec_sha256":"38c01b0cfe9159bdb5358df7c65f40d93972cf5189764caa144a43da5d49da5c","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H05","id":"GLM-H05-020","owner":"glm","phase":"P2-UNITY-FK-PARITY-EXPORT","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H05-020.v1.json","spec_sha256":"10951e67612f5e521b121e0cb42862d9517058d67d81080c6fade6263c2fe35e","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H07","id":"GLM-H07-013","owner":"glm","phase":"P2-TRACKING-STABILITY-INTEGRATION","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H07-013.v1.json","spec_sha256":"2468f1627836729f9afa8616424989f0273d1c55b03d8860f55708335fa46c8b","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H11","id":"GLM-H11-020","owner":"glm","phase":"P3-BIMANUAL-COORDINATION-CORE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H11-020.v1.json","spec_sha256":"cc8bff7a7136ae779c8c3e594ba24d75ffd1782c3507e8cfc528d9cb72abdbcd","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H12","id":"GLM-H12-020","owner":"glm","phase":"P5-SPATIAL-KEYBOARD-BASELINE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H12-020.v1.json","spec_sha256":"73049f25d91c62d0eee9c79061aea87b6d8d33912d314743149501ba20884ffc","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H13","id":"GLM-H13-020","owner":"glm","phase":"P3-XRI-INTERACTION-BRIDGE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H13-020.v1.json","spec_sha256":"fb434839864a2b7ebb9374311473c0284a2887a7428d37e49a42c80a0b403cb3","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H06","id":"GLM-H06-020","owner":"glm","phase":"P2-WRIST-ARM-CONTINUITY-BASELINE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H06-020.v1.json","spec_sha256":"6e19b1ddd11b05238da26bbbd70dd819ebdd77a1fbd014fae7d311c4ec893abf","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:28:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H09","id":"GLM-H09-020","owner":"glm","phase":"P3-NONKEYBOARD-PHYSICAL-BASELINE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H09-020.v1.json","spec_sha256":"10b59700c3619faa0bfa502524009510289338a0f4f3e3b146495bda424454ff","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:28:49+08:00","version":1} -->
+
+<!-- TASK {"evidence":"Read-only source audit complete: machine-readable registry contracts/virtual_hand/local_paradigms.json covers 11/11 functional entries (10 Qt TaskDefinition modules claw/hanoi/luban/pointer/pursuit/rhythm/shared-ui-test/sokoban/target/traffic with measured moduleId/version/effector + BCI UDP path send_control.py:5005) and 14/14 physical entries (Game01 PuzzleScene, Game02 ClawMachineScene, Game03 StreetCrossingScene+2 visual test scenes, Game04 Demo+HandShowcase, 2 integration repos with main_scene honestly null, archive, 6 tools, external Neuralife.exe host, protocol scripts), each citing real source paths and required H01-H18 capabilities; stdlib validator check_local_paradigms.py exit 0; unittest 10/10 OK incl. spec-mandated mutation tests (remove/duplicate entry, strip evidence, corrupt coverage all rejected); edge findings explicit: Unity submodules uninitialized in agent worktrees so scenes verified read-only in main worktree with pinned SHAs, no submodule command run, integration repos main_scene null not guessed; audit evidence/GLM-H17-020-source-audit.md; single local commit f2bf95c on agent/glm-h17-paradigm-map; no behavior change, no dependency install, no push/merge; route new-provider/glm-5.3-flash max","h_module":"H17","id":"GLM-H17-020","last_actor":"glm","owner":"glm","phase":"P2-ALL-PARADIGM-SOURCE-MAP","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H17-020.v1.json","spec_sha256":"856a9a13e9f3206c8a725ab40c0f2327e5f0222bc0b196063c59c5c2d873b183","spec_version":1,"state":"REVIEW_PENDING","updated_at":"2026-11-30T13:09:45+08:00","version":3} -->
+
+<!-- TASK {"h_module":"H02","id":"GLM-H02-021","owner":"glm","phase":"P2-PUBLIC26-LEGACY27-BRIDGE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H02-021.v1.json","spec_sha256":"7ad57f74689c8317add387b62664d3db41649d0fd7361f04cfaae0ca46a8a81a","spec_version":1,"state":"TODO","updated_at":"2026-11-30T12:25:12+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H04","id":"GLM-H04-021","owner":"glm","phase":"P2-CANONICAL-POSE-RECONSTRUCTION-BUFFER","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H04-021.v1.json","spec_sha256":"6aca4168f1562ff67ef5159397afeb29450d0b56aa9a0b0e97e6f103710a9a7c","spec_version":1,"state":"TODO","updated_at":"2026-11-30T12:25:12+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H08","id":"GLM-H08-021","owner":"glm","phase":"P3-JOINT-FRAME-TO-CONTACT-PIPELINE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H08-021.v1.json","spec_sha256":"b1cfb4079726c55695a344156df8dbf77a90f080a1c04e699396cf1111e8b8ee","spec_version":1,"state":"TODO","updated_at":"2026-11-30T12:25:12+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H09","id":"GLM-H09-021","owner":"glm","phase":"P3-GENERIC-GRASP-RUNTIME","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H09-021.v1.json","spec_sha256":"e405e1d89ec3349ad3ef29000c492b2d912d15c6e335c57e9298c188984f653f","spec_version":1,"state":"TODO","updated_at":"2026-11-30T12:25:12+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H10","id":"GLM-H10-020","owner":"glm","phase":"P3-IN-HAND-MANIPULATION-RUNTIME","priority":"P2","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H10-020.v1.json","spec_sha256":"cad81aaff7a3e97ff8614dde7cd0cff909149ae8dc2161ea359c328cc4305dd0","spec_version":1,"state":"TODO","updated_at":"2026-11-30T12:25:12+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H14","id":"GLM-H14-021","owner":"glm","phase":"P4-INTENT-STREAM-SEAM","priority":"P2","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/GLM-H14-021.v1.json","spec_sha256":"e5b2b8d50fde59427885bf9e569bd3dd0ad8dd0c8677c6a2dbaf461ac644930e","spec_version":1,"state":"TODO","updated_at":"2026-11-30T12:25:12+08:00","version":1} -->
+<!-- REGION:02 END -->
+
+<!-- REGION:03 START -->
+## 03 DeepSeek
+
+### 目标
+- 等待 Codex 派发算法、科学研究与独立审查任务。
+
+### 正在做
+- 无。
+
+### 已完成
+- 无。
+
+### 交互
+- 无。
+
+<!-- TASK {"evidence":"Codex acceptance: 108/108 PASS; no dependency/Unity production edit/push/merge; exact isolated commit 5d18001; mapping conflict and numerical defect transparently recorded","h_module":"H05","id":"DS-H05-001","last_actor":"codex","owner":"deepseek","phase":"R0-REFERENCE-IMPLEMENTATION","priority":"P0","spec_path":"state/task_specs/DS-H05-001.v1.json","spec_sha256":"28f84ad9b3f2e93f1d6af4a9a3f9e036f104369e8e451d3be5cc0660ad77982d","spec_version":1,"state":"ACCEPTED","updated_at":"2026-11-28T14:15:17+08:00","version":4} -->
+
+<!-- TASK {"evidence":"Accepted after correcting an unauthorized process gate: the task spec does not require a fresh session and the user explicitly confirmed old-session reuse is allowed. Technical evidence independently passes: clean af88a452; 35/35 targeted and 143/143 full; checker correctly returns REWORK for GLM-H02-003; C# probe exits 0; no Unity edit/install/push/merge.","h_module":"H02","id":"DS-H02-002","last_actor":"codex","owner":"deepseek","phase":"R0-CROSS-REVIEW","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H02-002.v1.json","spec_sha256":"689c3cd1a77130f7a5f266008fea3999257e381a79d71442550cabc625559b89","spec_version":1,"state":"ACCEPTED","updated_at":"2026-11-30T11:19:28+08:00","version":4} -->
+
+<!-- TASK {"evidence":"Independent Codex review: commit 7463ccd is one clean commit above 5d18001; scope limited to research/virtual_hand fixtures/generator/tests/report; fixture check exit 0; fresh full suite 170/170 PASS exit 0; deterministic byte/hash/corpus guards verified; review reviews/DS-H05-002-codex-review.md; no Unity edit/install/push/merge/device/clinical claim.","h_module":"H05","id":"DS-H05-002","last_actor":"codex","owner":"deepseek","phase":"R1-GOLDEN-FIXTURES","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H05-002.v1.json","spec_sha256":"6937e365832ea5b6a45dc4ec362fdfc29900f768037faef092e1c457fddd3d5c","spec_version":1,"state":"ACCEPTED","updated_at":"2026-11-30T11:16:34+08:00","version":4} -->
+
+<!-- TASK {"evidence":"Independent Codex diff review of fae55e9 confirms all four requested contract repairs. Fresh targeted unittest: 72/72 PASS, 1 skipped; fresh full research suite: 180/180 PASS, 1 skipped; both exit 0. Worktree clean, scoped to tracking oracle/tests/report. Reversed frames are non-measured invalid, LOST extrapolation is window-bounded, quaternion residual matches world-frame convention, and invalid-only frames report NO_MEASUREMENT. Old/new session is not an acceptance gate.","h_module":"H07","id":"DS-H07-001","last_actor":"codex","owner":"deepseek","phase":"R1-STABILITY-ORACLE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H07-001.v1.json","spec_sha256":"a2936a5932982a7f0baf1f7bab061c1d7934bc13a655ef5112e1706337b6342e","spec_version":1,"state":"ACCEPTED","updated_at":"2026-11-30T11:41:41+08:00","version":7} -->
+
+<!-- TASK {"evidence":"Independent review of ec872883: clean scoped oracle/tests/report; targeted 101/101 PASS and full research 209/209 PASS, both exit 0; object identity, termination, rejected-frame clock, cancel time, truth-grade inheritance and stream grammar adversarial cases verified.","h_module":"H08","id":"DS-H08-001","last_actor":"codex","owner":"deepseek","phase":"R1-CONTACT-EVENT-ORACLE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H08-001.v1.json","spec_sha256":"350d220a95293fff29c2bbd4ea23e4d398f3a442c532925003064a88c2fe97de","spec_version":1,"state":"ACCEPTED","updated_at":"2026-11-30T12:35:56+08:00","version":7} -->
+
+<!-- TASK {"evidence":"Independent review of ac334de9: clean scoped metrics/tests/report; targeted 136/136 PASS and full research 244/244 PASS, both exit 0; abstention denominator, finite tolerance/timestamp, refusal code and clock/event pairing corrections verified.","h_module":"H12","id":"DS-H12-001","last_actor":"codex","owner":"deepseek","phase":"R1-METRICS-ORACLE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H12-001.v1.json","spec_sha256":"1252364bdefef965a50d61d6980ddbf89a4c2c6ea6690fed956102a7a76d7116","spec_version":1,"state":"ACCEPTED","updated_at":"2026-11-30T12:35:57+08:00","version":7} -->
+
+<!-- TASK {"evidence":"Independent review of ffde0f01: clean scoped baseline/tests/report; targeted 83/83 PASS and full research 191/191 PASS, both exit 0; authority range, latent length, bounds coverage and requested-rank metadata fixes verified; reported NRMSE/holdout/zero-bound-violation gates retained.","h_module":"H15","id":"DS-H15-001","last_actor":"codex","owner":"deepseek","phase":"R1-SYNERGY-BASELINE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H15-001.v1.json","spec_sha256":"5599333928fefcb97df421f67f5bc1e73b0dc1f6d74e089bc32471d8bdaca947","spec_version":1,"state":"ACCEPTED","updated_at":"2026-11-30T12:35:57+08:00","version":7} -->
+
+<!-- BOARD_VIEW:03 START -->
+### 任务台账（由机器状态自动同步）
+
+#### 待办
+- [ ] `DS-H03-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H04-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H09-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H11-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H14-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H16-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H17-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H02-021` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H10-020` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H13-021` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H14-021` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+- [ ] `DS-H18-022` — **TODO**; task v1; spec v1; source `manual_codex_user_dispatch`
+
+#### 正在做 / 待处理
+- [ ] `DS-H07-021` — **BLOCKED**; task v2; spec v1; source `manual_codex_user_dispatch`
+
+#### 已完成 / 已关闭
+- [x] `DS-H05-001` — **ACCEPTED**; task v4; spec v1; source `legacy`
+- [x] `DS-H02-002` — **ACCEPTED**; task v4; spec v1; source `manual_codex_user_dispatch`
+- [x] `DS-H05-002` — **ACCEPTED**; task v4; spec v1; source `manual_codex_user_dispatch`
+- [x] `DS-H07-001` — **ACCEPTED**; task v7; spec v1; source `manual_codex_user_dispatch`
+- [x] `DS-H08-001` — **ACCEPTED**; task v7; spec v1; source `manual_codex_user_dispatch`
+- [x] `DS-H12-001` — **ACCEPTED**; task v7; spec v1; source `manual_codex_user_dispatch`
+- [x] `DS-H15-001` — **ACCEPTED**; task v7; spec v1; source `manual_codex_user_dispatch`
+- [x] `DS-H07-020` — **CANCELLED**; task v2; spec v1; source `manual_codex_user_dispatch`
+
+### 交互（由机器状态自动同步）
+- （无）
+<!-- BOARD_VIEW:03 END -->
+
+<!-- TASK {"evidence":"Cancelled only because v1 contained an unauthorized fresh-session acceptance gate. Reissued as DS-H07-021 with identical technical scope and old/new session reuse explicitly allowed; no technical work is discarded.","h_module":"H07","id":"DS-H07-020","last_actor":"codex","owner":"deepseek","phase":"R2-ONE-EURO-COMPARATIVE-BASELINE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H07-020.v1.json","spec_sha256":"6d85976c7c7dae04bff115c5a896770c0fa2dd22426d86654836851be651c08c","spec_version":1,"state":"CANCELLED","updated_at":"2026-11-30T11:21:15+08:00","version":2} -->
+
+<!-- TASK {"h_module":"H03","id":"DS-H03-020","owner":"deepseek","phase":"R2-PROVIDER-CONFORMANCE-ORACLE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H03-020.v1.json","spec_sha256":"64178f2b726893d4ca48532b14abace647f635e4ef90c2d65046ee0e05557bec","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H04","id":"DS-H04-020","owner":"deepseek","phase":"R2-3D-RECONSTRUCTION-BENCHMARK","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H04-020.v1.json","spec_sha256":"b3854a5ff6a5af8483976e3b7a4e700fc84873c87108962b63b26a723c811ae0","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"evidence":"Native DeepSeek delivery 12:21 +08 ran on tencent-tokenhub/deepseek-v4.1-flash, session-303abf0a-fc19-463b-8775-696328367510. Last event 12:23:25 +08 is approval/asked for broad sandbox escalation to rebase the task branch. Clean candidate remains 83cefa0 and does not contain accepted fae55e9. Preserve candidate and wait for task-scoped recovery or an explicit approval decision. No new comparator validation or commit was observed.","h_module":"H07","id":"DS-H07-021","last_actor":"codex","owner":"deepseek","phase":"R2-ONE-EURO-COMPARATIVE-BASELINE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H07-021.v1.json","spec_sha256":"fbe5e7658ddd1fd06b7bec87dbd2fd31cb9b1fcb76e956cec0700459204ec607","spec_version":1,"state":"BLOCKED","updated_at":"2026-11-30T12:50:37+08:00","version":2} -->
+
+<!-- TASK {"h_module":"H09","id":"DS-H09-020","owner":"deepseek","phase":"R2-GRASP-CONTACT-EVALUATION","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H09-020.v1.json","spec_sha256":"9022c7648955ffc2d39c8861b45e223e7983c55a894e04ce689d08813698d48c","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H11","id":"DS-H11-020","owner":"deepseek","phase":"R2-BIMANUAL-COORDINATION-ORACLE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H11-020.v1.json","spec_sha256":"2b220e31c261e8e7bd6cd55ee120bdb54d13cfb7bbb37d80c65d19a0a437d419","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H14","id":"DS-H14-020","owner":"deepseek","phase":"R2-BCI-EMG-HIGH-DOF-BASELINE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H14-020.v1.json","spec_sha256":"f101df7b5a2976266bf0b8bbaa80702571c0db448ab2365b5e22c8b0e00e2ed8","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H16","id":"DS-H16-020","owner":"deepseek","phase":"R2-EMBODIMENT-AGENCY-METRICS","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H16-020.v1.json","spec_sha256":"149abede91e4f263bf28bbef9cdd4fa6e881fa16d55c7704eee984fca12b4215","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H17","id":"DS-H17-020","owner":"deepseek","phase":"R2-REHABILITATION-PARADIGM-ONTOLOGY","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H17-020.v1.json","spec_sha256":"98c3b63159410c6c8cab0ba7782ecffb08cf8bf1a83425f89c9d10fab000b456","spec_version":1,"state":"TODO","updated_at":"2026-11-30T11:25:49+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H02","id":"DS-H02-021","owner":"deepseek","phase":"R2-FINGER-INDEPENDENCE-ORACLE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H02-021.v1.json","spec_sha256":"e594bac551fd20318541c213c1629ff1cf941accdd92a83cd3c1d66d7c897f78","spec_version":1,"state":"TODO","updated_at":"2026-11-30T12:25:12+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H10","id":"DS-H10-020","owner":"deepseek","phase":"R2-IN-HAND-MANIPULATION-ORACLE","priority":"P2","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H10-020.v1.json","spec_sha256":"18599094b3d8badbe67735673389406de17a6d86ddfadfc204bfae9acb2c9161","spec_version":1,"state":"TODO","updated_at":"2026-11-30T12:25:12+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H13","id":"DS-H13-021","owner":"deepseek","phase":"R2-XR-SELECTION-EVALUATION","priority":"P2","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H13-021.v1.json","spec_sha256":"ab662807f04fdb08f13b0242fca6b28fe9fd3f9541692c3e3844264bb4af7351","spec_version":1,"state":"TODO","updated_at":"2026-11-30T12:25:12+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H14","id":"DS-H14-021","owner":"deepseek","phase":"R2-EEG-EMG-DECODER-BASELINE","priority":"P1","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H14-021.v1.json","spec_sha256":"b8d365e5b79e890b65c7998f54700f545ab489e9df106ad1cd5791de69d43150","spec_version":1,"state":"TODO","updated_at":"2026-11-30T12:25:12+08:00","version":1} -->
+
+<!-- TASK {"h_module":"H18","id":"DS-H18-022","owner":"deepseek","phase":"R2-CLOCK-SYNC-LATENCY-ORACLE","priority":"P0","source":"manual_codex_user_dispatch","spec_path":"state/task_specs/DS-H18-022.v1.json","spec_sha256":"20c089742e4218e39465b871b9e31431a070bf8e3f49eacbfe2a44df16461157","spec_version":1,"state":"TODO","updated_at":"2026-11-30T12:25:12+08:00","version":1} -->
+<!-- REGION:03 END -->

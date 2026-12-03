@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-11-30T19:36:45+08:00",
+  "decision": {
+    "actor": "codex",
+    "decided_at": "2026-11-30T19:43:52+08:00",
+    "outcome": "MODIFY",
+    "rationale": "Adopt shared immutable consumed-input audit, duplicate-vs-silence through ingress, and existing wrist aligner with independent position/rotation/twist measures. Keep reference event schema and one primary task per worker; treat suggested fixed-transform thresholds as feasibility targets. Region 00 and three task messages record these decisions. UI model and max setting verified; some collapsed reply blocks could not be transcribed."
+  },
+  "id": "cycle01-review-04-20261130",
+  "interval_minutes": 120,
+  "packet": "双手虚拟手技术复核 04（cycle01-review-04-20261130）\n\n本轮已复查四项 Unity 提交。软件反馈命令层独立测试 27/27，歧义剂量字段被拒绝，物理电刺激输出保持关闭。腕臂验证独立测试 14/14，已实际调用臂求解器，但还缺腕部对齐组件和旋转接缝测量。来源仲裁已添加来源、主动性相关元数据和年龄字段，仍缺生产调用，重复或乱序样本能刷新时间。\n\n接触状态机已能在锁存帧输出镜像，并实际导出了两条 Unity 轨迹。独立比较器 14/14 通过，但两条导出与 Python 参考均不等价。核对到输入本身不一致：按住场景在 t3 本应保持接触，Unity 却提前开始离开，导致 Up 早一帧、5 对 7 个事件。切换场景 Unity 多喂一帧，额外开启了未终止的接触，5 对 3 个事件。现已要求两个真实导出器共用样本与防抖设置，保留现有冻结参考。\n\n请给三项具体下一步，分别覆盖不可变输入同源校验、防止重复或乱序续期的生产仲裁接入、腕臂接缝的最小运行验证。每项写一个可否证的验收条件，并指出哪些任务可并行。范围为离线/Unity 软件测试。\n",
+  "packet_sha256": "2e6123b51f174dfe40c2df99cb0e0f46ea802bbb4a8cc825143101b7cd549c15",
+  "redaction_count": 0,
+  "reply": {
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-04-20261130.reply-receipt.json",
+      "sha256": "d5812cb1bf0448ed3ee3a92b2305d66caed9e21bb0cfe32958365b0606e49da7"
+    },
+    "received_at": "2026-11-30T19:42:16+08:00",
+    "sha256": "77d645aaa63bcfc582d247f785bb647c7cb7c1495389ba644ce8ab7e56c89f9a",
+    "text": "# Chrome ChatGPT 技术复核 04\n\n正文为 Chrome 已完成回复的技术转录。部分折叠代码块未在无障碍文本展开。\n\n回复采用三项工作，接触回放先进入最终验证，来源仲裁可并行编码，腕臂接缝可独立验证。以冻结 Python 参考为基准，Unity 渲染帧与接触逻辑步分开。只有可比较的样本序号或源时间戳才能区分重复与乱序。腕臂测量限于软件接缝，物理刺激保持关闭。\n\n## 1. 唯一不可变接触回放\n\n只读清单包含 case_id、schema_version、逻辑 tick 数、起点与时间单位、进入/退出去抖、接触阈值、目标几何摘要、帧载荷摘要及结束处理策略。每帧携带 tick_id、逻辑时刻、不可变双手快照、目标状态与可选的流段边界。\n\nPython 和 Unity 读取相同的帧文件和设置。每个逻辑 tick 只推进一次，文件结束停止。超时或释放检查需要显式包含必要 tick。两端先导出实际消费账本，包含帧数和顺序、逐帧载荷摘要、t3 目标内外状态、防抖参数、末帧和是否额外推进。\n\n> 对当前“按住”和“对象切换”两个冻结案例，Python 与 Unity 的实际消费输入账本必须逐 tick 一致，包括帧数、时间、载荷摘要、防抖参数和结束位置；在此条件下，规范化接触事件差异数必须为 0。\n\n故意修改 t3 或追加一帧，应先在输入同源检查失败。\n\n## 2. 真实生产入口的来源仲裁\n\n每只手独立维护会话与有效期。区分 lastObservedCallbackTime（仅诊断）、lastAcceptedArrivalTime（无新鲜样本超时）和 lastAcceptedSourceTime（样本年龄）。重复、乱序样本不更新有效期。测试从生产组合根注入样本与单调时钟，经过真实 26/27 适配、仲裁和下游消费者。具体链路和状态字段的折叠代码块未取得。\n\n以一个新鲜样本启动，随后每个逻辑步投递重复和更旧样本。结果必须与完全没有新回调的对照在相同 tick 产生一次 Lost 和 NoDrive，无新增 Segment。恢复到严格更新、未过期的样本时，只产生一次 Recovered 和一个新流段。公共 26 和旧 27 编码应通过相同验收。\n\n## 3. 最小腕臂接缝 PlayMode\n\n使用 `T_hand-root = T_arm-wrist × T_wrist→hand-root`，绑定偏移来自冻结绑定姿态或显式标定。位置用距离，总旋转用 `2 arccos(|q_actual · q_expected|)`，前臂轴向扭转用 swing–twist 分解独立记录。中立、腕屈伸、尺桡偏、旋前后、组合闭环和左右镜像都固定指局部姿态。\n\n固定时间步及冻结偏移下，纯软件适配的建议预算为最大位置 0.1 mm，总旋转及轴向扭转各 0.1°，无额外翻转。把偏移的一个轴反转时测试必须失败。上述预算只针对固定变换，腕臂验证不依赖接触回放或来源仲裁。\n"
+  },
+  "schema": 1,
+  "source_sha256": "2e6123b51f174dfe40c2df99cb0e0f46ea802bbb4a8cc825143101b7cd549c15",
+  "status": "DECIDED",
+  "task_id": "CODEX-H08-002",
+  "transmission": {
+    "actual_model_display": "GPT-5.6 Sol selected, 5.6 Pro, level 5 of 5 (Chrome UI)",
+    "evidence": {
+      "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\logs\\chrome\\cycle01-review-04-20261130.transmission.json",
+      "sha256": "7d2a01e57d7c022912108304b17ecbd12203169b17a2bab3eed29c1725065dc4"
+    },
+    "sent_at": "2026-11-30T19:39:00+08:00",
+    "test_only": false,
+    "transmitted": true,
+    "transport": "human-verified"
+  }
+}

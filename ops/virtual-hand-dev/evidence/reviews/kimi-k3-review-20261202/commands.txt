@@ -1,0 +1,55 @@
+START 09:44:49 GLM-H02-106 [EditMode] GLMH02106Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h02-106
+END   09:45:03 GLM-H02-106 [EditMode] GLMH02106Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h02-106 EXIT=0 elapsed=0.2min (no results xml)
+START 09:45:03 GLM-H07-101 [EditMode] GLMH07101Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h07-101
+END   09:45:14 GLM-H07-101 [EditMode] GLMH07101Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h07-101 EXIT=0 elapsed=0.2min (no results xml)
+START 09:45:14 GLM-H07-102 [EditMode] GLMH07102Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h07-102
+END   09:45:26 GLM-H07-102 [EditMode] GLMH07102Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h07-102 EXIT=0 elapsed=0.2min (no results xml)
+START 09:45:26 GLM-H08-102 [EditMode] GLMH08102Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-102
+END   09:45:37 GLM-H08-102 [EditMode] GLMH08102Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-102 EXIT=0 elapsed=0.2min (no results xml)
+START 09:45:37 GLM-H09-101 [EditMode] GLMH09101R17Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h09-101-r17
+END   09:45:48 GLM-H09-101 [EditMode] GLMH09101R17Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h09-101-r17 EXIT=0 elapsed=0.2min (no results xml)
+START 09:45:48 GLM-H10-101 [EditMode] GLMH10101Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h10-101
+END   09:45:59 GLM-H10-101 [EditMode] GLMH10101Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h10-101 EXIT=0 elapsed=0.2min (no results xml)
+START 09:45:59 GLM-H10-102 [EditMode] GLMH10102Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h10-102
+END   09:46:10 GLM-H10-102 [EditMode] GLMH10102Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h10-102 EXIT=0 elapsed=0.2min (no results xml)
+START 09:46:10 GLM-H10-103 [EditMode] GLMH10103Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h10-103
+END   09:46:21 GLM-H10-103 [EditMode] GLMH10103Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h10-103 EXIT=0 elapsed=0.2min (no results xml)
+START 09:46:21 GLM-H11-101 [EditMode] GLMH11101Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h11-101
+END   09:46:32 GLM-H11-101 [EditMode] GLMH11101Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h11-101 EXIT=0 elapsed=0.2min (no results xml)
+START 09:46:32 GLM-H12-101 [EditMode] KeyboardLabTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h12-101
+END   09:46:43 GLM-H12-101 [EditMode] KeyboardLabTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h12-101 EXIT=0 elapsed=0.2min (no results xml)
+START 09:46:43 GLM-H12-102 [EditMode] TenFingerInputArbiterTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h12-102
+END   09:46:54 GLM-H12-102 [EditMode] TenFingerInputArbiterTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h12-102 EXIT=0 elapsed=0.2min (no results xml)
+START 09:46:54 GLM-H08-021 [EditMode] FrameContactAdapterTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-frame-contact
+END   09:47:06 GLM-H08-021 [EditMode] FrameContactAdapterTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-frame-contact EXIT=0 elapsed=0.2min (no results xml)
+START 09:47:06 GLM-H08-021 [EditMode] FrameContactDifferentialTraceTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-frame-contact
+END   09:47:19 GLM-H08-021 [EditMode] FrameContactDifferentialTraceTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-frame-contact EXIT=0 elapsed=0.2min (no results xml)
+START 09:47:19 GLM-H08-021 [PlayMode] GenericContactFixturePlayModeTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-frame-contact
+START 09:47:36 GLM-H02-106 [EditMode] GLMH02106Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h02-106
+START 09:59:47 GLM-H07-101 [EditMode] GLMH07101Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h07-101
+END   10:00:02 GLM-H07-101 [EditMode] GLMH07101Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h07-101 EXIT= hung=False elapsed=0.3min total=14 passed=14 failed=0 skipped=0 result=Passed
+START 10:00:02 GLM-H07-102 [EditMode] GLMH07102Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h07-102
+END   10:00:17 GLM-H07-102 [EditMode] GLMH07102Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h07-102 EXIT= hung=False elapsed=0.3min total=24 passed=24 failed=0 skipped=0 result=Passed
+START 10:00:17 GLM-H08-102 [EditMode] GLMH08102Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-102
+END   10:00:32 GLM-H08-102 [EditMode] GLMH08102Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-102 EXIT= hung=False elapsed=0.3min total=10 passed=10 failed=0 skipped=0 result=Passed
+START 10:00:32 GLM-H09-101 [EditMode] GLMH09101R17Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h09-101-r17
+END   10:00:47 GLM-H09-101 [EditMode] GLMH09101R17Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h09-101-r17 EXIT= hung=False elapsed=0.3min total=5 passed=5 failed=0 skipped=0 result=Passed
+START 10:00:47 GLM-H10-101 [EditMode] GLMH10101Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h10-101
+END   10:01:02 GLM-H10-101 [EditMode] GLMH10101Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h10-101 EXIT= hung=False elapsed=0.3min total=9 passed=9 failed=0 skipped=0 result=Passed
+START 10:01:02 GLM-H10-102 [EditMode] GLMH10102Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h10-102
+END   10:01:17 GLM-H10-102 [EditMode] GLMH10102Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h10-102 EXIT= hung=False elapsed=0.3min total=9 passed=9 failed=0 skipped=0 result=Passed
+START 10:01:17 GLM-H10-103 [EditMode] GLMH10103Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h10-103
+END   10:01:32 GLM-H10-103 [EditMode] GLMH10103Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h10-103 EXIT= hung=False elapsed=0.3min total=10 passed=10 failed=0 skipped=0 result=Passed
+START 10:01:32 GLM-H11-101 [EditMode] GLMH11101Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h11-101
+END   10:01:47 GLM-H11-101 [EditMode] GLMH11101Tests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h11-101 EXIT= hung=False elapsed=0.3min total=8 passed=8 failed=0 skipped=0 result=Passed
+START 10:01:47 GLM-H12-101 [EditMode] KeyboardLabTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h12-101
+END   10:02:02 GLM-H12-101 [EditMode] KeyboardLabTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h12-101 EXIT= hung=False elapsed=0.3min total=17 passed=17 failed=0 skipped=0 result=Passed
+START 10:02:02 GLM-H12-102 [EditMode] TenFingerInputArbiterTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h12-102
+END   10:02:47 GLM-H12-102 [EditMode] TenFingerInputArbiterTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h12-102 EXIT= hung=True elapsed=0.8min total=11 passed=11 failed=0 skipped=0 result=Passed
+START 10:02:47 GLM-H08-021 [EditMode] FrameContactAdapterTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-frame-contact
+END   10:03:33 GLM-H08-021 [EditMode] FrameContactAdapterTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-frame-contact EXIT= hung=True elapsed=0.8min total=22 passed=22 failed=0 skipped=0 result=Passed
+START 10:03:33 GLM-H08-021 [EditMode] FrameContactDifferentialTraceTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-frame-contact
+END   10:03:53 GLM-H08-021 [EditMode] FrameContactDifferentialTraceTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-frame-contact EXIT= hung=False elapsed=0.3min total=2 passed=2 failed=0 skipped=0 result=Passed
+START 10:03:53 GLM-H08-021 [PlayMode] GenericContactFixturePlayModeTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-frame-contact
+END   10:04:08 GLM-H08-021 [PlayMode] GenericContactFixturePlayModeTests -> C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-frame-contact EXIT= hung=False elapsed=0.3min total=2 passed=2 failed=0 skipped=0 result=Passed
+ALL RUNS COMPLETE

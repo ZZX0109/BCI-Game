@@ -1,0 +1,25 @@
+{
+  "compliance": {
+    "reason": "Reused an existing session and unrelated prior goal; retained only as historical evidence and rejected by the new-session gate.",
+    "status": "POLICY_NONCOMPLIANT"
+  },
+  "dispatcher": "user-proxy",
+  "evidence": {
+    "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\evidence\\dispatch\\DS-H02-002-user-proxy-noncompliant.json",
+    "sha256": "5377483efc32c07803b6c86fdbfd4a91f7c1010e2ad88a8dc9ab3868d617a83f"
+  },
+  "new_session": false,
+  "receipt_id": "dispatch-DS-H02-002-20261130-noncompliant",
+  "registered_at": "2026-11-30T10:24:46+08:00",
+  "role": "deepseek",
+  "schema": 1,
+  "sent_at": "2026-11-30T09:23:18+08:00",
+  "session_id": "session-21c6ee16-07b4-426c-bd65-48aad8904d76",
+  "status": "DISPATCHED_POLICY_NONCOMPLIANT",
+  "task": {
+    "path": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\tasks\\DS-H02-002.json",
+    "sha256": "689c3cd1a77130f7a5f266008fea3999257e381a79d71442550cabc625559b89"
+  },
+  "task_id": "DS-H02-002",
+  "transport": "deepseek-harness-ui-user-proxy"
+}

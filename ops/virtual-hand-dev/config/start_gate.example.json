@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "user_authorized": false,
+  "authorization_reference": "BLOCKED: waiting for an explicit user start instruction",
+  "authorized_at": null,
+  "budget": {"limit": 0, "currency": "CNY", "stop_on_limit": true, "paid_calls_allowed": false},
+  "evidence": {
+    "route": {"status": "BLOCKED", "path": "evidence/model-route-check.json", "sha256": "REPLACE_WITH_64_HEX"},
+    "workspace": {"status": "BLOCKED", "path": "evidence/workspace-check.json", "sha256": "REPLACE_WITH_64_HEX"},
+    "m0_acceptance": {"status": "PARTIAL", "path": "evidence/m0-acceptance.json", "sha256": "REPLACE_WITH_64_HEX"}
+  },
+  "formal_cycle_hours": 72,
+  "note": "Copy to state/start_gate.json only after real evidence exists. Do not change statuses merely to pass the gate."
+}

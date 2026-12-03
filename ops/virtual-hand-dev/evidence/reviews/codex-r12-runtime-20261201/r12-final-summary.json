@@ -1,0 +1,22 @@
+[
+  {
+    "phase": "EditMode",
+    "exit": 0,
+    "total": "377",
+    "passed": "377",
+    "failed": "0",
+    "skipped": "0",
+    "result": "Passed",
+    "report": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\evidence\\reviews\\codex-r12-runtime-20261201\\r12-final-EditMode.xml"
+  },
+  {
+    "phase": "PlayMode",
+    "exit": 2,
+    "total": "76",
+    "passed": "73",
+    "failed": "3",
+    "skipped": "0",
+    "result": "Failed(Child)",
+    "report": "C:\\Users\\Ait\\Desktop\\Neuralife\\ops\\virtual-hand-dev\\evidence\\reviews\\codex-r12-runtime-20261201\\r12-final-PlayMode.xml"
+  }
+]

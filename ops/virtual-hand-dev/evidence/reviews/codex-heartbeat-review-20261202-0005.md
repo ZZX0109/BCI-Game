@@ -1,0 +1,38 @@
+# Neuralife 00:05 periodic review · 2026-12-02 +08:00
+
+Trigger `neuralife-60-120-chrome@2026-12-01T16:05:47.195Z`. Supervisor `gpt-6.2-sol` handled inspections, workflow state, exact-scope publication and independent replay. Formal development requires `gpt-5.6-sol medium`. No production implementation, new model session, cycle extension or paid work was started.
+
+## Execution
+
+- Windows scheduled task last checked 00:25:04 exit 0. The 23:55:04 GLM and Codex handoffs in the central ledger are local HANDOFF_READY.
+- Native ZCode provider `new-provider/glm-5.3-flash max` with acknowledgements 00:03:20.788 on `sess_5e1371f0-6db4-4843-83d9-e8c4096c0b19` and 00:20:20.835 on `sess_312cec11-0f10-4ed2-b12b-48be483bd2cd`. Native ACKs and worktree receipts have different evidentiary roles.
+- DHS native schedule delivered at 00:00:00.041 to `session-955fad9e-4b6e-4bc1-888c-950e24002e28`, whose projection identifies `tencent-tokenhub/deepseek-v4.1-flash`. DS-H10-020 stays IN_PROGRESS at clean `5b2b105`. DS-H15-023 and DS-H16-021 remain REWORK at clean `444dc08` and `7645322`.
+
+## Review
+
++ - `GLM-H09-020` → ACCEPTED. Accepted narrowly as a non-owning diagnostic consumer. Clean exact source 0d5a50b plus code 15fd32d. Scoped release tree rerun, EditMode 10/10 and non-keyboard PlayMode 2/2 exit 0; terminal penetration/slip/drop snapshots remain queryable by coordinator transition sequence. No live control/physics. Published e36842b; local receipts evidence/reviews/hb-20261202-0005-unity.
+ - `GLM-H12-021` → ACCEPTED. Exact clean source 17f96b3, scoped publication tree Unity EditMode 19/19 exit 0. Supported real held chord members and clock config refusal independently replayed. Offline HID provenance only, without finger/virtual contact claims. Published e36842b; local receipts evidence/reviews/hb-20261202-0005-unity.
+ - `DS-H17-021` → REWORK. 73e0b97 clean; strict grouped tests 143/143, canonical JSON reproduced. Mixed units and reset-only case fixed. Independent combined reset+safety replay raises difficulty to 2.5 on first hit, then changes it to 2.0 and reports safety_holds=0. A safety-marked event is specified to freeze existing difficulty. Give the safety hold priority or explicitly defer the reset, and verify reset+safety and reset+fatigue together.
+ - `GLM-H04-022` → REWORK. ea7eb1d clean. Basis span-to-X and collinearity fixed. TryEstimate validates jointPoses length only, then indexes jointValidity directly. A short or empty validity mask throws while a complete pose array is present. Return a typed refusal for malformed mask/frame and cover it.
+ - `GLM-H14-021` → REWORK. 19a5b4f clean. Allow-list and immutable class view fixed. Validate checks decoder version and epoch only; EEG-to-EMG or MI-to-AO changes with unchanged version/epoch are accepted. Chronology compares to the previous raw packet even if refused, so a refused future timestamp can incorrectly suppress a valid following packet. Bind full segment provenance and use last admitted time.
+ - `GLM-H09-101` → REWORK. ecb5865 clean and based on R17. Classifier is now read-only and fixture/code duplication removed. The named PlayableCase is still an EditMode test constructing a private coordinator; production Host policy and actual playable scene are absent. Preserve delta and either attach a Host-consumed hook scenario under integration owner or submit classifier explicitly as partial reusable infrastructure.
+ - `GLM-H16-101` → REWORK. a6d2d7c clean. Synthetic scheduler has a recording sink. DeliverDue(now) writes ObservedTime=injectedTime and DeliveryError=0 even when called arbitrarily late. Preserve scheduled vs actual observed tick; test a late delivery and keep deterministic synthetic provenance.
+ - `GLM-H09-102` → REWORK. d9cee6a clean. Finite parameter check and confirmed transition wrapper are present. Public BeginHold still bypasses the reported only-authorized owner path. Make raw start private or require explicit isolated synthetic mode, then validate replay identity and preserve ownership separation.
+
+GLM-H04-022 responded to the finding before readback. The clean follow-up `363888c` implements the typed short-mask refusal and its committed XML passed 13/13. Kept the follow-up pending a release-tree compatibility check.
+
+Other clean heads remain REVIEW_PENDING. H06-020 `f7330e8` needs actual-rig comparison. H08-021 `460fe47` needs non-keyboard and cross-language evidence. H02-106 `0fe26e7` needs a verified masked-output consumer. H07-101 `f802824` adds correct timing guard and baseline clock, but its reference exposes writable lists. H07-102 `05923e2` adds reported authoritative epoch while compatibility input can still leave no authoritative epoch and admit events. H08-102 `cec02c9` now requires an externally owned contact machine, while its refusal path still calls Step on the supplied machine. H10-101 `faa410b` binds object identity and adds a palm-relative sample but needs real R17 source/provenance. H10-102 `c12d5b7` still accumulates external scalar angles alongside the quaternion and represents unobservable sphere error as zero. H10-103 `98c3bc4` fixes object identity and Up but lacks disambiguation after reacquisition of the same object and finger. H11-101 `2d48292` improves hand-specific counts/clearing and needs existing Host integration evidence. H12-101 `9e6250e` and H12-102 `3bf382e` improve transaction/count semantics; the former has no saved scene caller and the latter introduces a parallel source copy. No new production Unity regression was inferred from these independent branches.
+
+## Queue and published evidence
+
+Readback at board v996 showed 207 tasks, 68 ACCEPTED, 11 READY (2 DHS and 9 Codex), 13 REVIEW_PENDING, 7 REWORK, 1 IN_PROGRESS, 1 BLOCKED, 1 CANCELLED and 105 TODO. Released one item, DS-H14-023, at v986. The clean task worktree `agent/deepseek-h14-023` uses the source-tested `0f8a80b95a618d3f17d66ae34ada365b03490441` with both decoder and clock-sync dependencies. Existing work remains ahead in DHS queue.
+
+- Centrally available Codex READY tasks need the specified development route. H12-002, H07-002, H12-003, H18-026, H18-027 and H18-028 additionally lack isolated checkouts. H18-023 remains TODO pending route and authorized ownership. H16-001 and H17-001 also lack checkouts.
+- DS-H13-022 and DS-H14-023 have isolated checkouts. DS-H07-101/H12-101/H14-101/H16-101/H18-101 have independent source or permission freeze gaps. DS-H03-020/H04-020/H04-021/H10-021/H18-023/H04-101/H18-102 await named prerequisites. No unfrozen GLM candidate was released.
+- Unity R16 fast-forwarded to `e36842b981e2edd8649b7130733d1d5022847de1`. Local and origin matched. Scoped Unity 2022.3.62f3c1 checks on that publication tree were HID 19/19 EditMode, grasp 10/10 EditMode and 2/2 PlayMode, all exit 0. XML, commands and raw logs are held locally at `evidence/reviews/hb-20261202-0005-unity`.
+- BCI-Game research fast-forwarded to `0f8a80b95a618d3f17d66ae34ada365b03490441` for the accepted clock-sync prerequisite. The combined scoped suite for clock sync, metrics and decoder passed 214/214, exit 0. The controlled task release metadata on the same branch was then pushed in `62f956ac74747462440adffff7deb912a1ef5f9c`, matching origin. It holds task, spec hash, board operation, dependency SHAs and tests without private operational logs.
+- Unity R17 origin matches local `259ea6125b76beded449734e8637c255992c3f0a`.
+
+## Chrome
+
+The prior exchange `cycle01-review-14-20261201` remains SENT_AWAITING_REPLY. At this due review the computer-use tool stopped because it could not verify the current browser URL. No original reply body was obtained, no reply was manufactured, and no new message was sent over the unresolved exchange.

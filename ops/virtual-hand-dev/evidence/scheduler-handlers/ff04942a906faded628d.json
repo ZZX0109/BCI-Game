@@ -1,0 +1,53 @@
+{
+  "candidate_tasks": [
+    {
+      "id": "DS-H02-002",
+      "path": "tasks\\DS-H02-002.json",
+      "priority": "P0"
+    },
+    {
+      "id": "DS-H05-001",
+      "path": "tasks\\DS-H05-001.json",
+      "priority": "P0"
+    },
+    {
+      "id": "DS-H05-002",
+      "path": "tasks\\DS-H05-002.json",
+      "priority": "P0"
+    },
+    {
+      "id": "DS-H07-001",
+      "path": "tasks\\DS-H07-001.json",
+      "priority": "P0"
+    },
+    {
+      "id": "DS-H07-020",
+      "path": "tasks\\DS-H07-020.json",
+      "priority": "P0"
+    },
+    {
+      "id": "DS-H08-001",
+      "path": "tasks\\DS-H08-001.json",
+      "priority": "P1"
+    },
+    {
+      "id": "DS-H12-001",
+      "path": "tasks\\DS-H12-001.json",
+      "priority": "P1"
+    },
+    {
+      "id": "DS-H15-001",
+      "path": "tasks\\DS-H15-001.json",
+      "priority": "P1"
+    }
+  ],
+  "external_model_called": false,
+  "focus": "DeepSeek scientific review and reference implementation handoff",
+  "generated_at": "2026-12-01T22:55:04+08:00",
+  "job_id": "deepseek-research-review",
+  "result": "LOCAL_HANDOFF_READY",
+  "role": "deepseek",
+  "run_id": "deepseek-research-review@2026-12-01T22:51:17+08:00",
+  "schema": 1,
+  "task_id": null
+}
