@@ -2,18 +2,18 @@
   "schema": 2,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 2116,
-    "board_sha256": "8f1308c02b00eeed6f080c57cc0ce0c4c938d5b768e1f167c05bd2a8e56aa3cd"
+    "board_version": 2130,
+    "board_sha256": "6ff016a5d9beacf02336d84e85dc6b9cdb477ad37690f672c52b84e41258df00"
   },
   "task_count": 237,
   "spec_count": 237,
   "counts_by_state": {
     "ACCEPTED": 144,
-    "TODO": 50,
+    "TODO": 54,
     "BLOCKED": 8,
-    "READY": 12,
     "REVIEW_PENDING": 2,
     "CANCELLED": 8,
+    "READY": 8,
     "REWORK": 8,
     "PAUSED": 5
   },
@@ -25,16 +25,15 @@
   "counts_by_owner_and_state": {
     "codex": {
       "ACCEPTED": 28,
-      "TODO": 13,
+      "TODO": 16,
       "BLOCKED": 3,
-      "READY": 3,
       "REVIEW_PENDING": 1
     },
     "glm": {
       "ACCEPTED": 72,
-      "TODO": 36,
-      "READY": 9,
+      "TODO": 37,
       "CANCELLED": 7,
+      "READY": 8,
       "BLOCKED": 4,
       "REWORK": 8
     },
@@ -50,7 +49,7 @@
   "missing_specs": [],
   "missing_dependency_ids": [],
   "dependency_cycles": [],
-  "planned_freeze_count": 78,
+  "planned_freeze_count": 77,
   "planned_freeze_ids": [
     "CODEX-H18-101",
     "CODEX-H18-102",
@@ -89,7 +88,6 @@
     "GLM-H06-104",
     "GLM-H07-101",
     "GLM-H07-102",
-    "GLM-H08-101",
     "GLM-H08-102",
     "GLM-H08-103",
     "GLM-H09-101",
@@ -623,7 +621,7 @@
       "owner": "codex",
       "module": "H18",
       "priority": "P0",
-      "state": "READY",
+      "state": "TODO",
       "parent": "NONE",
       "dependencies": [],
       "unaccepted_dependencies": [],
@@ -636,7 +634,7 @@
       "owner": "codex",
       "module": "H18",
       "priority": "P0",
-      "state": "READY",
+      "state": "TODO",
       "parent": "NONE",
       "dependencies": [],
       "unaccepted_dependencies": [],
@@ -690,7 +688,7 @@
       "owner": "codex",
       "module": "H18",
       "priority": "P0",
-      "state": "READY",
+      "state": "TODO",
       "parent": "EXT-R19-STAGE2-INHAND",
       "dependencies": [
         "EXT-R19-STAGE2-INHAND",
@@ -1187,7 +1185,7 @@
       "owner": "glm",
       "module": "H13",
       "priority": "P1",
-      "state": "READY",
+      "state": "TODO",
       "parent": "NONE",
       "dependencies": [
         "GLM-H03-020",
@@ -2070,7 +2068,7 @@
       "owner": "glm",
       "module": "H08",
       "priority": "P0",
-      "state": "TODO",
+      "state": "READY",
       "parent": "GLM-H08-021",
       "dependencies": [
         "GLM-H01-151",
@@ -2079,8 +2077,8 @@
         "GLM-H08-022"
       ],
       "unaccepted_dependencies": [],
-      "spec_path": "state/task_specs/GLM-H08-101.v2.json",
-      "source_freeze_required": true,
+      "spec_path": "state/task_specs/GLM-H08-101.v3.json",
+      "source_freeze_required": false,
       "source_freeze_record": null
     },
     {
@@ -2414,7 +2412,7 @@
         "DS-H14-101"
       ],
       "unaccepted_dependencies": [],
-      "spec_path": "state/task_specs/GLM-H14-101.v2.json",
+      "spec_path": "state/task_specs/GLM-H14-101.v3.json",
       "source_freeze_required": false,
       "source_freeze_record": null
     },
@@ -2423,7 +2421,7 @@
       "owner": "glm",
       "module": "H14",
       "priority": "P2",
-      "state": "READY",
+      "state": "TODO",
       "parent": "NONE",
       "dependencies": [
         "GLM-H18-012",
@@ -2504,7 +2502,7 @@
       "owner": "glm",
       "module": "H16",
       "priority": "P2",
-      "state": "READY",
+      "state": "TODO",
       "parent": "NONE",
       "dependencies": [
         "GLM-H16-021",
@@ -2687,7 +2685,7 @@
       "owner": "glm",
       "module": "H17",
       "priority": "P1",
-      "state": "READY",
+      "state": "TODO",
       "parent": "NONE",
       "dependencies": [
         "GLM-H17-108"
@@ -3167,7 +3165,7 @@
       "owner": "glm",
       "module": "H10",
       "priority": "P1",
-      "state": "TODO",
+      "state": "READY",
       "parent": "EXT-R19-STAGE4-TOOLS",
       "dependencies": [
         "GLM-H09-101",
@@ -3184,7 +3182,7 @@
       "owner": "glm",
       "module": "H17",
       "priority": "P1",
-      "state": "TODO",
+      "state": "READY",
       "parent": "GLM-H17-115",
       "dependencies": [
         "GLM-H02-106",

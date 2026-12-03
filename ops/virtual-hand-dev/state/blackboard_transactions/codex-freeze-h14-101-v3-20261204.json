@@ -1,0 +1,14 @@
+{
+  "board_sha256": "2eef974a82db4c87a456ddf56e0d9cc77f8fb4398f8c467ed68e48243894d592",
+  "committed_at": "2026-12-04T01:36:02+08:00",
+  "created_at": "2026-12-04T01:36:02+08:00",
+  "from_spec_version": 2,
+  "from_version": 2121,
+  "op_id": "codex-freeze-h14-101-v3-20261204",
+  "schema": 1,
+  "spec_path": "state/task_specs/GLM-H14-101.v3.json",
+  "status": "COMMITTED",
+  "task_id": "GLM-H14-101",
+  "to_spec_version": 3,
+  "to_version": 2122
+}
