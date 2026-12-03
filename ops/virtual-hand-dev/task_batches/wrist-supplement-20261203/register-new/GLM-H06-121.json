@@ -1,0 +1,118 @@
+{
+  "id": "GLM-H06-121",
+  "parent_task_id": "GLM-H06-110",
+  "h_module": "H06",
+  "phase": "P1-WRIST-REHABILITATION-TASKS",
+  "owner": "glm",
+  "spec_version": 1,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "DEPENDENCY_GATED",
+  "execution_slot": "GLM-03",
+  "problem": "No software-only task adapter records wrist target/output, ROM, timing, smoothness, repetitions, assistance and side differences within the unified sandbox.",
+  "current_code": "Future adapter only; no new scene. Software command output is not a human wrist measurement or clinical result.",
+  "dependencies": [
+    "GLM-H06-110 ACCEPTED; GLM-H06-111 ACCEPTED; GLM-H06-120 ACCEPTED; CODEX-H06-120 ACCEPTED; EXT-FREE-HAND-SANDBOX ACCEPTED."
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261203/glm-h06-120",
+  "git_baseline": "agent/glm-h06-120-sleeveless-default after dependencies accepted; clean isolated worktree based on codex/virtual-hand-r20-demo-integration@a0fb6473cadd44de2255b57c502783893540dea2; no untracked R20 integration files copied.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Experiments/FreeHandSandbox/WristRehabTaskAdapter.cs (planned); Assets/VirtualHand/Tests/EditMode/WristRehabTaskAdapterTests.cs (planned)"
+    ],
+    "classes": [
+      "WristRehabTaskAdapter; WristRehabTrialRecord"
+    ],
+    "functions": [
+      "BeginTrial; SetTarget; RecordOutput; EndTrial; ComputeTrialMetrics"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Parameterized FE/RU/forearm PS goals, target/trajectory following and task records in existing sandbox."
+    ],
+    "modify": [
+      "After all dependencies accepted; no concurrent edit to externally owned sandbox scene."
+    ],
+    "preserve": [
+      "Bilateral controls, anatomy mapper, sleeve-free prefab, existing provenance and unique controller chain."
+    ]
+  },
+  "algorithm": {
+    "method": "Compute ROM=max-min; timing from event timestamps; smoothness from declared normalized jerk/spectral arc length; repetitions from explicit phases; assistance ratio from logged authority. Keep measured human values in a separate namespace.",
+    "rationale": "Reusable software trial adapter; no efficacy or patient-safe-range claim."
+  },
+  "io": {
+    "inputs": [
+      "Target trajectory, command/output angles, side/source/time/assistance."
+    ],
+    "outputs": [
+      "Trial trace and recomputable metrics/refusal reasons."
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "Named per-side calibrated anatomical frame."
+    ],
+    "units": [
+      "rad, s; smoothness formula/version."
+    ],
+    "provenance": [
+      "MANUAL/REPLAY separate from RAW_SENSOR/DEVICE_ESTIMATE/ASSISTANCE_COMMAND."
+    ],
+    "permissions": [
+      "Software-only until separate device/human authorization."
+    ]
+  },
+  "steps": [
+    "Freeze accepted sandbox extension point; define trace schema; implement trial state; add flex/ext, deviation, pron/sup, cup/knob/key-turn parameterizations; test metrics; document."
+  ],
+  "edge_cases": [
+    "Missing timestamps, aborted trial, stale source, side mismatch, unknown assistance, out-of-range, incomplete trial."
+  ],
+  "experiments": [
+    "Known synthetic trajectories, start/stop/repeat, asymmetry and assist on/off."
+  ],
+  "tests": {
+    "unit": [
+      "Metric formula and state-machine tests."
+    ],
+    "integration": [
+      "Existing sandbox unique Host/Router; no duplicate scene."
+    ],
+    "visual": [
+      "Label capture as software simulation and source."
+    ]
+  },
+  "metrics": [
+    "Stored trace recomputes metrics exactly; timing within one frame; no source conflation."
+  ],
+  "reproduce_commands": [
+    "UNITY_EDITOR -batchmode -projectPath <workdir> -runTests -testPlatform EditMode -testFilter WristRehabTaskAdapterTests -testResults artifacts/GLM-H06-121.xml"
+  ],
+  "artifacts": [
+    "artifacts/GLM-H06-121.xml; evidence/GLM-H06-121-method.md; evidence/GLM-H06-121-trace.json"
+  ],
+  "deliverables": [
+    "Rehab task adapter and replayable software trials in accepted sandbox."
+  ],
+  "acceptance": [
+    "H06-110/111/120, CODEX-H06-120 and EXT-FREE-HAND-SANDBOX accepted; exact metric recomputation; no clinical claims."
+  ],
+  "downstream_dependencies": [
+    "F10 wrist rehabilitation functional view"
+  ],
+  "rollback": [
+    "Revert only this task branch commit; preserve R20 and all other worktrees."
+  ],
+  "forbidden_scope": [
+    "No duplicate scene/router/contact/owner; no patient test, unverified ROM prescription or clinical result.",
+    "No push/merge, Unity upgrade, dependency install, human/clinical test, or formal-cycle restart."
+  ],
+  "authorization": {
+    "source": "User wrist/sleeve-free supplement, 2026-12-03",
+    "cycle_deadline": "2026-12-03T10:51:17+08:00",
+    "extension_authorized": false,
+    "model_execution_started": false
+  }
+}

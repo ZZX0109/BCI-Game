@@ -1,0 +1,119 @@
+{
+  "id": "GLM-H06-111",
+  "parent_task_id": "GLM-H06-020",
+  "h_module": "H06",
+  "phase": "P0-ANATOMICAL-WRIST-AND-FOREARM",
+  "owner": "glm",
+  "spec_version": 1,
+  "priority": "P0",
+  "initial_state": "TODO",
+  "planning_status": "DEPENDENCY_GATED",
+  "execution_slot": "GLM-01",
+  "problem": "Spatial pose controls do not distinguish wrist flexion/extension and radial/ulnar deviation from forearm pronation/supination.",
+  "current_code": "Existing H06 continuity/reach harness is not runtime anatomy. FirstPersonWrist applies whole pose; ElenaWristAligner is bind-pose alignment. Luna gpt-5.6-luna/max read-only review recommends explicit O/F/W/P/J/X frames, side calibration, quaternion swing-twist and residual reporting; no clinical ROM values are frozen. Explicit non-duplication: GLM-H06-101 remains ACCEPTED for its isolated software ROM/provenance model (5/5 EditMode); this task adds the missing runtime quaternion mapper and authorized DemoHub integration, which are absent from the R20 source baseline.",
+  "dependencies": [
+    "GLM-H06-110 ACCEPTED; GLM-H06-020 ACCEPTED; DS-H06-021 ACCEPTED."
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261203/glm-h06-110",
+  "git_baseline": "agent/glm-h06-110-bilateral-wrist after H06-110 accepted; clean isolated worktree based on codex/virtual-hand-r20-demo-integration@a0fb6473cadd44de2255b57c502783893540dea2; no untracked R20 integration files copied.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Runtime/Body/AnatomicalWristMotionMapper.cs (planned); Assets/VirtualHand/Tests/AnatomicalWristMotionMapperTests.cs (planned); sequential DemoController UI extension after H06-110."
+    ],
+    "classes": [
+      "AnatomicalWristMotionMapper; AnatomicalWristCalibration"
+    ],
+    "functions": [
+      "ComposeCommand; DecomposePose; ValidateCalibration; ResetNeutral"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Calibrated per-side wrist FE/RU and forearm PS quaternion mapper; separate spatial and anatomic state."
+    ],
+    "modify": [
+      "Start only after H06-110 accepted; sequential same branch."
+    ],
+    "preserve": [
+      "Existing authorized ingress; H06 continuity; no second rig writer."
+    ]
+  },
+  "algorithm": {
+    "method": "Use neutral quaternion and side-specific axes in forearm-local frame; compose axis-angle rotations in frozen order; decompose q_rel=inverse(qNeutral)*qCurrent; extract PS twist, FE/RU swing, reconstruct and report residual. No EulerAngles. Missing forearm bone requires explicit software reference and provenance.",
+    "rationale": "World rotation alone is not anatomy; PS is forearm motion."
+  },
+  "io": {
+    "inputs": [
+      "Neutral pose, calibrated axes, angles/rad, optional sourced ROM/speed limits."
+    ],
+    "outputs": [
+      "Quaternion command, FE/RU/PS, residual and clamp/refusal state."
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "O tracking origin, F forearm, W wrist, P palm, J joint, X world."
+    ],
+    "units": [
+      "m, s, rad, normalized XYZW"
+    ],
+    "provenance": [
+      "Software calibration distinct from DEVICE_ESTIMATE and RAW_SENSOR."
+    ],
+    "permissions": [
+      "Synthetic deterministic fixtures only; no human calibration."
+    ]
+  },
+  "steps": [
+    "Inspect accepted H06-110 branch; implement mapper/calibration; create golden vectors; add UI sequentially; test left/right and residuals; report limitations."
+  ],
+  "edge_cases": [
+    "Missing/zero/nonfinite axis; invalid quaternion; non-orthogonal frame; noncommutative rotation order; unconfigured ROM; high residual typed refusal."
+  ],
+  "experiments": [
+    "Known single-axis poses; mixed-axis order; q/-q; reversed-axis negative; injected residual."
+  ],
+  "tests": {
+    "unit": [
+      "Quaternion composition, extraction, limits and refusal tests."
+    ],
+    "integration": [
+      "Authorized MANUAL frame to existing wrist path, no direct Transform writes."
+    ],
+    "visual": [
+      "UI labels FE/RU/forearm PS; software calibration clearly disclosed."
+    ]
+  },
+  "metrics": [
+    "Single-axis roundtrip <=0.1°; mixed residual <=configured tolerance or explicit refusal; no EulerAngles; no guessed ROM."
+  ],
+  "reproduce_commands": [
+    "UNITY_EDITOR -batchmode -projectPath <workdir> -runTests -testPlatform EditMode -testFilter AnatomicalWristMotionMapperTests -testResults artifacts/GLM-H06-111.xml"
+  ],
+  "artifacts": [
+    "artifacts/GLM-H06-111.xml; evidence/GLM-H06-111-contract.md; evidence/GLM-H06-111-results.json"
+  ],
+  "deliverables": [
+    "Pure mapper, side calibration, test vectors and integration guide."
+  ],
+  "acceptance": [
+    "H06-110 accepted; side-specific anatomical frame; PS separate from wrist; residual reported; no unverified clinical values."
+  ],
+  "downstream_dependencies": [
+    "GLM-H06-121",
+    "EXT-FREE-HAND-SANDBOX"
+  ],
+  "rollback": [
+    "Revert only this task branch commit; preserve R20 and all other worktrees."
+  ],
+  "forbidden_scope": [
+    "No edits before H06-110 acceptance; no Euler angles or guessed ROM; no new writer or protocol change.",
+    "No push/merge, Unity upgrade, dependency install, human/clinical test, or formal-cycle restart."
+  ],
+  "authorization": {
+    "source": "User wrist/sleeve-free supplement, 2026-12-03",
+    "cycle_deadline": "2026-12-03T10:51:17+08:00",
+    "extension_authorized": false,
+    "model_execution_started": false
+  }
+}

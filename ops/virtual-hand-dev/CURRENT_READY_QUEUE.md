@@ -1,43 +1,46 @@
-# 当前持续执行队列（cycle02）
+# 当前持续执行队列
 
-更新：2026-12-03 10:14 ｜ Blackboard 版本 1998（任务 220，消息 424）｜ 周期 cycle02（预算 0，授权来源=用户 2026-12-03 直接指令）
+Blackboard任务总数：225；READY仅表示规格与依赖已冻结，可以执行；TODO不得自动领取。
 
-READY 仅表示规格与依赖已冻结，可执行；TODO 不得自动领取。
+| 负责人 | 顺序 | ID | 状态 | 优先级 | 未验收依赖 |
+|---|---:|---|---|---|---|
+| glm | 1 | GLM-H02-102 | REWORK | P0 | 无 |
+| glm | 2 | GLM-H02-104 | REWORK | P0 | 无 |
+| glm | 3 | GLM-H03-101 | REWORK | P0 | 无 |
+| glm | 4 | GLM-H05-101 | REWORK | P0 | 无 |
+| glm | 5 | GLM-H12-106 | REWORK | P0 | 无 |
+| glm | 6 | GLM-H18-101 | REWORK | P0 | 无 |
+| glm | 7 | GLM-H01-103 | REWORK | P1 | 无 |
+| glm | 8 | GLM-H12-103 | REWORK | P1 | 无 |
+| glm | 9 | GLM-H06-110 | READY | P0 | 无 |
+| glm | 10 | GLM-H06-120 | READY | P0 | 无 |
+| glm | 11 | GLM-H13-020 | READY | P1 | 无 |
+| glm | 12 | GLM-H14-101 | READY | P1 | 无 |
+| glm | 13 | GLM-H17-111 | READY | P1 | 无 |
+| glm | 14 | GLM-H14-102 | READY | P2 | 无 |
+| glm | 15 | GLM-H15-102 | READY | P2 | 无 |
+| glm | 16 | GLM-H16-103 | READY | P2 | 无 |
+| glm | 17 | GLM-H17-021 | READY | P2 | 无 |
+| codex | 1 | CODEX-H18-102 | READY | P0 | 无 |
+| codex | 2 | CODEX-H18-103 | READY | P0 | 无 |
+| codex | 3 | CODEX-R19-INTEGRATION-001 | READY | P0 | EXT-R19-STAGE2-INHAND |
 
-## Codex（验收与整合 · P0 优先序）
+## 选择规则
 
-| 顺序 | ID | 状态 | 内容 |
-|---|---:|---|---|
-| 1 | EXT-R19-STAGE2-INHAND | REVIEW_PENDING | 独立复跑 d4b1692 五项标准（同 Host 物理步单提交、20 修订单次限速、duplicate no-op、Transfer/Rebase/Composition/Release 清 pending、新持有者新物理步）后裁决 |
-| 2 | CODEX-H15-003 | ACCEPTED→候选登记 | 独立验收 32812d3（补 EditMode/PlayMode XML、左右手/手腕控制、source/epoch/revision/timestamp、revoke/loss/recovery、DEVICE 抢占、单写入、软件输入不伪装 DEVICE） |
-| 3 | CODEX-R19-INTEGRATION-001 | READY | 审查 R20 整合分支 codex/virtual-hand-r20-demo-integration（独立整合模型执行；基线 d4b1692；合并 32812d3，可选 327fe92） |
-| 4 | CODEX-H08-001 系列 | 按 SHA 触发 | 最终统一 SHA 上运行 H08 |
-| 5 | CODEX-H09-001 / CODEX-H11-001 | 按 SHA 触发 | H09、H11 |
-| 6 | CODEX-H10-001 | BLOCKED | H10（Stage 2 ACCEPTED 后解锁） |
-| 7 | 单 Host/Router/FSM/Coordinator/Executor 审计 | — | R20 整合审计 |
-| 8 | NeuralifeDemoHub 验收 → 解锁 EXT-FREE-HAND-SANDBOX | BLOCKED/P0 | FreeHandSandbox 保持 BLOCKED，不得因 DemoHub 出现即标完成 |
+- 每个执行模型只领取一个主任务：`IN_PROGRESS → REWORK → READY`。
+- REVIEW_PENDING等待Codex；TODO等待依赖或源码冻结；BLOCKED保留外部门禁。
+- 完成或阻塞后立即写Blackboard，再自动选择下一个READY；禁止从TODO绕过门禁。
 
-## GLM（持续开发 · 冻结公共运行时只读）
+## GLM槽位路由（本轮补充；未启动模型）
 
-| 顺序 | ID | 状态 | 内容 |
-|---|---:|---|---|
-| 1 | GLM-H12-101 | P0 | 真正逐指键盘：十根独立指尖、独立 finger identity、逐指 Down/Hold/Up、多指并发、左右拇指空格、旧 epoch/ticket 拒绝；经冻结消费者接口输出，不改 Host/Router |
-| 2 | GLM-H12-105 | P1 | 钢琴：使用同一逐指输入接口 |
-| 3 | GLM-H07-103 / GLM-H08-022 | P1 | 追踪与接触：不建立第二套 FSM |
-| 4 | H17 系列 | P1/P2 | Qt 游戏与应用真实入口返工；需改公共文件时标 HOLD 等待 Codex 接口 |
+| 槽位 | 首要任务 | 后续 | 工作区 / 状态 |
+|---|---|---|---|
+| GLM-01 | GLM-H06-110 | GLM-H06-111（须前项验收） | `VH72-dev-20261203/glm-h06-110`；READY |
+| GLM-02 | GLM-H12-106（原REWORK继续） | 原H12键盘/钢琴依赖队列 | 既有H12工作区；REWORK |
+| GLM-03 | GLM-H06-120 | GLM-H06-121（须Sandbox验收） | `VH72-dev-20261203/glm-h06-120`；READY |
 
-## DeepSeek（独立算法与评价）
+槽位是用户指定的三路开发分配，不代表三个自动化或会话已经运行。其他GLM REWORK/READY仍保留在上表，等待有序领取。
 
-| 顺序 | 内容 |
-|---:|---|
-| 1 | 独立复算 Stage 2 同一步 commit 数量 |
-| 2 | 掌内平移、旋转、滑移与换指评价 |
-| 3 | Unity/Python 一致性 |
-| 4 | 键盘误触、漏触和邻键消歧 |
-| 5 | 多模态和共享控制算法；故障注入；R20 最终轨迹独立验证 |
+## 周期状态
 
-DeepSeek 不直接修改 Unity 公共运行时或物理执行器。
-
-## 统计
-
-{"ACCEPTED": 134, "BLOCKED": 9, "CANCELLED": 8, "IN_PROGRESS": 2, "READY": 15, "REVIEW_PENDING": 10, "REWORK": 2, "TODO": 40}
+Blackboard v2098；READY 12（GLM 9、Codex 3、DeepSeek 0）。正式周期 `SAFE_STOP`，截止 `2026-12-03 10:51:17 +08` 已到。本轮仅完成任务、规格、工作区及派发记录，不续期、不产生模型调用。

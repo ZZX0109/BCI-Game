@@ -1,0 +1,119 @@
+{
+  "id": "CODEX-H06-120",
+  "parent_task_id": "GLM-H06-120",
+  "h_module": "H06",
+  "phase": "P0-OFFICIAL-PREFAB-SLEEVE-FREE-INTEGRATION",
+  "owner": "codex",
+  "spec_version": 1,
+  "priority": "P0",
+  "initial_state": "TODO",
+  "planning_status": "DEPENDENCY_GATED",
+  "execution_slot": "codex",
+  "problem": "Official R20 FirstPersonHands prefab has two active woven cuffs and needs Codex-owned migration after generator default is fixed.",
+  "current_code": "At R20 candidate a0fb6473cadd44de2255b57c502783893540dea2, official prefab has two Woven wrist cuff nodes; ownership manifest reserves Prefabs to Codex until unified integration is accepted.",
+  "dependencies": [
+    "CODEX-R19-INTEGRATION-001 ACCEPTED; GLM-H06-120 ACCEPTED."
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261203/codex-h06-120-prefab",
+  "git_baseline": "codex/h06-120-sleeveless-prefab after dependencies accepted; clean isolated worktree based on codex/virtual-hand-r20-demo-integration@a0fb6473cadd44de2255b57c502783893540dea2; no untracked R20 integration files copied.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Prefabs/ElenaFF/FirstPersonHands.prefab; R20DemoIntegrationPlayModeTests.cs"
+    ],
+    "classes": [
+      "FirstPersonHands prefab graph; R20DemoIntegrationPlayModeTests"
+    ],
+    "functions": [
+      "DisableCuffRenderers; VerifyRegenerationDoesNotRestoreCuffs"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Update official prefab and verify DemoHub is cuff-free."
+    ],
+    "modify": [
+      "Only after R20 integration and GLM generator task accepted."
+    ],
+    "preserve": [
+      "All non-garment bones, mesh/skinning, wrist alignment, colliders and contact samplers."
+    ]
+  },
+  "algorithm": {
+    "method": "Remove or disable only decorative cuff renderers; compare all other hierarchy, GUID, bones, bindposes, collisions and contact sampling before/after; regenerate and prove cuff does not return.",
+    "rationale": "Official scene assets belong to Codex, preserving anatomical runtime."
+  },
+  "io": {
+    "inputs": [
+      "Accepted generator and prefab."
+    ],
+    "outputs": [
+      "Sleeve-free official prefab and same-SHA verification."
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "Unity prefab-local; no coordinate reinterpretation."
+    ],
+    "units": [
+      "GUID and skin-index preservation."
+    ],
+    "provenance": [
+      "No device or patient claim."
+    ],
+    "permissions": [
+      "Isolated local Codex worktree only after exact dependencies."
+    ]
+  },
+  "steps": [
+    "Freeze accepted R20 SHA; compare official prefab; disable only cuff nodes; run default generation to review copy; inspect wrist opening; verify regenerated official prefab; submit evidence."
+  ],
+  "edge_cases": [
+    "Already absent is idempotent; any change to bones/mesh/bindpose/collider/contact blocks."
+  ],
+  "experiments": [
+    "Before/after hierarchy and binding comparison; regeneration; wrist/finger/contact regression."
+  ],
+  "tests": {
+    "unit": [
+      "No-active-cuff structural test."
+    ],
+    "integration": [
+      "Same-SHA DemoHub bilateral wrist/finger/contact path."
+    ],
+    "visual": [
+      "Rendered left/right first-person wrist-openings; no cloth, cuffs or断面."
+    ]
+  },
+  "metrics": [
+    "0 active cuff renderers; all non-garment refs unchanged; regeneration stays cuff-free; targeted integration passes."
+  ],
+  "reproduce_commands": [
+    "UNITY_EDITOR -batchmode -projectPath <workdir> -runTests -testPlatform PlayMode -testFilter R20DemoIntegrationPlayModeTests -testResults artifacts/CODEX-H06-120.xml"
+  ],
+  "artifacts": [
+    "artifacts/CODEX-H06-120.xml; evidence/CODEX-H06-120-prefab-diff.md; evidence/CODEX-H06-120-visuals/"
+  ],
+  "deliverables": [
+    "Official sleeve-free prefab, structural and rendered evidence."
+  ],
+  "acceptance": [
+    "R20 and GLM builder accepted; asset preservation and visual inspection pass."
+  ],
+  "downstream_dependencies": [
+    "GLM-H06-121",
+    "EXT-FREE-HAND-SANDBOX"
+  ],
+  "rollback": [
+    "Revert only this task branch commit; preserve R20 and all other worktrees."
+  ],
+  "forbidden_scope": [
+    "No delete of original cuff assets, material, generator, licenses, bones, sleeve diagnostics, forearm or contact; no early prefab change.",
+    "No push/merge, Unity upgrade, dependency install, human/clinical test, or formal-cycle restart."
+  ],
+  "authorization": {
+    "source": "User wrist/sleeve-free supplement, 2026-12-03",
+    "cycle_deadline": "2026-12-03T10:51:17+08:00",
+    "extension_authorized": false,
+    "model_execution_started": false
+  }
+}

@@ -60,3 +60,19 @@ Neuralife-worktrees/
 
 `DeepSeek 标准样例 -> Codex 接口/科学审查 -> GLM 工程实现 -> DeepSeek 一致性复核 -> Codex 集成与验收`。冲突由 Codex 基于 CURRENT_SPEC、用户授权、测试和证据裁决，不以模型投票决定。
 
+
+## 2026-12-03 wrist supplement workspaces
+
+Blackboard assignment created from the verified R20 candidate `a0fb6473cadd44de2255b57c502783893540dea2`. Formal cycle remains SAFE_STOP and has not been extended.
+
+| Task / slot | Worktree | Branch | Exact base | State / boundary |
+|---|---|---|---|---|
+| GLM-H06-110 / GLM-01 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261203\glm-h06-110` | `agent/glm-h06-110-bilateral-wrist` | `a0fb6473cadd44de2255b57c502783893540dea2` | clean provisioned worktree; READY; controller + R20 PlayMode tests only |
+| GLM-H06-120 / GLM-03 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261203\glm-h06-120` | `agent/glm-h06-120-sleeveless-default` | same | clean provisioned worktree; READY; generator + temporary Editor tests only |
+| GLM-H06-111 / GLM-01 | reuse `glm-h06-110` after acceptance | same | accepted H06-110 commit | TODO; sequential anatomy mapper |
+| GLM-H06-121 / GLM-03 | reuse `glm-h06-120` after dependencies | same | accepted generator/sandbox | TODO; no duplicate scene |
+| CODEX-H06-120 | planned isolated Codex worktree | `codex/h06-120-sleeveless-prefab` | accepted unified R20 SHA | TODO; Prefab edit only after R20 + builder accepted |
+
+The existing R20 integration worktree at `VH72-dev-20261201\r20-demo-integration` contains two untracked diagnostics files. They were not copied to either new worktree. A Blackboard message reserves `NeuralifeDemoController.cs` and `R20DemoIntegrationPlayModeTests.cs` for GLM-H06-110 so R20 integration will not edit them concurrently. Official Prefabs remain Codex-owned.
+
+GLM-02 remains on the existing H12-106/H12 keyboard and piano queue. Slots label task routing only; this pass did not start or schedule model calls. Current local automation evidence does not verify three GLM 30-minute automations or a Luna 60-minute automation.

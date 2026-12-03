@@ -1,0 +1,119 @@
+{
+  "id": "GLM-H06-110",
+  "parent_task_id": "GLM-H06-020",
+  "h_module": "H06",
+  "phase": "P0-BILATERAL-SPATIAL-WRIST-SE3",
+  "owner": "glm",
+  "spec_version": 1,
+  "priority": "P0",
+  "initial_state": "READY",
+  "planning_status": "SOURCE_FROZEN_WORKTREE_PROVISIONED",
+  "execution_slot": "GLM-01",
+  "problem": "R20 supports side-specific wrist frames in Host/Router, but DemoController shares one wrist target, submits it to both hands, finger frames omit wrist state, and pose save/restore stores fingers only.",
+  "current_code": "At a0fb6473cadd44de2255b57c502783893540dea2: NeuralifeDemoController has shared _wristPosition/_wristRotation/_wristSet; SubmitManual omits hasWrist; StreamHeldPose broadcasts shared wrist state; UI offers XYZ only and updates both sides; SavePose/RestorePose store only 20 channels. AuthorizedHandInputFrame and Router already route wrist per side.",
+  "dependencies": [
+    "GLM-H06-020 ACCEPTED; CODEX-H15-003 ACCEPTED; R20 candidate a0fb6473cadd44de2255b57c502783893540dea2."
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261203/glm-h06-110",
+  "git_baseline": "agent/glm-h06-110-bilateral-wrist; clean isolated worktree based on codex/virtual-hand-r20-demo-integration@a0fb6473cadd44de2255b57c502783893540dea2; no untracked R20 integration files copied.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Experiments/PhysicalGrasp/NeuralifeDemoController.cs; Assets/VirtualHand/Tests/PlayMode/R20DemoIntegrationPlayModeTests.cs"
+    ],
+    "classes": [
+      "NeuralifeDemoController; R20DemoIntegrationPlayModeTests"
+    ],
+    "functions": [
+      "SubmitWrist; SubmitManual; StreamHeldPose; DrawJointPanel; SavePose; RestorePose"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Per-side XYZ + normalized quaternion state/UI; three-axis spatial rotation controls; independent neutral reset; full bilateral finger+wrist save/restore."
+    ],
+    "modify": [
+      "Only named controller and PlayMode tests."
+    ],
+    "preserve": [
+      "Authorized frame, Host, Router, driver, 20-channel mapping, provenance, scenes."
+    ]
+  },
+  "algorithm": {
+    "method": "Store one pose per side; submit only through TrySubmitAuthorizedInput; include that side’s stored wrist in finger and held frames; compose UI angles into XYZW quaternion in documented order; persist both wrist states and 40 finger values.",
+    "rationale": "Closes verified DemoController defects while reusing the unique authorized route."
+  },
+  "io": {
+    "inputs": [
+      "Side, 20 controls, tracking-origin-local position metres, XYZW quaternion, MANUAL source, epoch/revision/time."
+    ],
+    "outputs": [
+      "Per-side authorized frames and complete pose snapshot/restore."
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "Tracking origin local input; existing FirstPersonWrist converts to world."
+    ],
+    "units": [
+      "m, s, rad, normalized XYZW"
+    ],
+    "provenance": [
+      "MANUAL software input; never DEVICE or human measurement."
+    ],
+    "permissions": [
+      "Software-only local checks."
+    ]
+  },
+  "steps": [
+    "Inspect exact baseline; implement independent side state and UI; preserve wrist in all frames; add reset and full snapshot; add focused PlayMode checks; submit commit and receipts."
+  ],
+  "edge_cases": [
+    "Opposite side unchanged; finger update cannot clear wrist; wrist update cannot reset fingers; invalid/stale frame refused; reset is per side; save/restore round trip."
+  ],
+  "experiments": [
+    "Left-only/right-only/asymmetric simultaneous update; both event orders; invalid quaternion; snapshot round trip."
+  ],
+  "tests": {
+    "unit": [
+      "Side isolation; wrist/finger preservation; reset; save/restore."
+    ],
+    "integration": [
+      "R20 Host/Router path; verify distinct lanes and MANUAL provenance."
+    ],
+    "visual": [
+      "Rendered DemoHub proof if renderer available; batchmode is not visual proof."
+    ]
+  },
+  "metrics": [
+    "Cross-side mutation 0; wrist-only finger writes 0; finger update preserves wrist within 1e-6m/0.05°; save restore 40 channels and both wrists within same tolerance."
+  ],
+  "reproduce_commands": [
+    "UNITY_EDITOR -batchmode -projectPath <workdir> -runTests -testPlatform PlayMode -testFilter R20DemoIntegrationPlayModeTests -testResults artifacts/GLM-H06-110.xml"
+  ],
+  "artifacts": [
+    "artifacts/GLM-H06-110.xml; evidence/GLM-H06-110-report.md; evidence/GLM-H06-110-results.json"
+  ],
+  "deliverables": [
+    "Bilateral spatial wrist controls, frame-preservation fix, full save/restore and focused tests."
+  ],
+  "acceptance": [
+    "Actual GLM route logged when executed; distinct left/right XYZ+quaternion; simultaneous wrist+finger; reset; saved restore; no direct transform writer; targeted tests pass."
+  ],
+  "downstream_dependencies": [
+    "GLM-H06-111",
+    "EXT-FREE-HAND-SANDBOX"
+  ],
+  "rollback": [
+    "Revert only this task branch commit; preserve R20 and all other worktrees."
+  ],
+  "forbidden_scope": [
+    "Do not edit AuthorizedHandInputFrame, Router, Host, ControllerHandPair, FirstPersonWrist, HandRigDriver, prefab or physics executor. No direct bone/Transform writes; anatomy is H06-111.",
+    "No push/merge, Unity upgrade, dependency install, human/clinical test, or formal-cycle restart."
+  ],
+  "authorization": {
+    "source": "User wrist/sleeve-free supplement, 2026-12-03",
+    "cycle_deadline": "2026-12-03T10:51:17+08:00",
+    "extension_authorized": false,
+    "model_execution_started": false
+  }
+}

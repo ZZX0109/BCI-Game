@@ -1,0 +1,141 @@
+{
+  "id": "GLM-H06-104",
+  "parent_task_id": "NONE",
+  "h_module": "H06",
+  "phase": "P1-FIRST-PERSON-BODY-CAMERA-CLEARANCE",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_SCOPE_REFINED_NO_GARMENT_WORK",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "Resolve first-person body/camera intersections and view-mode visibility for torso/arm body geometry; garment and wrist cuff removal are explicitly handled by GLM-H06-120 and CODEX-H06-120.",
+  "current_code": "Existing GLM-H01-022/visibility work governs renderer state only. GLM-H06-104 v1 included cuffs and body/camera clipping; v2 removes cuff/sleeve work to avoid overlap with the user-directed sleeve-free tasks. Source locations remain PLANNED until clean task worktree inspection.",
+  "dependencies": [
+    "GLM-H01-022 ACCEPTED",
+    "GLM-H06-101 ACCEPTED",
+    "GLM-H06-120 ACCEPTED for sleeve-free default; CODEX-H06-120 may be integrated later"
+  ],
+  "raw_planning_dependencies": "GLM-H01-022；GLM-H06-101",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h06-104",
+  "git_baseline": "PLANNED-FREEZE: Codex must record branch@commit and clean/dirty status before READY",
+  "targets": {
+    "files": [
+      "PLANNED: first-person body/torso/camera intersection assets and controller identified by source audit",
+      "PLANNED: scoped EditMode/PlayMode tests",
+      "evidence/GLM-H06-104-body-camera.md"
+    ],
+    "classes": [
+      "PLANNED: existing first-person body/camera view controller only"
+    ],
+    "functions": [
+      "PLANNED: visibility/view mode/body-camera clearance methods after source freeze"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "First-person body/camera intersection handling and seated/standing/movement/view-switch validation"
+    ],
+    "modify": [
+      "Only source-frozen torso/arm body visibility or camera clearance files"
+    ],
+    "preserve": [
+      "public joint-frame/1.0.0 provenance, authority, measurement and assistance separation",
+      "legacy behavior and unrelated user changes",
+      "Sleeve-free/cuff-free default is owned by GLM-H06-120 and CODEX-H06-120; this task must not duplicate or reverse it."
+    ]
+  },
+  "algorithm": {
+    "method": "第一人称完整身体、袖口和身体/相机穿插修复",
+    "rationale": "Candidate decomposition from the user-supplied v112 extension; exact implementation must be frozen against current source before execution."
+  },
+  "io": {
+    "inputs": [
+      "versioned joint/source/event data appropriate to the capability; freeze exact types and rates before READY"
+    ],
+    "outputs": [
+      "deterministic implementation or reference result plus evidence; freeze exact schema before READY"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "neuralife.virtual-hand.joint-frame/1.0.0 or an explicitly versioned adapter"
+    ],
+    "units": [
+      "SI units/radians unless the inspected provider contract explicitly states and converts otherwise"
+    ],
+    "provenance": [
+      "raw measurement, device estimate, inference, prediction, mirror, preset, assistance and final output remain distinct"
+    ],
+    "permissions": [
+      "no new hardware, dataset, asset or human use without license/access/authorization evidence"
+    ]
+  },
+  "steps": [
+    "Audit exact first-person body and camera intersection source on an isolated clean task worktree.",
+    "Freeze named task-owned files and distinguish body geometry from hands, wrist, cuff and sleeve assets.",
+    "Implement only the body/camera clearance behavior needed for seated, standing, movement and view switching.",
+    "Add focused tests and captures; verify official hands remain cuff-free.",
+    "Submit exact commit and evidence for Codex review."
+  ],
+  "edge_cases": [
+    "missing/invalid/stale input cancels safely without ghost events",
+    "left/right hand and crossed-hand identity remain explicit",
+    "predicted or assisted motion never becomes measured user motion",
+    "blocked hardware/license/ethics paths remain BLOCKED rather than simulated as passed"
+  ],
+  "experiments": [
+    "baseline vs new method on the same versioned input",
+    "failure injection appropriate to the capability",
+    "ablation only where it answers an implementation decision"
+  ],
+  "tests": {
+    "unit": [
+      "坐姿、站姿、移动、视角切换视觉测试"
+    ],
+    "integration": [
+      "task-owned input-to-output path with deterministic replay and source/authority assertions"
+    ],
+    "visual": [
+      "capture only when geometry/interaction is visible; label desktop, replay, simulator and real device separately"
+    ]
+  },
+  "metrics": [
+    "坐姿、站姿、移动、视角切换视觉测试",
+    "all event counts use explicit denominators; zero ghost/duplicate terminal events"
+  ],
+  "reproduce_commands": [
+    "PLANNED-FREEZE: exact command, tool version, test filter and output path must replace this marker before READY"
+  ],
+  "artifacts": [
+    "evidence/GLM-H06-104-test-report.md",
+    "evidence/GLM-H06-104-results.json"
+  ],
+  "deliverables": [
+    "第一人称完整身体、袖口和身体/相机穿插修复",
+    "坐姿、站姿、移动、视角切换视觉测试",
+    "source-freeze record and local commit/test receipts"
+  ],
+  "acceptance": [
+    "Seated, standing, movement and view-switch body/camera cases have deterministic pass/fail evidence.",
+    "No hands, wrist, cuff, sleeve, bones, skinning, contact, or generated cuff logic is modified.",
+    "Official virtual hands remain sleeve-free under the H06-120 default."
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "revert the isolated local commit; do not reset, delete user files, or rewrite accepted history"
+  ],
+  "forbidden_scope": [
+    "no push or merge",
+    "no dependency installation or Unity upgrade",
+    "no main-worktree overwrite",
+    "no human/FES/clinical/robot-hardware action without separate authorization",
+    "no simulated result presented as real measurement",
+    "No sleeve/cuff removal or generation changes; no FirstPersonHands prefab edits; no hand or wrist anatomy rewrite."
+  ]
+}

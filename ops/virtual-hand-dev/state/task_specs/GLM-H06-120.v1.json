@@ -1,0 +1,119 @@
+{
+  "id": "GLM-H06-120",
+  "parent_task_id": "GLM-H06-020",
+  "h_module": "H06",
+  "phase": "P0-SLEEVE-FREE-GENERATOR-DEFAULT",
+  "owner": "glm",
+  "spec_version": 1,
+  "priority": "P0",
+  "initial_state": "READY",
+  "planning_status": "SOURCE_FROZEN_WORKTREE_PROVISIONED",
+  "execution_slot": "GLM-03",
+  "problem": "The R20 prefab builder unconditionally creates woven wrist cuffs; regeneration therefore restores cloth even if a prefab is manually cleaned.",
+  "current_code": "At a0fb6473cadd44de2255b57c502783893540dea2: FirstPersonHandPrefabBuilder.BuildHand unconditionally calls FirstPersonWristCuffBuilder.Build; official prefab contains two active Woven wrist cuff nodes. Prefab ownership is Codex; this task may edit generator and temp tests only. Preserve bones, mesh/skin, contact, diagnostics, original assets and license.",
+  "dependencies": [
+    "GLM-H06-020 ACCEPTED; public prefab ownership remains Codex until R20 accepted."
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261203/glm-h06-120",
+  "git_baseline": "agent/glm-h06-120-sleeveless-default; clean isolated worktree based on codex/virtual-hand-r20-demo-integration@a0fb6473cadd44de2255b57c502783893540dea2; no untracked R20 integration files copied.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Editor/FirstPersonHandPrefabBuilder.cs; Assets/VirtualHand/Tests/Editor/FirstPersonHandPrefabBuilderTests.cs (planned)"
+    ],
+    "classes": [
+      "FirstPersonHandPrefabBuilder; FirstPersonHandPrefabBuilderTests"
+    ],
+    "functions": [
+      "Build; BuildHand; BuildToPath (planned)"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Default generation omits cuffs; explicit diagnostic opt-in may preserve legacy preview."
+    ],
+    "modify": [
+      "Builder and temporary Editor tests only; no official prefab edits."
+    ],
+    "preserve": [
+      "Elena source prefabs, bones, mesh, skin weights, rig map, colliders, contact samplers, cuff assets/license."
+    ]
+  },
+  "algorithm": {
+    "method": "Add includeWristCuffs=false default and test output path; opt-in invokes existing cuff generator; EditMode tests inspect temporary prefabs and asset bindings.",
+    "rationale": "Stops default garment regeneration without deleting legacy resources."
+  },
+  "io": {
+    "inputs": [
+      "Elena L/R prefabs, opt-in generator config."
+    ],
+    "outputs": [
+      "Temporary generated no-cuff prefab; optional diagnostic cuff prefab; structural hashes."
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "Preserve prefab local transforms."
+    ],
+    "units": [
+      "Unity GUID, hierarchy, renderer bone arrays and bindposes unchanged."
+    ],
+    "provenance": [
+      "Generated software asset only."
+    ],
+    "permissions": [
+      "Temporary local asset generation only."
+    ]
+  },
+  "steps": [
+    "Audit builder call graph; add default-false option; add testable temp output; test no-cuff and opt-in paths; compare bones/bindposes/mesh GUID; submit evidence."
+  ],
+  "edge_cases": [
+    "Temp path collision; missing landmarks; no-cuff must not remove wrist bones or contact."
+  ],
+  "experiments": [
+    "Generate default twice; explicit opt-in; missing asset refusal; compare structure."
+  ],
+  "tests": {
+    "unit": [
+      "Editor tests verify zero active cuff by default and unchanged source binding."
+    ],
+    "integration": [
+      "Only temporary generation; Codex later updates official prefab."
+    ],
+    "visual": [
+      "Codex visual check after prefab integration for wrist opening and mesh discontinuity."
+    ]
+  },
+  "metrics": [
+    "0 active cuff nodes by default; bone paths, bindpose counts, renderer refs and mesh GUIDs preserved; repeated structural hash identical; original assets untouched."
+  ],
+  "reproduce_commands": [
+    "UNITY_EDITOR -batchmode -projectPath <workdir> -runTests -testPlatform EditMode -testFilter FirstPersonHandPrefabBuilderTests -testResults artifacts/GLM-H06-120.xml"
+  ],
+  "artifacts": [
+    "artifacts/GLM-H06-120.xml; evidence/GLM-H06-120-report.md; evidence/GLM-H06-120-hashes.json"
+  ],
+  "deliverables": [
+    "Sleeve-free-default generator, temp Editor tests and asset preservation evidence."
+  ],
+  "acceptance": [
+    "Default no cuffs; explicit diagnostic mode works; bone/skin/contact intact; no official prefab or source asset changes."
+  ],
+  "downstream_dependencies": [
+    "CODEX-H06-120",
+    "GLM-H06-104"
+  ],
+  "rollback": [
+    "Revert only this task branch commit; preserve R20 and all other worktrees."
+  ],
+  "forbidden_scope": [
+    "Do not modify FirstPersonHands.prefab, Elena assets, Mesh, Material, FirstPersonWrist, ContinuousArmSleeve, runtime/router/host/FSM/physics; do not delete assets/licenses.",
+    "No push/merge, Unity upgrade, dependency install, human/clinical test, or formal-cycle restart."
+  ],
+  "authorization": {
+    "source": "User wrist/sleeve-free supplement, 2026-12-03",
+    "cycle_deadline": "2026-12-03T10:51:17+08:00",
+    "extension_authorized": false,
+    "model_execution_started": false
+  }
+}
