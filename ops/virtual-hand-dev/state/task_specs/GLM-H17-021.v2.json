@@ -1,0 +1,140 @@
+{
+  "id": "GLM-H17-021",
+  "h_module": "H17",
+  "phase": "P6-PARADIGM-CONFORMANCE-RUNNER",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P2",
+  "problem": "Generate and execute per-entry conformance checks for all 11 functional and 14 physical local paradigms.",
+  "current_code": "At accepted dependency baseline agent/glm-h17-paradigm-map@f2bf95cc0273c043409f8df16918ae058bab8f82, contracts/virtual_hand/local_paradigms.json plus tools/virtual_hand/check_local_paradigms.py validate only the registry shape/counts (11 functional + 14 physical). No per-entry readiness decision, comparator set, or fault/mutation execution exists.",
+  "dependencies": [
+    "GLM-H17-020 ACCEPTED",
+    "GLM-H08-022 ACCEPTED",
+    "GLM-H15-020 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261203/glm-h17-021",
+  "git_baseline": "Create one isolated root-repository worktree from agent/glm-h17-paradigm-map@f2bf95cc0273c043409f8df16918ae058bab8f82; verify clean status. Read other accepted task receipts and Game04 sources read-only; do not modify the nested Unity repository.",
+  "targets": {
+    "files": [
+      "tools/virtual_hand/run_paradigm_conformance.py",
+      "tests/virtual_hand/test_paradigm_conformance.py",
+      "evidence/GLM-H17-021.md",
+      "evidence/GLM-H17-021-results.json"
+    ],
+    "classes": [
+      "ParadigmConformanceRunner"
+    ],
+    "functions": [
+      "load_registry",
+      "check_entry",
+      "emit_matrix"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "scoped runtime or validation implementation, deterministic fixtures, tests and machine-readable evidence"
+    ],
+    "modify": [
+      "only files named by this immutable specification after dependency verification"
+    ],
+    "preserve": [
+      "frozen H18 public payload, explicit provenance, generic non-keyboard architecture and existing accepted behavior"
+    ]
+  },
+  "algorithm": {
+    "method": "For each canonical registry entry, resolve declared input, output, authority, feedback, dose, evidence and current implementation status; return PASS only when executable evidence exists, otherwise OPEN/BLOCKED with a typed reason. Add comparators and fault/mutation cases without launching Unity or changing product code.",
+    "rationale": "This closes the 25-paradigm coverage gap with a deterministic runner and avoids conflating registry presence with working capability."
+  },
+  "io": {
+    "inputs": [
+      "contracts/virtual_hand/local_paradigms.json",
+      "read-only references to accepted source/evidence paths"
+    ],
+    "outputs": [
+      "stable JSON and Markdown matrix for all 25 entries, with per-entry status and reasons"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "registry-defined frames only"
+    ],
+    "units": [
+      "registry-defined units; no implicit conversion"
+    ],
+    "provenance": [
+      "separate MANUAL, REPLAY, DEVICE, INFERENCE, ASSISTANCE and FINAL_OUTPUT; synthetic fixtures stay synthetic"
+    ],
+    "permissions": [
+      "offline registry and synthetic fault fixtures only; do not load patient or unapproved device data"
+    ]
+  },
+  "steps": [
+    "Verify the exact dependency commits and clean isolated root worktree.",
+    "Inspect the 25-entry registry and accepted evidence as read-only inputs.",
+    "Implement the Python runner and non-vacuous tests.",
+    "Cover at least two meaningful comparators and three mutation/fault families; missing evidence must not pass.",
+    "Run only the targeted unittest and CLI commands below.",
+    "Write machine-readable results and a concise limitations report; make one local task commit and submit exact SHA/results."
+  ],
+  "edge_cases": [
+    "missing scene",
+    "null integration entry",
+    "unsupported modality",
+    "stale contract",
+    "partial adapter"
+  ],
+  "experiments": [
+    "deterministic nominal scenario matrix",
+    "two meaningful existing/reference/null comparators",
+    "at least three ablations, mutations or injected faults"
+  ],
+  "tests": {
+    "unit": [
+      "all 25 entries produce one explicit state; missing schema, unsupported modality and missing evidence refuse safely"
+    ],
+    "integration": [
+      "runner consumes the committed registry and emits deterministic JSON/Markdown"
+    ],
+    "visual": [
+      "not applicable; do not create UI or Unity scene"
+    ]
+  },
+  "metrics": [
+    "25/25 registry entries represented",
+    "11 functional and 14 physical entries counted separately",
+    "at least 2 comparators and 3 fault/mutation families",
+    "zero missing-evidence entries reported PASS"
+  ],
+  "reproduce_commands": [
+    "python -B -X dev -W error::ResourceWarning -m unittest tests.virtual_hand.test_paradigm_conformance",
+    "python -B tools/virtual_hand/run_paradigm_conformance.py --input contracts/virtual_hand/local_paradigms.json --output evidence/GLM-H17-021-results.json"
+  ],
+  "artifacts": [
+    "evidence/GLM-H17-021.md",
+    "evidence/GLM-H17-021-results.json"
+  ],
+  "deliverables": [
+    "one clean local commit, exact changed-file list, commands, exit codes and result counts"
+  ],
+  "acceptance": [
+    "all 25 entries have explicit status and typed evidence/refusal reasons",
+    "at least two comparators and three non-vacuous fault/mutation cases pass",
+    "stable machine-readable output and exact command/exit code recorded",
+    "actual new-provider/glm-5.3-flash route recorded; existing or new session allowed",
+    "no synthetic result described as device, patient or clinical evidence"
+  ],
+  "downstream_dependencies": [
+    "CODEX-H17-002",
+    "CODEX-INTEGRATION-001"
+  ],
+  "rollback": [
+    "keep the task branch isolated and revert only this task commit if Codex rejects admission"
+  ],
+  "forbidden_scope": [
+    "no edits to Unity/Game04-VirtualHand or other nested game repository",
+    "no push or merge",
+    "no dependency install or Unity upgrade",
+    "no dirty main-worktree edit",
+    "no real-device, human or clinical claim"
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "GLM-H14-101",
+  "parent_task_id": "NONE",
+  "h_module": "H14",
+  "phase": "LONG-TERM-V112-101",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "PROPOSED_SOURCE_FREEZE_REQUIRED",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "接入已验收离线EEG/EMG解码器及低维意图显示",
+  "current_code": "Accepted GLM-H14-021 commit 40546ec6879f3eab9da8ea8e97a6d9cb296bc0c4 provides IIntentSource/IntentPacket schema and replay validation (MI/ME/MA/AO, signal label, decoder version, calibration epoch, class allow-list and monotonic time). Accepted DS-H14-101 commit 1773539a3c0d9e9ca8894499824d3102841c7e80 supplies offline analysis/binding logic. No Unity bridge maps an explicitly declared class to a low-dimensional intent action.",
+  "dependencies": [
+    "GLM-H14-021 ACCEPTED",
+    "DS-H14-101 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H14-021；DS-H14-101",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261203/glm-h14-101",
+  "git_baseline": "Create an isolated Game04 worktree from agent/glm-h14-021@40546ec6879f3eab9da8ea8e97a6d9cb296bc0c4. Preserve the accepted IIntentSource contract; read the DS-H14-101 Python artifact by exact SHA as reference only. Do not cherry-pick unrelated branches or edit the main checkout.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Runtime/Intent/IntentActionBridge.cs",
+      "Assets/VirtualHand/Scripts/Runtime/Intent/IntentActionBridge.cs.meta",
+      "Assets/VirtualHand/Tests/IntentActionBridgeTests.cs",
+      "Assets/VirtualHand/Tests/IntentActionBridgeTests.cs.meta",
+      "evidence/GLM-H14-101/**"
+    ],
+    "classes": [
+      "IntentActionBridge",
+      "IntentActionMap",
+      "IntentActionResult"
+    ],
+    "functions": [
+      "TryMapIntent",
+      "ResetSegment",
+      "ValidateActionMap"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "接入已验收离线EEG/EMG解码器及低维意图显示"
+    ],
+    "modify": [
+      "Only inspected, task-owned files frozen before READY"
+    ],
+    "preserve": [
+      "public joint-frame/1.0.0 provenance, authority, measurement and assistance separation",
+      "legacy behavior and unrelated user changes"
+    ]
+  },
+  "algorithm": {
+    "method": "Consume only validated IIntentSource packets. Resolve ClassId through an explicit immutable class-to-action map supplied at segment setup. Preserve modality enum/label, decoder version, calibration epoch, time and confidence in every output. Unknown/unmapped class, stale time, source change or malformed mapping returns a typed refusal and emits no action.",
+    "rationale": "This connects accepted offline EEG/EMG/MI/ME/MA/AO decode seams to a controlled low-dimensional intent event without treating decoded intent as measured joint motion or guessing class semantics."
+  },
+  "io": {
+    "inputs": [
+      "IIntentSource",
+      "immutable declared ClassId-to-action map",
+      "optional confidence threshold frozen in the task receipt"
+    ],
+    "outputs": [
+      "IntentActionResult with mapped action id, confidence, time, modality, decoder version, calibration epoch, provenance and typed refusal"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "unitless declared low-dimensional intent/action space; no anatomical joint coordinates"
+    ],
+    "units": [
+      "seconds on the IIntentSource monotonic segment clock"
+    ],
+    "provenance": [
+      "intent inference remains distinct from joint measurement, assistance and final control"
+    ],
+    "permissions": [
+      "synthetic offline replay only; no live EEG/EMG device or participant data"
+    ]
+  },
+  "steps": [
+    "Verify accepted GLM-H14-021 and DS-H14-101 commits plus clean isolated worktree.",
+    "Freeze the action-map format and refusal enum in the new task-owned files only.",
+    "Implement immutable mapping, packet validation and provenance-preserving output.",
+    "Add tests for MI/ME/MA/AO, unknown class, invalid confidence, time regression, epoch/version/modality change, missing map, and reset.",
+    "Run targeted Unity EditMode test and record actual software route; do not claim live signal acquisition.",
+    "Commit one local change and submit exact diff, SHA, XML and limits."
+  ],
+  "edge_cases": [
+    "missing/invalid/stale input cancels safely without ghost events",
+    "left/right hand and crossed-hand identity remain explicit",
+    "predicted or assisted motion never becomes measured user motion",
+    "blocked hardware/license/ethics paths remain BLOCKED rather than simulated as passed"
+  ],
+  "experiments": [
+    "baseline vs new method on the same versioned input",
+    "failure injection appropriate to the capability",
+    "ablation only where it answers an implementation decision"
+  ],
+  "tests": {
+    "unit": [
+      "all accepted modality labels and typed invalid cases; no action on refusal"
+    ],
+    "integration": [
+      "IntentReplaySource to IntentActionBridge deterministic path and reset/replay parity"
+    ],
+    "visual": [
+      "not required; any display is outside this task"
+    ]
+  },
+  "metrics": [
+    "every valid input produces exactly one mapped action",
+    "invalid/unmapped input produces zero action",
+    "provenance fields byte-for-byte preserved",
+    "no synthetic row reported as live EEG/EMG"
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 batchmode EditMode: -runTests -testPlatform EditMode -testFilter Neuralife.VirtualHand.Tests.IntentActionBridgeTests -testResults <temp>/GLM-H14-101.xml",
+    "inspect evidence/GLM-H14-101/** for exit code, test counts and source SHA"
+  ],
+  "artifacts": [
+    "evidence/GLM-H14-101/targeted.xml",
+    "evidence/GLM-H14-101/report.md"
+  ],
+  "deliverables": [
+    "接入已验收离线EEG/EMG解码器及低维意图显示",
+    "离线与在线状态分离；拒识/置信度/来源记录",
+    "source-freeze record and local commit/test receipts"
+  ],
+  "acceptance": [
+    "explicit class map required; no guessed action semantics",
+    "all modality/provenance and refusal tests pass",
+    "source is offline replay only; no hardware capability claim",
+    "one clean local commit and exact changed files recorded",
+    "actual new-provider/glm-5.3-flash route recorded"
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "revert the isolated local commit; do not reset, delete user files, or rewrite accepted history"
+  ],
+  "forbidden_scope": [
+    "no live EEG/EMG acquisition or participant work",
+    "no push or merge",
+    "no dependency install or Unity upgrade",
+    "no main-worktree overwrite",
+    "no prediction or intent relabeled as measured joint motion"
+  ]
+}
