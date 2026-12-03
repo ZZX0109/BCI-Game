@@ -97,3 +97,7 @@ DeepSeek 交付可运行参考、负对照和可复算数据。GLM 负责 Unity 
 - 24 个 TODO 中，源码冻结项还需核对确切工件、来源和许可。CODEX-H18-020/021 等前置验收仍需完成。原依赖和历史状态保留。缺少的 READY 工作树已逐项创建并验证。
 
 [实时共享队列](CURRENT_READY_QUEUE.md) · [Chrome 裁决](evidence/automation/deepseek-continuity-chrome-20261201.md) · [九个工作树的基线与路径](evidence/automation/deepseek-ready-worktrees-20261201.csv) · [滤波基准复核](evidence/reviews/DS-H07-022-codex-20261201-0957.md)
+
+## 2026-12-03 新增独立算法子任务
+
+- `DS-H08-110`：基于合成点/法线/Region语料，独立实现抓握对向评分和Press/Push/Slide事件参考；为GLM-H08/H09提供逐项可复算输入输出。仅Python研究代码，不修改Unity production；当前TODO，正式周期SAFE_STOP，不启动模型。

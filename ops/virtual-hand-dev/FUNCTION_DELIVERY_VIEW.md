@@ -24,7 +24,7 @@
 | --- | --- | --- |
 | M1 Stage 2 技术闭合 | EXT-R19-STAGE2-INHAND 由 Codex 复跑后 ACCEPTED | REVIEW_PENDING |
 | M2 授权手动入口闭合 | 32812d3 补全 XML/左右手/手腕/epoch/revoke 证据后 ACCEPTED | 候选登记完成 |
-| M3 R20 统一代码集成 | codex/virtual-hand-r20-demo-integration 单一 SHA 含 R19+Stage2+手动入口 | READY（独立整合模型执行中） |
+| M3 R20 统一代码集成 | codex/virtual-hand-r20-demo-integration 单一 SHA 含 R19+Stage2+手动入口 | READY（工作区已登记；当前SAFE_STOP，未启动模型） |
 | M4 统一技术 Demo | NeuralifeDemoHub 在统一 SHA 上可运行 | 依赖 M3 |
 | M5 FreeHandSandbox | 自由交互沙箱（≠M4，需要 H08/H09/H10/H11 同 SHA 通过） | BLOCKED/P0 |
 | M6 简化键盘输入 | 授权入口上的单指简化键盘 | PARTIAL |
@@ -53,5 +53,20 @@
 
 ### 调度核验
 
-Blackboard v2098显示周期 `SAFE_STOP`，原截止 `2026-12-03 10:51:17 +08:00` 已到；本轮未续期、未启动新周期、未触发GLM/DeepSeek调用。可验证的本地Codex自动化为每小时检查；Blackboard scheduler配置仅有单个GLM每60分钟任务路由，未证实用户要求的三路GLM每30分钟及Luna每60分钟自动化。因此READY表示规格/工作区已准备，不表示模型已启动。
+Blackboard v2116显示周期 `SAFE_STOP`，原截止 `2026-12-03 10:51:17 +08:00` 已到；本轮未续期、未启动新周期、未触发GLM/DeepSeek调用。可验证的本地Codex自动化为每小时检查；Blackboard scheduler配置仅有单个GLM每60分钟任务路由，未证实用户要求的三路GLM每30分钟及Luna每60分钟自动化。因此READY表示规格/工作区已准备，不表示模型已启动。
 
+## 2026-12-03 通用能力补充与未闭合门
+
+| 用户提出能力 | 已有能力/不重复范围 | 新登记或升版任务 | 当前判定 |
+|---|---|---|---|
+| 逐指对掌、连续协同、逐关节微调 | H02-101/103/105/106/107已验收部分；拇指H02-104返工；已有R20 Synergy decoder/provider | GLM-H05-102 v2；GLM-H15-102 v3；CODEX-H02-110 v2；GLM-H17-120 v4 | decoder/provider已有；IK与三模式UI仍待验收；掌弓/外展只按实骨和既有通道开放 |
+| 指腹/指侧/各指节/掌面接触 | ElenaSkinContactSampler从蒙皮读取但当前按指只有远端采样点 | GLM-H08-101 v2、CODEX-H08-112、GLM-H08-103 v2 | 区域sidecar/契约/overlay TODO，区域估计不等于真实接触真值 |
+| 按压、拨触、推、滑、拉 | 现有抓握执行器不承担no-grasp动作 | GLM-H08-110/111、CODEX-H08-110 | H08-110 READY；其余依赖未验收 |
+| tip/pad/lateral/hook/cylindrical/spherical/palm-support | Coordinator有Pinch/Tripod/Power/FingerCage；现行策略只看指集合 | GLM-H09-110、CODEX-H09-110 | 几何候选和同一Coordinator集成均未完成 |
+| 复合形状/铰链/滑轨/螺旋/插入 | PhysicalGraspBody支持Collider[]；GraspGeometryTarget解析4类几何；单一执行器已存在 | GLM-H10-110；EXT-R19-STAGE4-TOOLS v2 | profile与真实可动任务尚未验收 |
+| 抛掷与接取 | 复用现有物权、正常Up/Cancel区分和刚体；尚无真实自由投掷/接取链 | GLM-H09-111 | TODO；正常Up允许有界软件刚体投掷，Cancel/失追冲量为0；接取走现有Coordinator |
+| 基础手部练习目标 | 逐关节、Synergy与目标IK入口已存在或在建；没有可复用的连续训练模板 | GLM-H17-120 v4 | TODO；七类目标为参数化练习目标，经同一授权输入链驱动，不用预录动画冒充主动动作 |
+| ROM、自然耦合、动作练习/辅助 | GLM-H02-106和GLM-H15-101已接受；H01-103蒙皮返工 | CODEX-H01-110、GLM-H17-120 v4 | 自碰撞门、可配置连续手部练习及通用剂量记录待做；不输出临床结论 |
+| 自由交互Sandbox | 统一Sandbox仍为BLOCKED；Stage2为REVIEW_PENDING | EXT-FREE-HAND-SANDBOX v5 | 增加这些任务门后仍需同SHA集成和未预设操作验收 |
+
+当前正式周期`SAFE_STOP`；本轮没有模型调用或Unity测试。`audit_active_workspaces.py` 发现另外8项历史READY任务没有工作区（见ACTIVE_WORKSPACES.md）；新建的GLM-H08-110工作区为OK_CLEAN。

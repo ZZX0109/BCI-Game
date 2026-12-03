@@ -18,3 +18,18 @@
 | 跨引擎、协同、多源日志及预设 replay 契约，发布和证据归档 | Codex | 地面真值、设备估计、推断、辅助、软件物理和最终输出分开。只提交审核过的路径 |
 
 来源独立记录 `MANUAL`、`REPLAY`、`DEVICE`、`INFERENCE`、`ASSISTANCE` 与最终输出。手动和合成输入声明软件来源。预测、Held Display 与镜像属于显示层，接触授权由 Host 条件判定。生产文件的改动按确切任务 ID、工作区、路径、调用点和独立回执留档。
+
+## 2026-12-03 手部通用能力补充归口
+
+| 范围 | 唯一归口 | 交接边界 |
+|---|---|---|
+| `ElenaSkinContactSampler.cs` 与区域sidecar | GLM-H08-101 | 只产几何区域估计；公共 `FingerContactEvent.cs` 字段由 CODEX-H08-112 唯一写 |
+| `Runtime/Interaction/NonGrasp/` 新目标与处理器 | GLM-H08-110/111按依赖顺序 | 不写 Host/Router/FSM/Coordinator/Executor；CODEX-H08-110后续接Host |
+| `BimanualGraspCoordinator.cs` | Codex / CODEX-H09-110 | GLM-H09-110只写独立几何候选策略，不取得owner |
+| `ArticulatedInteractionProfile.cs` | GLM-H10-110 | 只写数据配置/校验；PhysicalGraspExecutor仍唯一物理权属执行器 |
+| `NeuralifeDemoController.cs` | GLM-H06-110当前独占；后续CODEX-H02-110 | 只有H06-110验收后才开放；Joint/Synergy/IK都走既有Host/Router/HandRigDriver |
+| `HandRigDriver.cs`姿态约束入口 | Codex / CODEX-H01-110 | 等H01-103、H02-102/104返工验收；仍只有一个骨写者 |
+| `research/virtual_hand/contact_geometry_oracle.py` | DeepSeek / DS-H08-110 | 只作独立算法参考，不触Unity生产代码；当前周期SAFE_STOP不调用模型 |
+| `Rehabilitation/RehabExerciseProfile.cs` 与 `RehabSessionRecorder.cs` | GLM-H17-120 | 只提供可组合的练习目标/控制档案/剂量记录；主动、镜像、引导、辅助、被动模式与手指控制档案分开，仍经现有控制和权限链 |
+
+这些归口通过新增规格登记；未满足依赖前不得并发编辑公共文件。

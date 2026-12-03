@@ -1,0 +1,128 @@
+{
+  "id": "GLM-H08-111",
+  "parent_task_id": "GLM-H08-110",
+  "h_module": "H08",
+  "phase": "P0-NONGRASP-PUSH-SLIDE",
+  "owner": "glm",
+  "spec_version": 1,
+  "priority": "P0",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_AUDITED_SPEC_FROZEN__WAITING_FORMAL_CYCLE",
+  "problem": "抓握执行器搬运使用owner约束；推、滑、受限拉不应建立抓握，并需严格有界的物理响应。",
+  "current_code": "R20 PhysicalGraspBody已有Collider[]，PhysicalGraspExecutor仅负责grasp状态；新processor要分离职责。",
+  "dependencies": [
+    "GLM-H08-110 ACCEPTED",
+    "CODEX-H08-112 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261203/glm-h08-111-push-slide",
+  "git_baseline": "codex/virtual-hand-r20-demo-integration@a0fb6473cadd44de2255b57c502783893540dea2; isolated worktree; before execution record branch, exact HEAD and clean status; no current model call.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Runtime/Interaction/NonGrasp/NonGraspMotionProcessor.cs",
+      "Assets/VirtualHand/Tests/PlayMode/NonGraspMotionProcessorTests.cs"
+    ],
+    "classes": [
+      "NonGraspMotionProcessor",
+      "NonGraspMotionTargetProfile"
+    ],
+    "functions": [
+      "ApplyPush",
+      "ApplySlide",
+      "ApplyConstrainedPull",
+      "CancelOnLoss"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "实现无需抓握的推动、滑动与受限拉动"
+    ],
+    "modify": [
+      "Assets/VirtualHand/Scripts/Runtime/Interaction/NonGrasp/NonGraspMotionProcessor.cs",
+      "Assets/VirtualHand/Tests/PlayMode/NonGraspMotionProcessorTests.cs"
+    ],
+    "preserve": [
+      "唯一 HandInputRouter/VirtualHandHost/HandRigDriver 写入链和现有授权边界",
+      "已验收 R19/H08/H09/H10 功能及其证据",
+      "原始传感器、设备估计、推断、预测、镜像、预设、手动、辅助和最终输出的区别"
+    ]
+  },
+  "algorithm": {
+    "method": "由确认接触、法线和用户位移计算有界法向推力/切向滑动；Rigidbody/AddForceAtPosition或唯一批准的物理接缝，不建立物权。",
+    "rationale": "复用同一手部接触输入，支持推箱、滑块和受限抽屉。"
+  },
+  "io": {
+    "inputs": [
+      "授权事件/接触点/法线/目标轴/力上限"
+    ],
+    "outputs": [
+      "动作命令、模拟物体位姿、拒绝和终止原因。"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "按既有组件声明 Unity local/world 坐标；位置 m，旋转按既有 XYZW/角度契约显式换算"
+    ],
+    "units": [
+      "SI；内部角度 rad；UI角度显式换算"
+    ],
+    "provenance": [
+      "来源/手/指/物体/epoch/sequence/time/真值等级独立记录；模拟作用力标 SIMULATED"
+    ],
+    "permissions": [
+      "只消费当前授权的 MANUAL/REPLAY/DEVICE/INFERENCE/ASSISTANCE；预测、镜像和展示帧不提升接触资格"
+    ]
+  },
+  "steps": [
+    "冻结法线/切向分解和时间步。",
+    "实现push/slide/pull轴门控和最大作用值。",
+    "接触丢失/Cancel/source change后一物理步内停止。",
+    "输出可回放trace，禁止使用脚本轨迹。"
+  ],
+  "edge_cases": [
+    "无效/过期/失追/source epoch变化时安全拒绝和清理，不产生幽灵事件。",
+    "不同 hand/objectId/epoch 不得拼接；Up 与 Cancel 语义不同。",
+    "不可观测或不可达时给出明确拒绝码，不预设成功。"
+  ],
+  "experiments": [
+    "固定种子确定性输入及失败注入；对照已有实现；结果只标软件/模拟层。"
+  ],
+  "tests": {
+    "unit": [
+      "法线退化、方向反向、动力学/运动学刚体、接触丢失、物体重置。"
+    ],
+    "integration": [
+      "同一物体无输入/法向/切向控制对照并检查owner始终false。"
+    ],
+    "visual": [
+      "可见交互保存Unity画面并标注SIMULATION/REPLAY/DEVICE；当前管理轮不运行Unity测试。"
+    ]
+  },
+  "metrics": [
+    "每步值有界；下一物理步停止；沿槽位误差满足冻结容差；物权为false。"
+  ],
+  "reproduce_commands": [
+    "任务开始后冻结实际 Unity 2022.3.62f1 命令/测试过滤与临时输出路径；本轮不运行。"
+  ],
+  "artifacts": [
+    "evidence/GLM-H08-111/report.md",
+    "evidence/GLM-H08-111/results.json"
+  ],
+  "deliverables": [
+    "实现无需抓握的推动、滑动与受限拉动",
+    "最小实现、定向测试、结构化证据、来源/许可及局限说明。"
+  ],
+  "acceptance": [
+    "推/滑/受限拉无owner可用；取消有效；真实肌力和真实摩擦不作声明。"
+  ],
+  "downstream_dependencies": [
+    "CODEX-H08-110与EXT-R19-STAGE4-TOOLS v2。"
+  ],
+  "rollback": [
+    "仅回滚独立分支提交；保留证据与用户文件；不改共享主分支。"
+  ],
+  "forbidden_scope": [
+    "不得创建第二碰撞器/手部执行器/owner/FSM；不得直接写Transform。",
+    "This task is planned under the user capability-expansion instruction. Current formal cycle is SAFE_STOP; no model call or execution begins in this registration turn.",
+    "No push/merge, Unity upgrade, dependency install, human/clinical/FES/real-device claim."
+  ]
+}

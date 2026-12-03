@@ -1,6 +1,6 @@
 # Neuralife 长期任务索引
 
-当前机器事实源为 `state/long_term_task_index.json`（schema 2）。v1340 快照覆盖 209 项任务及活动不可变规格。旧版本继续保留。缺失规格、缺失依赖和依赖环均为 0。快照状态为 ACCEPTED 93、BLOCKED 3、CANCELLED 8、IN_PROGRESS 1、READY 12、REVIEW_PENDING 1、REWORK 13、TODO 78。当前任务队列见 `CURRENT_READY_QUEUE.md`。
+当前机器事实源为 `state/long_term_task_index.json`（schema 2）。Blackboard v2116覆盖237项任务及活动不可变规格；ACCEPTED 144、BLOCKED 8、CANCELLED 8、PAUSED 5、READY 12、REVIEW_PENDING 2、REWORK 8、TODO 50。依赖缺失0、依赖环0；历史规格及审批证据保留。当前任务队列见 `CURRENT_READY_QUEUE.md`。
 
 R19新增 `EXT-R19-PHYSICAL-GRASP` 与 `CODEX-R19-INTEGRATION-001`；七项被外部物理专项完全覆盖的旧GLM任务保留历史并标记CANCELLED。`CODEX-H09/H10/H11-001`、R19最终集成门以及受影响的 `GLM-H11-103/H12-022/H17-115/H18-105` 均已升级到spec v2，机器依赖不再指向这些取消任务。当前可执行顺序见 `CURRENT_READY_QUEUE.md`，R19映射见 `R19_TASK_REALLOCATION.md`，全部依赖边见 `state/long_term_dependency_edges.csv`。
 

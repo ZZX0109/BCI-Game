@@ -1,0 +1,208 @@
+{
+  "id": "EXT-FREE-HAND-SANDBOX",
+  "parent_task_id": "EXT-R19-STAGE2-INHAND",
+  "h_module": "H18",
+  "phase": "P0-UNIFIED-FREE-HAND-SANDBOX-WRIST-SLEEVE-FREE",
+  "owner": "codex",
+  "spec_version": 5,
+  "priority": "P0",
+  "initial_state": "BLOCKED",
+  "problem": "统一自由交互场要求双手自由关节/腕位、区域接触、形状有效抓握、非抓握动作、Joint/Synergy/IK三模式、回放和来源日志。",
+  "current_code": "R20有驱动、接触/抓握/物理底座和Synergy provider；接触区域、no-grasp、几何对向策略、IK和三模式集成未验收；Stage2仍REVIEW_PENDING。",
+  "dependencies": [
+    "CODEX-R19-INTEGRATION-001 ACCEPTED",
+    "EXT-R19-STAGE2-INHAND ACCEPTED",
+    "CODEX-H15-003 ACCEPTED",
+    "GLM-H06-110 ACCEPTED",
+    "GLM-H06-111 ACCEPTED",
+    "GLM-H06-120 ACCEPTED",
+    "CODEX-H06-120 ACCEPTED",
+    "GLM-H05-102 ACCEPTED",
+    "CODEX-H02-110 ACCEPTED",
+    "CODEX-H08-110 ACCEPTED",
+    "CODEX-H09-110 ACCEPTED",
+    "GLM-H10-110 ACCEPTED",
+    "H08/H09/H10/H11 gates PASS on one SHA"
+  ],
+  "workdir": "PLANNED separate external worktree and branch created only after the accepted unified integration SHA is frozen",
+  "git_baseline": "PLANNED exact accepted CODEX-R19-INTEGRATION-001 SHA; do not start from a dirty R19 or task branch.",
+  "targets": {
+    "files": [
+      "PLANNED:Assets/VirtualHand/Experiments/FreeHandSandbox/FreeHandSandbox.unity",
+      "PLANNED:sandbox orchestration/view/recorder and focused tests",
+      "PLANNED:evidence/FreeHandSandbox/**"
+    ],
+    "classes": [
+      "FreeHandSandboxDriver",
+      "FreeHandSandboxRecorder",
+      "task-owned spawn/reset and diagnostics UI"
+    ],
+    "functions": [
+      "joint/synergy/target-IK through one writer",
+      "non-grasp push/poke/press/slide",
+      "geometric grasp/handover/in-hand actions",
+      "replay unseen user-defined sequences"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "one reusable sandbox scene and task-owned diagnostics/recording layer",
+      "unified adapters for keyboard, piano, VR and later tools that consume the same production interfaces",
+      "adversarial free-operation acceptance inputs not authored in advance",
+      "Bilateral independent wrist controls and anatomy; sleeve-free official hands"
+    ],
+    "modify": [
+      "only minimal public adapter seams approved by Codex after exact ownership review"
+    ],
+    "preserve": [
+      "one HandInputRouter, VirtualHandHost, HandRigDriver, FingerContactStateMachine, BimanualGraspCoordinator and physical executor",
+      "accepted R18/R19/stage-two scenes and original evidence",
+      "explicit MANUAL, REPLAY, DEVICE, INFERENCE and ASSISTANCE provenance",
+      "One existing FreeHandSandbox and sole Host/Router/rig/contact/grasp/physics chain"
+    ]
+  },
+  "algorithm": {
+    "method": "Compose accepted production components behind a sandbox-only orchestration and visualization layer; every action remains input-driven and physics-computed rather than selected from a preset success script.",
+    "rationale": "A common free-interaction scene is the integration proving ground for unpredictable joint combinations, object placements and operation order, and prevents each application from rebuilding its own hand stack."
+  },
+  "io": {
+    "inputs": [
+      "Authorized bilateral manual 20-channel plus wrist position/orientation commands, replayed commands and production-qualified device observations with explicit source, lane, epoch and time.",
+      "Existing published physics/body profiles, accepted stage-two relative target requests, and read-only Unity observations.",
+      "User-selected object spawn/reset, save/replay and keyboard/piano/VR consumer requests through the unified public adapter seam."
+    ],
+    "outputs": [
+      "Real-time joint angle, contact episode, canonical ownership, binding and residual, contact slip and penetration with units and lineage.",
+      "Versioned data for either hand, object identities and seeded custom operation sequences with a round-trip playback result.",
+      "Software-physics outcomes for user-controlled legal motion and typed refusals for unauthorized or invalid operations."
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "joint-local, wrist-local, palm-local, object-local and Unity world frames explicitly named",
+      "Tracking origin O, forearm F, wrist W, palm P, joint J, Unity world X; anatomy is relative to F"
+    ],
+    "units": [
+      "metres, seconds, radians, metres per second and radians per second"
+    ],
+    "provenance": [
+      "MANUAL, REPLAY, DEVICE, INFERENCE and ASSISTANCE are independent source fields; presets are optional demonstrations only"
+    ],
+    "permissions": [
+      "software-only sandbox until separate device authorization and true hardware evidence exist"
+    ]
+  },
+  "steps": [
+    "Freeze the accepted integration SHA and public file ownership manifest.",
+    "Build the sandbox scene from real Elena left/right prefabs with existing hand, contact, ownership and physics components.",
+    "Add provenance-aware manual and replay input adapters without direct rig writes.",
+    "Freeze an authorized manual ingress through the existing Host/Router and Composer seam before connecting the controls. Preserve MANUAL, REPLAY, DEVICE, INFERENCE and ASSISTANCE labels. Probe left and right wrists and all present control channels without inventing anatomical DOFs.",
+    "Add object spawn/place/reset, live diagnostics and pose/sequence save/replay.",
+    "Connect existing keyboard, piano and VR adapter seams without duplicating their recognition logic.",
+    "Run predetermined regression scenarios and Codex-authored unseen joint/object/order challenges.",
+    "Submit exact commit, traces, test receipts, capture and limitations for Codex integration review.",
+    "Retain the accepted legacy scenes and add an adversarial input fixture covering unseen multi-joint combinations, asymmetric wrist poses and unseen positions/order under the same producer identity.",
+    "Accept H06-110 and H06-111 wrist controls/mapper.",
+    "Accept H06-120 generator and CODEX-H06-120 official prefab.",
+    "In the same sandbox separately test wrist-driven object transport and wrist-fixed finger-driven in-hand motion."
+  ],
+  "edge_cases": [
+    "arbitrary but legal multi-joint combinations",
+    "source switch, stale epoch, tracking loss and one-hand recovery",
+    "simultaneous two-hand/two-object operation",
+    "contact loss, slip, penetration, drop, failed handover and regrasp",
+    "save/replay with version or asset mismatch",
+    "object spawn/reset while no authorized owner exists",
+    "Asymmetric bilateral wrists and per-side reset/save/restore.",
+    "Finger frame after wrist update must preserve pose.",
+    "Distinct wrist orientations during grasp/handover.",
+    "No cuff after regeneration; missing forearm reference is explicitly unconfigured."
+  ],
+  "experiments": [
+    "developer-unseen joint combinations and object positions",
+    "developer-unseen operation ordering across grasp, in-hand motion, handover and release",
+    "manual versus replay provenance parity without relabelling",
+    "keyboard, piano and VR adapter smoke paths through one scene",
+    "Asymmetric two-hand controls; wrist-carry versus fixed-wrist in-hand translation/rotation; cuff-free regeneration."
+  ],
+  "tests": {
+    "unit": [
+      "provenance, spawn/reset, save/replay schema and public-interface admission",
+      "Bilateral pose isolation, wrist/finger preservation, anatomical residual and generator no-cuff checks."
+    ],
+    "integration": [
+      "real Elena bilateral control through the unique production chain into software physics and diagnostics"
+    ],
+    "visual": [
+      "live overlay and captured sandbox run, accompanied by machine-readable evidence",
+      "Cuff-free first-person hands, visible wrist opening and object motion under varied wrist poses."
+    ]
+  },
+  "metrics": [
+    "zero direct rig writers outside HandInputRouter/HandRigDriver",
+    "zero duplicate contact, owner or physical execution systems",
+    "unseen-input completion and refusal counts with explicit denominators",
+    "contact/slip/penetration, trajectory error, replay determinism and frame performance",
+    "Side-specific wrist output error; anatomy residual; 0 active cuffs; separate wrist-driven vs fixed-wrist in-hand displacement."
+  ],
+  "reproduce_commands": [
+    "Unity batchmode scene build and targeted EditMode/PlayMode filters",
+    "sandbox trace schema/hash validator",
+    "Codex unseen-operation acceptance runner"
+  ],
+  "artifacts": [
+    "FreeHandSandbox scene, driver, recorder and UI",
+    "evidence/FreeHandSandbox/test-results.xml",
+    "evidence/FreeHandSandbox/traces/*.ndjson",
+    "evidence/FreeHandSandbox/Acceptance.md and SHA256SUMS.txt"
+  ],
+  "deliverables": [
+    "clean external commit and exact baseline/changed files",
+    "public call graph and ownership audit",
+    "saved pose/sequence examples and unseen-operation evidence",
+    "Codex integration instructions and remaining hardware limitations"
+  ],
+  "acceptance": [
+    "同一场景双手Elena；左右20指控制和独立腕部SE3。",
+    "Joint/Synergy/IK都经过同一Host/Router/HandRigDriver。",
+    "Tip/Pad/Side/phalange/Palm区域和Unknown状态可追溯。",
+    "Push/Poke/Press/Slide无需grasp owner；抓型由唯一Coordinator管理。",
+    "未知输入/物体位置/顺序以物理结果验证并保留来源trace。"
+  ],
+  "downstream_dependencies": [
+    "EXT-R19-STAGE3-BIMANUAL",
+    "EXT-R19-STAGE4-TOOLS",
+    "EXT-R19-STAGE5-DAILY",
+    "EXT-R19-STAGE6-DEXTERITY"
+  ],
+  "rollback": [
+    "Drop or revert only the sandbox commit; accepted R18/R19/stage-two scenes and production components remain unchanged."
+  ],
+  "forbidden_scope": [
+    "no duplicate base component, owner ledger, contact FSM, physical executor or hand writer",
+    "no pre-authored success path used as proof of free operation",
+    "no automatic main merge, dependency installation, Unity upgrade, hardware, participant or clinical work",
+    "no start before both immutable dependencies are accepted"
+  ],
+  "authorization": {
+    "source": "User direct dispatch in the 2026-12-02 Blackboard restructuring instruction",
+    "executor_role": "USER_DIRECT_EXTERNAL_AFTER_STAGE2",
+    "provider_model": "UNVERIFIED",
+    "session_id": "REUSE_EXISTING_USER_SESSION",
+    "codex_responsibility": "registration, ownership, coordination, unseen-input review, integration and final acceptance",
+    "cycle_boundary": {
+      "started_at": "2026-11-30T10:51:17+08:00",
+      "deadline": "2026-12-03T10:51:17+08:00",
+      "additional_budget_cny": 0,
+      "extension_authorized": false,
+      "status": "SAFE_STOP; spec update does not restart cycle"
+    }
+  },
+  "cycle_boundary": {
+    "started_at": "2026-11-30T10:51:17+08:00",
+    "deadline": "2026-12-03T10:51:17+08:00",
+    "additional_budget_cny": 0,
+    "extension_authorized": false
+  },
+  "planning_status": "BLOCKED_ON_EXISTING_R20_AND_AUTHORIZED_SANDBOX_DEPENDENCIES"
+}

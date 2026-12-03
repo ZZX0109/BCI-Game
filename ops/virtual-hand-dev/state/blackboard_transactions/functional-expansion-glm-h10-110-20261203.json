@@ -1,0 +1,14 @@
+{
+  "board_sha256": "36153745a5244c105428b7740cea2986863603054f3bf5438dc46d50cc7ff99e",
+  "committed_at": "2026-12-03T19:35:11+08:00",
+  "created_at": "2026-12-03T19:35:11+08:00",
+  "from_spec_version": 1,
+  "from_version": 2108,
+  "op_id": "functional-expansion-glm-h10-110-20261203",
+  "schema": 1,
+  "spec_path": "state/task_specs/GLM-H10-110.v2.json",
+  "status": "COMMITTED",
+  "task_id": "GLM-H10-110",
+  "to_spec_version": 2,
+  "to_version": 2109
+}

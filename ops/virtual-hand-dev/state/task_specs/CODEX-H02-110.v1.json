@@ -1,0 +1,131 @@
+{
+  "id": "CODEX-H02-110",
+  "parent_task_id": "GLM-H02-105",
+  "h_module": "H02",
+  "phase": "P0-UNIFIED-NATURAL-CONTROL-MODES",
+  "owner": "codex",
+  "spec_version": 1,
+  "priority": "P0",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_AUDITED_SPEC_FROZEN__WAITING_FORMAL_CYCLE",
+  "problem": "R20已有Joint控制和HandSynergyDecoder/InputProvider及Host ConfigureIntent/TrySubmitIntent，但Demo无连续Synergy面板；目标IK未验收；三者须共用控制权。",
+  "current_code": "GLM-H06-110 owns NeuralifeDemoController and matching tests until review; R20 Host/Router provides unique path.",
+  "dependencies": [
+    "GLM-H06-110 ACCEPTED",
+    "GLM-H05-102 ACCEPTED",
+    "GLM-H15-102 ACCEPTED",
+    "CODEX-H15-003 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261203/codex-h02-control-modes",
+  "git_baseline": "codex/virtual-hand-r20-demo-integration@a0fb6473cadd44de2255b57c502783893540dea2; isolated worktree; before execution record branch, exact HEAD and clean status; no current model call.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Experiments/PhysicalGrasp/NeuralifeDemoController.cs",
+      "Assets/VirtualHand/Tests/PlayMode/UnifiedHandControlModesTests.cs"
+    ],
+    "classes": [
+      "NeuralifeDemoController",
+      "existing Host/Router APIs"
+    ],
+    "functions": [
+      "SelectJointMode",
+      "SelectSynergyMode",
+      "SelectTargetIkMode",
+      "preserve active source"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "把逐关节、Synergy和目标IK接为同一手部控制模式"
+    ],
+    "modify": [
+      "Assets/VirtualHand/Experiments/PhysicalGrasp/NeuralifeDemoController.cs",
+      "Assets/VirtualHand/Tests/PlayMode/UnifiedHandControlModesTests.cs"
+    ],
+    "preserve": [
+      "唯一 HandInputRouter/VirtualHandHost/HandRigDriver 写入链和现有授权边界",
+      "已验收 R19/H08/H09/H10 功能及其证据",
+      "原始传感器、设备估计、推断、预测、镜像、预设、手动、辅助和最终输出的区别"
+    ]
+  },
+  "algorithm": {
+    "method": "在同一Demo为Joint、低维Synergy和目标IK提供模式选择；复用已有Basis/Decoder/Provider与未来H05已验收IK provider；单一Host/Router/HandRigDriver写骨。",
+    "rationale": "用户不必永远依赖40个滑块，但精细逐关节仍保留并可以微调。"
+  },
+  "io": {
+    "inputs": [
+      "Joint controls; frozen Synergy basis/coefficients; valid IK fingertip/wrist targets; source/epoch/time/authority"
+    ],
+    "outputs": [
+      "活动模式、通道输出、来源与IK可达/拒绝摘要。"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "按既有组件声明 Unity local/world 坐标；位置 m，旋转按既有 XYZW/角度契约显式换算"
+    ],
+    "units": [
+      "SI；内部角度 rad；UI角度显式换算"
+    ],
+    "provenance": [
+      "来源/手/指/物体/epoch/sequence/time/真值等级独立记录；模拟作用力标 SIMULATED"
+    ],
+    "permissions": [
+      "只消费当前授权的 MANUAL/REPLAY/DEVICE/INFERENCE/ASSISTANCE；预测、镜像和展示帧不提升接触资格"
+    ]
+  },
+  "steps": [
+    "等GLM-H06-110释放DemoController。",
+    "接连续Synergy系数/逐指微调并调用已有provider。",
+    "接入已验收IK输出，不复制算法。",
+    "切换模式时旧命令失活并保护来源标签。",
+    "审计掌弓是否真实可控；未经骨骼证据不得暴露掌弓通道。"
+  ],
+  "edge_cases": [
+    "无效/过期/失追/source epoch变化时安全拒绝和清理，不产生幽灵事件。",
+    "不同 hand/objectId/epoch 不得拼接；Up 与 Cancel 语义不同。",
+    "不可观测或不可达时给出明确拒绝码，不预设成功。"
+  ],
+  "experiments": [
+    "固定种子确定性输入及失败注入；对照已有实现；结果只标软件/模拟层。"
+  ],
+  "tests": {
+    "unit": [
+      "basis缺失、IK不可达、mode切换、左右手同时输入、手指/腕帧保留。"
+    ],
+    "integration": [
+      "模式切换PlayMode，联合用户未预设的关节/target组合。"
+    ],
+    "visual": [
+      "可见交互保存Unity画面并标注SIMULATION/REPLAY/DEVICE；当前管理轮不运行Unity测试。"
+    ]
+  },
+  "metrics": [
+    "任一时刻只一个active source；零重写/重复提交；IK按H05容差；MANUAL和MODEL_PREDICTION可区分。"
+  ],
+  "reproduce_commands": [
+    "任务开始后冻结实际 Unity 2022.3.62f1 命令/测试过滤与临时输出路径；本轮不运行。"
+  ],
+  "artifacts": [
+    "evidence/CODEX-H02-110/report.md",
+    "evidence/CODEX-H02-110/results.json"
+  ],
+  "deliverables": [
+    "把逐关节、Synergy和目标IK接为同一手部控制模式",
+    "最小实现、定向测试、结构化证据、来源/许可及局限说明。"
+  ],
+  "acceptance": [
+    "三个模式共用同一写入链；未验证的掌弓/生理自由度清楚标unsupported。"
+  ],
+  "downstream_dependencies": [
+    "F01/F04/F05/F06、BCI共享控制后续。"
+  ],
+  "rollback": [
+    "仅回滚独立分支提交；保留证据与用户文件；不改共享主分支。"
+  ],
+  "forbidden_scope": [
+    "不得与GLM-H06-110并发改控制器；不得复制Synergy/IK/router/driver。",
+    "This task is planned under the user capability-expansion instruction. Current formal cycle is SAFE_STOP; no model call or execution begins in this registration turn.",
+    "No push/merge, Unity upgrade, dependency install, human/clinical/FES/real-device claim."
+  ]
+}

@@ -76,3 +76,22 @@ Blackboard assignment created from the verified R20 candidate `a0fb6473cadd44de2
 The existing R20 integration worktree at `VH72-dev-20261201\r20-demo-integration` contains two untracked diagnostics files. They were not copied to either new worktree. A Blackboard message reserves `NeuralifeDemoController.cs` and `R20DemoIntegrationPlayModeTests.cs` for GLM-H06-110 so R20 integration will not edit them concurrently. Official Prefabs remain Codex-owned.
 
 GLM-02 remains on the existing H12-106/H12 keyboard and piano queue. Slots label task routing only; this pass did not start or schedule model calls. Current local automation evidence does not verify three GLM 30-minute automations or a Luna 60-minute automation.
+
+## 2026-12-03 通用能力增量工作区
+
+本轮执行 `audit_active_workspaces.py`：22项活跃任务对应22个目录，13 clean、1 dirty、8 missing；8个既有READY缺目录任务为 CODEX-H18-102/103、GLM-H13-020、GLM-H14-101/102、GLM-H16-103、GLM-H17-021/111。它们不属于本次新增，需在后续单独补建工作区或调整状态。
+
+| Task | Workspace/branch | Base | State | Ownership |
+|---|---|---|---|---|
+| GLM-H08-110 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261203\glm-h08-110-press-poke` / `agent/glm-h08-110-press-poke` | R20 `a0fb6473cadd44de2255b57c502783893540dea2` | clean provisioned, READY; not running | only new NonGrasp target/processor and task tests |
+| GLM-H08-111 | provision only after H08-110 accepted | accepted H08-110 | TODO | push/slide/pull processor; no physics executor/owner |
+| GLM-H09-110 | provision after H08 region contract accepted | accepted R20 integration head | TODO | geometric policy only; coordinator Codex-owned |
+| CODEX-H09-110 | after H09 policy accepted | unified R20 head | TODO | sole BimanualGraspCoordinator |
+| CODEX-H02-110 | after H06-110/H05-102/H15-102 accepted | unified R20 head | TODO | Demo mode UI after GLM releases controller |
+
+Other new tasks remain TODO without worktrees until dependencies and a formal execution window are available. Current cycle SAFE_STOP; this table records preparation only.
+
+
+## H17 generalized rehabilitation profile refinement
+
+GLM-H17-120 v4 remains TODO; no active worktree was prepared in this SAFE_STOP management pass. Its profile configuration covers training mode, independent/natural-coupled/restricted-active finger control, and continuous exercise targets without replacing the production input path.

@@ -1,0 +1,133 @@
+{
+  "id": "EXT-R19-STAGE4-TOOLS",
+  "parent_task_id": "EXT-R19-STAGE3-BIMANUAL",
+  "h_module": "H09",
+  "phase": "EXTERNAL-FOLLOW-ON",
+  "owner": "codex",
+  "spec_version": 2,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "problem": "扩展到复合工具与可动结构：铰链、滑轨、旋钮、螺旋瓶盖、插销对齐及双手分工；不是一个预制开合动画。",
+  "current_code": "GraspGeometryTarget支持球/盒/圆柱/平面；PhysicalGraspBody含Collider[]；R19物理抓握owner/executor唯一。Stage3与Stage2尚未验收。",
+  "dependencies": [
+    "EXT-FREE-HAND-SANDBOX ACCEPTED",
+    "GLM-H10-110 ACCEPTED",
+    "CODEX-H09-110 ACCEPTED",
+    "EXT-R19-STAGE3-BIMANUAL ACCEPTED"
+  ],
+  "workdir": "PLANNED-FREEZE: 以验收后的统一 SHA 和文件所有权冻结独立工作区",
+  "git_baseline": "PLANNED-FREEZE: previous accepted Unity SHA and exact immutable input fixture",
+  "targets": {
+    "files": [
+      "PLANNED:Assets/VirtualHand/Experiments/FreeHandSandbox/Tools/**",
+      "PLANNED:profile consumers, focused tests, evidence/EXT-R19-STAGE4-TOOLS/**"
+    ],
+    "classes": [
+      "existing profile consumers on single hand/physics stack"
+    ],
+    "functions": [
+      "unseen hinge/slider/rotation/screw/insertion and two-hand tasks"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "利用已有抓取和对象权属控制工具、旋钮、铰链或滑轨"
+    ],
+    "modify": [
+      "补充 FreeHandSandbox 专项入口，先核对公共文件所有权"
+    ],
+    "preserve": [
+      "旧实验及证据，唯一 Host、Router、Rig、Contact、Grasp 和 Physics"
+    ]
+  },
+  "algorithm": {
+    "method": "使用复合collider与interaction profile；Unity Rigidbody/Joint实施hinge、slider、rotation、螺旋和插入限制；同一FreeHandSandbox执行，不复刻物权。",
+    "rationale": "新增应用只需配置物体与目标并复用统一虚拟手。"
+  },
+  "io": {
+    "inputs": [
+      "来自现有授权入口的关节、腕位姿、接触和环境交互"
+    ],
+    "outputs": [
+      "利用已有抓取和对象权属控制工具、旋钮、铰链或滑轨"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "按现有统一世界、掌局部和物体局部契约，单位 SI。"
+    ],
+    "units": [
+      "metres, radians, seconds"
+    ],
+    "provenance": [
+      "MANUAL、REPLAY、DEVICE、INFERENCE、ASSISTANCE 与物理执行独立记录。"
+    ],
+    "permissions": [
+      "隔离软件实验，真实设备或参与者需单独授权。"
+    ]
+  },
+  "steps": [
+    "确认前置接受 SHA、工作区、文件清单及验证材料。",
+    "通过现有入口加入专项能力及统一 Sandbox 消费端。",
+    "用实际软件输入跑可重复的成功、失败和未预设组合，提交可复算证据。"
+  ],
+  "edge_cases": [
+    "来源变化、失追、错误对象、越权操作、失败后恢复。"
+  ],
+  "experiments": [
+    "未预设的可动结构开合与工具位姿；接触不符时报告失败并保留独立约束"
+  ],
+  "tests": {
+    "unit": [
+      "独立决策与失败类型"
+    ],
+    "integration": [
+      "相同手部、接触、物权和物理调用链"
+    ],
+    "visual": [
+      "保留一段实际 PlayMode 观察或等价可复算的场景轨迹。"
+    ]
+  },
+  "metrics": [
+    "未预设的可动结构开合与工具位姿；接触不符时报告失败并保留独立约束",
+    "证据输出明确分母、来源、失效和可重复条件。"
+  ],
+  "reproduce_commands": [
+    "在开始前随具体 Unity 场景、固定步长和依赖 SHA 一同冻结。"
+  ],
+  "artifacts": [
+    "准确改动列表、实验输入、运行轨迹、测试 XML、证据清单"
+  ],
+  "deliverables": [
+    "一个或多个可审的本地提交、复现命令和调用说明"
+  ],
+  "acceptance": [
+    "从不同起始状态/方向完成或准确拒绝可动结构任务。",
+    "区分press/push/slide与grasp。",
+    "插入报告对齐/误差，双手瓶身/瓶盖角色稳定。",
+    "无预制成功轨迹；只声称software simulation。"
+  ],
+  "downstream_dependencies": [
+    "下一专项和 F04/F08/F10 的独立验收"
+  ],
+  "rollback": [
+    "单独回退任务范围提案，保留旧版实验及证据。"
+  ],
+  "forbidden_scope": [
+    "公共生产接口拥有者审批",
+    "沿用原专项执行会话及本周期预算"
+  ],
+  "authorization": {
+    "source": "User direct dispatch in the 2026-12-02 Blackboard restructuring instruction",
+    "executor_role": "USER_DIRECT_EXTERNAL_AFTER_STAGE2",
+    "provider_model": "UNVERIFIED",
+    "session_id": "REUSE_EXISTING_USER_SESSION",
+    "codex_responsibility": "registration, ownership, coordination, unseen-input review, integration and final acceptance"
+  },
+  "cycle_boundary": {
+    "started_at": "2026-11-30T10:51:17+08:00",
+    "deadline": "2026-12-03T10:51:17+08:00",
+    "additional_budget_cny": 0,
+    "extension_authorized": false
+  }
+}

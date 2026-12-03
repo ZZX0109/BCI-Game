@@ -1,0 +1,131 @@
+{
+  "id": "GLM-H10-110",
+  "parent_task_id": "EXT-R19-STAGE4-TOOLS",
+  "h_module": "H10",
+  "phase": "P1-ARTICULATED-OBJECT-PROFILES",
+  "owner": "glm",
+  "spec_version": 1,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_AUDITED_SPEC_FROZEN__WAITING_FORMAL_CYCLE",
+  "problem": "GraspGeometryTarget只解析四种简单形状；PhysicalGraspBody有Collider[]但没有跨游戏复用的关节轴、操作限位、角色与目标描述。",
+  "current_code": "R20可复用Unity Collider/Rigidbody/Joint与单一PhysicalGraspExecutor；不可复制物权和物理执行。",
+  "dependencies": [
+    "GLM-H09-101 ACCEPTED",
+    "EXT-R19-PHYSICAL-GRASP ACCEPTED",
+    "CODEX-H18-001 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261203/glm-h10-110-object-profiles",
+  "git_baseline": "codex/virtual-hand-r20-demo-integration@a0fb6473cadd44de2255b57c502783893540dea2; isolated worktree; before execution record branch, exact HEAD and clean status; no current model call.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Runtime/Interaction/Objects/ArticulatedInteractionProfile.cs",
+      "Assets/VirtualHand/Scripts/Editor/ArticulatedInteractionProfileValidator.cs",
+      "Assets/VirtualHand/Tests/Editor/ArticulatedInteractionProfileTests.cs"
+    ],
+    "classes": [
+      "ArticulatedInteractionProfile",
+      "InteractionAxisConstraint",
+      "InteractionProfileValidator"
+    ],
+    "functions": [
+      "ValidateCompositeColliders",
+      "ResolveHingeSliderProfile",
+      "ValidateScrewInsertionParameters"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "建立复合物体和可动结构的可复用配置组件"
+    ],
+    "modify": [
+      "Assets/VirtualHand/Scripts/Runtime/Interaction/Objects/ArticulatedInteractionProfile.cs",
+      "Assets/VirtualHand/Scripts/Editor/ArticulatedInteractionProfileValidator.cs",
+      "Assets/VirtualHand/Tests/Editor/ArticulatedInteractionProfileTests.cs"
+    ],
+    "preserve": [
+      "唯一 HandInputRouter/VirtualHandHost/HandRigDriver 写入链和现有授权边界",
+      "已验收 R19/H08/H09/H10 功能及其证据",
+      "原始传感器、设备估计、推断、预测、镜像、预设、手动、辅助和最终输出的区别"
+    ]
+  },
+  "algorithm": {
+    "method": "数据组件描述复合Collider、hinge/slider/rotation/screw/insertion轴与范围、目标和双手角色；实际执行复用Unity Rigidbody/Joint与现有owner。",
+    "rationale": "让日常工具/结构由配置复用，而不是各游戏复制执行器。"
+  },
+  "io": {
+    "inputs": [
+      "Collider集合、Rigidbody/Joint、世界/局部轴、限位与动作类别"
+    ],
+    "outputs": [
+      "版本化profile和可校验/拒绝结果。"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "按既有组件声明 Unity local/world 坐标；位置 m，旋转按既有 XYZW/角度契约显式换算"
+    ],
+    "units": [
+      "SI；内部角度 rad；UI角度显式换算"
+    ],
+    "provenance": [
+      "来源/手/指/物体/epoch/sequence/time/真值等级独立记录；模拟作用力标 SIMULATED"
+    ],
+    "permissions": [
+      "只消费当前授权的 MANUAL/REPLAY/DEVICE/INFERENCE/ASSISTANCE；预测、镜像和展示帧不提升接触资格"
+    ]
+  },
+  "steps": [
+    "薄配置类并复用Unity primitives。",
+    "校验单位/轴/限位/collider/角色。",
+    "提供杯+把手、旋钮、滑轨抽屉、瓶盖、插销五类样例配置。",
+    "明确软件Joint模拟范围。"
+  ],
+  "edge_cases": [
+    "无效/过期/失追/source epoch变化时安全拒绝和清理，不产生幽灵事件。",
+    "不同 hand/objectId/epoch 不得拼接；Up 与 Cancel 语义不同。",
+    "不可观测或不可达时给出明确拒绝码，不预设成功。"
+  ],
+  "experiments": [
+    "固定种子确定性输入及失败注入；对照已有实现；结果只标软件/模拟层。"
+  ],
+  "tests": {
+    "unit": [
+      "缺轴/零长度轴/超限/重复碰撞体/角色冲突。"
+    ],
+    "integration": [
+      "Editor validators与小型Physics fixture。"
+    ],
+    "visual": [
+      "可见交互保存Unity画面并标注SIMULATION/REPLAY/DEVICE；当前管理轮不运行Unity测试。"
+    ]
+  },
+  "metrics": [
+    "错误profile阻断；合法样例有SI单位与轴；不另建owner/executor。"
+  ],
+  "reproduce_commands": [
+    "任务开始后冻结实际 Unity 2022.3.62f1 命令/测试过滤与临时输出路径；本轮不运行。"
+  ],
+  "artifacts": [
+    "evidence/GLM-H10-110/report.md",
+    "evidence/GLM-H10-110/results.json"
+  ],
+  "deliverables": [
+    "建立复合物体和可动结构的可复用配置组件",
+    "最小实现、定向测试、结构化证据、来源/许可及局限说明。"
+  ],
+  "acceptance": [
+    "后续新任务可只配profile与目标；约束类型独立记录。"
+  ],
+  "downstream_dependencies": [
+    "EXT-R19-STAGE4-TOOLS v2与H17适配。"
+  ],
+  "rollback": [
+    "仅回滚独立分支提交；保留证据与用户文件；不改共享主分支。"
+  ],
+  "forbidden_scope": [
+    "不得改GraspGeometryTarget算法或PhysicalGraspExecutor；不得宣称真实材料/力学。",
+    "This task is planned under the user capability-expansion instruction. Current formal cycle is SAFE_STOP; no model call or execution begins in this registration turn.",
+    "No push/merge, Unity upgrade, dependency install, human/clinical/FES/real-device claim."
+  ]
+}

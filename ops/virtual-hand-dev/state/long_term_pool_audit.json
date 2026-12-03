@@ -2,14 +2,14 @@
   "schema": 2,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 2098,
-    "board_sha256": "6128889359a7b61b774cdd40a1a2af9c1c1f1cf0f660022c25ad733e3bf275ab"
+    "board_version": 2116,
+    "board_sha256": "8f1308c02b00eeed6f080c57cc0ce0c4c938d5b768e1f167c05bd2a8e56aa3cd"
   },
-  "task_count": 225,
-  "spec_count": 225,
+  "task_count": 237,
+  "spec_count": 237,
   "counts_by_state": {
     "ACCEPTED": 144,
-    "TODO": 38,
+    "TODO": 50,
     "BLOCKED": 8,
     "READY": 12,
     "REVIEW_PENDING": 2,
@@ -18,21 +18,21 @@
     "PAUSED": 5
   },
   "counts_by_owner": {
-    "codex": 43,
-    "glm": 130,
-    "deepseek": 52
+    "codex": 48,
+    "glm": 136,
+    "deepseek": 53
   },
   "counts_by_owner_and_state": {
     "codex": {
       "ACCEPTED": 28,
-      "TODO": 8,
+      "TODO": 13,
       "BLOCKED": 3,
       "READY": 3,
       "REVIEW_PENDING": 1
     },
     "glm": {
       "ACCEPTED": 72,
-      "TODO": 30,
+      "TODO": 36,
       "READY": 9,
       "CANCELLED": 7,
       "BLOCKED": 4,
@@ -43,7 +43,8 @@
       "CANCELLED": 1,
       "PAUSED": 5,
       "REVIEW_PENDING": 1,
-      "BLOCKED": 1
+      "BLOCKED": 1,
+      "TODO": 1
     }
   },
   "missing_specs": [],
@@ -712,20 +713,32 @@
       "parent": "EXT-R19-STAGE2-INHAND",
       "dependencies": [
         "CODEX-R19-INTEGRATION-001",
+        "EXT-R19-STAGE2-INHAND",
         "CODEX-H15-003",
         "GLM-H06-110",
         "GLM-H06-111",
         "GLM-H06-120",
-        "CODEX-H06-120"
+        "CODEX-H06-120",
+        "GLM-H05-102",
+        "CODEX-H02-110",
+        "CODEX-H08-110",
+        "CODEX-H09-110",
+        "GLM-H10-110"
       ],
       "unaccepted_dependencies": [
         "CODEX-R19-INTEGRATION-001",
+        "EXT-R19-STAGE2-INHAND",
         "GLM-H06-110",
         "GLM-H06-111",
         "GLM-H06-120",
-        "CODEX-H06-120"
+        "CODEX-H06-120",
+        "GLM-H05-102",
+        "CODEX-H02-110",
+        "CODEX-H08-110",
+        "CODEX-H09-110",
+        "GLM-H10-110"
       ],
-      "spec_path": "state/task_specs/EXT-FREE-HAND-SANDBOX.v4.json",
+      "spec_path": "state/task_specs/EXT-FREE-HAND-SANDBOX.v5.json",
       "source_freeze_required": false,
       "source_freeze_record": null
     },
@@ -787,12 +800,18 @@
       "state": "TODO",
       "parent": "EXT-R19-STAGE3-BIMANUAL",
       "dependencies": [
+        "EXT-FREE-HAND-SANDBOX",
+        "GLM-H10-110",
+        "CODEX-H09-110",
         "EXT-R19-STAGE3-BIMANUAL"
       ],
       "unaccepted_dependencies": [
+        "EXT-FREE-HAND-SANDBOX",
+        "GLM-H10-110",
+        "CODEX-H09-110",
         "EXT-R19-STAGE3-BIMANUAL"
       ],
-      "spec_path": "state/task_specs/EXT-R19-STAGE4-TOOLS.v1.json",
+      "spec_path": "state/task_specs/EXT-R19-STAGE4-TOOLS.v2.json",
       "source_freeze_required": true,
       "source_freeze_record": null
     },
@@ -846,6 +865,112 @@
         "GLM-H06-120"
       ],
       "spec_path": "state/task_specs/CODEX-H06-120.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "CODEX-H01-110",
+      "owner": "codex",
+      "module": "H01",
+      "priority": "P1",
+      "state": "TODO",
+      "parent": "GLM-H02-106",
+      "dependencies": [
+        "GLM-H02-106",
+        "GLM-H01-103",
+        "GLM-H02-102",
+        "GLM-H02-104",
+        "CODEX-R19-INTEGRATION-001"
+      ],
+      "unaccepted_dependencies": [
+        "GLM-H01-103",
+        "GLM-H02-102",
+        "GLM-H02-104",
+        "CODEX-R19-INTEGRATION-001"
+      ],
+      "spec_path": "state/task_specs/CODEX-H01-110.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "CODEX-H02-110",
+      "owner": "codex",
+      "module": "H02",
+      "priority": "P0",
+      "state": "TODO",
+      "parent": "GLM-H02-105",
+      "dependencies": [
+        "GLM-H06-110",
+        "GLM-H05-102",
+        "GLM-H15-102",
+        "CODEX-H15-003"
+      ],
+      "unaccepted_dependencies": [
+        "GLM-H06-110",
+        "GLM-H05-102",
+        "GLM-H15-102"
+      ],
+      "spec_path": "state/task_specs/CODEX-H02-110.v2.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "CODEX-H08-110",
+      "owner": "codex",
+      "module": "H08",
+      "priority": "P0",
+      "state": "TODO",
+      "parent": "GLM-H08-110",
+      "dependencies": [
+        "GLM-H08-110",
+        "GLM-H08-111",
+        "CODEX-H15-003",
+        "CODEX-R19-INTEGRATION-001"
+      ],
+      "unaccepted_dependencies": [
+        "GLM-H08-110",
+        "GLM-H08-111",
+        "CODEX-R19-INTEGRATION-001"
+      ],
+      "spec_path": "state/task_specs/CODEX-H08-110.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "CODEX-H08-112",
+      "owner": "codex",
+      "module": "H08",
+      "priority": "P0",
+      "state": "TODO",
+      "parent": "GLM-H08-101",
+      "dependencies": [
+        "GLM-H08-101",
+        "GLM-H08-021",
+        "GLM-H08-022"
+      ],
+      "unaccepted_dependencies": [
+        "GLM-H08-101"
+      ],
+      "spec_path": "state/task_specs/CODEX-H08-112.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "CODEX-H09-110",
+      "owner": "codex",
+      "module": "H09",
+      "priority": "P0",
+      "state": "TODO",
+      "parent": "GLM-H09-110",
+      "dependencies": [
+        "GLM-H09-110",
+        "EXT-R19-PHYSICAL-GRASP",
+        "CODEX-H18-001"
+      ],
+      "unaccepted_dependencies": [
+        "GLM-H09-110"
+      ],
+      "spec_path": "state/task_specs/CODEX-H09-110.v1.json",
       "source_freeze_required": false,
       "source_freeze_record": null
     },
@@ -1803,7 +1928,7 @@
       "unaccepted_dependencies": [
         "GLM-H05-101"
       ],
-      "spec_path": "state/task_specs/GLM-H05-102.v1.json",
+      "spec_path": "state/task_specs/GLM-H05-102.v2.json",
       "source_freeze_required": true,
       "source_freeze_record": null
     },
@@ -1948,12 +2073,13 @@
       "state": "TODO",
       "parent": "GLM-H08-021",
       "dependencies": [
-        "GLM-H05-101"
+        "GLM-H01-151",
+        "GLM-H02-106",
+        "GLM-H08-021",
+        "GLM-H08-022"
       ],
-      "unaccepted_dependencies": [
-        "GLM-H05-101"
-      ],
-      "spec_path": "state/task_specs/GLM-H08-101.v1.json",
+      "unaccepted_dependencies": [],
+      "spec_path": "state/task_specs/GLM-H08-101.v2.json",
       "source_freeze_required": true,
       "source_freeze_record": null
     },
@@ -1981,12 +2107,14 @@
       "parent": "NONE",
       "dependencies": [
         "GLM-H08-101",
-        "GLM-H08-102"
+        "GLM-H08-102",
+        "CODEX-H08-112"
       ],
       "unaccepted_dependencies": [
-        "GLM-H08-101"
+        "GLM-H08-101",
+        "CODEX-H08-112"
       ],
-      "spec_path": "state/task_specs/GLM-H08-103.v1.json",
+      "spec_path": "state/task_specs/GLM-H08-103.v2.json",
       "source_freeze_required": true,
       "source_freeze_record": null
     },
@@ -2327,14 +2455,15 @@
       "owner": "glm",
       "module": "H15",
       "priority": "P2",
-      "state": "READY",
+      "state": "TODO",
       "parent": "NONE",
       "dependencies": [
         "GLM-H15-101",
-        "DS-H15-023"
+        "DS-H15-023",
+        "CODEX-H15-003"
       ],
       "unaccepted_dependencies": [],
-      "spec_path": "state/task_specs/GLM-H15-102.v2.json",
+      "spec_path": "state/task_specs/GLM-H15-102.v3.json",
       "source_freeze_required": false,
       "source_freeze_record": null
     },
@@ -2973,6 +3102,118 @@
         "EXT-FREE-HAND-SANDBOX"
       ],
       "spec_path": "state/task_specs/GLM-H06-121.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "GLM-H08-110",
+      "owner": "glm",
+      "module": "H08",
+      "priority": "P0",
+      "state": "READY",
+      "parent": "GLM-H08-021",
+      "dependencies": [
+        "GLM-H08-021",
+        "GLM-H08-022",
+        "CODEX-H18-001"
+      ],
+      "unaccepted_dependencies": [],
+      "spec_path": "state/task_specs/GLM-H08-110.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "GLM-H08-111",
+      "owner": "glm",
+      "module": "H08",
+      "priority": "P0",
+      "state": "TODO",
+      "parent": "GLM-H08-110",
+      "dependencies": [
+        "GLM-H08-110",
+        "CODEX-H08-112"
+      ],
+      "unaccepted_dependencies": [
+        "GLM-H08-110",
+        "CODEX-H08-112"
+      ],
+      "spec_path": "state/task_specs/GLM-H08-111.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "GLM-H09-110",
+      "owner": "glm",
+      "module": "H09",
+      "priority": "P0",
+      "state": "TODO",
+      "parent": "GLM-H09-101",
+      "dependencies": [
+        "CODEX-H08-112",
+        "GLM-H08-101",
+        "GLM-H08-102",
+        "GLM-H09-101"
+      ],
+      "unaccepted_dependencies": [
+        "CODEX-H08-112",
+        "GLM-H08-101"
+      ],
+      "spec_path": "state/task_specs/GLM-H09-110.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "GLM-H10-110",
+      "owner": "glm",
+      "module": "H10",
+      "priority": "P1",
+      "state": "TODO",
+      "parent": "EXT-R19-STAGE4-TOOLS",
+      "dependencies": [
+        "GLM-H09-101",
+        "EXT-R19-PHYSICAL-GRASP",
+        "CODEX-H18-001"
+      ],
+      "unaccepted_dependencies": [],
+      "spec_path": "state/task_specs/GLM-H10-110.v2.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "GLM-H17-120",
+      "owner": "glm",
+      "module": "H17",
+      "priority": "P1",
+      "state": "TODO",
+      "parent": "GLM-H17-115",
+      "dependencies": [
+        "GLM-H02-106",
+        "GLM-H15-101",
+        "CODEX-H15-003",
+        "CODEX-H17-002"
+      ],
+      "unaccepted_dependencies": [],
+      "spec_path": "state/task_specs/GLM-H17-120.v4.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "GLM-H09-111",
+      "owner": "glm",
+      "module": "H09",
+      "priority": "P2",
+      "state": "TODO",
+      "parent": "GLM-H09-110",
+      "dependencies": [
+        "CODEX-H09-110",
+        "GLM-H10-110",
+        "CODEX-H08-003"
+      ],
+      "unaccepted_dependencies": [
+        "CODEX-H09-110",
+        "GLM-H10-110"
+      ],
+      "spec_path": "state/task_specs/GLM-H09-111.v1.json",
       "source_freeze_required": false,
       "source_freeze_record": null
     },
@@ -3782,6 +4023,27 @@
       ],
       "unaccepted_dependencies": [],
       "spec_path": "state/task_specs/DS-H12-102.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "DS-H08-110",
+      "owner": "deepseek",
+      "module": "H08",
+      "priority": "P1",
+      "state": "TODO",
+      "parent": "DS-H08-022",
+      "dependencies": [
+        "DS-H08-001",
+        "DS-H08-022",
+        "GLM-H08-101",
+        "CODEX-H08-112"
+      ],
+      "unaccepted_dependencies": [
+        "GLM-H08-101",
+        "CODEX-H08-112"
+      ],
+      "spec_path": "state/task_specs/DS-H08-110.v1.json",
       "source_freeze_required": false,
       "source_freeze_record": null
     }

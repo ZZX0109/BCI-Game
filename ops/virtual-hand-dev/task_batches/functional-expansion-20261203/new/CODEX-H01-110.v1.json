@@ -1,0 +1,132 @@
+{
+  "id": "CODEX-H01-110",
+  "parent_task_id": "GLM-H02-106",
+  "h_module": "H01",
+  "phase": "P1-SELF-COLLISION-POSE-CONSTRAINTS",
+  "owner": "codex",
+  "spec_version": 1,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_AUDITED_SPEC_FROZEN__WAITING_FORMAL_CYCLE",
+  "problem": "H02-106 已覆盖ROM及运动限位；H01-103蒙皮返工；还没有明确的空间自碰撞检查，角度限位无法挡住指间/指掌互穿。",
+  "current_code": "R20 HandRigDriver是唯一骨写入口；H01-103、H02-102/104尚处REWORK，必须先完成。",
+  "dependencies": [
+    "GLM-H02-106 ACCEPTED",
+    "GLM-H01-103 ACCEPTED",
+    "GLM-H02-102 ACCEPTED",
+    "GLM-H02-104 ACCEPTED",
+    "CODEX-R19-INTEGRATION-001 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261203/codex-h01-self-collision",
+  "git_baseline": "codex/virtual-hand-r20-demo-integration@a0fb6473cadd44de2255b57c502783893540dea2; isolated worktree; before execution record branch, exact HEAD and clean status; no current model call.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Runtime/Control/HandPoseConstraintStage.cs (planned)",
+      "Assets/VirtualHand/Scripts/Runtime/Control/HandRigDriver.cs",
+      "Assets/VirtualHand/Tests/Editor/HandPoseConstraintStageTests.cs",
+      "Assets/VirtualHand/Tests/PlayMode/HandSelfCollisionTests.cs"
+    ],
+    "classes": [
+      "HandPoseConstraintStage",
+      "HandRigDriver"
+    ],
+    "functions": [
+      "project/validate final joint commands before the sole bone write"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "在唯一骨骼写入路径加入指间/掌面穿透约束"
+    ],
+    "modify": [
+      "Assets/VirtualHand/Scripts/Runtime/Control/HandPoseConstraintStage.cs (planned)",
+      "Assets/VirtualHand/Scripts/Runtime/Control/HandRigDriver.cs",
+      "Assets/VirtualHand/Tests/Editor/HandPoseConstraintStageTests.cs",
+      "Assets/VirtualHand/Tests/PlayMode/HandSelfCollisionTests.cs"
+    ],
+    "preserve": [
+      "唯一 HandInputRouter/VirtualHandHost/HandRigDriver 写入链和现有授权边界",
+      "已验收 R19/H08/H09/H10 功能及其证据",
+      "原始传感器、设备估计、推断、预测、镜像、预设、手动、辅助和最终输出的区别"
+    ]
+  },
+  "algorithm": {
+    "method": "在唯一JointCommandComposer/HandRigDriver前接入几何检查和有界回退；不新增骨骼写者；皮肤形变缺陷留H01-103处理。",
+    "rationale": "角度ROM不等于空间防穿透；需独立约束门且可解释。"
+  },
+  "io": {
+    "inputs": [
+      "最终joint命令、Elena几何代理、来源/权重和容差配置"
+    ],
+    "outputs": [
+      "受约束结果、碰撞对、穿透深度、辅助贡献或拒绝原因。"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "按既有组件声明 Unity local/world 坐标；位置 m，旋转按既有 XYZW/角度契约显式换算"
+    ],
+    "units": [
+      "SI；内部角度 rad；UI角度显式换算"
+    ],
+    "provenance": [
+      "来源/手/指/物体/epoch/sequence/time/真值等级独立记录；模拟作用力标 SIMULATED"
+    ],
+    "permissions": [
+      "只消费当前授权的 MANUAL/REPLAY/DEVICE/INFERENCE/ASSISTANCE；预测、镜像和展示帧不提升接触资格"
+    ]
+  },
+  "steps": [
+    "冻结可碰撞对及人体解剖证据/软件阈值。",
+    "先仅分析几何，再加有界投影/拒绝。",
+    "仅在唯一写链调用一次并保留user/assist/final分量。",
+    "验证指间和指掌穿透、skin形变另行标记。"
+  ],
+  "edge_cases": [
+    "无效/过期/失追/source epoch变化时安全拒绝和清理，不产生幽灵事件。",
+    "不同 hand/objectId/epoch 不得拼接；Up 与 Cancel 语义不同。",
+    "不可观测或不可达时给出明确拒绝码，不预设成功。"
+  ],
+  "experiments": [
+    "固定种子确定性输入及失败注入；对照已有实现；结果只标软件/模拟层。"
+  ],
+  "tests": {
+    "unit": [
+      "越ROM、双指相交、指穿掌、负缩放、切source/epoch。"
+    ],
+    "integration": [
+      "确定性多姿态对照、记录未约束/约束后穿透。"
+    ],
+    "visual": [
+      "可见交互保存Unity画面并标注SIMULATION/REPLAY/DEVICE；当前管理轮不运行Unity测试。"
+    ]
+  },
+  "metrics": [
+    "有限旋转；约束门1次调用；超阈值纠正或明确拒绝；患者意图与assist分开。"
+  ],
+  "reproduce_commands": [
+    "任务开始后冻结实际 Unity 2022.3.62f1 命令/测试过滤与临时输出路径；本轮不运行。"
+  ],
+  "artifacts": [
+    "evidence/CODEX-H01-110/report.md",
+    "evidence/CODEX-H01-110/results.json"
+  ],
+  "deliverables": [
+    "在唯一骨骼写入路径加入指间/掌面穿透约束",
+    "最小实现、定向测试、结构化证据、来源/许可及局限说明。"
+  ],
+  "acceptance": [
+    "指间/指掌软件穿透有门；mesh deformation不由此任务假修。"
+  ],
+  "downstream_dependencies": [
+    "FreeHandSandbox与H05/02所有模式。"
+  ],
+  "rollback": [
+    "仅回滚独立分支提交；保留证据与用户文件；不改共享主分支。"
+  ],
+  "forbidden_scope": [
+    "不得在H01-103/H02-102/H02-104返工未结束前改HandRigDriver；不得复制IK/FK/writer/arbiter。",
+    "This task is planned under the user capability-expansion instruction. Current formal cycle is SAFE_STOP; no model call or execution begins in this registration turn.",
+    "No push/merge, Unity upgrade, dependency install, human/clinical/FES/real-device claim."
+  ]
+}

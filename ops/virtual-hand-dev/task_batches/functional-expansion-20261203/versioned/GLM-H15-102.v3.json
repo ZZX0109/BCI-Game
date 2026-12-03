@@ -1,0 +1,156 @@
+{
+  "id": "GLM-H15-102",
+  "parent_task_id": "NONE",
+  "h_module": "H15",
+  "phase": "LONG-TERM-V112-102",
+  "owner": "glm",
+  "spec_version": 3,
+  "priority": "P2",
+  "initial_state": "TODO",
+  "planning_status": "PROPOSED_SOURCE_FREEZE_REQUIRED",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "R20已有HandSynergyDecoder/HandSynergyInputProvider与Host.ConfigureIntent，可承载MANUAL低维协同系数；本任务只接入DS-H15-023模型预测provider，不能复制直接Synergy UI/provider。",
+  "current_code": "Direct coefficient provider is MANUAL/SYNERGY, not measured data. H15-102 consumes validated DS-H15-023 MODEL_PREDICTION, optional separate assistance and final output through the accepted router. NeuralifeDemoController is owned by GLM-H06-110 while that task is active.",
+  "dependencies": [
+    "GLM-H15-101 ACCEPTED",
+    "DS-H15-023 ACCEPTED",
+    "CODEX-H15-003 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H15-101；DS-H15-023",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261203/glm-h15-102",
+  "git_baseline": "Use the accepted R20 candidate only after confirming provider-only scope; do not touch DemoController, Host, Router or HandRigDriver.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Runtime/Input/LowDimensionalIntentHandPoseProvider.cs",
+      "Assets/VirtualHand/Tests/LowDimensionalIntentHandPoseProviderTests.cs",
+      "evidence/GLM-H15-102/**"
+    ],
+    "classes": [
+      "LowDimensionalIntentHandPoseProvider",
+      "LowDimensionalIntentFrame"
+    ],
+    "functions": [
+      "TrySetIntentFrame",
+      "GetPose",
+      "ResetSourceEpoch"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "低维意图生成动作接入，显示和事件权限独立"
+    ],
+    "modify": [
+      "Only inspected, task-owned files frozen before READY"
+    ],
+    "preserve": [
+      "public joint-frame/1.0.0 provenance, authority, measurement and assistance separation",
+      "legacy behavior and unrelated user changes"
+    ]
+  },
+  "algorithm": {
+    "method": "Accept a finite low-dimensional intent frame plus an explicit frozen basis/version; decode to exactly 20 normalized visual-control values, then pass user and optional assistance components through the accepted GLM-H15-101 governor. Implement IHandPoseProvider so the existing HandInputRouter is the sole pose writer. No PCA/NMF training in Unity and no direct HandRigDriver write.",
+    "rationale": "This turns offline latent intent into a production-consumable provider while preserving the single control path and the distinction between predicted user intent, assistance and final output."
+  },
+  "io": {
+    "inputs": [
+      "rank-bounded latent coefficients",
+      "frozen basis and basis version",
+      "hand side, source epoch, sample id and monotonic timestamp",
+      "separate user prediction and assistance vectors/authority"
+    ],
+    "outputs": [
+      "IHandPoseProvider 20-control pose for each hand; explicit MODEL_PREDICTION, ASSISTANCE_COMMAND and FINAL_OUTPUT provenance; typed refusal on invalid/stale input"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "existing 20 normalized visual-control channels in the accepted HandRigDriver order"
+    ],
+    "units": [
+      "normalized [0,1] controls and monotonic seconds"
+    ],
+    "provenance": [
+      "synthetic/replay model predictions are not measured device data; user intent, assistance and final output remain separate"
+    ],
+    "permissions": [
+      "offline synthetic/replay only; no live BCI or patient data"
+    ]
+  },
+  "steps": [
+    "核对H15-101治理及DS-H15-023冻结输出。",
+    "新增仅接模型预测的数据provider，复用20通道basis和existing router。",
+    "验证basis version、维度、epoch、timestamp、finite值。",
+    "分别输出MODEL_PREDICTION、ASSISTANCE_COMMAND、FINAL_OUTPUT和counterfactual。",
+    "用Python oracle compare，提交独立证据。"
+  ],
+  "edge_cases": [
+    "missing/invalid/stale input cancels safely without ghost events",
+    "left/right hand and crossed-hand identity remain explicit",
+    "predicted or assisted motion never becomes measured user motion",
+    "blocked hardware/license/ethics paths remain BLOCKED rather than simulated as passed"
+  ],
+  "experiments": [
+    "baseline vs new method on the same versioned input",
+    "failure injection appropriate to the capability",
+    "ablation only where it answers an implementation decision"
+  ],
+  "tests": {
+    "unit": [
+      "basis dimension/rank, finite values, left/right separation, freshness, authority 0/1 and zero-assistance invariance"
+    ],
+    "integration": [
+      "provider is selected only through existing HandInputRouter; no parallel driver writes"
+    ],
+    "oracle": [
+      "Python reference parity on declared synthetic fixtures; no claim of trained or real-user performance"
+    ],
+    "visual": [
+      "not applicable; no UI or Unity scene is introduced by this provider task"
+    ]
+  },
+  "metrics": [
+    "20/20 output controls finite and within [0,1]",
+    "zero assistance output equals user-only values exactly",
+    "invalid/stale frame produces no provider activation",
+    "no measured provenance appears for inference/replay"
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 batchmode EditMode: -runTests -testPlatform EditMode -testFilter Neuralife.VirtualHand.Tests.LowDimensionalIntentHandPoseProviderTests -testResults <temp>/GLM-H15-102.xml",
+    "Python reference: python -B -m unittest research.virtual_hand.test_ds_h15_023"
+  ],
+  "artifacts": [
+    "evidence/GLM-H15-102/targeted.xml",
+    "evidence/GLM-H15-102/python-parity.json",
+    "evidence/GLM-H15-102/report.md"
+  ],
+  "deliverables": [
+    "低维意图生成动作接入，显示和事件权限独立",
+    "来源和辅助链完整；不计生成动作作用户真实测量",
+    "source-freeze record and local commit/test receipts"
+  ],
+  "acceptance": [
+    "provider implements IHandPoseProvider and enters only through HandInputRouter",
+    "20 controls have correct frozen order and valid range",
+    "accepted H15-101 authority path used; zero-assistance invariant holds",
+    "Python parity passes on explicitly synthetic/reference vectors",
+    "no router/driver/shared contract edits and no real BCI claim",
+    "actual new-provider/glm-5.3-flash route recorded"
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "revert the isolated local commit; do not reset, delete user files, or rewrite accepted history"
+  ],
+  "forbidden_scope": [
+    "no duplicate HandSynergyDecoder or MANUAL coefficient provider",
+    "no touch NeuralifeDemoController while GLM-H06-110 owns it",
+    "no PCA retrain/ML dependency",
+    "no direct bone/Transform write",
+    "no push/merge",
+    "current formal cycle SAFE_STOP until next authorized window"
+  ]
+}

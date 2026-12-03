@@ -1,0 +1,129 @@
+{
+  "id": "CODEX-H08-110",
+  "parent_task_id": "GLM-H08-110",
+  "h_module": "H08",
+  "phase": "P0-NONGRASP-INGRESS-INTEGRATION",
+  "owner": "codex",
+  "spec_version": 1,
+  "priority": "P0",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_AUDITED_SPEC_FROZEN__WAITING_FORMAL_CYCLE",
+  "problem": "新组件必须从正式VirtualHandHost接收授权事件和撤销，不能成为单独场景的旁路交互。",
+  "current_code": "R20有VirtualHandHost/Router/FSM/GraspCoordinator/PhysicalGraspExecutor；各自必须保持单实例。",
+  "dependencies": [
+    "GLM-H08-110 ACCEPTED",
+    "GLM-H08-111 ACCEPTED",
+    "CODEX-H15-003 ACCEPTED",
+    "CODEX-R19-INTEGRATION-001 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261203/codex-h08-nongrasp-integration",
+  "git_baseline": "codex/virtual-hand-r20-demo-integration@a0fb6473cadd44de2255b57c502783893540dea2; isolated worktree; before execution record branch, exact HEAD and clean status; no current model call.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Runtime/Integration/VirtualHandHost.cs",
+      "Assets/VirtualHand/Experiments/FreeHandSandbox/FreeHandSandboxDriver.cs (planned)",
+      "Assets/VirtualHand/Tests/PlayMode/NonGraspIngressPlayModeTests.cs"
+    ],
+    "classes": [
+      "VirtualHandHost",
+      "FreeHandSandboxDriver"
+    ],
+    "functions": [
+      "forward authorized events once; revoke on source/epoch loss"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "将非抓握Press/Poke/Push/Slide接入唯一授权输入链"
+    ],
+    "modify": [
+      "Assets/VirtualHand/Scripts/Runtime/Integration/VirtualHandHost.cs",
+      "Assets/VirtualHand/Experiments/FreeHandSandbox/FreeHandSandboxDriver.cs (planned)",
+      "Assets/VirtualHand/Tests/PlayMode/NonGraspIngressPlayModeTests.cs"
+    ],
+    "preserve": [
+      "唯一 HandInputRouter/VirtualHandHost/HandRigDriver 写入链和现有授权边界",
+      "已验收 R19/H08/H09/H10 功能及其证据",
+      "原始传感器、设备估计、推断、预测、镜像、预设、手动、辅助和最终输出的区别"
+    ]
+  },
+  "algorithm": {
+    "method": "在现有Host把批准的NoGrasp processor注册为单一路由消费者；grasp owner状态不变。",
+    "rationale": "避免新交互只在孤立场景运行；确保来源/权限/撤销语义相同。"
+  },
+  "io": {
+    "inputs": [
+      "MANUAL/REPLAY/DEVICE/INFERENCE/ASSISTANCE输入与已确认接触事件"
+    ],
+    "outputs": [
+      "可回放的source→contact→action→result→refusal时间线。"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "按既有组件声明 Unity local/world 坐标；位置 m，旋转按既有 XYZW/角度契约显式换算"
+    ],
+    "units": [
+      "SI；内部角度 rad；UI角度显式换算"
+    ],
+    "provenance": [
+      "来源/手/指/物体/epoch/sequence/time/真值等级独立记录；模拟作用力标 SIMULATED"
+    ],
+    "permissions": [
+      "只消费当前授权的 MANUAL/REPLAY/DEVICE/INFERENCE/ASSISTANCE；预测、镜像和展示帧不提升接触资格"
+    ]
+  },
+  "steps": [
+    "冻结统一base和所有权。",
+    "接入consumer/撤销，仅一Host消费。",
+    "运行press及push场景并验证旧grasp路径。",
+    "记录时序与来源而非人工录入假结果。"
+  ],
+  "edge_cases": [
+    "无效/过期/失追/source epoch变化时安全拒绝和清理，不产生幽灵事件。",
+    "不同 hand/objectId/epoch 不得拼接；Up 与 Cancel 语义不同。",
+    "不可观测或不可达时给出明确拒绝码，不预设成功。"
+  ],
+  "experiments": [
+    "固定种子确定性输入及失败注入；对照已有实现；结果只标软件/模拟层。"
+  ],
+  "tests": {
+    "unit": [
+      "非法来源、过期帧、多目标、失追、epoch重启。"
+    ],
+    "integration": [
+      "软件PlayMode贯通和一组grasp回归。"
+    ],
+    "visual": [
+      "可见交互保存Unity画面并标注SIMULATION/REPLAY/DEVICE；当前管理轮不运行Unity测试。"
+    ]
+  },
+  "metrics": [
+    "事件处理计数无重复；no-grasp动作owner=0；唯一router/FSM/executor；旧grasp结果稳定。"
+  ],
+  "reproduce_commands": [
+    "任务开始后冻结实际 Unity 2022.3.62f1 命令/测试过滤与临时输出路径；本轮不运行。"
+  ],
+  "artifacts": [
+    "evidence/CODEX-H08-110/report.md",
+    "evidence/CODEX-H08-110/results.json"
+  ],
+  "deliverables": [
+    "将非抓握Press/Poke/Push/Slide接入唯一授权输入链",
+    "最小实现、定向测试、结构化证据、来源/许可及局限说明。"
+  ],
+  "acceptance": [
+    "正式输入链支持no-grasp；source断开后安全停止；模拟值有来源标签。"
+  ],
+  "downstream_dependencies": [
+    "EXT-FREE-HAND-SANDBOX v5；后续键盘/钢琴和康复范式。"
+  ],
+  "rollback": [
+    "仅回滚独立分支提交；保留证据与用户文件；不改共享主分支。"
+  ],
+  "forbidden_scope": [
+    "不得新建Manager/Router/FSM/owner/executor。",
+    "This task is planned under the user capability-expansion instruction. Current formal cycle is SAFE_STOP; no model call or execution begins in this registration turn.",
+    "No push/merge, Unity upgrade, dependency install, human/clinical/FES/real-device claim."
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "id": "GLM-H09-111",
+  "parent_task_id": "GLM-H09-110",
+  "h_module": "H09",
+  "phase": "P2-BALL-THROW-CATCH",
+  "owner": "glm",
+  "spec_version": 1,
+  "priority": "P2",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_AUDITED_SPEC_FROZEN__WAITING_FORMAL_CYCLE",
+  "problem": "R19有抓握、搬运、释放和接触状态，但没有在同一授权链验证球类的真实物理抛掷与接取；Cancel不得被误当作抛掷释放。",
+  "current_code": "R20唯一BimanualGraspCoordinator与PhysicalGraspExecutor支持所有权；普通Release与异常Cancel区分；球类投射应复用Unity刚体和现有抓握链。",
+  "dependencies": [
+    "CODEX-H09-110 ACCEPTED",
+    "GLM-H10-110 ACCEPTED",
+    "CODEX-H08-003 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261203/glm-h09-111-throw-catch",
+  "git_baseline": "R20 codex/virtual-hand-r20-demo-integration@a0fb6473cadd44de2255b57c502783893540dea2; create clean isolated worktree after dependencies and SAFE_STOP window are resolved.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Experiments/FreeHandSandbox/BallInteraction/BallThrowCatchDriver.cs (planned)",
+      "Assets/VirtualHand/Tests/PlayMode/BallThrowCatchTests.cs (planned)",
+      "evidence/GLM-H09-111/**"
+    ],
+    "classes": [
+      "BallThrowCatchDriver",
+      "BallInteractionProfile"
+    ],
+    "functions": [
+      "ReleaseOnConfirmedUp",
+      "DoNotThrowOnCancel",
+      "AcquireCatchThroughExistingCoordinator"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "球类抛掷/接取真实刚体交互及回放证据"
+    ],
+    "modify": [
+      "only task-owned sandbox fixture/driver and tests"
+    ],
+    "preserve": [
+      "唯一Coordinator/Executor、接触FSM、Host授权与来源分类"
+    ]
+  },
+  "algorithm": {
+    "method": "在确认拥有且用户来源有效时，按正常Up释放；从手和物体最近有效位姿差分计算限定的线/角速度代理，将Unity刚体自由运行；catch只可经既有几何策略与Coordinator重新取得所有权。Cancel/失追只安全解除，不注入抛掷冲量。",
+    "rationale": "抛掷是物体脱手后的动力学，不是预设轨迹；接取仍须满足真实软件接触与原owner门。"
+  },
+  "io": {
+    "inputs": [
+      "授权手部/腕运动序列、当前owner、正常Up或Cancel、球体Rigidbody和现有catch contact"
+    ],
+    "outputs": [
+      "软件模拟球轨迹、抛掷/取消/接取事件及来源/速度/失败原因"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "按既有组件声明 Unity local/world 坐标；位置 m，旋转按既有 XYZW/角度契约显式换算"
+    ],
+    "units": [
+      "SI；内部角度 rad；UI角度显式换算"
+    ],
+    "provenance": [
+      "来源/手/指/物体/epoch/sequence/time/真值等级独立记录；模拟作用力标 SIMULATED"
+    ],
+    "permissions": [
+      "只消费当前授权的 MANUAL/REPLAY/DEVICE/INFERENCE/ASSISTANCE；预测、镜像和展示帧不提升接触资格"
+    ]
+  },
+  "steps": [
+    "冻结球体Rigidbody与现有owner/physics APIs。",
+    "仅正常Up根据最近稳定输入估算有界投射速度；Cancel/失追清空。",
+    "使用Unity physics step执行，不写Transform轨迹。",
+    "捕获依赖现有contact FSM和Coordinator获得新物权。",
+    "测试未知初始位姿和未预设操作顺序。"
+  ],
+  "edge_cases": [
+    "无owner时不抛；Cancel/失追不抛；不稳定速度/非法dt拒绝。",
+    "球碰撞后反弹、场景重置、左右手先后catch。",
+    "预测/Mirror/Replay单独标注来源，不升格为设备测量。"
+  ],
+  "experiments": [
+    "固定种子不同投射方向/速度/重力/初始球位回放；和无输入/Cancel对照。"
+  ],
+  "tests": {
+    "unit": [
+      "Up/Cancel区别、投射速度裁剪、dt与来源验证。"
+    ],
+    "integration": [
+      "物理轨迹由刚体计算；接取通过唯一Coordinator取得，轨迹不得编码目标点。"
+    ],
+    "visual": [
+      "sandbox视频需标软件模拟与输入来源。"
+    ]
+  },
+  "metrics": [
+    "Cancel导致投射冲量=0；正常Up使物体进入自由刚体态；抓取恢复使用原owner计数。",
+    "保存位姿/速度和事件时序；未预设投掷方向至少覆盖左/右/上下/斜向的不可见测试输入。"
+  ],
+  "reproduce_commands": [
+    "Unity2022.3.62f1 PlayMode定向运行在任务执行时冻结；当前不运行。"
+  ],
+  "artifacts": [
+    "evidence/GLM-H09-111/targeted.xml",
+    "evidence/GLM-H09-111/trace.jsonl",
+    "evidence/GLM-H09-111/report.md"
+  ],
+  "deliverables": [
+    "可复用的球类抛掷/接取软件物理功能及cancel与normal Up隔离证据。"
+  ],
+  "acceptance": [
+    "Throw来源是授权手部运动+正常Up；Cancel绝不抛掷。",
+    "Catch只能经现有区域接触/几何策略和单一Coordinator。",
+    "随机初始状态/方向下实际刚体轨迹不依赖预制动画。",
+    "模拟投掷速度/物理参数不声称真实肢体肌力或临床能力。"
+  ],
+  "downstream_dependencies": [
+    "GLM-H17-120康复训练profile可引用球类练习。"
+  ],
+  "rollback": [
+    "仅回滚独立分支提交；保留证据与用户文件；不改共享主分支。"
+  ],
+  "forbidden_scope": [
+    "不得新建第二owner/coordinator/executor/contact FSM。",
+    "不得写死目标轨迹或绕过接触权限。",
+    "不得装依赖/升级Unity/push/merge/人体测试；SAFE_STOP不得启动模型。"
+  ]
+}

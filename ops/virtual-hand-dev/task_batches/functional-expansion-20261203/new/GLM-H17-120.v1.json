@@ -1,0 +1,130 @@
+{
+  "id": "GLM-H17-120",
+  "parent_task_id": "GLM-H17-115",
+  "h_module": "H17",
+  "phase": "P1-REHAB-EXERCISE-SESSION-PROFILES",
+  "owner": "glm",
+  "spec_version": 1,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_AUDITED_SPEC_FROZEN__WAITING_FORMAL_CYCLE",
+  "problem": "H17具体游戏适配较多，但缺少可复用exercise profile/训练剂量/暂停与记录模式；H15-101已提供辅助权限基础。",
+  "current_code": "H02-106软件ROM与H15-101主动/按需辅助已接受；不等于临床处方。",
+  "dependencies": [
+    "GLM-H02-106 ACCEPTED",
+    "GLM-H15-101 ACCEPTED",
+    "CODEX-H15-003 ACCEPTED",
+    "CODEX-H17-002 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261203/glm-h17-120-rehab-profiles",
+  "git_baseline": "codex/virtual-hand-r20-demo-integration@a0fb6473cadd44de2255b57c502783893540dea2; isolated worktree; before execution record branch, exact HEAD and clean status; no current model call.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Runtime/Rehabilitation/RehabExerciseProfile.cs",
+      "Assets/VirtualHand/Scripts/Runtime/Rehabilitation/RehabSessionRecorder.cs",
+      "Assets/VirtualHand/Tests/Editor/RehabExerciseProfileTests.cs"
+    ],
+    "classes": [
+      "RehabExerciseProfile",
+      "RehabSessionRecorder",
+      "RehabMode"
+    ],
+    "functions": [
+      "validate profile; record session and dose"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "建立跨范式的康复练习、模式和训练剂量配置"
+    ],
+    "modify": [
+      "Assets/VirtualHand/Scripts/Runtime/Rehabilitation/RehabExerciseProfile.cs",
+      "Assets/VirtualHand/Scripts/Runtime/Rehabilitation/RehabSessionRecorder.cs",
+      "Assets/VirtualHand/Tests/Editor/RehabExerciseProfileTests.cs"
+    ],
+    "preserve": [
+      "唯一 HandInputRouter/VirtualHandHost/HandRigDriver 写入链和现有授权边界",
+      "已验收 R19/H08/H09/H10 功能及其证据",
+      "原始传感器、设备估计、推断、预测、镜像、预设、手动、辅助和最终输出的区别"
+    ]
+  },
+  "algorithm": {
+    "method": "配置动作目标、左右侧、个体软件ROM、节奏/轨迹、次数/时长/休息及Active/Mirror/Guided/AssistOnDemand/PassiveObservation；分别记录用户意图、推断、辅助和最终输出。",
+    "rationale": "统一训练配置可由多个游戏消费且不会混淆被动观察与实际动作。"
+  },
+  "io": {
+    "inputs": [
+      "校准ROM、目标轨迹、输入源、mode、dose、session time"
+    ],
+    "outputs": [
+      "版本化exercise profile与可回放的session output/辅助比例/退出原因。"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "按既有组件声明 Unity local/world 坐标；位置 m，旋转按既有 XYZW/角度契约显式换算"
+    ],
+    "units": [
+      "SI；内部角度 rad；UI角度显式换算"
+    ],
+    "provenance": [
+      "来源/手/指/物体/epoch/sequence/time/真值等级独立记录；模拟作用力标 SIMULATED"
+    ],
+    "permissions": [
+      "只消费当前授权的 MANUAL/REPLAY/DEVICE/INFERENCE/ASSISTANCE；预测、镜像和展示帧不提升接触资格"
+    ]
+  },
+  "steps": [
+    "定义单位、模式和校验。",
+    "复用H02 ROM/H15 authority，不新建仲裁器。",
+    "记录reps/duration/rest/target/actual software pose/source/assist fraction。",
+    "交付至少2非键盘练习配置并说明无临床验证。"
+  ],
+  "edge_cases": [
+    "无效/过期/失追/source epoch变化时安全拒绝和清理，不产生幽灵事件。",
+    "不同 hand/objectId/epoch 不得拼接；Up 与 Cancel 语义不同。",
+    "不可观测或不可达时给出明确拒绝码，不预设成功。"
+  ],
+  "experiments": [
+    "固定种子确定性输入及失败注入；对照已有实现；结果只标软件/模拟层。"
+  ],
+  "tests": {
+    "unit": [
+      "ROM缺失、左右侧不一致、辅助权越界、暂停/停止、时钟重置、mirror来源缺失。"
+    ],
+    "integration": [
+      "离线或模拟输入，针对一个指动作和一个物体动作回放。"
+    ],
+    "visual": [
+      "可见交互保存Unity画面并标注SIMULATION/REPLAY/DEVICE；当前管理轮不运行Unity测试。"
+    ]
+  },
+  "metrics": [
+    "session字段可复算且带source；passive模式无接触资格；暂停/停止精确记载。"
+  ],
+  "reproduce_commands": [
+    "任务开始后冻结实际 Unity 2022.3.62f1 命令/测试过滤与临时输出路径；本轮不运行。"
+  ],
+  "artifacts": [
+    "evidence/GLM-H17-120/report.md",
+    "evidence/GLM-H17-120/results.json"
+  ],
+  "deliverables": [
+    "建立跨范式的康复练习、模式和训练剂量配置",
+    "最小实现、定向测试、结构化证据、来源/许可及局限说明。"
+  ],
+  "acceptance": [
+    "组件可配置复用；不输出临床处方/常模/疗效结论。"
+  ],
+  "downstream_dependencies": [
+    "F10; Unity/Qt应用适配及后续临床评审。"
+  ],
+  "rollback": [
+    "仅回滚独立分支提交；保留证据与用户文件；不改共享主分支。"
+  ],
+  "forbidden_scope": [
+    "不得实际患者测试、开FES、不发疗效声称或自行给临床处方。",
+    "This task is planned under the user capability-expansion instruction. Current formal cycle is SAFE_STOP; no model call or execution begins in this registration turn.",
+    "No push/merge, Unity upgrade, dependency install, human/clinical/FES/real-device claim."
+  ]
+}

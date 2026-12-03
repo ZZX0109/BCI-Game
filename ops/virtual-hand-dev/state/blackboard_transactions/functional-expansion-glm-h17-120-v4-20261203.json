@@ -1,0 +1,14 @@
+{
+  "board_sha256": "ad37780dad831bc03b568ee5442103a8518275bfa6ba9ae1c4700c9ea33b75e6",
+  "committed_at": "2026-12-03T19:48:17+08:00",
+  "created_at": "2026-12-03T19:48:17+08:00",
+  "from_spec_version": 3,
+  "from_version": 2114,
+  "op_id": "functional-expansion-glm-h17-120-v4-20261203",
+  "schema": 1,
+  "spec_path": "state/task_specs/GLM-H17-120.v4.json",
+  "status": "COMMITTED",
+  "task_id": "GLM-H17-120",
+  "to_spec_version": 4,
+  "to_version": 2115
+}

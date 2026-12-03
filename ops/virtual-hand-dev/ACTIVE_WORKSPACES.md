@@ -1,38 +1,32 @@
 # 活跃任务工作区审计
 
-- Blackboard：v1689；活跃任务 28；唯一目录 28。
-- 状态：{'OK_CLEAN': 24, 'OK_DIRTY': 4}。READY违规：无。
+- Blackboard：v2116；活跃任务 22；唯一目录 22。
+- 状态：{'MISSING': 8, 'OK_CLEAN': 13, 'OK_DIRTY': 1}。READY违规：CODEX-H18-102, CODEX-H18-103, GLM-H13-020, GLM-H17-021, GLM-H14-101, GLM-H14-102, GLM-H16-103, GLM-H17-111。
 - `OK_DIRTY` 对 IN_PROGRESS 只是观测状态，不代表任务完成；REVIEW_PENDING 应提交后保持干净。
 
 | 任务 | owner | 状态 | 工作区状态 | 分支 | HEAD | dirty | workdir |
 |---|---|---|---|---|---|---:|---|
-| CODEX-H15-003 | codex | IN_PROGRESS | OK_DIRTY | codex/virtual-hand-authorized-manual-ingress | 885f5a78d4a7 | 10 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261202\codex-h15-production-ingress` |
-| CODEX-H05-002 | codex | READY | OK_CLEAN | agent/codex-h05-parity | e62b9079645b | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h05-parity` |
-| CODEX-H06-001 | codex | READY | OK_CLEAN | agent/codex-h06-gate | 5b2b1055d706 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h06-gate` |
-| CODEX-H07-002 | codex | READY | OK_CLEAN | agent/codex-h07-002-r19 | 0532913caaee | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h07-002` |
-| CODEX-H12-002 | codex | READY | OK_CLEAN | agent/codex-h12-acceptance-r19 | 0532913caaee | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h12-acceptance` |
-| CODEX-H16-001 | codex | READY | OK_CLEAN | agent/codex-h16-001 | 5b2b1055d706 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h16-001` |
-| CODEX-H17-001 | codex | READY | OK_CLEAN | agent/codex-h17-gate | 5b2b1055d706 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h17-gate` |
-| CODEX-H18-021 | codex | READY | OK_CLEAN | agent/codex-h18-contract | be781086ab41 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h18-contract` |
-| CODEX-H18-023 | codex | READY | OK_CLEAN | agent/codex-h18-evidence-replay | 5b2b1055d706 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h18-evidence-replay` |
-| CODEX-H18-026 | codex | READY | OK_CLEAN | agent/codex-h18-026-r19 | 0532913caaee | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h18-026` |
-| CODEX-H18-027 | codex | READY | OK_CLEAN | agent/codex-h18-027-r19 | 0532913caaee | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h18-027` |
-| CODEX-H18-028 | codex | READY | OK_CLEAN | agent/codex-h18-028-r19 | 0532913caaee | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h18-028` |
-| EXT-R19-STAGE2-INHAND | codex | REWORK | OK_DIRTY | codex/virtual-hand-stage2-inhand-r19 | d4b1692f6227 | 34 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261202\codex-physical-grasp-r19` |
-| DS-H18-101 | deepseek | IN_PROGRESS | OK_DIRTY | agent/deepseek-h18-101-r19 | bf89c19e9966 | 1 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h18-101` |
-| DS-H12-102 | deepseek | READY | OK_CLEAN | agent/deepseek-h12-102-unity-parity | 186bbc7234f6 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h12-102` |
-| DS-H18-102 | deepseek | READY | OK_CLEAN | agent/deepseek-h18-102-retargeting | 7a0ec574e5e5 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h18-102` |
-| DS-H14-101 | deepseek | REVIEW_PENDING | OK_CLEAN | agent/deepseek-h14-101-r19 | 415a77c05752 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h14-101` |
-| DS-H07-101 | deepseek | REWORK | OK_CLEAN | agent/deepseek-h07-101-r19 | b69ff8c158db | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h07-101` |
-| DS-H10-021 | deepseek | REWORK | OK_CLEAN | agent/deepseek-h10-021-r19 | 76f14e4dc755 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h10-021` |
-| DS-H12-101 | deepseek | REWORK | OK_CLEAN | agent/deepseek-h12-101-r19 | 3d9b3d275b9b | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h12-101` |
-| DS-H15-023 | deepseek | REWORK | OK_CLEAN | agent/deepseek-h15-023 | 94ff334f4370 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h15-023` |
-| DS-H16-101 | deepseek | REWORK | OK_CLEAN | agent/deepseek-h16-101-r19 | e934302a7ec7 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h16-101` |
-| GLM-H02-103 | glm | REWORK | OK_DIRTY | agent/glm-h02-103-r18 | f5a73bef4281 | 4 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h02-103` |
-| GLM-H08-022 | glm | REWORK | OK_CLEAN | agent/glm-h08-022 | 1fb1307424d1 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h08-022` |
-| GLM-H12-101 | glm | REWORK | OK_CLEAN | agent/glm-h12-101 | 6c9f042da113 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h12-101` |
-| GLM-H12-105 | glm | REWORK | OK_CLEAN | agent/glm-h12-105-r19 | f6b4898d7bd9 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h12-105` |
-| GLM-H17-108 | glm | REWORK | OK_CLEAN | agent/glm-h17-108-sokoban-adapter | a71222b10bdd | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h17-108` |
-| GLM-H17-109 | glm | REWORK | OK_CLEAN | agent/glm-h17-109-claw-adapter | 4d50a99a43d6 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h17-109` |
+| CODEX-H18-102 | codex | READY | MISSING | - | - | - | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h18-102` |
+| CODEX-H18-103 | codex | READY | MISSING | - | - | - | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\codex-h18-103` |
+| CODEX-R19-INTEGRATION-001 | codex | READY | OK_CLEAN | codex/virtual-hand-integration-candidate-20261202 | fb6cae52cc4a | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261202\codex-virtual-hand-integration-candidate` |
+| EXT-R19-STAGE2-INHAND | codex | REVIEW_PENDING | OK_DIRTY | codex/virtual-hand-stage2-inhand-r19 | d4b1692f6227 | 87 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261202\codex-physical-grasp-r19` |
+| DS-H07-101 | deepseek | REVIEW_PENDING | OK_CLEAN | agent/deepseek-h07-101-r19 | f8d60bb6f741 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h07-101` |
+| GLM-H06-110 | glm | READY | OK_CLEAN | agent/glm-h06-110-bilateral-wrist | a0fb6473cadd | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261203\glm-h06-110` |
+| GLM-H06-120 | glm | READY | OK_CLEAN | agent/glm-h06-120-sleeveless-default | a0fb6473cadd | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261203\glm-h06-120` |
+| GLM-H08-110 | glm | READY | OK_CLEAN | agent/glm-h08-110-press-poke | a0fb6473cadd | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261203\glm-h08-110-press-poke` |
+| GLM-H13-020 | glm | READY | MISSING | - | - | - | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h13-xri` |
+| GLM-H14-101 | glm | READY | MISSING | - | - | - | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261203\glm-h14-101` |
+| GLM-H14-102 | glm | READY | MISSING | - | - | - | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h14-102` |
+| GLM-H16-103 | glm | READY | MISSING | - | - | - | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h16-103` |
+| GLM-H17-021 | glm | READY | MISSING | - | - | - | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261203\glm-h17-021` |
+| GLM-H17-111 | glm | READY | MISSING | - | - | - | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h17-111` |
+| GLM-H01-103 | glm | REWORK | OK_CLEAN | agent/glm-h01-103 | 61fd98081d95 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h01-103` |
+| GLM-H02-102 | glm | REWORK | OK_CLEAN | agent/glm-h02-102 | ae32c47498ce | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h02-102` |
+| GLM-H02-104 | glm | REWORK | OK_CLEAN | agent/glm-h02-104 | 01fd4acdb051 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h02-104` |
+| GLM-H03-101 | glm | REWORK | OK_CLEAN | agent/glm-h03-101 | 911ea739a334 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h03-101` |
+| GLM-H05-101 | glm | REWORK | OK_CLEAN | agent/glm-h05-101 | 45608eaa738a | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h05-101` |
+| GLM-H12-103 | glm | REWORK | OK_CLEAN | agent/glm-h12-103 | b73e46c30b4b | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h12-103` |
+| GLM-H12-106 | glm | REWORK | OK_CLEAN | agent/glm-h12-106 | 0e8d57015b61 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h12-106` |
+| GLM-H18-101 | glm | REWORK | OK_CLEAN | agent/glm-h18-101 | 81694f61a623 | 0 | `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\glm-h18-101` |
 
 机器可读明细：`state/active_workspace_audit.json`。共享同一worktree的Codex验收任务必须串行执行。
