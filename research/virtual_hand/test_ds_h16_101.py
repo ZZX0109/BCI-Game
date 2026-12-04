@@ -383,16 +383,23 @@ class SourceBackedTargetTests(unittest.TestCase):
                    if card["instrument_id"] == "VEQ-2020")
         language = veq["language_status"]
         self.assertEqual(language["chinese_translation"]["status"], "VERIFIED")
+        self.assertIn("VEQ-CHINESE-SIMPLIFIED-PDF",
+                      language["chinese_translation"]["source_ids"])
         self.assertEqual(language["chinese_norms"]["status"], "OPEN")
+        self.assertEqual(veq["scoring"]["alternate_response_scale"],
+                         "0 to 6 is also permitted by the instrument instructions; retain the selected coding in data exports and do not mix score ranges.")
         self.assertNotIn("self_location", veq["constructs"])
         self.assertEqual(veq["construct_mapping"]["self_location"]["status"],
                          "NOT_EQUIVALENT")
 
-    def test_2025_abstract_only_keeps_sample_and_coefficients_open(self):
+    def test_2025_abstract_reports_sample_but_keeps_coefficients_open(self):
         aeq = next(card for card in _hb.build_target_manifest()["cards"]
                    if card["instrument_id"] == "AEQ-2025-RELIABILITY")
         self.assertEqual(aeq["reliability_validity"]["status"], "ABSTRACT_ONLY")
-        self.assertEqual(aeq["reliability_validity"]["sample_size"]["status"], "OPEN")
+        self.assertEqual(aeq["reliability_validity"]["sample_size"]["status"], "VERIFIED")
+        self.assertEqual(aeq["reliability_validity"]["sample_size"]["n"], 58)
+        self.assertIn("AEQ-2025-PREPRINT-ABSTRACT",
+                      aeq["reliability_validity"]["sample_size"]["source_ids"])
         self.assertEqual(aeq["reliability_validity"]["coefficients"]["status"], "OPEN")
 
     def test_unknown_chinese_norms_and_permissions_are_machine_readable_open_fields(self):
@@ -421,10 +428,10 @@ class SourceBackedTargetTests(unittest.TestCase):
         first = _hb.canonical_json(_hb.build_target_manifest())
         self.assertEqual(first, _hb.canonical_json(_hb.build_target_manifest()))
         measured = _hb.build_measure_manifest()
-        self.assertEqual(measured["source_manifest"]["sources_declared"], 6)
+        self.assertEqual(measured["source_manifest"]["sources_declared"], 8)
         self.assertTrue(measured["constructs_separated"])
         summary = _hb.build_summary()
-        self.assertEqual(summary["measure_manifest"]["source_count"], 6)
+        self.assertEqual(summary["measure_manifest"]["source_count"], 8)
         self.assertEqual(summary["measure_manifest"]["digest"], measured["digest"])
 
     def test_the_earlier_manifest_still_refuses_a_clinical_claim_without_a_source(self):

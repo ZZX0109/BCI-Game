@@ -42,6 +42,18 @@
       "article_license": {"status": "OPEN", "reason": "Full paper licence and item-level permission were not established from the public program page."}
     },
     {
+      "source_id": "AEQ-2025-PREPRINT-ABSTRACT",
+      "source_type": "primary_study_preprint_record_abstract_only",
+      "title": "The Reliability and Validity of the Avatar Embodiment Questionnaire",
+      "authors": ["Tabitha C. Peck", "Pauline W. Cha"],
+      "year": 2025,
+      "doi": "10.1109/VR59515.2025.00095",
+      "url": "https://www.researchgate.net/publication/388724353_The_Reliability_and_Validity_of_the_Avatar_Embodiment_Questionnaire",
+      "access_level": "ABSTRACT_ONLY",
+      "access_note": "The record labels this a preprint and exposes the abstract; no full-text file is available on the page, which also notes preprints may not be peer reviewed.",
+      "article_license": {"status": "OPEN", "reason": "The abstract record does not expose full-text reuse terms or questionnaire-specific permission."}
+    },
+    {
       "source_id": "VEQ-2020-PUBMED",
       "source_type": "primary_validation_study_abstract_and_metadata",
       "title": "Construction of the Virtual Embodiment Questionnaire (VEQ)",
@@ -61,6 +73,18 @@
       "url": "https://sites.google.com/view/virtualembodimentquestionnaire/download-the-questionnaire",
       "access_level": "OFFICIAL_INSTRUMENT_PAGE",
       "article_license": {"status": "OPEN", "reason": "The page offers downloads but does not state a reuse licence or permission for adaptation."}
+    },
+    {
+      "source_id": "VEQ-CHINESE-SIMPLIFIED-PDF",
+      "source_type": "author_linked_simplified_chinese_instrument_pdf",
+      "title": "Virtual Embodiment Questionnaire (VEQ) - Chinese",
+      "authors": ["Daniel Roth", "Marc Erich Latoschik"],
+      "year": 2020,
+      "doi": "10.1109/TVCG.2020.3023603",
+      "url": "https://rothnroll.de/download/VEQ-Questionnaire-chML4.pdf",
+      "access_level": "OFFICIAL_INSTRUMENT_PDF",
+      "access_note": "The author-maintained questionnaire page links this Simplified Chinese PDF; it cites the 2020 VEQ article and presents the translated instrument and scoring. The file does not report Chinese psychometric validation or norms.",
+      "article_license": {"status": "OPEN", "reason": "The linked questionnaire PDF does not state reuse or adaptation terms."}
     },
     {
       "source_id": "AEQ-CLINICAL-2022-PMC",
@@ -112,7 +136,7 @@
     {
       "instrument_id": "AEQ-2025-RELIABILITY",
       "instrument_name": "Avatar Embodiment Questionnaire (AEQ), repeated-exposure reliability study",
-      "source_ids": ["AEQ-2025-IEEE-PROGRAM", "AEQ-2021-FRONTIERS"],
+      "source_ids": ["AEQ-2025-IEEE-PROGRAM", "AEQ-2025-PREPRINT-ABSTRACT", "AEQ-2021-FRONTIERS"],
       "construct_mapping": {
         "ownership": {"status": "DIRECT", "reported_dimension": "AEQ total and subscales"},
         "agency": {"status": "INDIRECT", "reported_dimension": "AEQ response-related content; no separate agency score established by the program abstract"},
@@ -122,15 +146,15 @@
       "original_item_source": {"status": "VERIFIED", "source_ids": ["AEQ-2021-FRONTIERS"], "item_count": 16, "item_text": {"status": "OPEN", "reason": "Full questionnaire text is intentionally not copied into this manifest."}},
       "scoring": {"status": "VERIFIED", "source_ids": ["AEQ-2021-FRONTIERS"], "rule": "Use the 2021 revised AEQ scoring specification; the 2025 public abstract does not report a new scoring rule."},
       "language_status": {"status": "PARTIAL", "original_language": "English", "chinese_translation": {"status": "OPEN", "reason": "No AEQ Chinese translation record was found in the accessed primary sources."}, "chinese_norms": {"status": "OPEN", "reason": "No Chinese-language norm sample was established in the accessed sources."}},
-      "reliability_validity": {"status": "ABSTRACT_ONLY", "design": "2 to 5 repeated exposures approximately two weeks apart; same-gender avatar results were acceptable or better; cross-gender results were questionable on the initial trial and acceptable to excellent thereafter.", "sample_size": {"status": "OPEN", "reason": "Exact sample size is not given in the public conference program abstract."}, "coefficients": {"status": "OPEN", "reason": "Exact reliability coefficients are not given in the public conference program abstract."}},
-      "population": {"status": "PARTIAL", "population": "Participants exposed to same-gender or cross-gender avatars", "sample_size": {"status": "OPEN", "reason": "Exact participant count is not given in the public conference program abstract."}},
+      "reliability_validity": {"status": "ABSTRACT_ONLY", "design": "Undergraduate sample; 2 to 5 repeated exposures approximately two weeks apart; same-gender avatar results were acceptable or better; cross-gender results were questionable on the initial trial and acceptable to excellent thereafter.", "sample_size": {"status": "VERIFIED", "n": 58, "population": "undergraduate", "source_ids": ["AEQ-2025-PREPRINT-ABSTRACT"], "evidence": "The preprint record abstract reports an undergraduate population (n=58)."}, "coefficients": {"status": "OPEN", "reason": "The accessible conference and preprint abstracts report qualitative reliability categories but not exact coefficients; the full paper is unavailable in the accessed records."}},
+      "population": {"status": "PARTIAL", "population": "Undergraduate participants exposed to same-gender or cross-gender avatars", "sample_size": {"status": "VERIFIED", "n": 58, "source_ids": ["AEQ-2025-PREPRINT-ABSTRACT"], "evidence": "The preprint record abstract reports n=58."}},
       "licence": {"status": "OPEN", "reason": "Full paper licence was not established from the public conference program abstract."},
       "permission": {"status": "OPEN", "reason": "Instrument-specific permission was not established from the public conference program abstract."}
     },
     {
       "instrument_id": "VEQ-2020",
       "instrument_name": "Virtual Embodiment Questionnaire (VEQ)",
-      "source_ids": ["VEQ-2020-PUBMED", "VEQ-AUTHOR-SITE"],
+      "source_ids": ["VEQ-2020-PUBMED", "VEQ-AUTHOR-SITE", "VEQ-CHINESE-SIMPLIFIED-PDF"],
       "construct_mapping": {
         "ownership": {"status": "DIRECT", "reported_dimension": "Ownership/Acceptance"},
         "agency": {"status": "DIRECT", "reported_dimension": "Agency/Control"},
@@ -138,8 +162,8 @@
       },
       "constructs": ["ownership", "agency"],
       "original_item_source": {"status": "VERIFIED", "source_ids": ["VEQ-2020-PUBMED", "VEQ-AUTHOR-SITE"], "item_count": 12, "items_per_factor": 4, "item_text": {"status": "OPEN", "reason": "Full questionnaire text is intentionally not copied into this manifest."}},
-      "scoring": {"status": "VERIFIED", "source_ids": ["VEQ-AUTHOR-SITE"], "response_scale": "7-point agreement scale, 1 to 7", "subscales": {"Acceptance/Ownership": "mean of 4 items", "Control/Agency": "mean of 4 items", "Change/body-schema change": "mean of 4 items"}, "note": "The three original factors are kept distinct; Change is not relabelled as self-location."},
-      "language_status": {"status": "PARTIAL", "original_language": "English", "chinese_translation": {"status": "VERIFIED", "evidence": "Author-maintained VEQ site lists a Simplified Chinese download."}, "chinese_norms": {"status": "OPEN", "reason": "The accessed sources do not report Chinese-language psychometric validation or norms."}},
+      "scoring": {"status": "VERIFIED", "source_ids": ["VEQ-AUTHOR-SITE", "VEQ-CHINESE-SIMPLIFIED-PDF"], "response_scale": "7-point agreement scale, 1 to 7", "alternate_response_scale": "0 to 6 is also permitted by the instrument instructions; retain the selected coding in data exports and do not mix score ranges.", "subscales": {"Acceptance/Ownership": "mean of 4 items", "Control/Agency": "mean of 4 items", "Change/body-schema change": "mean of 4 items"}, "note": "The three original factors are kept distinct; Change is not relabelled as self-location."},
+      "language_status": {"status": "PARTIAL", "original_language": "English", "chinese_translation": {"status": "VERIFIED", "source_ids": ["VEQ-AUTHOR-SITE", "VEQ-CHINESE-SIMPLIFIED-PDF"], "evidence": "The author-maintained VEQ download page links a Simplified Chinese PDF containing the translated instrument and scoring instructions; this establishes availability, not Chinese psychometric validation."}, "chinese_norms": {"status": "OPEN", "reason": "The accessed sources do not report Chinese-language psychometric validation or norms."}},
       "reliability_validity": {"status": "VERIFIED", "evidence": "CFA on three experiments (N=196) confirmed Ownership, Agency, and Change factors; a fourth study (N=22) examined reliability and validity under latency and latency jitter."},
       "population": {"status": "VERIFIED", "development_samples": [{"experiments": 3, "n": 196}, {"experiments": 1, "n": 22}], "note": "Study cohorts were not established as clinical or Chinese norm samples."},
       "licence": {"status": "OPEN", "reason": "Author-maintained download page does not state a reuse licence."},
