@@ -1,0 +1,154 @@
+{
+  "id": "GLM-H15-102",
+  "parent_task_id": "NONE",
+  "h_module": "H15",
+  "phase": "LONG-TERM-V112-102",
+  "owner": "glm",
+  "spec_version": 4,
+  "priority": "P2",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_FROZEN_READY_CANDIDATE",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "R20已有HandSynergyDecoder/HandSynergyInputProvider与Host.ConfigureIntent，可承载MANUAL低维协同系数；本任务只接入DS-H15-023模型预测provider，不能复制直接Synergy UI/provider。",
+  "current_code": "R20 has HandSynergyInputProvider (inferred source), frozen-basis decoder, Host.ConfigureIntent/TrySubmitIntent and the existing Router consumer. No production source submits a DS-H15-023 style versioned model frame with epoch and freshness checks.",
+  "dependencies": [
+    "GLM-H15-101 ACCEPTED",
+    "DS-H15-023 ACCEPTED",
+    "CODEX-H15-003 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H15-101；DS-H15-023",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261204/glm-h15-102-model-intent",
+  "git_baseline": "agent/glm-h15-102-model-intent@a0fb6473cadd44de2255b57c502783893540dea2; clean on 2026-12-04; accepted H15-101 provider and R20 router/host present",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Runtime/Control/Synergy/HandSynergyInputProvider.cs",
+      "Assets/VirtualHand/Scripts/Runtime/Control/Synergy/LowDimensionalIntentFrame.cs",
+      "Assets/VirtualHand/Tests/Editor/LowDimensionalIntentFrameTests.cs",
+      "evidence/GLM-H15-102/**"
+    ],
+    "classes": [
+      "HandSynergyInputProvider",
+      "LowDimensionalIntentFrame"
+    ],
+    "functions": [
+      "TrySubmitModelFrame",
+      "GetPose",
+      "Clear"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Versioned model-frame value and deterministic EditMode tests, plus minimal opt-in submission path into existing provider."
+    ],
+    "modify": [
+      "Only HandSynergyInputProvider.cs to validate and submit model frames while retaining legacy TrySubmit and existing Router route."
+    ],
+    "preserve": [
+      "HandInputRouter, VirtualHandHost, HandRigDriver, 20-channel contract, accepted MANUAL coefficient path, provenance and assistance separation."
+    ]
+  },
+  "algorithm": {
+    "method": "Validate side, basis version, latent rank, finite coefficients, per-side epoch/sequence/timestamp and source category before calling the existing HandSynergyDecoder through HandSynergyInputProvider. Preserve current pose on refusal; clear on source epoch loss; expose decode result with user_only, assistance_command, final_output and counterfactual. Router continues to consume only the existing provider.",
+    "rationale": "This turns offline latent intent into a production-consumable provider while preserving the single control path and the distinction between predicted user intent, assistance and final output."
+  },
+  "io": {
+    "inputs": [
+      "LowDimensionalIntentFrame with side, source id/model version, basis id, epoch, sequence, monotonic timestamp, finite user latent and separate assistance latent/authority",
+      "accepted frozen HandSynergyBasis"
+    ],
+    "outputs": [
+      "Existing IHandPoseProvider.GetPose 20-control inferred pose",
+      "HandSynergyDecodeResult and typed refusal for malformed/stale frame"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "existing 20 normalized visual-control channels in the accepted HandRigDriver order"
+    ],
+    "units": [
+      "normalized [0,1] controls and monotonic seconds"
+    ],
+    "provenance": [
+      "synthetic/replay model predictions are not measured device data; user intent, assistance and final output remain separate"
+    ],
+    "permissions": [
+      "offline synthetic/replay only; no live BCI or patient data"
+    ]
+  },
+  "steps": [
+    "Verify accepted basis/decoder and DS-H15-023 synthetic reference vectors against actual R20 code.",
+    "Add a versioned frame validator and minimal submission overload to existing HandSynergyInputProvider; no duplicate provider, router or driver.",
+    "Keep per-side epoch, sequence and freshness independent; an invalid frame cannot mutate last accepted pose.",
+    "Test prediction/assistance/counterfactual separation, zero-assistance equality, bilateral identity, stale and malformed refusal.",
+    "Run targeted Unity EditMode and Python reference parity on declared synthetic vectors, record exits and local commit; submit REVIEW_PENDING."
+  ],
+  "edge_cases": [
+    "missing/invalid/stale input cancels safely without ghost events",
+    "left/right hand and crossed-hand identity remain explicit",
+    "predicted or assisted motion never becomes measured user motion",
+    "blocked hardware/license/ethics paths remain BLOCKED rather than simulated as passed"
+  ],
+  "experiments": [
+    "baseline vs new method on the same versioned input",
+    "failure injection appropriate to the capability",
+    "ablation only where it answers an implementation decision"
+  ],
+  "tests": {
+    "unit": [
+      "basis dimension/rank, finite values, left/right separation, freshness, authority 0/1 and zero-assistance invariance"
+    ],
+    "integration": [
+      "Existing HandInputRouter selects the HandSynergyInputProvider without Router/Host changes; reject frames do not create a new pose or contact event."
+    ],
+    "oracle": [
+      "Python reference parity on declared synthetic fixtures; no claim of trained or real-user performance"
+    ],
+    "visual": [
+      "not applicable; no UI or Unity scene is introduced by this provider task"
+    ]
+  },
+  "metrics": [
+    "20/20 output controls finite and within [0,1]",
+    "zero assistance output equals user-only values exactly",
+    "invalid/stale frame produces no provider activation",
+    "no measured provenance appears for inference/replay"
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 batchmode EditMode: -runTests -testPlatform EditMode -testFilter Neuralife.VirtualHand.Tests.LowDimensionalIntentHandPoseProviderTests -testResults <temp>/GLM-H15-102.xml",
+    "Python reference: python -B -m unittest research.virtual_hand.test_ds_h15_023"
+  ],
+  "artifacts": [
+    "evidence/GLM-H15-102/targeted.xml",
+    "evidence/GLM-H15-102/python-parity.json",
+    "evidence/GLM-H15-102/report.md"
+  ],
+  "deliverables": [
+    "低维意图生成动作接入，显示和事件权限独立",
+    "来源和辅助链完整；不计生成动作作用户真实测量",
+    "source-freeze record and local commit/test receipts"
+  ],
+  "acceptance": [
+    "Versioned model frame enters the existing inferred HandSynergyInputProvider and Router path; no second provider or direct bone write.",
+    "20 controls follow frozen order, finite bounds and accepted H15-101 authority semantics.",
+    "Invalid/stale/epoch-mismatched frames leave last accepted pose unchanged or clear it as declared; no ghost contact.",
+    "Model prediction and assistance are never labelled measured; Python parity uses explicit synthetic fixtures.",
+    "Unity targeted EditMode and reference tests have exact command, exit code and artifact; actual route recorded."
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "revert the isolated local commit; do not reset, delete user files, or rewrite accepted history"
+  ],
+  "forbidden_scope": [
+    "no new IHandPoseProvider implementation or duplicate decoder",
+    "no HandInputRouter, VirtualHandHost, DemoController, HandRigDriver or shared contract edits",
+    "no PCA retrain or dependency installation",
+    "no direct bone/Transform write",
+    "no push/merge or device/clinical claim",
+    "formal cycle SAFE_STOP: planning READY does not authorize execution"
+  ]
+}

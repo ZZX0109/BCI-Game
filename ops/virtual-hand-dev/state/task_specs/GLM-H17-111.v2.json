@@ -1,0 +1,146 @@
+{
+  "id": "GLM-H17-111",
+  "parent_task_id": "NONE",
+  "h_module": "H17",
+  "phase": "LONG-TERM-V112-111",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_FROZEN_READY_CANDIDATE",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "Game01-Integration同步公共适配器并单独构建回归",
+  "current_code": "Game01-Integration branch at 73528d3 lacks the accepted H17-108 origin, freshness and push-gate path. GLM-H17-108 is on a descendant branch of the same base and has accepted 22/22 gate + 4/4 chain receipts. Integration worktree is isolated and clean.",
+  "dependencies": [
+    "GLM-H17-108 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H17-108",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261204/glm-h17-111-game01-integration",
+  "git_baseline": "agent/glm-h17-111-game01-integration@73528d37a26aacc4f49a1151b78a8d05ca993e0a clean; accepted GLM-H17-108@662cb81 is a descendant of this base in the same Unity shared Git repository",
+  "targets": {
+    "files": [
+      "Assets/FirstPersonSokoban/Scripts/Integration/SokobanFullBodyBinding.cs",
+      "Assets/FirstPersonSokoban/Scripts/Integration/SokobanPushGate.cs",
+      "Assets/VirtualHand/Scripts/Runtime/Integration/VirtualHandHost.cs",
+      "Assets/Tests/Game01Integration/SokobanHandInputTests.cs",
+      "Assets/Tests/Game01Integration/SokobanFullBodyBindingTests.cs",
+      "evidence/GLM-H17-111/**"
+    ],
+    "classes": [
+      "SokobanFullBodyBinding",
+      "SokobanPushGate",
+      "VirtualHandHost"
+    ],
+    "functions": [
+      "OnHandUpdate",
+      "AcceptTrackingOrigin",
+      "TryPush"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Game01-Integration-specific receipt with SHA-diff manifest and any missing integration regression cases."
+    ],
+    "modify": [
+      "Advance only the isolated task branch from 73528d3 to accepted descendant 662cb81 using fast-forward after inspecting every changed production file; add a minimal task-owned fix only if a real integration defect is reproduced."
+    ],
+    "preserve": [
+      "Original integration/fullbody-game01 worktree and branch, accepted GLM-H17-108 commit, push-box gameplay, public frame/authority contract."
+    ]
+  },
+  "algorithm": {
+    "method": "Diff accepted 662cb81 against 73528d3, inspect host/binding/gate changes, fast-forward only the isolated task branch, then independently execute Game01Integration EditMode and Sokoban gate/chain PlayMode tests. Reproduce and fix integration-specific failures in a new commit if needed.",
+    "rationale": "The accepted adapter lies on a descendant of the actual Game01-Integration baseline, allowing a lossless candidate without cherry-picking or a parallel hand-input path."
+  },
+  "io": {
+    "inputs": [
+      "Game01 authorized hand frame with explicit hand, tracking origin, source epoch/timestamp and contact/gesture edges"
+    ],
+    "outputs": [
+      "SokobanPushGate admission/refusal and BoardState push path; independent test receipts"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "neuralife.virtual-hand.joint-frame/1.0.0 or an explicitly versioned adapter"
+    ],
+    "units": [
+      "SI units/radians unless the inspected provider contract explicitly states and converts otherwise"
+    ],
+    "provenance": [
+      "raw measurement, device estimate, inference, prediction, mirror, preset, assistance and final output remain distinct"
+    ],
+    "permissions": [
+      "no new hardware, dataset, asset or human use without license/access/authorization evidence"
+    ]
+  },
+  "steps": [
+    "Record source and target SHAs, clean status, and exact diff from 73528d3 to 662cb81.",
+    "Inspect host/binding/gate/gameplay ownership; fast-forward only agent/glm-h17-111-game01-integration, never integration/fullbody-game01 or main.",
+    "Run focused Game01Integration tests and actual Sokoban binding-to-push PlayMode chain on the isolated worktree.",
+    "If a new integration failure appears, add the minimal fix and focused regression without duplicating the input router or gate.",
+    "Record commands, Unity version, exit codes, test counts and changed files; submit candidate to REVIEW_PENDING."
+  ],
+  "edge_cases": [
+    "empty or foreign tracking origin refuses push",
+    "lost/paused/duplicate/stale edge cannot push twice",
+    "left/right hand identity and source epoch retained",
+    "existing level load and restart reset gate without ghost push"
+  ],
+  "experiments": [
+    "baseline vs new method on the same versioned input",
+    "failure injection appropriate to the capability",
+    "ablation only where it answers an implementation decision"
+  ],
+  "tests": {
+    "unit": [
+      "SokobanPushGateTests and Game01Integration EditMode gate tests"
+    ],
+    "integration": [
+      "SokobanBindingChainPlayModeTests through real host Update, binding, TryPush and BoardState"
+    ],
+    "visual": [
+      "Only if a scene behavior changed; label software PlayMode, no device claim"
+    ]
+  },
+  "metrics": [
+    "zero unauthorised, duplicate or stale pushes",
+    "all targeted Game01Integration tests pass with exact counts and exit 0",
+    "diff manifest maps each production file to accepted H17-108 or an explicit new fix"
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 -batchmode -nographics -projectPath <workdir> -runTests -testPlatform EditMode -testFilter Game01Integration -testResults <temp>/GLM-H17-111-edit.xml -quit",
+    "Unity 2022.3.62f3c1 -batchmode -nographics -projectPath <workdir> -runTests -testPlatform PlayMode -testFilter SokobanBindingChainPlayModeTests -testResults <temp>/GLM-H17-111-play.xml -quit"
+  ],
+  "artifacts": [
+    "evidence/GLM-H17-111/source-diff-manifest.json",
+    "evidence/GLM-H17-111/edit.xml",
+    "evidence/GLM-H17-111/play.xml",
+    "evidence/GLM-H17-111/report.md"
+  ],
+  "deliverables": [
+    "Isolated Game01-Integration candidate at accepted 662cb81 or descendant with exact SHA and source diff manifest",
+    "Independent EditMode/PlayMode receipts and minimal fix commit if necessary"
+  ],
+  "acceptance": [
+    "No change to integration/fullbody-game01, main or accepted H17-108 history",
+    "The accepted gate and host/binding chain is present in Game01-Integration candidate",
+    "Independent targeted EditMode and PlayMode tests exit 0 and verify zero ghost/duplicate push",
+    "No parallel router, host or physical ownership implementation"
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "revert the isolated local commit; do not reset, delete user files, or rewrite accepted history"
+  ],
+  "forbidden_scope": [
+    "no force push, merge into main or rewrite of integration/fullbody-game01",
+    "no dependency install or Unity upgrade",
+    "no duplicated hand router/gate or fabricated test receipt",
+    "formal cycle SAFE_STOP; READY planning does not launch model"
+  ]
+}
