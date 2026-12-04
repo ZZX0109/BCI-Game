@@ -516,6 +516,18 @@ def _owner_evidence(contact_info: Mapping, main_rows: Sequence[Dict], executor_r
     owner_ids = sorted({str(row.get("object_id")) for row in main_rows if row.get("has_owner") is True})
     simultaneous_overlap = None
     if expectation["mode"] == "simultaneous":
+        # A missing fixed-step key must never collapse unrelated timestamps
+        # into the same ``None`` bucket; that would fabricate simultaneity.
+        for row in main_rows:
+            if row.get("has_owner") is not True or not row.get("owner_hand"):
+                continue
+            fixed_step = row.get("fixed_step_index")
+            if isinstance(fixed_step, bool) or not isinstance(fixed_step, int) or fixed_step < 0:
+                raise AdapterRefusal(
+                    "INVALID_FIXED_STEP_INDEX",
+                    "simultaneous ownership evidence requires a non-negative fixed_step_index",
+                    row.get("sample_id"),
+                )
         by_fixed_step = defaultdict(lambda: defaultdict(set))
         for row in main_rows:
             if row.get("has_owner") is True and row.get("owner_hand"):

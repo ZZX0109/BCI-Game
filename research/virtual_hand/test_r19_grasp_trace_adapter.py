@@ -67,6 +67,20 @@ class R19GraspTraceAdapterTests(unittest.TestCase):
         self.assertEqual(adapter._scenario_owner_expectation(results, "IndependentObjects")["mode"], "simultaneous")
         self.assertEqual(adapter._scenario_owner_expectation(results, "InsufficientContactRefusal")["hands"], [])
 
+    def test_simultaneous_ownership_refuses_missing_fixed_step_identity(self):
+        # Without a fixed-step ID, rows from separate times could be grouped
+        # under None and incorrectly reported as simultaneous.
+        main_rows = [
+            {"has_owner": True, "owner_hand": "Left", "object_id": "A", "timestamp_s": 1.0},
+            {"has_owner": True, "owner_hand": "Right", "object_id": "B", "timestamp_s": 2.0},
+        ]
+        with self.assertRaises(adapter.AdapterRefusal) as caught:
+            adapter._owner_evidence(
+                {"transitions": []}, main_rows, [],
+                {"mode": "simultaneous", "hands": ["Left", "Right"]},
+            )
+        self.assertEqual(caught.exception.code, "INVALID_FIXED_STEP_INDEX")
+
     def test_five_pinned_r19_scenarios_keep_refusals_mismatches_and_source_provenance(self):
         result = adapter.build_result(adapter.DEFAULT_UNITY_REPO)
         self.assertEqual(result["source_revision"], adapter.PINNED_REVISION)

@@ -34,6 +34,21 @@ The result JSON contains the SHA-256 of each of the 15 trace blobs and the
 pinned `Results.md`; those hashes were verified against the same commit's
 `evidence/R19/SHA256SUMS.txt` before evaluation.
 
+## Incremental owner-witness review (2026-12-04)
+
+The simultaneous-ownership witness grouped rows by `fixed_step_index` but did
+not require that field. Missing values therefore shared the `None` key and
+could falsely combine left and right ownership observations from different
+times. The adapter now refuses owned rows with a missing, boolean, non-integer,
+or negative fixed-step index when the pinned expectation requires simultaneous
+ownership. The pinned R19 rows continue to produce their valid fixed-step
+witness.
+
+- Targeted command: `python -B -m unittest research.virtual_hand.test_r19_grasp_trace_adapter.R19GraspTraceAdapterTests.test_simultaneous_ownership_refuses_missing_fixed_step_identity research.virtual_hand.test_r19_grasp_trace_adapter.R19GraspTraceAdapterTests.test_five_pinned_r19_scenarios_keep_refusals_mismatches_and_source_provenance`
+- Result: exit 0, 2 tests passed. The first is a synthetic malformed-input negative control; the second verifies the pinned replay still yields the expected same-step witness and scenario outputs.
+- `git diff --check`: exit 0.
+- This incremental check does not rerun the previously reported 8-test adapter suite or 140-test oracle regressions.
+
 ## Limitations
 
 R19 does not export the physical center of mass, so the geometric span uses an
