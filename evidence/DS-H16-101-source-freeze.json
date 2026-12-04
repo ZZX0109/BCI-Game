@@ -1,0 +1,45 @@
+{
+  "schema": "neuralife.source-freeze/v1",
+  "task_id": "DS-H16-101",
+  "freeze_version": 1,
+  "recorded_by": "codex/current-session",
+  "owner_unchanged": "deepseek",
+  "task_spec_version": 1,
+  "task_spec_sha256": "fe6dacfc72e7642eca2630b4f0045c8ea30597031e2fc21f3b19d08275e1917b",
+  "worktree": {
+    "path": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/ds-h16-101",
+    "branch": "agent/deepseek-h16-101-r19",
+    "implementation_commit": "64e81cd35950021dc685cd9fcdce30e4cb342e7c",
+    "clean_before_evidence_addition": true
+  },
+  "implementation": {
+    "route": "codex/current-session",
+    "scope": "source-bounded AEQ/VEQ instrument cards, source manifest, deterministic evidence verifier, and explicit OPEN retention",
+    "files": [
+      {
+        "path": "research/virtual_hand/ds_h16_101.py",
+        "sha256": "943CA078AF0C441C4BBCD9E18D2AA10900645414541C47C542FF9D37AB061DC9"
+      },
+      {
+        "path": "research/virtual_hand/test_ds_h16_101.py",
+        "sha256": "B4098AB1BAEDA938222FDD52047B9FEBB26456B50588348FF9F569247E0C74B4"
+      },
+      {
+        "path": "research/virtual_hand/results/DS-H16-101.json",
+        "sha256": "D9A35CB0FB4B6E468B87F12FC0ECC0FD3ED74BEC810AEAC912C7E01A388BBF4D"
+      },
+      {
+        "path": "research/virtual_hand/results/DS-H16-101-sources.json",
+        "sha256": "B6C08FD905B395F91EF96AE02D99CDA8B40A55955F61D56CA3C62E6167436096"
+      }
+    ]
+  },
+  "verification": {
+    "targeted_test_result": "PASS 67/67",
+    "result_digest": "present in research/virtual_hand/results/DS-H16-101.json",
+    "synthetic_structural_checks_are_not_psychometric_or_clinical_evidence": true,
+    "independent_adjudication": "NOT_PERFORMED",
+    "blackboard_state": "PAUSED",
+    "task_owner": "deepseek"
+  }
+}
