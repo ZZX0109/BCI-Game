@@ -145,6 +145,14 @@ class RefusalTests(unittest.TestCase):
             opposition.solve_thumb_target(hand, (0.0, float("inf"), 0.0))
         self.assertEqual(caught.exception.code, "INVALID_TARGET")
 
+    def test_unity_xyzw_is_converted_to_reference_kinematics_wxyz(self):
+        s = math.sqrt(0.5)
+        unity_z_90_xyzw = (0.0, 0.0, s, s)
+        internal = opposition._quat(unity_z_90_xyzw, "test")
+        rotated = opposition.rk.quat_rotate(internal, (1.0, 0.0, 0.0))
+        self.assertAlmostEqual(rotated[0], 0.0, places=12)
+        self.assertAlmostEqual(rotated[1], 1.0, places=12)
+
 
 if __name__ == "__main__":
     unittest.main()

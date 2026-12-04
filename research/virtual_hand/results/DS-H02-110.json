@@ -64,14 +64,14 @@
         "Index": {
           "best_effort_candidate_rad_not_for_control": {
             "ThumbDistal.flex": 0.0,
-            "ThumbMetacarpal.flex": 1.5707963267948966,
-            "ThumbMetacarpal.spread": 0.7853981633974483,
-            "ThumbMetacarpal.twist": 0.07079733260808063,
+            "ThumbMetacarpal.flex": 0.0,
+            "ThumbMetacarpal.spread": -0.7853981633974483,
+            "ThumbMetacarpal.twist": 1.3962634015954636,
             "ThumbProximal.flex": 0.0
           },
           "certified_unreachable": true,
           "converged": false,
-          "final_separation_m": 0.10588030682586363,
+          "final_separation_m": 0.09168453713013466,
           "initial_command_rad": [
             0.0,
             0.0,
@@ -79,12 +79,12 @@
             0.0,
             0.0
           ],
-          "iterations": 25,
+          "iterations": 16,
           "joint_command_deg": null,
           "joint_command_rad": null,
           "joint_limit_violations": [],
           "max_non_target_fingertip_displacement_m": 0.0,
-          "neutral_separation_m": 0.11869350329939325,
+          "neutral_separation_m": 0.11869350329939327,
           "non_target_fingertip_displacement_m": {
             "IndexTip": 0.0,
             "LittleTip": 0.0,
@@ -102,7 +102,7 @@
               "ThumbTip": {
                 "certified_unreachable": true,
                 "distance_m": 0.20770023758962386,
-                "reach_bound_m": 0.13215084648499514
+                "reach_bound_m": 0.13215084648577274
               }
             },
             "root_position": [
@@ -113,35 +113,35 @@
           },
           "reachable": false,
           "refusal": "UNREACHABLE_TARGET",
-          "solver_residual_m": 0.10588030682586363,
+          "solver_residual_m": 0.09168453713013466,
           "target_digit": "Index",
           "target_position_m": [
-            0.011131740986896212,
-            -0.2037651759212875,
-            0.0386681538110317
+            0.0017481254556060248,
+            0.20614122747369806,
+            0.025340226672520703
           ],
           "target_tip_joint": "IndexTip",
           "target_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/hand.R.001_011/index_base.R_012/index_01.R_017/index_02.R_018/index_03.R_019/index_03.R_end_053",
-          "thumb_reach_bound_m": 0.13215084648499514,
+          "thumb_reach_bound_m": 0.13215084648577274,
           "thumb_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/thumb_base.R_03/thumb_01.R_08/thumb_02.R_09/thumb_03.R_010",
           "thumb_tip_position_m": [
-            0.034498468350244796,
-            -0.11804270418147399,
-            -0.018919112704082842
+            0.016546221399307594,
+            0.11663403898587124,
+            0.03858914791965191
           ],
           "wrist_to_target_distance_m": 0.20770023758962386
         },
         "Little": {
           "best_effort_candidate_rad_not_for_control": {
             "ThumbDistal.flex": 0.0,
-            "ThumbMetacarpal.flex": 1.5707963267948966,
-            "ThumbMetacarpal.spread": 0.785333418664871,
-            "ThumbMetacarpal.twist": -0.49957832938433333,
+            "ThumbMetacarpal.flex": 0.0,
+            "ThumbMetacarpal.spread": 0.0,
+            "ThumbMetacarpal.twist": 0.0,
             "ThumbProximal.flex": 0.0
           },
           "certified_unreachable": true,
           "converged": false,
-          "final_separation_m": 0.06388844056334694,
+          "final_separation_m": 0.14841236356481358,
           "initial_command_rad": [
             0.0,
             0.0,
@@ -149,7 +149,7 @@
             0.0,
             0.0
           ],
-          "iterations": 24,
+          "iterations": 13,
           "joint_command_deg": null,
           "joint_command_rad": null,
           "joint_limit_violations": [],
@@ -171,8 +171,8 @@
             "per_tip": {
               "ThumbTip": {
                 "certified_unreachable": true,
-                "distance_m": 0.17463506561064113,
-                "reach_bound_m": 0.13215084648499514
+                "distance_m": 0.17463506561064115,
+                "reach_bound_m": 0.13215084648577274
               }
             },
             "root_position": [
@@ -183,35 +183,35 @@
           },
           "reachable": false,
           "refusal": "UNREACHABLE_TARGET",
-          "solver_residual_m": 0.06388844056334694,
+          "solver_residual_m": 0.14841236356481358,
           "target_digit": "Little",
           "target_position_m": [
-            0.010427553186289247,
-            -0.16574080747476183,
-            -0.054024596370486413
+            0.0005145767352317688,
+            0.16220811837910912,
+            -0.06469673626641008
           ],
           "target_tip_joint": "LittleTip",
           "target_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/hand.R.001_011/pinky_base.R_036/pinky_01.R_041/pinky_02.R_042/pinky_03.R_043/pinky_03.R_end_062",
-          "thumb_reach_bound_m": 0.13215084648499514,
+          "thumb_reach_bound_m": 0.13215084648577274,
           "thumb_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/thumb_base.R_03/thumb_01.R_08/thumb_02.R_09/thumb_03.R_010",
           "thumb_tip_position_m": [
-            0.01470937977740781,
-            -0.12510864030043345,
-            -0.004908145059572927
+            -0.016281717700858296,
+            0.0966118119209803,
+            0.06736854581469487
           ],
-          "wrist_to_target_distance_m": 0.17463506561064113
+          "wrist_to_target_distance_m": 0.17463506561064115
         },
         "Middle": {
           "best_effort_candidate_rad_not_for_control": {
             "ThumbDistal.flex": 0.0,
-            "ThumbMetacarpal.flex": 0.11377249653909766,
-            "ThumbMetacarpal.spread": -0.0778197240857954,
-            "ThumbMetacarpal.twist": 0.29496078482496735,
+            "ThumbMetacarpal.flex": 0.0,
+            "ThumbMetacarpal.spread": -0.7853981633974483,
+            "ThumbMetacarpal.twist": 1.3962634015954636,
             "ThumbProximal.flex": 0.0
           },
           "certified_unreachable": true,
           "converged": false,
-          "final_separation_m": 0.11537738722180285,
+          "final_separation_m": 0.10801032907429453,
           "initial_command_rad": [
             0.0,
             0.0,
@@ -219,12 +219,12 @@
             0.0,
             0.0
           ],
-          "iterations": 21,
+          "iterations": 22,
           "joint_command_deg": null,
           "joint_command_rad": null,
           "joint_limit_violations": [],
           "max_non_target_fingertip_displacement_m": 0.0,
-          "neutral_separation_m": 0.13983207886496263,
+          "neutral_separation_m": 0.13983207886496257,
           "non_target_fingertip_displacement_m": {
             "IndexTip": 0.0,
             "LittleTip": 0.0,
@@ -241,8 +241,8 @@
             "per_tip": {
               "ThumbTip": {
                 "certified_unreachable": true,
-                "distance_m": 0.2163853663443688,
-                "reach_bound_m": 0.13215084648499514
+                "distance_m": 0.21638536634436872,
+                "reach_bound_m": 0.13215084648577274
               }
             },
             "root_position": [
@@ -253,35 +253,35 @@
           },
           "reachable": false,
           "refusal": "UNREACHABLE_TARGET",
-          "solver_residual_m": 0.11537738722180285,
+          "solver_residual_m": 0.10801032907429453,
           "target_digit": "Middle",
           "target_position_m": [
-            0.008232524943759801,
-            -0.21586809613876984,
-            0.012482682823010956
+            0.005559229359173721,
+            0.2163084445052264,
+            -0.0015422621852842489
           ],
           "target_tip_joint": "MiddleTip",
           "target_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/hand.R.001_011/middle_base.R_020/middle_01.R_025/middle_02.R_026/middle_03.R_027/middle_03.R_end_056",
-          "thumb_reach_bound_m": 0.13215084648499514,
+          "thumb_reach_bound_m": 0.13215084648577274,
           "thumb_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/thumb_base.R_03/thumb_01.R_08/thumb_02.R_09/thumb_03.R_010",
           "thumb_tip_position_m": [
-            0.030058704203214413,
-            -0.10875193809500629,
-            0.04938374062637832
+            0.016546221399307594,
+            0.11663403898587124,
+            0.03858914791965191
           ],
-          "wrist_to_target_distance_m": 0.2163853663443688
+          "wrist_to_target_distance_m": 0.21638536634436872
         },
         "Ring": {
           "best_effort_candidate_rad_not_for_control": {
             "ThumbDistal.flex": 0.0,
-            "ThumbMetacarpal.flex": 0.7737802172707897,
-            "ThumbMetacarpal.spread": -0.05039606237826866,
-            "ThumbMetacarpal.twist": 1.1895588634533754,
+            "ThumbMetacarpal.flex": 0.0,
+            "ThumbMetacarpal.spread": -0.7853981633974483,
+            "ThumbMetacarpal.twist": 1.3962634015954636,
             "ThumbProximal.flex": 0.0
           },
           "certified_unreachable": true,
           "converged": false,
-          "final_separation_m": 0.09912848120818737,
+          "final_separation_m": 0.11677087337439142,
           "initial_command_rad": [
             0.0,
             0.0,
@@ -289,12 +289,12 @@
             0.0,
             0.0
           ],
-          "iterations": 15,
+          "iterations": 20,
           "joint_command_deg": null,
           "joint_command_rad": null,
           "joint_limit_violations": [],
           "max_non_target_fingertip_displacement_m": 0.0,
-          "neutral_separation_m": 0.15047952386847743,
+          "neutral_separation_m": 0.15047952386847746,
           "non_target_fingertip_displacement_m": {
             "IndexTip": 0.0,
             "LittleTip": 0.0,
@@ -312,7 +312,7 @@
               "ThumbTip": {
                 "certified_unreachable": true,
                 "distance_m": 0.20680259957536987,
-                "reach_bound_m": 0.13215084648499514
+                "reach_bound_m": 0.13215084648577274
               }
             },
             "root_position": [
@@ -323,21 +323,21 @@
           },
           "reachable": false,
           "refusal": "UNREACHABLE_TARGET",
-          "solver_residual_m": 0.09912848120818737,
+          "solver_residual_m": 0.11677087337439142,
           "target_digit": "Ring",
           "target_position_m": [
-            0.014363091301877868,
-            -0.20486627944884178,
-            -0.02430687853620364
+            -0.0010648691726540087,
+            0.20335243874147196,
+            -0.03760275126465868
           ],
           "target_tip_joint": "RingTip",
           "target_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/hand.R.001_011/ring_base.R_028/ring_01.R_033/ring_02.R_034/ring_03.R_035/ring_03.R_end_059",
-          "thumb_reach_bound_m": 0.13215084648499514,
+          "thumb_reach_bound_m": 0.13215084648577274,
           "thumb_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/thumb_base.R_03/thumb_01.R_08/thumb_02.R_09/thumb_03.R_010",
           "thumb_tip_position_m": [
-            0.02180050030197753,
-            -0.10911297085343537,
-            -0.048851625979191585
+            0.016546221399307594,
+            0.11663403898587124,
+            0.03858914791965191
           ],
           "wrist_to_target_distance_m": 0.20680259957536987
         }
@@ -407,14 +407,14 @@
         "Index": {
           "best_effort_candidate_rad_not_for_control": {
             "ThumbDistal.flex": 0.0,
-            "ThumbMetacarpal.flex": 0.7673722526139043,
-            "ThumbMetacarpal.spread": 0.27330108286991905,
-            "ThumbMetacarpal.twist": 0.40999285054072043,
+            "ThumbMetacarpal.flex": 0.0,
+            "ThumbMetacarpal.spread": 0.7853981633974483,
+            "ThumbMetacarpal.twist": -1.3962634015954636,
             "ThumbProximal.flex": 0.0
           },
           "certified_unreachable": true,
           "converged": false,
-          "final_separation_m": 0.09937377684039253,
+          "final_separation_m": 0.09168453712910046,
           "initial_command_rad": [
             0.0,
             0.0,
@@ -422,12 +422,12 @@
             0.0,
             0.0
           ],
-          "iterations": 15,
+          "iterations": 16,
           "joint_command_deg": null,
           "joint_command_rad": null,
           "joint_limit_violations": [],
           "max_non_target_fingertip_displacement_m": 0.0,
-          "neutral_separation_m": 0.11869350329939321,
+          "neutral_separation_m": 0.11869350329939327,
           "non_target_fingertip_displacement_m": {
             "IndexTip": 0.0,
             "LittleTip": 0.0,
@@ -444,8 +444,8 @@
             "per_tip": {
               "ThumbTip": {
                 "certified_unreachable": true,
-                "distance_m": 0.20770023758962383,
-                "reach_bound_m": 0.13215084648571176
+                "distance_m": 0.20770023758962386,
+                "reach_bound_m": 0.13215084648502587
               }
             },
             "root_position": [
@@ -456,35 +456,35 @@
           },
           "reachable": false,
           "refusal": "UNREACHABLE_TARGET",
-          "solver_residual_m": 0.09937377684039253,
+          "solver_residual_m": 0.09168453712910046,
           "target_digit": "Index",
           "target_position_m": [
-            0.04798064533283894,
-            -0.18900147510109894,
-            0.07152404335493895
+            -0.0017481254556060248,
+            0.20614122747369806,
+            0.025340226672520703
           ],
           "target_tip_joint": "IndexTip",
           "target_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/hand.R.001_011/index_base.R_012/index_01.R_017/index_02.R_018/index_03.R_019/index_03.R_end_053",
-          "thumb_reach_bound_m": 0.13215084648571176,
+          "thumb_reach_bound_m": 0.13215084648502587,
           "thumb_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/thumb_base.R_03/thumb_01.R_08/thumb_02.R_09/thumb_03.R_010",
           "thumb_tip_position_m": [
-            -0.0069020551100452444,
-            -0.12245391026860963,
-            0.022183813010052955
+            -0.01654622139731044,
+            0.11663403898631836,
+            0.03858914791774638
           ],
-          "wrist_to_target_distance_m": 0.20770023758962383
+          "wrist_to_target_distance_m": 0.20770023758962386
         },
         "Little": {
           "best_effort_candidate_rad_not_for_control": {
             "ThumbDistal.flex": 0.0,
-            "ThumbMetacarpal.flex": 1.567286656474664,
-            "ThumbMetacarpal.spread": 0.3385848792880044,
-            "ThumbMetacarpal.twist": -0.4301246378005952,
+            "ThumbMetacarpal.flex": 0.0,
+            "ThumbMetacarpal.spread": 0.0,
+            "ThumbMetacarpal.twist": 0.0,
             "ThumbProximal.flex": 0.0
           },
           "certified_unreachable": true,
           "converged": false,
-          "final_separation_m": 0.05741553321201703,
+          "final_separation_m": 0.14841236356481358,
           "initial_command_rad": [
             0.0,
             0.0,
@@ -492,7 +492,7 @@
             0.0,
             0.0
           ],
-          "iterations": 21,
+          "iterations": 13,
           "joint_command_deg": null,
           "joint_command_rad": null,
           "joint_limit_violations": [],
@@ -514,8 +514,8 @@
             "per_tip": {
               "ThumbTip": {
                 "certified_unreachable": true,
-                "distance_m": 0.17463506561064113,
-                "reach_bound_m": 0.13215084648571176
+                "distance_m": 0.17463506561064115,
+                "reach_bound_m": 0.13215084648502587
               }
             },
             "root_position": [
@@ -526,35 +526,35 @@
           },
           "reachable": false,
           "refusal": "UNREACHABLE_TARGET",
-          "solver_residual_m": 0.05741553321201703,
+          "solver_residual_m": 0.14841236356481358,
           "target_digit": "Little",
           "target_position_m": [
-            0.03980467420063712,
-            -0.1680224687604796,
-            -0.026104483221234688
+            -0.0005145767352317688,
+            0.16220811837910912,
+            -0.06469673626641008
           ],
           "target_tip_joint": "LittleTip",
           "target_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/hand.R.001_011/pinky_base.R_036/pinky_01.R_041/pinky_02.R_042/pinky_03.R_043/pinky_03.R_end_062",
-          "thumb_reach_bound_m": 0.13215084648571176,
+          "thumb_reach_bound_m": 0.13215084648502587,
           "thumb_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/thumb_base.R_03/thumb_01.R_08/thumb_02.R_09/thumb_03.R_010",
           "thumb_tip_position_m": [
-            0.04251871999347156,
-            -0.11769414795648525,
-            0.001395290132465107
+            0.0162817177008583,
+            0.0966118119209803,
+            0.06736854581469487
           ],
-          "wrist_to_target_distance_m": 0.17463506561064113
+          "wrist_to_target_distance_m": 0.17463506561064115
         },
         "Middle": {
           "best_effort_candidate_rad_not_for_control": {
             "ThumbDistal.flex": 0.0,
-            "ThumbMetacarpal.flex": 0.9271116662224992,
-            "ThumbMetacarpal.spread": 0.48613771687830176,
-            "ThumbMetacarpal.twist": 0.6321641125951196,
+            "ThumbMetacarpal.flex": 0.0,
+            "ThumbMetacarpal.spread": 0.7853981633974483,
+            "ThumbMetacarpal.twist": -1.3962634015954636,
             "ThumbProximal.flex": 0.0
           },
           "certified_unreachable": true,
           "converged": false,
-          "final_separation_m": 0.11133603405719429,
+          "final_separation_m": 0.10801032907297077,
           "initial_command_rad": [
             0.0,
             0.0,
@@ -562,12 +562,12 @@
             0.0,
             0.0
           ],
-          "iterations": 15,
+          "iterations": 22,
           "joint_command_deg": null,
           "joint_command_rad": null,
           "joint_limit_violations": [],
           "max_non_target_fingertip_displacement_m": 0.0,
-          "neutral_separation_m": 0.1398320788649626,
+          "neutral_separation_m": 0.13983207886496257,
           "non_target_fingertip_displacement_m": {
             "IndexTip": 0.0,
             "LittleTip": 0.0,
@@ -584,8 +584,8 @@
             "per_tip": {
               "ThumbTip": {
                 "certified_unreachable": true,
-                "distance_m": 0.21638536634436878,
-                "reach_bound_m": 0.13215084648571176
+                "distance_m": 0.21638536634436872,
+                "reach_bound_m": 0.13215084648502587
               }
             },
             "root_position": [
@@ -596,35 +596,35 @@
           },
           "reachable": false,
           "refusal": "UNREACHABLE_TARGET",
-          "solver_residual_m": 0.11133603405719429,
+          "solver_residual_m": 0.10801032907297077,
           "target_digit": "Middle",
           "target_position_m": [
-            0.054930801859167294,
-            -0.2038146451674413,
-            0.04759016905166008
+            -0.005559229359173721,
+            0.2163084445052264,
+            -0.0015422621852842489
           ],
           "target_tip_joint": "MiddleTip",
           "target_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/hand.R.001_011/middle_base.R_020/middle_01.R_025/middle_02.R_026/middle_03.R_027/middle_03.R_end_056",
-          "thumb_reach_bound_m": 0.13215084648571176,
+          "thumb_reach_bound_m": 0.13215084648502587,
           "thumb_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/thumb_base.R_03/thumb_01.R_08/thumb_02.R_09/thumb_03.R_010",
           "thumb_tip_position_m": [
-            -0.006512715748660969,
-            -0.1235460052142569,
-            0.0009280638309643891
+            -0.01654622139731044,
+            0.11663403898631836,
+            0.03858914791774638
           ],
-          "wrist_to_target_distance_m": 0.21638536634436878
+          "wrist_to_target_distance_m": 0.21638536634436872
         },
         "Ring": {
           "best_effort_candidate_rad_not_for_control": {
-            "ThumbDistal.flex": 0.9638622588647432,
-            "ThumbMetacarpal.flex": 0.7363442747747309,
+            "ThumbDistal.flex": 0.0,
+            "ThumbMetacarpal.flex": 0.0,
             "ThumbMetacarpal.spread": 0.7853981633974483,
-            "ThumbMetacarpal.twist": 0.8193048544258117,
-            "ThumbProximal.flex": 0.18597598407194876
+            "ThumbMetacarpal.twist": -1.3962634015954636,
+            "ThumbProximal.flex": 0.0
           },
           "certified_unreachable": true,
           "converged": false,
-          "final_separation_m": 0.09629682120379453,
+          "final_separation_m": 0.11677087337251484,
           "initial_command_rad": [
             0.0,
             0.0,
@@ -632,12 +632,12 @@
             0.0,
             0.0
           ],
-          "iterations": 14,
+          "iterations": 20,
           "joint_command_deg": null,
           "joint_command_rad": null,
           "joint_limit_violations": [],
           "max_non_target_fingertip_displacement_m": 0.0,
-          "neutral_separation_m": 0.1504795238684775,
+          "neutral_separation_m": 0.15047952386847746,
           "non_target_fingertip_displacement_m": {
             "IndexTip": 0.0,
             "LittleTip": 0.0,
@@ -654,8 +654,8 @@
             "per_tip": {
               "ThumbTip": {
                 "certified_unreachable": true,
-                "distance_m": 0.2068025995753699,
-                "reach_bound_m": 0.13215084648571176
+                "distance_m": 0.20680259957536987,
+                "reach_bound_m": 0.13215084648502587
               }
             },
             "root_position": [
@@ -666,23 +666,23 @@
           },
           "reachable": false,
           "refusal": "UNREACHABLE_TARGET",
-          "solver_residual_m": 0.09629682120379453,
+          "solver_residual_m": 0.11677087337251484,
           "target_digit": "Ring",
           "target_position_m": [
-            0.046753399930431205,
-            -0.20121645681076633,
-            0.009662934057363114
+            0.0010648691726540087,
+            0.20335243874147196,
+            -0.03760275126465868
           ],
           "target_tip_joint": "RingTip",
           "target_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/hand.R.001_011/ring_base.R_028/ring_01.R_033/ring_02.R_034/ring_03.R_035/ring_03.R_end_059",
-          "thumb_reach_bound_m": 0.13215084648571176,
+          "thumb_reach_bound_m": 0.13215084648502587,
           "thumb_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/thumb_base.R_03/thumb_01.R_08/thumb_02.R_09/thumb_03.R_010",
           "thumb_tip_position_m": [
-            0.011376257226629173,
-            -0.11484269366440221,
-            -0.014024796690984017
+            -0.01654622139731044,
+            0.11663403898631836,
+            0.03858914791774638
           ],
-          "wrist_to_target_distance_m": 0.2068025995753699
+          "wrist_to_target_distance_m": 0.20680259957536987
         }
       },
       "unit": "metre; joint commands radians; transition time seconds"

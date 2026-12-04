@@ -110,12 +110,15 @@ def _vec3(value, label: str) -> Vec3:
 def _quat(value, label: str) -> Quat:
     if not isinstance(value, (list, tuple)) or len(value) != 4:
         raise ReferenceRefusal("MALFORMED_ASSET", "{} must be XYZW".format(label))
-    raw = tuple(float(v) for v in value)
-    if not all(math.isfinite(v) for v in raw):
+    raw_xyzw = tuple(float(v) for v in value)
+    if not all(math.isfinite(v) for v in raw_xyzw):
         raise ReferenceRefusal("NONFINITE_ASSET", "{} contains a non-finite component".format(label))
-    if rk.quat_norm(raw) <= 1e-12:
+    if rk.quat_norm(raw_xyzw) <= 1e-12:
         raise ReferenceRefusal("INVALID_QUATERNION", "{} has zero norm".format(label))
-    return rk.quat_normalize(raw)
+    # Elena JSON follows Unity XYZW. reference_kinematics stores WXYZ, so
+    # convert at this boundary instead of letting an ordering bug alter axes.
+    x, y, z, w = raw_xyzw
+    return rk.quat_normalize((w, x, y, z))
 
 
 def _distance(a: Sequence[float], b: Sequence[float]) -> float:
