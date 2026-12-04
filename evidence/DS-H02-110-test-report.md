@@ -53,3 +53,24 @@ Generated result SHA-256: `e299b1955b6aa02e8fc2d367ff7eafd5f1e6a307b6435b34f5bef
 The JSON contains only deterministic values derived from pinned software
 exports and fixed solver settings. It has no wall-clock timestamps and no
 device or human data.
+
+## Incremental input-validation follow-up (2026-12-04)
+
+`solve_thumb_target` now accepts only a three-element list/tuple of finite
+numeric (non-boolean) coordinates. It returns the stable `INVALID_TARGET`
+refusal for `None`, string components, booleans, wrong dimensions, and
+non-finite numbers instead of coercing them or leaking a Python `TypeError`.
+The pinned asset-derived output is unchanged.
+
+```text
+python -B -m unittest research.virtual_hand.test_thumb_opposition_reference.RefusalTests.test_nonfinite_target_is_refused research.virtual_hand.test_thumb_opposition_reference.RefusalTests.test_malformed_target_types_and_shapes_are_typed_refusals
+exit code: 0; Ran 2 tests ... OK
+
+python -B research/virtual_hand/thumb_opposition_reference.py --asset-root C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261201/codex-elena-skeleton-export-r15/Assets/VirtualHand/Exports/ElenaSkeleton --out research/virtual_hand/results/DS-H02-110.json
+exit code: 0; status OK; generated result SHA-256 remains `e299b1955b6aa02e8fc2d367ff7eafd5f1e6a307b6435b34f5befecee70ffb11`
+
+git diff --check
+exit code: 0
+```
+
+This targeted follow-up does not rerun the prior full 13-test suite.

@@ -162,6 +162,15 @@ class RefusalTests(unittest.TestCase):
             opposition.solve_thumb_target(hand, (0.0, float("inf"), 0.0))
         self.assertEqual(caught.exception.code, "INVALID_TARGET")
 
+    def test_malformed_target_types_and_shapes_are_typed_refusals(self):
+        hand = opposition.load_pinned_hands(ASSET_ROOT)["Left"]
+        for target in (None, (True, 0.0, 0.0), ("0.0", 0.0, 0.0),
+                       (0.0, 0.0), (0.0, 0.0, 0.0, 0.0)):
+            with self.subTest(target=target):
+                with self.assertRaises(opposition.ReferenceRefusal) as caught:
+                    opposition.solve_thumb_target(hand, target)
+                self.assertEqual(caught.exception.code, "INVALID_TARGET")
+
     def test_unity_xyzw_is_converted_to_reference_kinematics_wxyz(self):
         s = math.sqrt(0.5)
         unity_z_90_xyzw = (0.0, 0.0, s, s)

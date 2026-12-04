@@ -407,9 +407,14 @@ def load_pinned_hands(asset_root: os.PathLike,
 
 def solve_thumb_target(hand: ElenaHandModel, target_position_m: Sequence[float],
                        initial_params_rad: Optional[Sequence[float]] = None) -> Dict:
-    if len(target_position_m) != 3 or not all(math.isfinite(float(v)) for v in target_position_m):
+    if not isinstance(target_position_m, (list, tuple)) or len(target_position_m) != 3:
+        raise ReferenceRefusal("INVALID_TARGET", "target position must be a numeric XYZ sequence in metres")
+    if any(isinstance(value, bool) or not isinstance(value, (int, float))
+           for value in target_position_m):
+        raise ReferenceRefusal("INVALID_TARGET", "target position components must be numbers, not booleans or strings")
+    target = tuple(float(value) for value in target_position_m)
+    if not all(math.isfinite(value) for value in target):
         raise ReferenceRefusal("INVALID_TARGET", "target position must be finite XYZ metres")
-    target = tuple(float(v) for v in target_position_m)
     solver = ik.ConstrainedIKSolver(
         model=hand.model,
         method=ik.METHOD_DLS,
