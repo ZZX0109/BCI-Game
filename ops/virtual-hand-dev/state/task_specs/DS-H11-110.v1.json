@@ -1,0 +1,144 @@
+{
+  "parent_task_id": "NONE",
+  "owner": "deepseek",
+  "spec_version": 1,
+  "initial_state": "TODO",
+  "source_document_sha256": "2026-12-04 user-directed Luna successor queue; actual source pins below",
+  "data_contract": {
+    "coordinates": [
+      "Unity world contact points and normals are read with explicit frame/unit; no implicit left/right mirror"
+    ],
+    "units": [
+      "metres, seconds, radians when converted; preserve source field units"
+    ],
+    "provenance": [
+      "R19 replay/engine contact trace is software inference, not measured patient force",
+      "Source epoch, authorized/replay source, hand, finger, object and event ID are retained"
+    ],
+    "permissions": [
+      "Read only pinned local Git commit 885f5a7; no restricted asset or patient-data download"
+    ]
+  },
+  "failure_handling": [
+    "Malformed source schema, missing required field or nonfinite metric produces typed refusal, never silent skip",
+    "On pinned SHA mismatch or absent fixture, mark BLOCKED and keep task worktree clean"
+  ],
+  "rollback": [
+    "Revert only isolated task commit, preserving accepted oracle and Unity trace history"
+  ],
+  "forbidden_scope": [
+    "No Unity production edit or modification of R19 trace fixture",
+    "No force/torque or patient grip strength claim from contact geometry",
+    "No dependency installation or hardware/clinical run",
+    "Actual Luna model route/session must be recorded; formal scheduler SAFE_STOP blocks execution until authorized cycle"
+  ],
+  "execution_route": "Historical owner deepseek; delegated executor Luna, requested internal gpt-5.6-luna/max. Do not claim external gateway without evidence.",
+  "id": "DS-H11-110",
+  "h_module": "H11",
+  "phase": "R22-R19-HANDOVER-TRACE-ORACLE",
+  "priority": "P1",
+  "problem": "Accepted bimanual arbitration/timing oracles have not been checked against R19 Stage 1 ownership and handover event traces produced by the physical grasp system.",
+  "current_code": "research/virtual_hand/bimanual_oracle.py and bimanual_timing.py at agent/ds-h11-021@65900b8 provide deterministic partial order, one-owner invariant and timing metrics. Accepted Unity R19 Stage 1 commit 885f5a7 supplies contact/executor NDJSON with hand, finger, object and ownership transitions.",
+  "dependencies": [
+    "DS-H11-020 ACCEPTED",
+    "DS-H11-021 ACCEPTED",
+    "EXT-R19-PHYSICAL-GRASP ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261204/luna-h11-110-r19-handover",
+  "git_baseline": "agent/luna-h11-110-r19-handover@65900b8ad14f18f760e16c9e8e5eb0420afa4336; clean at registration",
+  "targets": {
+    "files": [
+      "research/virtual_hand/r19_handover_trace_oracle.py",
+      "research/virtual_hand/test_r19_handover_trace_oracle.py",
+      "research/virtual_hand/results/DS-H11-110.json",
+      "research/virtual_hand/DS-H11-110.md"
+    ],
+    "classes": [
+      "R19HandoverTraceOracle"
+    ],
+    "functions": [
+      "read pinned R19 contact/executor streams and align by event/transition IDs",
+      "replay accepted bimanual oracle on exact source identities",
+      "report owner overlap, premature completion, loss/cancel recovery and timing"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Pinned R19 trace adapter and independent ownership invariant report",
+      "Negative-case mutation fixtures for receiver-not-grasped, old-owner cancel and reordered events"
+    ],
+    "modify": [
+      "New task-owned Python files only; accepted bimanual oracle and Unity runtime are read-only"
+    ],
+    "preserve": [
+      "Do not collapse two hands or derive terminal events from object pose",
+      "No Stage 2 dirty trace consumption or physical-force inference"
+    ]
+  },
+  "algorithm": {
+    "method": "Join R19 contact and executor rows by declared object, source epoch, event and transition sequence; map them to existing bimanual action/authority record structures, then run accepted one-owner and handover temporal invariants.",
+    "rationale": "Checks whether the existing physical event stream can substantiate handover, rather than inferring cooperation from a final object pose or repeating synthetic-only tests."
+  },
+  "io": {
+    "inputs": [
+      "Pinned Unity revision 885f5a78d4a706ed5f7273a0da03e4af5cdc6223; committed R19 Stage 1 handover/contact/executor NDJSON",
+      "Independent expected owner-state sequence per selected scenario"
+    ],
+    "outputs": [
+      "Per-object ordered owner timeline, handover decision, abnormal-event refusals and source trace hash"
+    ]
+  },
+  "steps": [
+    "Freeze fields and handover scenario inventory",
+    "Build strict join/order preserving source hand/finger/object identity",
+    "Compare oracle owner state against trace and mutate failures",
+    "Export deterministic result, exact mismatch IDs and integration recommendations"
+  ],
+  "edge_cases": [
+    "Receiver touching but not fully grasped never completes transfer",
+    "Sender loss/cancel and two-hand loss terminate or abort correctly",
+    "Unrelated object events cannot change owner",
+    "Duplicate and out-of-order transition IDs are refused"
+  ],
+  "experiments": [
+    "Left-to-right and right-to-left handover, tracking-loss recovery and stale-duplicate protection from accepted R19 Stage 1",
+    "Baseline merged-pointer interpretation versus identity-preserving oracle"
+  ],
+  "tests": {
+    "unit": [
+      "Source join, order, duplicate and owner overlap mutation tests"
+    ],
+    "integration": [
+      "At least four pinned Stage 1 scenarios with exact event/transition evidence and independent expected owner sequence"
+    ],
+    "visual": [
+      "No visual claim; optional timeline plot labelled software replay"
+    ]
+  },
+  "metrics": [
+    "Zero simultaneous owners for one object; explicit denominator for attempted/completed/aborted handovers",
+    "First failing event ID and owner transition for every mutation",
+    "Repeat output byte-identical and no ghost completion"
+  ],
+  "reproduce_commands": [
+    "python -B -m unittest research.virtual_hand.test_r19_handover_trace_oracle",
+    "python -B research/virtual_hand/r19_handover_trace_oracle.py --unity-repo C:/Users/Ait/Desktop/Neuralife/Unity/Game04-VirtualHand --revision 885f5a78d4a706ed5f7273a0da03e4af5cdc6223 --out research/virtual_hand/results/DS-H11-110.json"
+  ],
+  "artifacts": [
+    "research/virtual_hand/results/DS-H11-110.json",
+    "evidence/DS-H11-110-test-report.md"
+  ],
+  "deliverables": [
+    "Deterministic handover trace oracle, tests, result and Codex integration note",
+    "Clean task branch commit with exact Git/fixture SHA"
+  ],
+  "acceptance": [
+    "Four or more pinned R19 Stage 1 scenarios processed with source identity intact",
+    "All seeded owner-overlap/premature-handover mutations detected with event ID; no physics-force claim",
+    "Codex reviews exact code, tests, provenance and actual Luna route independently"
+  ],
+  "downstream_dependencies": [
+    "EXT-R19-STAGE3-BIMANUAL if/when authorized",
+    "CODEX-H11-001 downstream gate"
+  ]
+}

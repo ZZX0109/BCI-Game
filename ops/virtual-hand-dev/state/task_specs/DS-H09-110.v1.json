@@ -1,0 +1,143 @@
+{
+  "parent_task_id": "NONE",
+  "owner": "deepseek",
+  "spec_version": 1,
+  "initial_state": "TODO",
+  "source_document_sha256": "2026-12-04 user-directed Luna successor queue; actual source pins below",
+  "data_contract": {
+    "coordinates": [
+      "Unity world contact points and normals are read with explicit frame/unit; no implicit left/right mirror"
+    ],
+    "units": [
+      "metres, seconds, radians when converted; preserve source field units"
+    ],
+    "provenance": [
+      "R19 replay/engine contact trace is software inference, not measured patient force",
+      "Source epoch, authorized/replay source, hand, finger, object and event ID are retained"
+    ],
+    "permissions": [
+      "Read only pinned local Git commit 885f5a7; no restricted asset or patient-data download"
+    ]
+  },
+  "failure_handling": [
+    "Malformed source schema, missing required field or nonfinite metric produces typed refusal, never silent skip",
+    "On pinned SHA mismatch or absent fixture, mark BLOCKED and keep task worktree clean"
+  ],
+  "rollback": [
+    "Revert only isolated task commit, preserving accepted oracle and Unity trace history"
+  ],
+  "forbidden_scope": [
+    "No Unity production edit or modification of R19 trace fixture",
+    "No force/torque or patient grip strength claim from contact geometry",
+    "No dependency installation or hardware/clinical run",
+    "Actual Luna model route/session must be recorded; formal scheduler SAFE_STOP blocks execution until authorized cycle"
+  ],
+  "execution_route": "Historical owner deepseek; delegated executor Luna, requested internal gpt-5.6-luna/max. Do not claim external gateway without evidence.",
+  "id": "DS-H09-110",
+  "h_module": "H09",
+  "phase": "R22-R19-GRASP-TRACE-ADAPTER",
+  "priority": "P1",
+  "problem": "Accepted DS-H09-021 geometric grasp proxy is still exercised on declared synthetic documents; it has not consumed the accepted R19 Stage 1 contact traces with source/owner attribution.",
+  "current_code": "research/virtual_hand/grasp_geometry_oracle.py at agent/deepseek-h09-021@6e013a5c accepts document contacts, normals and object pose. Unity codex/virtual-hand-physical-grasp-r19@885f5a7 contains committed evidence/R19/traces/*.contacts.ndjson; Stage 2 working tree is dirty and excluded.",
+  "dependencies": [
+    "DS-H09-021 ACCEPTED",
+    "EXT-R19-PHYSICAL-GRASP ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261204/luna-h09-110-r19-trace",
+  "git_baseline": "agent/luna-h09-110-r19-trace@6e013a5c0a244ed4e4451e5bd037a34dcc9d357a; clean at registration",
+  "targets": {
+    "files": [
+      "research/virtual_hand/r19_grasp_trace_adapter.py",
+      "research/virtual_hand/test_r19_grasp_trace_adapter.py",
+      "research/virtual_hand/results/DS-H09-110.json",
+      "research/virtual_hand/DS-H09-110.md"
+    ],
+    "classes": [
+      "R19GraspTraceAdapter"
+    ],
+    "functions": [
+      "load pinned R19 Stage 1 NDJSON via git show at exact revision",
+      "partition contacts by object, hand, epoch and event; preserve provenance",
+      "feed accepted geometric oracle without interpreting inference as force"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Schema-aware R19 trace-to-oracle adapter, deterministic evaluation and per-scenario provenance table",
+      "Baseline/ablation for contact count versus normal opposition with explicit missing-normal refusal"
+    ],
+    "modify": [
+      "Only task-owned Python files, existing grasp_geometry_oracle.py stays read-only"
+    ],
+    "preserve": [
+      "Raw R19 Stage 1 trace bytes pinned; no Stage 2 dirty fixture ingestion",
+      "Source and owner IDs never inferred from geometry"
+    ]
+  },
+  "algorithm": {
+    "method": "Parse pinned contact geometry, retain only authorized/valid source rows under declared selector, group by episode/object and map point/normal to accepted DS-H09-021 oracle; compare proxy grades against independently declared scenario expectations.",
+    "rationale": "Turns a synthetic-only grasp proxy into a concrete consumer of accepted engine evidence while preserving inferred-contact provenance and avoiding false force claims."
+  },
+  "io": {
+    "inputs": [
+      "git repository C:/Users/Ait/Desktop/Neuralife/Unity/Game04-VirtualHand revision 885f5a78d4a706ed5f7273a0da03e4af5cdc6223",
+      "Committed evidence/R19/traces/*.contacts.ndjson and matching executor.ndjson; scenario manifest and expected labels are independently frozen"
+    ],
+    "outputs": [
+      "Per-scenario geometry proxy, refusals, source/owner coverage and first mismatch with trace SHA-256"
+    ]
+  },
+  "steps": [
+    "Freeze exact trace schema and scenario file inventory from accepted R19 commit",
+    "Implement strict parser and provenance-preserving grouping",
+    "Map R19 rows to existing oracle and independent expected labels",
+    "Run deterministic test, ablation and output diff; document GLM/Codex consumers"
+  ],
+  "edge_cases": [
+    "Multiple objects and handovers never merge into one grasp",
+    "Missing/degenerate normals are refused, not invented",
+    "Cancellation/loss boundaries terminate episodes",
+    "Repeated or reordered rows yield typed duplicate/out-of-order result"
+  ],
+  "experiments": [
+    "FinePinch, CylinderTransport, insufficient-contact refusal, handover and independent-object scenarios on same pinned commit",
+    "Contact-count-only baseline versus normal-aware proxy ablation"
+  ],
+  "tests": {
+    "unit": [
+      "Schema and malformed-field tests; source/owner/epoch identity retention and deterministic refusal cases"
+    ],
+    "integration": [
+      "At least five accepted R19 Stage 1 scenarios loaded by exact git revision, with no reading of dirty Stage 2 worktree"
+    ],
+    "visual": [
+      "Optional proxy summary only, labelled software replay; no physical/clinical visual validation claim"
+    ]
+  },
+  "metrics": [
+    "Scenario denominator, admitted-contact denominator, refusal count and coverage of inferred-contact source labels",
+    "First differing episode/object ID for any expected proxy failure",
+    "Zero inferred force/torque or patient measurement fields in output"
+  ],
+  "reproduce_commands": [
+    "python -B -m unittest research.virtual_hand.test_r19_grasp_trace_adapter",
+    "python -B research/virtual_hand/r19_grasp_trace_adapter.py --unity-repo C:/Users/Ait/Desktop/Neuralife/Unity/Game04-VirtualHand --revision 885f5a78d4a706ed5f7273a0da03e4af5cdc6223 --out research/virtual_hand/results/DS-H09-110.json"
+  ],
+  "artifacts": [
+    "research/virtual_hand/results/DS-H09-110.json",
+    "evidence/DS-H09-110-test-report.md"
+  ],
+  "deliverables": [
+    "Deterministic adapter, tests, result and one-page integration note",
+    "Clean task branch commit with exact source revision and trace hashes"
+  ],
+  "acceptance": [
+    "At least five pinned accepted R19 scenarios processed; no data silently taken from dirty Stage 2 traces",
+    "Source/hand/object/epoch preserved, abnormal cases typed, repeat output byte-identical",
+    "Codex independent review of exact commit, tests, no forbidden scope and actual Luna route"
+  ],
+  "downstream_dependencies": [
+    "GLM-H09-110 grasp mode geometry integration",
+    "CODEX-H09-110 quality gate"
+  ]
+}
