@@ -2,7 +2,7 @@
 
 > 由唯一共享任务源 ../blackboard.md 生成；本文件是只读视图。状态和领取必须通过原角色网关写入共享 Blackboard。
 
-- 源版本：v2535；源 SHA-256：`f59fd092a16f8198e774c7469b88e0f9f94387d0b660f71295a41cc8b24fed4a`。
+- 源版本：v2539；源 SHA-256：`3b6811ade154b5d3efda833a55864381db2fe6d3e9cbf6621c5fb88c1ad120e9`。
 - 方向开放状态：**SHARED_SUPPORT_ONLY**。PAUSED_BY_USER 禁止 READY 登记及领取；共享黑板正式周期门禁仍独立生效。
 - 本方向正式任务：2；TODO 2。
 - 模块规划不是任务登记或功能验收；未进入正式任务池的模块不能自动领取。
