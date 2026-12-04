@@ -93,7 +93,9 @@
       "year": 2022,
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9465047/",
       "access_level": "FULL_TEXT",
-      "article_license": {"status": "OPEN", "reason": "The instrument-specific reuse permission was not established; this record stores methodology metadata only."}
+      "article_license": "Creative Commons Attribution 4.0 International (CC BY 4.0); publisher copyright statement",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence_url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2022.906424/full"
     },
     {
       "source_id": "AEQ-CHINESE-REHAB-POC-2026",
@@ -132,7 +134,7 @@
       "source_ids": ["AEQ-2021-FRONTIERS"],
       "construct_mapping": {
         "ownership": {"status": "DIRECT", "reported_dimension": "Ownership subscale"},
-        "agency": {"status": "INDIRECT", "reported_dimension": "agency/motor-control items contribute to Response and Multi-Sensory; agency is not a standalone subscale"},
+        "agency": {"status": "INDIRECT", "reported_dimension": "No standalone core subscale; optional agency sub-score R3 + R13. In primary four-subscale scoring, R3 contributes to Appearance and Multi-Sensory, while R13 contributes to Ownership and Multi-Sensory; neither is in Response."},
         "self_location": {"status": "INDIRECT", "reported_dimension": "location contributes to revised subscales; self-location is not a standalone subscale"}
       },
       "constructs": ["ownership", "agency", "self_location"],
@@ -172,6 +174,7 @@
         "self_location": {"status": "NOT_EQUIVALENT", "reported_dimension": "VEQ Change is perceived body-schema change, not a dedicated self-location factor."}
       },
       "constructs": ["ownership", "agency"],
+      "reported_factors": ["Acceptance/Ownership", "Control/Agency", "Perceived Body-Schema Change"],
       "original_item_source": {"status": "VERIFIED", "source_ids": ["VEQ-2020-PUBMED", "VEQ-AUTHOR-SITE"], "item_count": 12, "items_per_factor": 4, "item_text": {"status": "OPEN", "reason": "Full questionnaire text is intentionally not copied into this manifest."}},
       "scoring": {"status": "VERIFIED", "source_ids": ["VEQ-AUTHOR-SITE", "VEQ-CHINESE-SIMPLIFIED-PDF"], "response_scale": "7-point agreement scale, 1 to 7", "alternate_response_scale": "0 to 6 is also permitted by the instrument instructions; retain the selected coding in data exports and do not mix score ranges.", "subscales": {"Acceptance/Ownership": "mean of 4 items", "Control/Agency": "mean of 4 items", "Change/body-schema change": "mean of 4 items"}, "note": "The three original factors are kept distinct; Change is not relabelled as self-location."},
       "language_status": {"status": "PARTIAL", "original_language": "English", "chinese_translation": {"status": "VERIFIED", "source_ids": ["VEQ-AUTHOR-SITE", "VEQ-CHINESE-SIMPLIFIED-PDF"], "evidence": "The author-maintained VEQ download page links a Simplified Chinese PDF containing the translated instrument and scoring instructions; this establishes availability, not Chinese psychometric validation."}, "chinese_norms": {"status": "OPEN", "reason": "The accessed sources do not report Chinese-language psychometric validation or norms."}},
@@ -188,6 +191,7 @@
       "evidence_class": "clinical feasibility/use example; not instrument validation",
       "population": {"status": "VERIFIED", "n": 16, "cohort": "subacute and chronic post-stroke patients", "female": 4, "mean_age_years": 62, "sd_age_years": 9},
       "instrument_use": {"status": "VERIFIED", "measure": "2018 AEQ subset", "item_count": 6, "language": "Italian", "response_scale": "7-point Likert, -3 to +3", "scoring": {"ownership": "Q1 - Q2 - Q3", "agency": "Q4 + Q5 - Q6"}},
+      "instrument_use_permission": {"status": "OPEN", "reason": "The article's CC BY licence establishes article reuse terms, not separate questionnaire-use or adaptation permission."},
       "interpretation_limit": "A feasibility study using an adapted subset does not validate the full AEQ, establish Chinese norms, or establish clinical efficacy of Neuralife software. No clinical-validity claim is made."
     },
     {

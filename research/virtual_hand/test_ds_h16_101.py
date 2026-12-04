@@ -368,6 +368,9 @@ class SourceBackedTargetTests(unittest.TestCase):
         aeq21 = next(card for card in manifest["cards"]
                      if card["instrument_id"] == "AEQ-2021-REVISED")
         self.assertEqual(aeq21["construct_mapping"]["agency"]["status"], "INDIRECT")
+        agency = aeq21["construct_mapping"]["agency"]["reported_dimension"]
+        self.assertIn("R3 + R13", agency)
+        self.assertNotIn("contribute to Response", agency)
         self.assertEqual(aeq21["construct_mapping"]["self_location"]["status"], "INDIRECT")
 
     def test_aeq_2021_scoring_and_reliability_are_source_backed(self):
@@ -389,6 +392,9 @@ class SourceBackedTargetTests(unittest.TestCase):
         self.assertEqual(veq["scoring"]["alternate_response_scale"],
                          "0 to 6 is also permitted by the instrument instructions; retain the selected coding in data exports and do not mix score ranges.")
         self.assertNotIn("self_location", veq["constructs"])
+        self.assertEqual(veq["reported_factors"],
+                         ["Acceptance/Ownership", "Control/Agency",
+                          "Perceived Body-Schema Change"])
         self.assertEqual(veq["construct_mapping"]["self_location"]["status"],
                          "NOT_EQUIVALENT")
 
@@ -415,6 +421,12 @@ class SourceBackedTargetTests(unittest.TestCase):
         evidence = manifest["clinical_evidence"][0]
         self.assertEqual(evidence["population"]["n"], 16)
         self.assertIn("not instrument validation", evidence["evidence_class"])
+        clinical_source = next(source for source in manifest["sources"]
+                               if source["source_id"] == "AEQ-CLINICAL-2022-PMC")
+        self.assertIn("CC BY 4.0", clinical_source["article_license"])
+        self.assertEqual(clinical_source["license_url"],
+                         "https://creativecommons.org/licenses/by/4.0/")
+        self.assertEqual(evidence["instrument_use_permission"]["status"], "OPEN")
         self.assertFalse(manifest["clinical_validity_claimed"])
 
     def test_chinese_rehabilitation_use_is_not_mislabeled_as_chinese_validation(self):

@@ -4,9 +4,11 @@
   "owner": "deepseek",
   "author": "codex/current-session",
   "worktree_branch": "agent/deepseek-h16-101-r19",
-  "implementation_commit": "64e81cd35950021dc685cd9fcdce30e4cb342e7c",
-  "blackboard_state_observed": "PAUSED",
-  "blackboard_task_version_observed": 12,
+  "implementation_commit": "6d31995634e82b859cadf80543ec36d8afa796f2",
+  "blackboard_state_observed": "READY",
+  "blackboard_task_version_observed": 15,
+  "independent_source_review": "evidence/DS-H16-101-luna-review.md",
+  "review_route_receipt": "gpt-5.6-luna/max was requested; delegated session ID was not exposed, so authenticated route remains unverified",
   "tests": {
     "command": "python -B -X dev -W error::ResourceWarning -m unittest research.virtual_hand.test_ds_h16_101 -v",
     "exit_code": 0,
@@ -17,14 +19,14 @@
   "deterministic_export": {
     "command": "python -B research/virtual_hand/ds_h16_101.py --json --out research/virtual_hand/results/DS-H16-101.json --quiet",
     "result_path": "research/virtual_hand/results/DS-H16-101.json",
-    "result_sha256": "D9A35CB0FB4B6E468B87F12FC0ECC0FD3ED74BEC810AEAC912C7E01A388BBF4D",
+    "result_sha256": "A1CD9EB8CEA6C3AEED64ED36E66106CD5196FFDB352AA9C85DD3E6B2F4F5550F",
     "source_manifest_path": "research/virtual_hand/results/DS-H16-101-sources.json",
-    "source_manifest_sha256": "B6C08FD905B395F91EF96AE02D99CDA8B40A55955F61D56CA3C62E6167436096"
+    "source_manifest_sha256": "3E6807C491D105F9C54CD10739BC657A7B4EB75B984FF81718881ADD7FF1BB2E"
   },
   "coverage": {
     "instrument_cards": 4,
     "source_records": 9,
-    "open_fields": 23,
+    "open_fields": 24,
     "evidence_supplementation_complete": true,
     "full_instrument_reproduced": false,
     "clinical_validity_claimed": false,
