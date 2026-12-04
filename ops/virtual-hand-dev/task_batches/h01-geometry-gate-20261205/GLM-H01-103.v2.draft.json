@@ -10,13 +10,13 @@
   "planning_status": "FROZEN_REWORK_WITH_INDEPENDENT_ACCEPTANCE",
   "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
   "problem": "Repair real Elena finger skin stretch and palm-wrist seam without rewarding global translation, uniform shrink or normal finger flexion as geometry improvement.",
-  "current_code": "Isolated clean agent/glm-h01-103@815d81da78013a3d1d50a803a6497279200a7800: CorrectRealStretchOnMesh moves child-weighted vertices; current SegmentSpanRms is insensitive to uniform translation of the child cloud; targeted 16/16 does not establish visual repair.",
+  "current_code": "Isolated clean agent/glm-h01-103@5c671e8: candidate-owned defect-free BakeMesh reference and vertex RMS improved about 11.3%, but no reviewer-frozen oracle, world-coordinate metric, left/seam/non-target measures or global-shrink negative control. Receipt still labels the old frozen-edge metric; targeted 19/19 does not establish repair.",
   "dependencies": [
     "GLM-H01-102 ACCEPTED"
   ],
   "raw_planning_dependencies": "GLM-H01-102",
   "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h01-103",
-  "git_baseline": "agent/glm-h01-103@815d81da78013a3d1d50a803a6497279200a7800; worktree clean at 2026-12-05 05:21 +08",
+  "git_baseline": "agent/glm-h01-103@5c671e8; worktree clean at 2026-12-05 07:20 +08",
   "targets": {
     "files": [
       "Assets/VirtualHand/Scripts/H01/glm-h01-103.cs",
@@ -80,7 +80,7 @@
     ]
   },
   "steps": [
-    "Preserve 815d81d and previous receipts; freeze independent reference/vertex masks before changing the corrector.",
+    "Preserve 815d81d, ae80142 and 5c671e8 with previous receipts; freeze independent reference/vertex masks before changing the corrector.",
     "Demonstrate the frozen oracle fails a disabled corrector under injected defect and a globally shrunken mesh; retain rigid transform and mixed-weight regressions.",
     "Implement smallest task-owned correction; do not mutate source Elena assets or acceptance reference.",
     "Run exact EditMode filter, capture four poses for both sides where available, record all negative controls and affected/non-target metrics.",

@@ -1,0 +1,157 @@
+{
+  "id": "GLM-H01-103",
+  "parent_task_id": "NONE",
+  "h_module": "H01",
+  "phase": "LONG-TERM-V112-103",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "FROZEN_REWORK_WITH_INDEPENDENT_ACCEPTANCE",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "Repair real Elena finger skin stretch and palm-wrist seam without rewarding global translation, uniform shrink or normal finger flexion as geometry improvement.",
+  "current_code": "Isolated clean agent/glm-h01-103@5c671e8: candidate-owned defect-free BakeMesh reference and vertex RMS improved about 11.3%, but no reviewer-frozen oracle, world-coordinate metric, left/seam/non-target measures or global-shrink negative control. Receipt still labels the old frozen-edge metric; targeted 19/19 does not establish repair.",
+  "dependencies": [
+    "GLM-H01-102 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H01-102",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h01-103",
+  "git_baseline": "agent/glm-h01-103@5c671e8; worktree clean at 2026-12-05 07:20 +08",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/H01/glm-h01-103.cs",
+      "Assets/VirtualHand/Scripts/H01/GLMH01103StretchPreviewTool.cs",
+      "Assets/VirtualHand/Tests/Editor/glm-h01-103Tests.cs",
+      "Assets/VirtualHand/Tests/Editor/GLMH01103StretchPreviewToolTests.cs",
+      "evidence/GLM-H01-103/*"
+    ],
+    "classes": [
+      "GLMH01103SkinReadback",
+      "GLMH01103StretchPreviewTool",
+      "GLMH01103RealSkinReadbackTests",
+      "GLMH01103StretchPreviewToolTests"
+    ],
+    "functions": [
+      "CorrectRealStretchOnMesh",
+      "SegmentSpanRms (candidate diagnostic only; not acceptance oracle)",
+      "BakeMesh-based before/after capture"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Reviewer-frozen reference mesh, vertex correspondence, target/non-target masks and test fixture; GLM must consume, not redefine, the acceptance oracle.",
+      "Two distinct overstretch defects, global-shrink and disabled-corrector counterexamples with preserved prior regression coverage."
+    ],
+    "modify": [
+      "Task-owned H01 runtime/editor correction and targeted tests only; no public Host/Router/Driver changes."
+    ],
+    "preserve": [
+      "Original defected and corrected PNG/JSON receipts at previous SHAs; left/right Elena assets, skin weights and bindposes are never overwritten."
+    ]
+  },
+  "algorithm": {
+    "method": "Correct the affected rendered skin under an authored bone displacement; compare real baked meshes against a frozen independent reference in one coordinate frame.",
+    "rationale": "The old max-min child-bound span is translation invariant and cannot alone validate a translation-based repair. The evaluator must be independent of the correction formula."
+  },
+  "io": {
+    "inputs": [
+      "Real Elena L/R prefab with frozen GUID and renderer/mesh identity",
+      "Frozen rest and injected-defect geometry, named bone segments and vertex masks",
+      "Four poses: rest, flexion, opposition and grasp; rigid and nonuniform-scale controls"
+    ],
+    "outputs": [
+      "Corresponding pre/post BakeMesh vertices and topology with explicit local/world transform",
+      "Per-region vertex RMS/P95, local edge/triangle strain, self-intersection and seam errors",
+      "Raw before/after PNG, JSON receipt, SHA256 and exact test command/exit code"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "neuralife.virtual-hand.joint-frame/1.0.0 or an explicitly versioned adapter"
+    ],
+    "units": [
+      "SI units/radians unless the inspected provider contract explicitly states and converts otherwise"
+    ],
+    "provenance": [
+      "raw measurement, device estimate, inference, prediction, mirror, preset, assistance and final output remain distinct"
+    ],
+    "permissions": [
+      "no new hardware, dataset, asset or human use without license/access/authorization evidence"
+    ]
+  },
+  "steps": [
+    "Preserve 815d81d, ae80142 and 5c671e8 with previous receipts; freeze independent reference/vertex masks before changing the corrector.",
+    "Demonstrate the frozen oracle fails a disabled corrector under injected defect and a globally shrunken mesh; retain rigid transform and mixed-weight regressions.",
+    "Implement smallest task-owned correction; do not mutate source Elena assets or acceptance reference.",
+    "Run exact EditMode filter, capture four poses for both sides where available, record all negative controls and affected/non-target metrics.",
+    "Submit one clean isolated commit and REVIEW_PENDING; Codex performs separate acceptance rerun."
+  ],
+  "edge_cases": [
+    "No defect yields zero modification but is not the disabled-corrector counterexample",
+    "Two concurrent overstretches and mixed bone weights do not create double displacement",
+    "Rigid world transform and nonuniform scale preserve world-metric semantics",
+    "Correction must not distort ring finger, palm or wrist seam"
+  ],
+  "experiments": [
+    "Same-pose and same-topology before/after on real Elena mesh against reviewer-frozen rest reference",
+    "Ablate corrector under injected defect and replace it with global shrink; both must fail",
+    "Compare left and right sides; missing side or seam evidence remains explicitly OPEN"
+  ],
+  "tests": {
+    "unit": [
+      "Frozen evaluator rejects no-op corrector under a real injected defect",
+      "Frozen evaluator rejects global shrink and passes rigid/nonuniform coordinate invariance",
+      "Mixed weights, two defects and non-target vertices have explicit bounds"
+    ],
+    "integration": [
+      "Real Elena SkinnedMeshRenderer BakeMesh before/after, same pose and vertex IDs, 16 existing tests plus added counterexamples",
+      "No public Host/Router/Driver or asset edits"
+    ],
+    "visual": [
+      "Four pose before/after PNG pairs per evaluated side with hashes and visible contact/seam crop",
+      "Visuals support but never replace numeric evaluator"
+    ]
+  },
+  "metrics": [
+    "Affected-region corresponding vertex error RMS/P95 in world metres relative to frozen defect-free reference",
+    "Local edge-length and triangle-area strain relative to frozen reference, not to solver output",
+    "Self-intersection count and palm-wrist seam gap in metres",
+    "Non-target vertex displacement/strain and signed contact-surface movement",
+    "Per-pose thresholds and normal flexion baseline frozen before repair"
+  ],
+  "reproduce_commands": [
+    "D:/SoftwareManagement/Unity/2022.3.62f3c1/Editor/Unity.exe -batchmode -projectPath C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h01-103 -runTests -testPlatform EditMode -testFilter \"Neuralife.VirtualHand.Tests.GLMH01103RuntimeTests|Neuralife.VirtualHand.Tests.GLMH01103RealSkinReadbackTests|Neuralife.VirtualHand.Tests.GLMH01103StretchPreviewToolTests\" -testResults evidence/targeted.xml -logFile evidence/targeted.log",
+    "Independent reviewer reruns frozen geometry oracle and checks receipt SHA256 and clean Git HEAD"
+  ],
+  "artifacts": [
+    "evidence/GLM-H01-103-test-report.md",
+    "evidence/GLM-H01-103/stretch-preview-receipt.json",
+    "evidence/GLM-H01-103/*-before.png and *-after.png",
+    "Reviewer-owned immutable geometry oracle and reference hash recorded separately"
+  ],
+  "deliverables": [
+    "Task-owned corrected mesh implementation and all prior regressions restored",
+    "Frozen-independent quantitative comparison and negative controls on real Elena mesh",
+    "Clean commit SHA, Unity exit code, XML and hashes; remaining left/wrist scope explicitly tracked if incomplete"
+  ],
+  "acceptance": [
+    "Disabled corrector under injected defect and global shrink both fail independent geometry gate",
+    "Affected-region vertex/edge/surface metrics improve in every required pose without non-target, wrist seam or self-intersection regression",
+    "Two defects, mixed weights, rigid transform and nonuniform-scale cases pass; tests include left/right or explicit scoped remainder",
+    "Codex independently verifies clean SHA, exact filter, raw evidence and actual geometry; passing candidate-owned metric alone is insufficient"
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "CODEX-H01-110 and Anatomical Hand Control integration only after independent H01 geometry acceptance"
+  ],
+  "rollback": [
+    "revert the isolated local commit; do not reset, delete user files, or rewrite accepted history"
+  ],
+  "forbidden_scope": [
+    "No push/merge, dependency installation, Unity upgrade or changes to formal production Host/Router/Driver",
+    "No overwriting original Elena prefab/mesh/bindpose or reviewer-frozen reference/acceptance oracle",
+    "No real-device, human or clinical claim from software geometry"
+  ]
+}
