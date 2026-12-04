@@ -2,7 +2,7 @@
 """Offline wrist/forearm quaternion reference for DS-H06-110.
 
 The module consumes the spatial wrist pose carried by R20
-``AuthorizedHandInputFrame`` and an optional separately timestamped forearm
+``AuthorizedHandInputFrame`` and an optional identity-aligned forearm
 orientation. It reuses the quaternion primitives in ``reference_kinematics``;
 it adds no Unity driver, IK solver, source authority, or control mapping.
 """
@@ -24,7 +24,7 @@ if str(_HERE) not in sys.path:
 
 import reference_kinematics as rk  # noqa: E402
 
-SCHEMA_VERSION = "neuralife.wrist-forearm-reference/1.0.0"
+SCHEMA_VERSION = "neuralife.wrist-forearm-reference/1.1.0"
 R20_AUTHORIZED_FRAME_SOURCE = "UnityGame-for-BCI/Assets/VirtualHand/Scripts/Runtime/Input/HandInputRouter.cs"
 UPPER_LIMB_COMPOSITION_SOURCE = "UnityGame-for-BCI/Assets/VirtualHand/Scripts/Runtime/UpperLimbCore/UpperLimbKinematics.cs"
 SIDE_SIGN = {"Left": -1.0, "Right": 1.0}
@@ -291,6 +291,75 @@ def _metadata(frame: Mapping) -> Dict:
             "source_epoch": epoch, "revision": revision, "timestamp_s": timestamp}
 
 
+def _aligned_forearm_metadata(reference: Mapping, wrist_meta: Mapping,
+                              alignment_tolerance_s: float) -> Dict:
+    """Validate the forearm sample belongs to the same wrist-frame identity.
+
+    Timestamp proximity alone is insufficient across source switches or epoch
+    resets. A separate tracker must first be explicitly mapped into the same
+    source identity and tracking-origin frame before this reference combines it.
+    """
+    raw_side = _frame_value(reference, "side", "Side", required=False)
+    if raw_side is None:
+        raise WristRefusal("MISSING_FOREARM_METADATA", "forearm reference requires side")
+    if isinstance(raw_side, bool):
+        raise WristRefusal("INVALID_FOREARM_SIDE", "boolean is not a hand side")
+    if raw_side == 1:
+        raw_side = "Left"
+    elif raw_side == 2:
+        raw_side = "Right"
+    if raw_side not in SIDE_SIGN:
+        raise WristRefusal("INVALID_FOREARM_SIDE", "forearm side must be Left or Right")
+    if raw_side != wrist_meta["side"]:
+        raise WristRefusal("FOREARM_SIDE_MISMATCH", "forearm and wrist sides differ")
+
+    source_value = _frame_value(reference, "source", "Source", required=False)
+    if source_value is None:
+        raise WristRefusal("MISSING_FOREARM_METADATA", "forearm reference requires source")
+    source = _source_tag(source_value)
+    if source != wrist_meta["source_tag"]:
+        raise WristRefusal("FOREARM_SOURCE_MISMATCH", "forearm and wrist source tags differ")
+
+    source_id = _frame_value(reference, "source_id", "SourceId", required=False)
+    if not isinstance(source_id, str) or not source_id.strip():
+        raise WristRefusal("MISSING_FOREARM_METADATA", "forearm reference requires non-empty source_id")
+    if source_id != wrist_meta["source_id"]:
+        raise WristRefusal("FOREARM_SOURCE_ID_MISMATCH", "forearm and wrist source IDs differ")
+
+    epoch = _frame_value(reference, "epoch", "Epoch", required=False)
+    if isinstance(epoch, bool) or not isinstance(epoch, int) or epoch < 0:
+        raise WristRefusal("INVALID_FOREARM_EPOCH", "forearm Epoch must be a non-negative integer")
+    if epoch != wrist_meta["source_epoch"]:
+        raise WristRefusal("FOREARM_EPOCH_MISMATCH", "forearm and wrist epochs differ")
+
+    revision = _frame_value(reference, "revision", "Revision", required=False)
+    if isinstance(revision, bool) or not isinstance(revision, int) or revision < 0:
+        raise WristRefusal("INVALID_FOREARM_REVISION", "forearm Revision must be a non-negative integer")
+    if revision != wrist_meta["revision"]:
+        raise WristRefusal("FOREARM_REVISION_MISMATCH", "forearm and wrist revisions differ")
+
+    timestamp_value = _frame_value(reference, "timestamp_s", "TimestampS", required=False)
+    if timestamp_value is None:
+        raise WristRefusal("MISSING_FOREARM_METADATA", "forearm reference requires timestamp_s")
+    timestamp = _finite_float(timestamp_value, "forearm_reference.timestamp_s")
+    time_error = abs(timestamp - wrist_meta["timestamp_s"])
+    if time_error > alignment_tolerance_s:
+        raise WristRefusal(
+            "FOREARM_TIME_MISMATCH",
+            "forearm/wrist differ by {:.9g} s (limit {:.9g} s)".format(
+                time_error, alignment_tolerance_s),
+        )
+    return {
+        "side": raw_side,
+        "source_tag": source,
+        "source_id": source_id,
+        "source_epoch": epoch,
+        "revision": revision,
+        "timestamp_s": timestamp,
+        "time_error_s": time_error,
+    }
+
+
 class WristForearmReference:
     """Pure two-sided orientation decomposition; one result per input frame."""
 
@@ -351,13 +420,13 @@ class WristForearmReference:
         forearm_present = forearm_reference is not None
         if forearm_present:
             if not isinstance(forearm_reference, Mapping):
-                raise WristRefusal("INVALID_FOREARM_REFERENCE", "forearm_reference must include rotation_xyzw and timestamp_s")
-            forearm_time = _finite_float(forearm_reference.get("timestamp_s"), "forearm_reference.timestamp_s")
-            time_error = abs(forearm_time - meta["timestamp_s"])
-            if time_error > self.forearm_alignment_tolerance_s:
-                raise WristRefusal("FOREARM_TIME_MISMATCH", "forearm/wrist differ by {:.9g} s (limit {:.9g} s)".format(time_error, self.forearm_alignment_tolerance_s))
-            forearm_rotation = _quaternion(forearm_reference.get("rotation_xyzw"), "forearm_reference.rotation_xyzw")
-            forearm_source = _source_tag(forearm_reference.get("source", meta["source_tag"]))
+                raise WristRefusal("INVALID_FOREARM_REFERENCE", "forearm_reference must be a field mapping")
+            forearm_meta = _aligned_forearm_metadata(
+                forearm_reference, meta, self.forearm_alignment_tolerance_s)
+            forearm_rotation_value = _frame_value(
+                forearm_reference, "rotation_xyzw", "RotationXyzw")
+            forearm_rotation = _quaternion(forearm_rotation_value, "forearm_reference.rotation_xyzw")
+            forearm_source = forearm_meta["source_tag"]
             forearm_delta = _multiply(_inverse(neutral_forearm), forearm_rotation)
             forearm_swing, forearm_twist, forearm_roundtrip = _swing_twist_wxyz(
                 forearm_delta, calibration.forearm_long_axis_local, "forearm_delta")
@@ -367,7 +436,8 @@ class WristForearmReference:
             wrist_delta = _multiply(_inverse(neutral_relative), current_relative)
             forearm_residual_source = "FOREARM_REFERENCE_INPUT"
             forearm_observability = "INPUT_ORIENTATION_AVAILABLE"
-            aligned_forearm_time = forearm_time
+            aligned_forearm_time = forearm_meta["timestamp_s"]
+            forearm_time_error = forearm_meta["time_error_s"]
         else:
             # The public R20 frame contains HasWrist/WristRotation but no
             # forearm transform. Estimate a forearm-twist component from wrist
@@ -384,6 +454,8 @@ class WristForearmReference:
             forearm_residual_source = "SOFTWARE_REFERENCE_ESTIMATE"
             forearm_observability = "NOT_OBSERVED_FROM_AUTHORIZED_HAND_INPUT_FRAME"
             aligned_forearm_time = None
+            forearm_meta = None
+            forearm_time_error = None
 
         # Existing Unity FK composes wrist motion as qFlex * qDeviation.
         # With calibrated orthogonal local axes, extracting the rightmost
@@ -442,7 +514,12 @@ class WristForearmReference:
             "forearm_reference": {
                 "present": forearm_present,
                 "source_tag": forearm_source,
+                "source_id": forearm_meta["source_id"] if forearm_meta else None,
+                "source_epoch": forearm_meta["source_epoch"] if forearm_meta else None,
+                "revision": forearm_meta["revision"] if forearm_meta else None,
+                "side": forearm_meta["side"] if forearm_meta else None,
                 "timestamp_s": aligned_forearm_time,
+                "alignment_error_s": forearm_time_error,
                 "alignment_tolerance_s": self.forearm_alignment_tolerance_s,
                 "observability": forearm_observability,
                 "pronation_provenance": forearm_residual_source,
@@ -506,6 +583,19 @@ def _sample_frame(side: str, source: str, sample_id: str, timestamp_s: float,
     }
 
 
+def _forearm_reference_for_frame(frame: Mapping, rotation_xyzw: Sequence[float]) -> Dict:
+    """Build an explicitly identity-aligned forearm sample for software fixtures."""
+    return {
+        "rotation_xyzw": tuple(rotation_xyzw),
+        "side": frame["side"],
+        "source": frame["source"],
+        "source_id": frame["source_id"],
+        "epoch": frame["epoch"],
+        "revision": frame["revision"],
+        "timestamp_s": frame["timestamp_s"],
+    }
+
+
 def generate_reference() -> Dict:
     oracle = WristForearmReference.laboratory_default()
     samples = []
@@ -525,8 +615,8 @@ def generate_reference() -> Dict:
             wrist_q, forearm_q = _quaternion_for_angles(calibration, pronation, flexion, deviation)
             frame = _sample_frame(side, "REPLAY", name, float(index), wrist_q,
                                   epoch=1, revision=index + 1)
-            result = oracle.analyze(frame, {"rotation_xyzw": _to_xyzw(forearm_q),
-                                            "timestamp_s": float(index), "source": "REPLAY"})
+            result = oracle.analyze(
+                frame, _forearm_reference_for_frame(frame, _to_xyzw(forearm_q)))
             result["sample_id"] = name
             result["expected_components_rad"] = {
                 "forearm_pronation": pronation,
@@ -548,8 +638,8 @@ def generate_reference() -> Dict:
             sample_time = 5.0 + step * 0.25
             frame = _sample_frame(side, "REPLAY", "continuous_combined", sample_time,
                                   wrist_q, epoch=2, revision=step + 1)
-            result = oracle.analyze(frame, {"rotation_xyzw": _to_xyzw(forearm_q),
-                                            "timestamp_s": sample_time, "source": "REPLAY"})
+            result = oracle.analyze(
+                frame, _forearm_reference_for_frame(frame, _to_xyzw(forearm_q)))
             result["sample_id"] = "continuous_combined_{:02d}".format(step)
             result["trajectory_id"] = "{}-combined-0-to-target".format(side.lower())
             result["trajectory_alpha"] = alpha
@@ -575,8 +665,8 @@ def generate_reference() -> Dict:
             calibration, math.radians(5.0), math.radians(3.0), math.radians(-2.0))
         switched_frame = _sample_frame(side, "INFERENCE", "source_switch", 11.0,
                                        switch_q, epoch=4, revision=1)
-        switched = oracle.analyze(switched_frame, {"rotation_xyzw": _to_xyzw(switch_f),
-                                                   "timestamp_s": 11.0, "source": "INFERENCE"})
+        switched = oracle.analyze(
+            switched_frame, _forearm_reference_for_frame(switched_frame, _to_xyzw(switch_f)))
         switched["sample_id"] = "source_switch"
         switched["previous_source_tag"] = "MANUAL"
         switched["previous_epoch"] = 3
@@ -595,8 +685,8 @@ def generate_reference() -> Dict:
         oracle.reset_neutral(side, _to_xyzw(reset_forearm), _to_xyzw(reset_wrist))
         reset_frame = _sample_frame(side, "REPLAY", "neutral_reset", 30.0,
                                     reset_wrist, epoch=5, revision=1)
-        reset_result = oracle.analyze(reset_frame, {"rotation_xyzw": _to_xyzw(reset_forearm),
-                                                    "timestamp_s": 30.0, "source": "REPLAY"})
+        reset_result = oracle.analyze(
+            reset_frame, _forearm_reference_for_frame(reset_frame, _to_xyzw(reset_forearm)))
         reset_result["sample_id"] = "neutral_reset_roundtrip"
         samples.append(reset_result)
 

@@ -19,8 +19,7 @@ class WristForearmReferenceTests(unittest.TestCase):
             calibration, pronation, flexion, deviation)
         frame = wf._sample_frame(side, source, "fixture", timestamp, wrist_wxyz,
                                  epoch=epoch, revision=revision)
-        forearm = {"rotation_xyzw": wf._to_xyzw(forearm_wxyz),
-                   "timestamp_s": timestamp, "source": source}
+        forearm = wf._forearm_reference_for_frame(frame, wf._to_xyzw(forearm_wxyz))
         return frame, forearm
 
     def test_both_sides_compose_decompose_three_anatomical_components(self):
@@ -33,6 +32,9 @@ class WristForearmReferenceTests(unittest.TestCase):
                 flexion=values["wrist_flexion"], deviation=values["wrist_deviation"])
             result = self.oracle.analyze(frame, forearm)
             self.assertEqual(result["status"], "VALID")
+            self.assertEqual(result["forearm_reference"]["source_id"], frame["source_id"])
+            self.assertEqual(result["forearm_reference"]["source_epoch"], frame["epoch"])
+            self.assertEqual(result["forearm_reference"]["revision"], frame["revision"])
             for name, expected in values.items():
                 self.assertAlmostEqual(result["components_rad"][name], expected, places=12)
             self.assertLessEqual(result["residual_angles_rad"]["spatial_composition"], 1e-6)
@@ -88,6 +90,30 @@ class WristForearmReferenceTests(unittest.TestCase):
             self.oracle.analyze(frame, forearm)
         self.assertEqual(caught.exception.code, "FOREARM_TIME_MISMATCH")
 
+    def test_forearm_identity_mismatches_refuse_even_when_timestamp_matches(self):
+        frame, forearm = self._frame_for("Left", pronation=0.1)
+        cases = (
+            ("side", "Right", "FOREARM_SIDE_MISMATCH"),
+            ("source", "DEVICE", "FOREARM_SOURCE_MISMATCH"),
+            ("source_id", "another-stream", "FOREARM_SOURCE_ID_MISMATCH"),
+            ("epoch", frame["epoch"] + 1, "FOREARM_EPOCH_MISMATCH"),
+            ("revision", frame["revision"] + 1, "FOREARM_REVISION_MISMATCH"),
+        )
+        for field, value, expected_code in cases:
+            with self.subTest(field=field):
+                mismatched = dict(forearm)
+                mismatched[field] = value
+                with self.assertRaises(wf.WristRefusal) as caught:
+                    self.oracle.analyze(frame, mismatched)
+                self.assertEqual(caught.exception.code, expected_code)
+
+    def test_forearm_identity_is_required(self):
+        frame, forearm = self._frame_for("Right", pronation=0.1)
+        del forearm["source_id"]
+        with self.assertRaises(wf.WristRefusal) as caught:
+            self.oracle.analyze(frame, forearm)
+        self.assertEqual(caught.exception.code, "MISSING_FOREARM_METADATA")
+
     def test_zero_quaternion_and_nonfinite_frame_are_refused(self):
         frame, forearm = self._frame_for("Left")
         frame["wrist_rotation_xyzw"] = (0.0, 0.0, 0.0, 0.0)
@@ -113,8 +139,8 @@ class WristForearmReferenceTests(unittest.TestCase):
         cal = oracle.calibrations["Left"]
         wrist_q, forearm_q = wf._quaternion_for_angles(cal, 0.0, 0.2, 0.0)
         frame = wf._sample_frame("Left", "REPLAY", "limit", 0.0, wrist_q)
-        result = oracle.analyze(frame, {"rotation_xyzw": wf._to_xyzw(forearm_q),
-                                        "timestamp_s": 0.0, "source": "REPLAY"})
+        result = oracle.analyze(
+            frame, wf._forearm_reference_for_frame(frame, wf._to_xyzw(forearm_q)))
         self.assertEqual(result["status"], "REFUSED")
         self.assertEqual(result["invalid_reason"], "JOINT_LIMIT_EXCEEDED")
         self.assertAlmostEqual(result["components_rad"]["wrist_flexion"], 0.2, places=12)
@@ -136,8 +162,8 @@ class WristForearmReferenceTests(unittest.TestCase):
                                             left_cal.neutral_wrist_rotation_wxyz))
         self.oracle.reset_neutral("Left", wf._to_xyzw(reset_f), wf._to_xyzw(reset_w))
         left = wf._sample_frame("Left", "INFERENCE", "switch", 3.0, reset_w, epoch=4, revision=1)
-        left_result = self.oracle.analyze(left, {"rotation_xyzw": wf._to_xyzw(reset_f),
-                                                 "timestamp_s": 3.0, "source": "INFERENCE"})
+        left_result = self.oracle.analyze(
+            left, wf._forearm_reference_for_frame(left, wf._to_xyzw(reset_f)))
         self.assertEqual(left_result["source_tag"], "INFERENCE")
         self.assertEqual(left_result["source_epoch"], 4)
         for value in left_result["components_rad"].values():
