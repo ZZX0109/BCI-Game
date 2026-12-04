@@ -1,5 +1,18 @@
 # 当前持续执行队列
 
+## 2026-12-04 17:04 专项协调快照（Blackboard v2346）
+
+下文 v2139 队列保留为历史快照，不能当作当前任务状态。当前以 canonical `blackboard.md` 和 `blackboardctl.py status` 为准；专项归口、依赖、固定工作区和执行指令见 `task_batches/specialty-labs-20261204/coordination.md`。
+
+| 类型 | 当前 ID | 说明 |
+| --- | --- | --- |
+| A Dexterous Input Lab | GLM-H12-103 REVIEW_PENDING | GLM-02 原会话候选待 Codex 独立验收；H12-106/105/104 BLOCKED，H12-020/022 TODO，暂无新的 A READY。 |
+| B Anatomical Hand Control | GLM-H02-102 IN_PROGRESS | GLM-01 原会话已领取；GLM-H15-102 READY 是后续任务，不得同时领取第二主任务。 |
+| 其他 GLM | GLM-H08-110 IN_PROGRESS；GLM-H17-111 READY | GLM-03 的按压任务保持原归口；H17-111 不属于两个专项。 |
+| Luna | DS-H02-110、DS-H06-110、DS-H09-110、DS-H11-110、DS-H16-101 READY | 保持原 executor_role=luna；专项 B 只消费 H02/H06 经审核的参考成果。 |
+
+合计 READY 7、IN_PROGRESS 2。当前 formal scheduler 为 SAFE_STOP；READY 表示计划资格，不表示新的模型调用或周期授权。固定 ZCode 会话的准确 session ID/模型路由须由执行回执补证。
+
 Blackboard v2139（2026-12-04 09:32 +08）：237 项，ACCEPTED 144、READY 7、REWORK 7、REVIEW_PENDING 2、IN_PROGRESS 3、TODO 54。7 项 READY 均满足已验收依赖，独立工作区均存在且干净。READY 表示可领取，不表示模型已执行。正式周期 SAFE_STOP，截止 2026-12-03 10:51:17 +08；本队列不自动启动模型或延长预算。
 
 | 负责人 | 顺序 | ID | 状态 | 优先级 | 核验 |

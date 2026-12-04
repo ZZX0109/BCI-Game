@@ -1,0 +1,53 @@
+{
+  "id": "GLM-H12-020",
+  "h_module": "H12",
+  "phase": "P5-DEXTEROUS-INPUT-LAB-SCENE-AND-METRICS",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P1",
+  "problem": "The older v1 spatial keyboard controller duplicates GLM-H12-022's per-finger production consumer. Keep H12-020 as the interactive laboratory and metrics integration task, with exactly one production text consumer owned by H12-022.",
+  "current_code": "R20 a0fb647 provides the bilateral demo and accepted H12-101/102/151 candidates, while H12-103 is under review, H12-106 is blocked, and H12-022 has no accepted integrated consumer. The lab cannot claim an operational ten-finger keyboard yet.",
+  "dependencies": ["GLM-H12-022 ACCEPTED", "GLM-H12-103 ACCEPTED", "GLM-H12-106 ACCEPTED", "GLM-H12-151 ACCEPTED", "CODEX-H12-002 ACCEPTED", "CODEX-H12-003 ACCEPTED"],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH-specialties-20261204/dexterous-input-lab",
+  "git_baseline": "a0fb6473cadd44de2255b57c502783893540dea2; re-freeze exact integration SHA after H12-022/103/106 are accepted before implementation",
+  "targets": {
+    "files": ["PLANNED:Assets/VirtualHand/Experiments/DexterousInputLab/**", "PLANNED:Assets/VirtualHand/Tests/PlayMode/DexterousInputLabTests.cs", "PLANNED:evidence/GLM-H12-020/**"],
+    "classes": ["DexterousInputLabDriver"],
+    "functions": ["BindExistingConsumer", "RecordTextTrial", "ExportMetrics"]
+  },
+  "change_plan": {
+    "add": ["interactive scene and UI for free bilateral typing", "trial logging and reproducible CER/WPM/KSPC export"],
+    "modify": ["task-owned application and experiment files only; no second keyboard event-to-text consumer"],
+    "preserve": ["GLM-H12-022 as the sole production per-finger keyboard consumer", "accepted H12-101/102/151 logic", "HID, virtual-keyboard and visual-only truth separation"]
+  },
+  "algorithm": {
+    "method": "Consume the accepted H12-022 text-event stream in a user-operable lab; calculate metrics from timestamped reference and output text with explicit denominators and clock source.",
+    "rationale": "Separates the interactive product and evaluation from the shared event-to-text consumer and eliminates duplicate production responsibility."
+  },
+  "io": {
+    "inputs": ["authorized text/key events from GLM-H12-022", "declared reference text, monotonic trial clock, source labels"],
+    "outputs": ["visible free-text entry", "trial trace and CER/WPM/KSPC report", "typed error or unavailable status"]
+  },
+  "data_contract": {
+    "coordinates": ["reuse accepted keyboard-local geometry"],
+    "units": ["metres for geometry, seconds for monotonic event time"],
+    "provenance": ["virtual contact, HID truth and purely visual estimate recorded separately"],
+    "permissions": ["software-only keyboard lab; no device or clinical measurement assertion"]
+  },
+  "steps": ["freeze exact accepted dependency SHAs and file ownership", "build application scene around the existing H12-022 consumer", "allow free user-chosen text and two-hand simultaneous input", "log raw and committed key events", "calculate metrics with testable formulas", "run targeted PlayMode and submit evidence"],
+  "edge_cases": ["concurrent different keys", "same-key two-finger episodes", "held repeat", "Backspace and Shift", "tracking loss Cancel", "unknown clock or missing truth yields unavailable metrics"],
+  "experiments": ["developer-chosen unseen free text", "bilateral chord and repeat", "error and recovery trial"],
+  "tests": {
+    "unit": ["CER/WPM/KSPC known-answer formulas and missing-truth refusal"],
+    "integration": ["one H12-022 consumer and no double text commit"],
+    "visual": ["operable bilateral PlayMode scene with actual key responses"]
+  },
+  "metrics": ["CER = Levenshtein(reference, output)/max(1, reference character count), with empty-reference case explicitly unavailable", "WPM = committed character count / 5 / elapsed minutes, elapsed > 0", "KSPC = physical or virtual key activation count / committed character count, denominator zero unavailable", "zero duplicate text commits per admitted episode"],
+  "reproduce_commands": ["targeted Unity EditMode and PlayMode commands with result XML and exit code", "capture scene interaction trace and exact source SHA"],
+  "artifacts": ["lab scene", "trial trace", "metric report", "test XML"],
+  "deliverables": ["interactive Dexterous Input Lab keyboard scene and reproducible metrics", "source and evidence commit"],
+  "acceptance": ["H12-022 is the single production keyboard consumer", "user can enter unseen free text with both hands", "known-answer CER/WPM/KSPC and typed unavailable cases pass", "exact source SHA, Unity exit code and run trace recorded", "Codex independently verifies scene response and no public-file changes"],
+  "downstream_dependencies": ["CODEX-H12-004 full input acceptance", "XR spatial input integration after H13 gate"],
+  "rollback": ["revert only isolated lab files and preserve historical H12-020 v1 record"],
+  "forbidden_scope": ["no second SpatialKeyboardController or generic contact core", "no Host, Router, HandRigDriver, shared contact/grasp/physics edits", "no fabricated device or clinical evidence", "no dependency installation, Unity upgrade, push or merge", "SAFE_STOP: a planned task is not execution authorization"]
+}
