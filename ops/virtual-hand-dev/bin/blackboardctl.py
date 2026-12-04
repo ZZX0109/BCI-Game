@@ -191,6 +191,18 @@ def append_audit(record: dict[str, Any]) -> None:
         handle.write(json_compact(record) + "\n")
         handle.flush()
         os.fsync(handle.fileno())
+    if "to_version" in record and (ROOT / "boards" / "catalog.json").is_file():
+        try:
+            from render_program_boards import render
+            render(ROOT, read_board())
+        except Exception as exc:
+            # The canonical write has already committed. Keep the task result truthful
+            # and leave a repairable trace if a derived view cannot be refreshed.
+            failed = ROOT / "logs" / "audit" / "program_view_refresh_failures.jsonl"
+            failed.parent.mkdir(parents=True, exist_ok=True)
+            with failed.open("a", encoding="utf-8") as stream:
+                stream.write(json_compact({"timestamp": now(), "op_id": record.get("op_id"),
+                                          "to_version": record["to_version"], "error": str(exc)}) + "\n")
 
 
 def recover_prepared_transactions() -> list[str]:
@@ -666,8 +678,8 @@ def validate_task_spec(spec: dict[str, Any]) -> None:
         failures.append("spec_version: must be integer >= 1")
     if spec.get("owner") not in OWNER_REGION:
         failures.append("owner: must be codex, glm, or deepseek")
-    if not re.fullmatch(r"H(0[1-9]|1[0-8])", str(spec.get("h_module", ""))):
-        failures.append("h_module: must be H01..H18")
+    if not re.fullmatch(r"(?:H(0[1-9]|1[0-8])|S(0[1-9]|1[0-2])|A(0[1-9]|1[0-8])|B(0[1-9]|1[0-9]|2[01])|C(0[1-9]|1[0-8]))", str(spec.get("h_module", ""))):
+        failures.append("h_module: must be H01..H18, S01..S12, A01..A18, B01..B21, or C01..C18")
     if not re.fullmatch(r"[A-Za-z0-9_.-]+", str(spec.get("id", ""))):
         failures.append("id: use only A-Z, a-z, 0-9, dot, underscore, hyphen")
     if failures:

@@ -1,0 +1,112 @@
+{
+  "spec_version": 1,
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_AND_WORKTREE_FREEZE_REQUIRED",
+  "workdir": "PLANNED: isolated worktree to be provisioned after cycle authorization and code ownership review",
+  "git_baseline": "PLANNED: freeze an actual Git SHA before moving to READY; no worktree or model run is asserted",
+  "data_contract": {
+    "coordinates": [
+      "Declare source and target coordinate frames before consuming spatial data."
+    ],
+    "units": [
+      "Record sample time in seconds and all spatial units explicitly; reject unknown units."
+    ],
+    "provenance": [
+      "Separate synthetic, replayed, estimated and device-measured records."
+    ],
+    "permissions": [
+      "No real-device control, personal data ingestion or human experiment in this planning task."
+    ]
+  },
+  "rollback": [
+    "Revert only the eventual isolated task commit; leave H01-H18 and shared public contracts intact."
+  ],
+  "forbidden_scope": [
+    "No model execution in the expired 72-hour cycle; no real-device or human claim; no public contract edits without Codex review."
+  ],
+  "id": "CODEX-S06-001",
+  "h_module": "S06",
+  "phase": "S-M2-CROSS-PROGRAM-CONTROL-CONTRACT",
+  "owner": "codex",
+  "priority": "P0",
+  "problem": "A/B/C lack one frozen intent-to-command envelope with independent user, prediction, assistance and final authority fields.",
+  "current_code": "H14/H15 and virtual-hand control contracts exist; compatibility and ownership must be audited before any new public type is written.",
+  "dependencies": [
+    "CODEX-S01-001"
+  ],
+  "targets": {
+    "files": [
+      "PROPOSED ops/virtual-hand-dev/boards/S06_CONTROL_CONTRACT.md",
+      "PROPOSED tests/program/s06/test_envelope.py"
+    ],
+    "classes": [
+      "ControlEnvelope schema"
+    ],
+    "functions": [
+      "validate_command",
+      "map_target"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Proposed isolated implementation for S06; paths are not yet owned or created."
+    ],
+    "modify": [
+      "None until source and ownership are frozen."
+    ],
+    "preserve": [
+      "All accepted H01-H18 code, evidence and task history."
+    ]
+  },
+  "algorithm": {
+    "method": "Audit existing contracts, then version a transport-neutral envelope with explicit target class and source/authority separation; add one replayable mapping fixture.",
+    "rationale": "Provide a reproducible, source-labelled foundation without claiming device validation."
+  },
+  "io": {
+    "inputs": [
+      "Versioned source record, model prediction, optional user and assistance commands"
+    ],
+    "outputs": [
+      "Authorized target-specific command or explicit refusal plus reason and provenance"
+    ]
+  },
+  "steps": [
+    "Audit current A contract; freeze source and action vocabulary; define refusal rules; test virtual-hand and wheelchair mapping on recorded examples."
+  ],
+  "edge_cases": [
+    "Unknown target, stale epoch, lost source, authority outside [0,1], nonfinite command and incompatible units"
+  ],
+  "experiments": [
+    "Run deterministic synthetic/replay fixtures; label each input provenance and save raw outputs."
+  ],
+  "tests": {
+    "unit": [
+      "Schema validation and refusal tests"
+    ],
+    "integration": [
+      "Replay two target mappings without duplicate decoder implementation"
+    ],
+    "visual": [
+      "No UI claim; inspect a human-readable command trace"
+    ]
+  },
+  "metrics": [
+    "All rejected inputs carry reason; no assistance command is labelled measured user intent; source-to-output trace complete"
+  ],
+  "reproduce_commands": [
+    "PLANNED after source freeze: python -m unittest discover -s tests/program/s06 -v"
+  ],
+  "artifacts": [
+    "Versioned contract, dependency map, mapping fixtures and test log"
+  ],
+  "deliverables": [
+    "Versioned contract, dependency map, mapping fixtures and test log"
+  ],
+  "acceptance": [
+    "All rejected inputs carry reason; no assistance command is labelled measured user intent; source-to-output trace complete",
+    "Codex independently reviews exact commit, commands, exit codes, provenance and limitations before ACCEPTED."
+  ],
+  "downstream_dependencies": [
+    "GLM-B02-001"
+  ]
+}

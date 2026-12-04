@@ -1,0 +1,113 @@
+{
+  "spec_version": 1,
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_AND_WORKTREE_FREEZE_REQUIRED",
+  "workdir": "PLANNED: isolated worktree to be provisioned after cycle authorization and code ownership review",
+  "git_baseline": "PLANNED: freeze an actual Git SHA before moving to READY; no worktree or model run is asserted",
+  "data_contract": {
+    "coordinates": [
+      "Declare source and target coordinate frames before consuming spatial data."
+    ],
+    "units": [
+      "Record sample time in seconds and all spatial units explicitly; reject unknown units."
+    ],
+    "provenance": [
+      "Separate synthetic, replayed, estimated and device-measured records."
+    ],
+    "permissions": [
+      "No real-device control, personal data ingestion or human experiment in this planning task."
+    ]
+  },
+  "rollback": [
+    "Revert only the eventual isolated task commit; leave H01-H18 and shared public contracts intact."
+  ],
+  "forbidden_scope": [
+    "No model execution in the expired 72-hour cycle; no real-device or human claim; no public contract edits without Codex review."
+  ],
+  "id": "CODEX-C01-001",
+  "h_module": "C01",
+  "phase": "C-M1-GAZE-REPLAY-SCHEMA",
+  "owner": "codex",
+  "priority": "P0",
+  "problem": "No common provenance-preserving gaze replay schema is registered for screen and 3D gaze streams.",
+  "current_code": "C has no frozen existing implementation or fixed developer assignment; this task establishes a source audit and reference fixture only.",
+  "dependencies": [
+    "NONE: no registered upstream task; source and worktree freeze still required"
+  ],
+  "targets": {
+    "files": [
+      "PROPOSED research/gaze_lab/gaze_record.py",
+      "PROPOSED tests/program/c01/test_gaze_record.py"
+    ],
+    "classes": [
+      "GazeRecord",
+      "GazeReplaySource"
+    ],
+    "functions": [
+      "read_gaze",
+      "validate_gaze"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Proposed isolated implementation for C01; paths are not yet owned or created."
+    ],
+    "modify": [
+      "None until source and ownership are frozen."
+    ],
+    "preserve": [
+      "All accepted H01-H18 code, evidence and task history."
+    ]
+  },
+  "algorithm": {
+    "method": "Define gaze origin/direction or screen point, calibration ID, timestamp, confidence and missing-data markers; replay licensed/synthetic records.",
+    "rationale": "Provide a reproducible, source-labelled foundation without claiming device validation."
+  },
+  "io": {
+    "inputs": [
+      "Source-labelled gaze samples, camera/screen calibration metadata and licence"
+    ],
+    "outputs": [
+      "Validated replay records or explicit invalid/missing sample"
+    ]
+  },
+  "steps": [
+    "Audit candidate public gaze data and licence; freeze coordinate frames; implement reference replay; hash fixtures and reject mixed units."
+  ],
+  "edge_cases": [
+    "Blink, lost sample, confidence zero, invalid direction, unsorted timestamps and absent calibration"
+  ],
+  "experiments": [
+    "Run deterministic synthetic/replay fixtures; label each input provenance and save raw outputs."
+  ],
+  "tests": {
+    "unit": [
+      "Schema, coordinate and malformed-input tests"
+    ],
+    "integration": [
+      "Replay same input twice with identical valid/invalid events"
+    ],
+    "visual": [
+      "Plot only synthetic/replay gaze points, clearly labelled"
+    ]
+  },
+  "metrics": [
+    "Every sample has source, time, coordinate frame and calibration ID; invalid samples never become target selection"
+  ],
+  "reproduce_commands": [
+    "PLANNED after source freeze: python -m unittest discover -s tests/program/c01 -v"
+  ],
+  "artifacts": [
+    "Gaze schema, fixture, licence table and test log"
+  ],
+  "deliverables": [
+    "Gaze schema, fixture, licence table and test log"
+  ],
+  "acceptance": [
+    "Every sample has source, time, coordinate frame and calibration ID; invalid samples never become target selection",
+    "Codex independently reviews exact commit, commands, exit codes, provenance and limitations before ACCEPTED."
+  ],
+  "downstream_dependencies": [
+    "CODEX-C02-001"
+  ]
+}

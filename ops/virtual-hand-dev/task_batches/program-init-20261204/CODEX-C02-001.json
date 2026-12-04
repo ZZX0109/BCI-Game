@@ -1,0 +1,112 @@
+{
+  "spec_version": 1,
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_AND_WORKTREE_FREEZE_REQUIRED",
+  "workdir": "PLANNED: isolated worktree to be provisioned after cycle authorization and code ownership review",
+  "git_baseline": "PLANNED: freeze an actual Git SHA before moving to READY; no worktree or model run is asserted",
+  "data_contract": {
+    "coordinates": [
+      "Declare source and target coordinate frames before consuming spatial data."
+    ],
+    "units": [
+      "Record sample time in seconds and all spatial units explicitly; reject unknown units."
+    ],
+    "provenance": [
+      "Separate synthetic, replayed, estimated and device-measured records."
+    ],
+    "permissions": [
+      "No real-device control, personal data ingestion or human experiment in this planning task."
+    ]
+  },
+  "rollback": [
+    "Revert only the eventual isolated task commit; leave H01-H18 and shared public contracts intact."
+  ],
+  "forbidden_scope": [
+    "No model execution in the expired 72-hour cycle; no real-device or human claim; no public contract edits without Codex review."
+  ],
+  "id": "CODEX-C02-001",
+  "h_module": "C02",
+  "phase": "C-M1-GAZE-CALIBRATION-REFERENCE",
+  "owner": "codex",
+  "priority": "P0",
+  "problem": "A gaze stream cannot drive target choice until screen and scene calibration are explicit and validity checked.",
+  "current_code": "Depends on C01 source semantics; no device calibration is claimed or currently verified.",
+  "dependencies": [
+    "CODEX-C01-001"
+  ],
+  "targets": {
+    "files": [
+      "PROPOSED research/gaze_lab/calibration.py",
+      "PROPOSED tests/program/c02/test_calibration.py"
+    ],
+    "classes": [
+      "GazeCalibration"
+    ],
+    "functions": [
+      "fit_screen_map",
+      "project_ray"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Proposed isolated implementation for C02; paths are not yet owned or created."
+    ],
+    "modify": [
+      "None until source and ownership are frozen."
+    ],
+    "preserve": [
+      "All accepted H01-H18 code, evidence and task history."
+    ]
+  },
+  "algorithm": {
+    "method": "Fit a deterministic reference screen mapping from labelled points; keep 3D ray mapping separate and reject extrapolation or poor fit.",
+    "rationale": "Provide a reproducible, source-labelled foundation without claiming device validation."
+  },
+  "io": {
+    "inputs": [
+      "C01 gaze records and calibration target correspondences"
+    ],
+    "outputs": [
+      "Versioned mapping, residuals and explicit valid/invalid gaze projection"
+    ]
+  },
+  "steps": [
+    "Freeze C01 units; implement reference fit; calculate held-out residuals; record confidence and fail-closed thresholds."
+  ],
+  "edge_cases": [
+    "Collinear targets, changed display geometry, wrong eye, drift, insufficient points and zero direction"
+  ],
+  "experiments": [
+    "Run deterministic synthetic/replay fixtures; label each input provenance and save raw outputs."
+  ],
+  "tests": {
+    "unit": [
+      "Synthetic known-transform recovery and degenerate-input rejection"
+    ],
+    "integration": [
+      "Held-out point projection with recorded residual; no real device claim"
+    ],
+    "visual": [
+      "Optional calibration plot with labelled residual and source"
+    ]
+  },
+  "metrics": [
+    "Held-out synthetic residual <= 1 pixel for noise-free fixture; degenerate fit refused; no uncalibrated selection"
+  ],
+  "reproduce_commands": [
+    "PLANNED after source freeze: python -m unittest discover -s tests/program/c02 -v"
+  ],
+  "artifacts": [
+    "Reference calibration, fixture, residual table and test log"
+  ],
+  "deliverables": [
+    "Reference calibration, fixture, residual table and test log"
+  ],
+  "acceptance": [
+    "Held-out synthetic residual <= 1 pixel for noise-free fixture; degenerate fit refused; no uncalibrated selection",
+    "Codex independently reviews exact commit, commands, exit codes, provenance and limitations before ACCEPTED."
+  ],
+  "downstream_dependencies": [
+    "Future C04 gaze-ray target task"
+  ]
+}

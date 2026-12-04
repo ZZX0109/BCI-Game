@@ -1,0 +1,111 @@
+{
+  "spec_version": 1,
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_AND_WORKTREE_FREEZE_REQUIRED",
+  "workdir": "PLANNED: isolated worktree to be provisioned after cycle authorization and code ownership review",
+  "git_baseline": "PLANNED: freeze an actual Git SHA before moving to READY; no worktree or model run is asserted",
+  "data_contract": {
+    "coordinates": [
+      "Declare source and target coordinate frames before consuming spatial data."
+    ],
+    "units": [
+      "Record sample time in seconds and all spatial units explicitly; reject unknown units."
+    ],
+    "provenance": [
+      "Separate synthetic, replayed, estimated and device-measured records."
+    ],
+    "permissions": [
+      "No real-device control, personal data ingestion or human experiment in this planning task."
+    ]
+  },
+  "rollback": [
+    "Revert only the eventual isolated task commit; leave H01-H18 and shared public contracts intact."
+  ],
+  "forbidden_scope": [
+    "No model execution in the expired 72-hour cycle; no real-device or human claim; no public contract edits without Codex review."
+  ],
+  "id": "GLM-B02-001",
+  "h_module": "B02",
+  "phase": "B-M1-MANUAL-WHEELCHAIR-CONTROL",
+  "owner": "glm",
+  "priority": "P0",
+  "problem": "A wheelchair model needs an authorized manual forward/back/turn/stop control path before brain control or shared navigation.",
+  "current_code": "Depends on B01 kinematics; no B controller or scene binding is presently verified.",
+  "dependencies": [
+    "GLM-B01-001"
+  ],
+  "targets": {
+    "files": [
+      "PROPOSED Unity/AssistiveDevices/Assets/Wheelchair/Scripts/ManualWheelchairInput.cs"
+    ],
+    "classes": [
+      "ManualWheelchairInput"
+    ],
+    "functions": [
+      "ApplyCommand",
+      "EmergencyStop"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Proposed isolated implementation for B02; paths are not yet owned or created."
+    ],
+    "modify": [
+      "None until source and ownership are frozen."
+    ],
+    "preserve": [
+      "All accepted H01-H18 code, evidence and task history."
+    ]
+  },
+  "algorithm": {
+    "method": "Use a single bounded manual command adapter feeding B01; reserve a future S06 envelope adapter without copying decoder logic.",
+    "rationale": "Provide a reproducible, source-labelled foundation without claiming device validation."
+  },
+  "io": {
+    "inputs": [
+      "Authorized manual axis input and explicit stop event"
+    ],
+    "outputs": [
+      "B01 speed/turn command, source=MANUAL and refusal reason"
+    ]
+  },
+  "steps": [
+    "Freeze B01 API; build manual adapter; expose stop and source; record command-to-pose trace; verify no second actuator writer."
+  ],
+  "edge_cases": [
+    "Simultaneous opposite controls, stale input, focus loss and stop during turn"
+  ],
+  "experiments": [
+    "Run deterministic synthetic/replay fixtures; label each input provenance and save raw outputs."
+  ],
+  "tests": {
+    "unit": [
+      "Axis mapping, bounds, stale-source and stop tests"
+    ],
+    "integration": [
+      "Model moves and stops from the one adapter"
+    ],
+    "visual": [
+      "Human-readable source and stop state in the lab scene"
+    ]
+  },
+  "metrics": [
+    "Manual source retained in every command; stale or lost control stops within one simulation step"
+  ],
+  "reproduce_commands": [
+    "PLANNED after source freeze: python -m unittest discover -s tests/program/b02 -v"
+  ],
+  "artifacts": [
+    "Manual adapter, command trace and test report"
+  ],
+  "deliverables": [
+    "Manual adapter, command trace and test report"
+  ],
+  "acceptance": [
+    "Manual source retained in every command; stale or lost control stops within one simulation step",
+    "Codex independently reviews exact commit, commands, exit codes, provenance and limitations before ACCEPTED."
+  ],
+  "downstream_dependencies": [
+    "Future B03 brain-control adapter after S06 freeze"
+  ]
+}

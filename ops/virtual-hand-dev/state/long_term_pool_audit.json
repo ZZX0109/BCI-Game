@@ -2,49 +2,49 @@
   "schema": 2,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 2139,
-    "board_sha256": "c97506dbd0f13afb2486c608eba28322c5ae30b4df9541a054826334703ede29"
+    "board_version": 2157,
+    "board_sha256": "d7fa30956a2cdbd2a253b35f10bca2c52619d253144c3a101596d7b0eab3dae9"
   },
-  "task_count": 237,
-  "spec_count": 237,
+  "task_count": 243,
+  "spec_count": 243,
   "counts_by_state": {
     "ACCEPTED": 144,
-    "TODO": 54,
+    "TODO": 60,
     "BLOCKED": 8,
-    "REVIEW_PENDING": 2,
+    "REVIEW_PENDING": 10,
     "CANCELLED": 8,
-    "READY": 7,
-    "REWORK": 7,
+    "READY": 5,
+    "REWORK": 1,
     "IN_PROGRESS": 3,
     "PAUSED": 4
   },
   "counts_by_owner": {
-    "codex": 48,
-    "glm": 136,
+    "codex": 52,
+    "glm": 138,
     "deepseek": 53
   },
   "counts_by_owner_and_state": {
     "codex": {
       "ACCEPTED": 28,
-      "TODO": 16,
+      "TODO": 20,
       "BLOCKED": 3,
       "REVIEW_PENDING": 1
     },
     "glm": {
       "ACCEPTED": 72,
-      "TODO": 37,
+      "TODO": 39,
       "CANCELLED": 7,
-      "READY": 7,
+      "READY": 5,
       "BLOCKED": 4,
-      "REWORK": 7,
-      "IN_PROGRESS": 2
+      "REVIEW_PENDING": 7,
+      "REWORK": 1,
+      "IN_PROGRESS": 3
     },
     "deepseek": {
       "ACCEPTED": 44,
       "CANCELLED": 1,
-      "IN_PROGRESS": 1,
+      "REVIEW_PENDING": 2,
       "PAUSED": 4,
-      "REVIEW_PENDING": 1,
       "BLOCKED": 1,
       "TODO": 1
     }
@@ -976,6 +976,66 @@
       "source_freeze_record": null
     },
     {
+      "id": "CODEX-C01-001",
+      "owner": "codex",
+      "module": "C01",
+      "priority": "P0",
+      "state": "TODO",
+      "parent": "NONE",
+      "dependencies": [],
+      "unaccepted_dependencies": [],
+      "spec_path": "state/task_specs/CODEX-C01-001.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "CODEX-C02-001",
+      "owner": "codex",
+      "module": "C02",
+      "priority": "P0",
+      "state": "TODO",
+      "parent": "NONE",
+      "dependencies": [
+        "CODEX-C01-001"
+      ],
+      "unaccepted_dependencies": [
+        "CODEX-C01-001"
+      ],
+      "spec_path": "state/task_specs/CODEX-C02-001.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "CODEX-S01-001",
+      "owner": "codex",
+      "module": "S01",
+      "priority": "P0",
+      "state": "TODO",
+      "parent": "NONE",
+      "dependencies": [],
+      "unaccepted_dependencies": [],
+      "spec_path": "state/task_specs/CODEX-S01-001.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "CODEX-S06-001",
+      "owner": "codex",
+      "module": "S06",
+      "priority": "P0",
+      "state": "TODO",
+      "parent": "NONE",
+      "dependencies": [
+        "CODEX-S01-001"
+      ],
+      "unaccepted_dependencies": [
+        "CODEX-S01-001"
+      ],
+      "spec_path": "state/task_specs/CODEX-S06-001.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
       "id": "GLM-H01-001",
       "owner": "glm",
       "module": "H01",
@@ -1677,7 +1737,7 @@
       "owner": "glm",
       "module": "H01",
       "priority": "P1",
-      "state": "REWORK",
+      "state": "REVIEW_PENDING",
       "parent": "NONE",
       "dependencies": [
         "GLM-H01-102"
@@ -1722,7 +1782,7 @@
       "owner": "glm",
       "module": "H02",
       "priority": "P0",
-      "state": "REWORK",
+      "state": "REVIEW_PENDING",
       "parent": "GLM-H02-011",
       "dependencies": [
         "GLM-H01-102"
@@ -1753,7 +1813,7 @@
       "owner": "glm",
       "module": "H02",
       "priority": "P0",
-      "state": "REWORK",
+      "state": "REVIEW_PENDING",
       "parent": "GLM-H02-011",
       "dependencies": [
         "GLM-H01-102"
@@ -1817,7 +1877,7 @@
       "owner": "glm",
       "module": "H03",
       "priority": "P0",
-      "state": "REWORK",
+      "state": "REVIEW_PENDING",
       "parent": "GLM-H03-020",
       "dependencies": [
         "CODEX-H18-020"
@@ -1904,7 +1964,7 @@
       "owner": "glm",
       "module": "H05",
       "priority": "P0",
-      "state": "REWORK",
+      "state": "REVIEW_PENDING",
       "parent": "NONE",
       "dependencies": [
         "GLM-H01-102",
@@ -2071,7 +2131,7 @@
       "owner": "glm",
       "module": "H08",
       "priority": "P0",
-      "state": "READY",
+      "state": "REVIEW_PENDING",
       "parent": "GLM-H08-021",
       "dependencies": [
         "GLM-H01-151",
@@ -2775,7 +2835,7 @@
       "owner": "glm",
       "module": "H18",
       "priority": "P0",
-      "state": "IN_PROGRESS",
+      "state": "REVIEW_PENDING",
       "parent": "NONE",
       "dependencies": [
         "GLM-H18-012",
@@ -3020,7 +3080,7 @@
       "owner": "glm",
       "module": "H12",
       "priority": "P0",
-      "state": "REWORK",
+      "state": "IN_PROGRESS",
       "parent": "NONE",
       "dependencies": [
         "GLM-H12-101",
@@ -3111,7 +3171,7 @@
       "owner": "glm",
       "module": "H08",
       "priority": "P0",
-      "state": "READY",
+      "state": "IN_PROGRESS",
       "parent": "GLM-H08-021",
       "dependencies": [
         "GLM-H08-021",
@@ -3215,6 +3275,36 @@
         "GLM-H10-110"
       ],
       "spec_path": "state/task_specs/GLM-H09-111.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "GLM-B01-001",
+      "owner": "glm",
+      "module": "B01",
+      "priority": "P0",
+      "state": "TODO",
+      "parent": "NONE",
+      "dependencies": [],
+      "unaccepted_dependencies": [],
+      "spec_path": "state/task_specs/GLM-B01-001.v1.json",
+      "source_freeze_required": false,
+      "source_freeze_record": null
+    },
+    {
+      "id": "GLM-B02-001",
+      "owner": "glm",
+      "module": "B02",
+      "priority": "P0",
+      "state": "TODO",
+      "parent": "NONE",
+      "dependencies": [
+        "GLM-B01-001"
+      ],
+      "unaccepted_dependencies": [
+        "GLM-B01-001"
+      ],
+      "spec_path": "state/task_specs/GLM-B02-001.v1.json",
       "source_freeze_required": false,
       "source_freeze_record": null
     },
@@ -3354,7 +3444,7 @@
       "owner": "deepseek",
       "module": "H04",
       "priority": "P1",
-      "state": "IN_PROGRESS",
+      "state": "REVIEW_PENDING",
       "parent": "NONE",
       "dependencies": [
         "CODEX-H18-020",

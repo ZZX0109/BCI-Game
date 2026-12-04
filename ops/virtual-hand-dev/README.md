@@ -6,6 +6,7 @@
 
 - `CURRENT_SPEC.md`：当前唯一有效的机制与技术边界。
 - `blackboard.md`：所有执行者共享阅读的当前状态投影；禁止手工编辑，必须通过 `bin/blackboardctl.py`。
+- `boards/`：S 公共技术、A 虚拟人体、B 辅助设备、C 眼动视觉的独立只读视图；同一任务池与原子控制面，详见 `boards/README.md`。
 - `CAPABILITY_MATRIX.md`：H01–H18 长期能力、依赖与成熟度。
 - `AGENT_PROTOCOL.md`：角色、权限、状态机、证据与交接规则。
 - `TASK_TEMPLATE.md`：任务进入执行前必须填满的规格。

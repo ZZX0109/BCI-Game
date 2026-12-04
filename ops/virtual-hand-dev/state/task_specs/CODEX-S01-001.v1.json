@@ -1,0 +1,113 @@
+{
+  "spec_version": 1,
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_AND_WORKTREE_FREEZE_REQUIRED",
+  "workdir": "PLANNED: isolated worktree to be provisioned after cycle authorization and code ownership review",
+  "git_baseline": "PLANNED: freeze an actual Git SHA before moving to READY; no worktree or model run is asserted",
+  "data_contract": {
+    "coordinates": [
+      "Declare source and target coordinate frames before consuming spatial data."
+    ],
+    "units": [
+      "Record sample time in seconds and all spatial units explicitly; reject unknown units."
+    ],
+    "provenance": [
+      "Separate synthetic, replayed, estimated and device-measured records."
+    ],
+    "permissions": [
+      "No real-device control, personal data ingestion or human experiment in this planning task."
+    ]
+  },
+  "rollback": [
+    "Revert only the eventual isolated task commit; leave H01-H18 and shared public contracts intact."
+  ],
+  "forbidden_scope": [
+    "No model execution in the expired 72-hour cycle; no real-device or human claim; no public contract edits without Codex review."
+  ],
+  "id": "CODEX-S01-001",
+  "h_module": "S01",
+  "phase": "S-M1-SIGNAL-LAB-SOURCE-ADAPTER",
+  "owner": "codex",
+  "priority": "P0",
+  "problem": "A shared Signal Lab cannot yet replay EEG, EMG, eye and IMU records under one proven source schema.",
+  "current_code": "The existing virtual-hand research contains specialised inputs; a cross-program signal source inventory and versioned adapter are not yet verified.",
+  "dependencies": [
+    "NONE: no registered upstream task; source and worktree freeze still required"
+  ],
+  "targets": {
+    "files": [
+      "PROPOSED research/signal_lab/source.py",
+      "PROPOSED tests/program/s01/test_source.py"
+    ],
+    "classes": [
+      "SignalRecord",
+      "SignalReplaySource"
+    ],
+    "functions": [
+      "read_record",
+      "validate_source"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Proposed isolated implementation for S01; paths are not yet owned or created."
+    ],
+    "modify": [
+      "None until source and ownership are frozen."
+    ],
+    "preserve": [
+      "All accepted H01-H18 code, evidence and task history."
+    ]
+  },
+  "algorithm": {
+    "method": "Define a timestamped channel record and deterministic file replay adapter; verify licensing and field semantics before adapter implementation.",
+    "rationale": "Provide a reproducible, source-labelled foundation without claiming device validation."
+  },
+  "io": {
+    "inputs": [
+      "Public dataset or synthetic labelled file with channel metadata, rate and timestamps"
+    ],
+    "outputs": [
+      "Typed records with source, channel, units, device/replay flag and validity"
+    ]
+  },
+  "steps": [
+    "Inventory existing source code and candidate files; freeze schema; implement one deterministic replay adapter; reject malformed records; preserve raw hashes."
+  ],
+  "edge_cases": [
+    "Missing timestamps, nonfinite samples, sample-rate changes, channel name collisions and absent licence"
+  ],
+  "experiments": [
+    "Run deterministic synthetic/replay fixtures; label each input provenance and save raw outputs."
+  ],
+  "tests": {
+    "unit": [
+      "Schema and replay determinism tests, including malformed record rejection"
+    ],
+    "integration": [
+      "One sample file replayed twice with identical records; no device integration asserted"
+    ],
+    "visual": [
+      "Inspect source-labelled waveform and missing-channel indication only if a viewer is added"
+    ]
+  },
+  "metrics": [
+    "100% records retain source and time; replay hashes match; malformed input refused"
+  ],
+  "reproduce_commands": [
+    "PLANNED after source freeze: python -m unittest discover -s tests/program/s01 -v"
+  ],
+  "artifacts": [
+    "Proposed source adapter, schema, fixture hashes, licence inventory and test log"
+  ],
+  "deliverables": [
+    "Proposed source adapter, schema, fixture hashes, licence inventory and test log"
+  ],
+  "acceptance": [
+    "100% records retain source and time; replay hashes match; malformed input refused",
+    "Codex independently reviews exact commit, commands, exit codes, provenance and limitations before ACCEPTED."
+  ],
+  "downstream_dependencies": [
+    "CODEX-S06-001"
+  ]
+}
