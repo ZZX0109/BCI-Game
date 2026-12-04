@@ -1,5 +1,16 @@
 # 当前持续执行队列
 
+## 2026-12-04 17:22 审核快照（Blackboard v2359）
+
+以下为本轮待审处理后的时间点快照；后续任务状态仍以 canonical Blackboard 为准。GLM-H17-021、GLM-H02-102、GLM-H08-110 已因可复现的源码缺陷退回 REWORK，分别是非白名单脚本重执行、合成骨链冒充真实 Elena 验证、以及批内序号回退。新增 GLM-H08-101、GLM-H17-120 均已审查并留待独立运行/路由及范围核验。完整逐项证据见 `evidence/reviews/codex-review-20261204-hour17.md`。
+
+| 执行队列 | 当前可领取储备 | 本轮审查决定 |
+| --- | --- | --- |
+| GLM | GLM-H15-102、GLM-H17-111 READY | H12-103/H14-101/H06-110/H08-101/H17-120 仍 REVIEW_PENDING；H17-021/H02-102/H08-110 REWORK。 |
+| Luna（保留 DS-* 原 ID） | DS-H16-101、DS-H02-110、DS-H06-110、DS-H09-110、DS-H11-110 READY | H02/H06 工作区有 Codex desktop 作者提交，报告明确没有 Luna 路由/会话；不得计作 Luna 已执行。 |
+
+七个 READY 工作区存在、干净且登记的 ACCEPTED 依赖未见缺口。正式 scheduler 仍 SAFE_STOP；本表不启动任何模型调用。
+
 ## 2026-12-04 17:04 专项协调快照（Blackboard v2346）
 
 下文 v2139 队列保留为历史快照，不能当作当前任务状态。当前以 canonical `blackboard.md` 和 `blackboardctl.py status` 为准；专项归口、依赖、固定工作区和执行指令见 `task_batches/specialty-labs-20261204/coordination.md`。
