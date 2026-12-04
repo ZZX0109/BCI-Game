@@ -16,7 +16,7 @@
 | GLM-H08-110 | abc6371 | REWORK | `SimulatedPressDisplacementMeters` 是常量；处理器只作决策，没有将接触深度作用到按钮/杆或 Rigidbody。规格要求的非抓握物理响应链尚未实现。 |
 | GLM-H10-110 | b3be5a2 | REWORK | 约束规范化会改写调用者的 `InteractionAxisConstraint`，拒绝路径也可能留副作用；NaN 轴绕过零轴检查。测试中存在 `... == false || true` 永真断言。修复不可变性、非有限值和有效测试。 |
 | GLM-H17-120 | 5a7eb9a | REWORK | ROM、难度、时长和 `Step(dt)` 接受 NaN/Infinity，可污染训练剂量计数；补所有浮点输入的有限性和范围验证。 |
-| EXT-R19-STAGE2-INHAND | 待核实 | 保留 REVIEW_PENDING | 固定腕主动掌内物理执行仍需独立查看运行轨迹、场景及接触/目标变更证据；不可用自述替代。 |
+| EXT-R19-STAGE2-INHAND | d4b1692 | 保留 REVIEW_PENDING | `Results.md` 声称 26/26 EditMode、12/12 PlayMode 和 14 个场景的轨迹核验；但当前工作区有 87 项未提交轨迹变化，现有 `SHA256SUMS.txt` 不能直接代表当前磁盘状态。须先冻结干净提交及内容哈希，再独立复算固定腕主动掌内物理执行、单步目标修订和接触/物权证据。 |
 | DS-H04-020 | 4cd99f8 | 保留 REVIEW_PENDING | 当前最新提交由 Codex 修复；需非作者独立审查限制资产/测试语料与实现。 |
 | DS-H07-101 | c74457d | 保留 REVIEW_PENDING | 当前最新提交由 Codex 修复；需非作者独立核对源边界与回放证据。 |
 | DS-H18-101 | 27910f0 | 保留 REVIEW_PENDING | 最新提交晚于黑板旧证据且由 Codex 修复；需更新提交证据并作非作者复核。 |
