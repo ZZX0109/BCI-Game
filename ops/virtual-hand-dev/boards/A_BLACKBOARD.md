@@ -2,9 +2,9 @@
 
 > 由唯一共享任务源 ../blackboard.md 生成；本文件是只读视图。状态和领取必须通过原角色网关写入共享 Blackboard。
 
-- 源版本：v2166；源 SHA-256：`0082665b9f780c9f21327d4d003a48a6fb88459fd14559aa1649e59ed1baf20c`。
+- 源版本：v2171；源 SHA-256：`97ffd5fa188550413cce22ef72d0e63d2d89c6d386dc24736de47a9a64c514ce`。
 - 方向开放状态：**CURRENT_DEVELOPMENT_FOCUS**。PAUSED_BY_USER 禁止 READY 登记及领取；共享黑板正式周期门禁仍独立生效。
-- 本方向正式任务：237；ACCEPTED 144, IN_PROGRESS 3, REVIEW_PENDING 12, REWORK 1, READY 4, TODO 54, BLOCKED 7, PAUSED 4, CANCELLED 8。
+- 本方向正式任务：237；ACCEPTED 144, IN_PROGRESS 3, REVIEW_PENDING 14, REWORK 1, READY 2, TODO 54, BLOCKED 7, PAUSED 4, CANCELLED 8。
 - 模块规划不是任务登记或功能验收；未进入正式任务池的模块不能自动领取。
 
 ## 开发对象与归口
@@ -23,14 +23,14 @@
 | --- | --- | --- | --- | ---: | ---: | ---: |
 | A01 | 人体资产 | 骨骼、蒙皮、比例、解剖轴和无袖模型 | P0 | 11 | 8 | 0 |
 | A02 | 高自由度虚拟手 | 逐指、拇指对掌、协同、限位和骨骼响应 | P0 | 17 | 14 | 0 |
-| A03 | 双侧手腕 | 六自由度、解剖屈伸与偏转、位姿保存 | P0 | 13 | 6 | 1 |
+| A03 | 双侧手腕 | 六自由度、解剖屈伸与偏转、位姿保存 | P0 | 13 | 6 | 0 |
 | A04 | 前臂 | 旋前旋后、腕臂对齐与连续旋转 | P0 | 0 | 0 | 0 |
 | A05 | 肘关节 | 屈伸、可达性及运动限制 | P0 | 0 | 0 | 0 |
 | A06 | 肩关节 | 多轴运动及肩肘腕协同 | P0 | 0 | 0 | 0 |
 | A07 | 上肢运动规划 | 目标到达、避障及肩肘腕 IK | P0 | 8 | 5 | 0 |
 | A08 | 手部接触 | 指尖、指腹、指侧、指节、掌面与穿透 | P0 | 16 | 9 | 0 |
 | A09 | 抓握 | 捏取、侧捏、钩握、球形、圆柱与释放 | P0 | 16 | 9 | 0 |
-| A10 | 掌内操作 | 平移、旋转、换指、重抓、滑移与恢复 | P0 | 14 | 8 | 1 |
+| A10 | 掌内操作 | 平移、旋转、换指、重抓、滑移与恢复 | P0 | 14 | 8 | 0 |
 | A11 | 双手协作 | 交接、固定与操作、装配 | P0 | 9 | 5 | 0 |
 | A12 | 精细输入 | 十指键盘、钢琴、按钮与悬空输入 | P0 | 18 | 10 | 0 |
 | A13 | 复杂物体交互 | 推拨按拉、旋拧、插拔和工具 | P1 | 0 | 0 | 0 |
@@ -56,24 +56,24 @@
 
 | 状态 | 优先级 | 任务 ID | 模块 | 负责人 | 规格 |
 | --- | --- | --- | --- | --- | --- |
-| IN_PROGRESS | P0 | GLM-H06-110 | A03 | glm | ../state/task_specs/GLM-H06-110.v1.json |
-| IN_PROGRESS | P0 | GLM-H12-106 | A12 | glm | ../state/task_specs/GLM-H12-106.v1.json |
+| IN_PROGRESS | P0 | GLM-H06-120 | A03 | glm | ../state/task_specs/GLM-H06-120.v1.json |
 | IN_PROGRESS | P1 | DS-H18-101 | A16 | deepseek | ../state/task_specs/DS-H18-101.v1.json |
+| IN_PROGRESS | P1 | GLM-H10-110 | A10 | glm | ../state/task_specs/GLM-H10-110.v2.json |
 | REVIEW_PENDING | P0 | EXT-R19-STAGE2-INHAND | A10 | codex | ../state/task_specs/EXT-R19-STAGE2-INHAND.v4.json |
 | REVIEW_PENDING | P0 | GLM-H02-102 | A02 | glm | ../state/task_specs/GLM-H02-102.v1.json |
 | REVIEW_PENDING | P0 | GLM-H02-104 | A02 | glm | ../state/task_specs/GLM-H02-104.v1.json |
 | REVIEW_PENDING | P0 | GLM-H03-101 | A17 | glm | ../state/task_specs/GLM-H03-101.v1.json |
 | REVIEW_PENDING | P0 | GLM-H05-101 | A07 | glm | ../state/task_specs/GLM-H05-101.v1.json |
+| REVIEW_PENDING | P0 | GLM-H06-110 | A03 | glm | ../state/task_specs/GLM-H06-110.v1.json |
 | REVIEW_PENDING | P0 | GLM-H08-101 | A08 | glm | ../state/task_specs/GLM-H08-101.v3.json |
 | REVIEW_PENDING | P0 | GLM-H08-110 | A08 | glm | ../state/task_specs/GLM-H08-110.v1.json |
+| REVIEW_PENDING | P0 | GLM-H12-106 | A12 | glm | ../state/task_specs/GLM-H12-106.v1.json |
 | REVIEW_PENDING | P0 | GLM-H18-101 | A16 | glm | ../state/task_specs/GLM-H18-101.v1.json |
 | REVIEW_PENDING | P1 | DS-H04-020 | A17 | deepseek | ../state/task_specs/DS-H04-020.v1.json |
 | REVIEW_PENDING | P1 | DS-H07-101 | A17 | deepseek | ../state/task_specs/DS-H07-101.v1.json |
 | REVIEW_PENDING | P1 | GLM-H01-103 | A01 | glm | ../state/task_specs/GLM-H01-103.v1.json |
 | REVIEW_PENDING | P1 | GLM-H14-101 | A18 | glm | ../state/task_specs/GLM-H14-101.v3.json |
 | REWORK | P1 | GLM-H12-103 | A12 | glm | ../state/task_specs/GLM-H12-103.v1.json |
-| READY | P0 | GLM-H06-120 | A03 | glm | ../state/task_specs/GLM-H06-120.v1.json |
-| READY | P1 | GLM-H10-110 | A10 | glm | ../state/task_specs/GLM-H10-110.v2.json |
 | READY | P1 | GLM-H17-120 | A18 | glm | ../state/task_specs/GLM-H17-120.v4.json |
 | READY | P2 | GLM-H17-021 | A18 | glm | ../state/task_specs/GLM-H17-021.v2.json |
 | BLOCKED | P0 | CODEX-H10-001 | A10 | codex | ../state/task_specs/CODEX-H10-001.v6.json |
@@ -235,9 +235,9 @@
 | GLM-H06-102 | A03 | glm | ACCEPTED | 1 |
 | GLM-H06-103 | A03 | glm | TODO | 1 |
 | GLM-H06-104 | A03 | glm | TODO | 2 |
-| GLM-H06-110 | A03 | glm | IN_PROGRESS | 1 |
+| GLM-H06-110 | A03 | glm | REVIEW_PENDING | 1 |
 | GLM-H06-111 | A03 | glm | TODO | 1 |
-| GLM-H06-120 | A03 | glm | READY | 1 |
+| GLM-H06-120 | A03 | glm | IN_PROGRESS | 1 |
 | GLM-H06-121 | A03 | glm | TODO | 1 |
 | GLM-H07-013 | A17 | glm | ACCEPTED | 1 |
 | GLM-H07-022 | A17 | glm | ACCEPTED | 1 |
@@ -267,7 +267,7 @@
 | GLM-H10-101 | A10 | glm | ACCEPTED | 1 |
 | GLM-H10-102 | A10 | glm | ACCEPTED | 3 |
 | GLM-H10-103 | A10 | glm | ACCEPTED | 1 |
-| GLM-H10-110 | A10 | glm | READY | 2 |
+| GLM-H10-110 | A10 | glm | IN_PROGRESS | 2 |
 | GLM-H10-151 | A10 | glm | ACCEPTED | 1 |
 | GLM-H10-152 | A10 | glm | ACCEPTED | 1 |
 | GLM-H11-020 | A11 | glm | ACCEPTED | 1 |
@@ -283,7 +283,7 @@
 | GLM-H12-103 | A12 | glm | REWORK | 1 |
 | GLM-H12-104 | A12 | glm | BLOCKED | 1 |
 | GLM-H12-105 | A12 | glm | BLOCKED | 2 |
-| GLM-H12-106 | A12 | glm | IN_PROGRESS | 1 |
+| GLM-H12-106 | A12 | glm | REVIEW_PENDING | 1 |
 | GLM-H12-151 | A12 | glm | ACCEPTED | 1 |
 | GLM-H13-020 | A17 | glm | TODO | 1 |
 | GLM-H13-021 | A17 | glm | ACCEPTED | 1 |
