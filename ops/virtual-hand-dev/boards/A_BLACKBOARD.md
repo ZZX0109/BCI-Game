@@ -2,9 +2,9 @@
 
 > 由唯一共享任务源 ../blackboard.md 生成；本文件是只读视图。状态和领取必须通过原角色网关写入共享 Blackboard。
 
-- 源版本：v2522；源 SHA-256：`41899f21206bdeb1cc4fa3c8439f6e9ae4a5e5ce58bf3f4f2e7a1c24b1792eb0`。
+- 源版本：v2530；源 SHA-256：`09cb944a8c7dbdb6248861010c9ae7ff759ef18373d88d6b6e6aabc1be13babd`。
 - 方向开放状态：**CURRENT_DEVELOPMENT_FOCUS**。PAUSED_BY_USER 禁止 READY 登记及领取；共享黑板正式周期门禁仍独立生效。
-- 本方向正式任务：241；ACCEPTED 158, IN_PROGRESS 1, REVIEW_PENDING 4, REWORK 1, READY 5, TODO 51, BLOCKED 10, PAUSED 3, CANCELLED 8。
+- 本方向正式任务：241；ACCEPTED 158, REVIEW_PENDING 4, REWORK 2, READY 5, TODO 51, BLOCKED 10, PAUSED 3, CANCELLED 8。
 - 模块规划不是任务登记或功能验收；未进入正式任务池的模块不能自动领取。
 
 ## 开发对象与归口
@@ -56,11 +56,11 @@
 
 | 状态 | 优先级 | 任务 ID | 模块 | 负责人 | 规格 |
 | --- | --- | --- | --- | --- | --- |
-| IN_PROGRESS | P1 | GLM-H01-103 | A01 | glm | ../state/task_specs/GLM-H01-103.v1.json |
 | REVIEW_PENDING | P0 | EXT-R19-STAGE2-INHAND | A10 | codex | ../state/task_specs/EXT-R19-STAGE2-INHAND.v4.json |
 | REVIEW_PENDING | P1 | DS-H04-020 | A17 | deepseek | ../state/task_specs/DS-H04-020.v1.json |
 | REVIEW_PENDING | P1 | DS-H07-101 | A17 | deepseek | ../state/task_specs/DS-H07-101.v1.json |
 | REVIEW_PENDING | P1 | DS-H18-101 | A16 | deepseek | ../state/task_specs/DS-H18-101.v1.json |
+| REWORK | P1 | GLM-H01-103 | A01 | glm | ../state/task_specs/GLM-H01-103.v1.json |
 | REWORK | P2 | GLM-H15-102 | A18 | glm | ../state/task_specs/GLM-H15-102.v4.json |
 | READY | P0 | DS-H02-110 | A02 | deepseek | ../state/task_specs/DS-H02-110.v1.json |
 | READY | P0 | DS-H06-110 | A03 | deepseek | ../state/task_specs/DS-H06-110.v1.json |
@@ -195,7 +195,7 @@
 | GLM-H01-022 | A01 | glm | ACCEPTED | 1 |
 | GLM-H01-101 | A01 | glm | BLOCKED | 2 |
 | GLM-H01-102 | A01 | glm | ACCEPTED | 2 |
-| GLM-H01-103 | A01 | glm | IN_PROGRESS | 1 |
+| GLM-H01-103 | A01 | glm | REWORK | 1 |
 | GLM-H01-104 | A01 | glm | ACCEPTED | 1 |
 | GLM-H01-151 | A01 | glm | ACCEPTED | 1 |
 | GLM-H02-003 | A02 | glm | ACCEPTED | 1 |
