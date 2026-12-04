@@ -2,8 +2,8 @@
   "schema": 2,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 2166,
-    "board_sha256": "0082665b9f780c9f21327d4d003a48a6fb88459fd14559aa1649e59ed1baf20c"
+    "board_version": 2191,
+    "board_sha256": "78d951b65b579198aa61b7cf2d2df8c985918e5b5683364d56c9235cbb4e2d2e"
   },
   "task_count": 243,
   "spec_count": 243,
@@ -11,11 +11,10 @@
     "ACCEPTED": 144,
     "TODO": 56,
     "BLOCKED": 7,
-    "REVIEW_PENDING": 12,
+    "REVIEW_PENDING": 10,
     "PAUSED": 8,
     "CANCELLED": 8,
-    "READY": 4,
-    "REWORK": 1,
+    "REWORK": 7,
     "IN_PROGRESS": 3
   },
   "counts_by_owner": {
@@ -35,10 +34,9 @@
       "ACCEPTED": 72,
       "TODO": 37,
       "CANCELLED": 7,
-      "READY": 4,
+      "REWORK": 7,
       "BLOCKED": 4,
-      "REVIEW_PENDING": 9,
-      "REWORK": 1,
+      "REVIEW_PENDING": 7,
       "IN_PROGRESS": 2,
       "PAUSED": 2
     },
@@ -1674,7 +1672,7 @@
       "owner": "glm",
       "module": "H17",
       "priority": "P2",
-      "state": "READY",
+      "state": "REWORK",
       "parent": "NONE",
       "dependencies": [
         "GLM-H17-020",
@@ -2133,7 +2131,7 @@
       "owner": "glm",
       "module": "H08",
       "priority": "P0",
-      "state": "REVIEW_PENDING",
+      "state": "REWORK",
       "parent": "GLM-H08-021",
       "dependencies": [
         "GLM-H01-151",
@@ -2348,7 +2346,7 @@
       "owner": "glm",
       "module": "H12",
       "priority": "P1",
-      "state": "REWORK",
+      "state": "IN_PROGRESS",
       "parent": "NONE",
       "dependencies": [
         "GLM-H12-101",
@@ -2470,7 +2468,7 @@
       "owner": "glm",
       "module": "H14",
       "priority": "P1",
-      "state": "REVIEW_PENDING",
+      "state": "REWORK",
       "parent": "NONE",
       "dependencies": [
         "GLM-H14-021",
@@ -3082,7 +3080,7 @@
       "owner": "glm",
       "module": "H12",
       "priority": "P0",
-      "state": "IN_PROGRESS",
+      "state": "REWORK",
       "parent": "NONE",
       "dependencies": [
         "GLM-H12-101",
@@ -3098,7 +3096,7 @@
       "owner": "glm",
       "module": "H06",
       "priority": "P0",
-      "state": "IN_PROGRESS",
+      "state": "REWORK",
       "parent": "GLM-H06-020",
       "dependencies": [
         "GLM-H06-020",
@@ -3133,7 +3131,7 @@
       "owner": "glm",
       "module": "H06",
       "priority": "P0",
-      "state": "READY",
+      "state": "REWORK",
       "parent": "GLM-H06-020",
       "dependencies": [
         "GLM-H06-020"
@@ -3173,7 +3171,7 @@
       "owner": "glm",
       "module": "H08",
       "priority": "P0",
-      "state": "REVIEW_PENDING",
+      "state": "REWORK",
       "parent": "GLM-H08-021",
       "dependencies": [
         "GLM-H08-021",
@@ -3230,7 +3228,7 @@
       "owner": "glm",
       "module": "H10",
       "priority": "P1",
-      "state": "READY",
+      "state": "IN_PROGRESS",
       "parent": "EXT-R19-STAGE4-TOOLS",
       "dependencies": [
         "GLM-H09-101",
@@ -3247,7 +3245,7 @@
       "owner": "glm",
       "module": "H17",
       "priority": "P1",
-      "state": "READY",
+      "state": "REVIEW_PENDING",
       "parent": "GLM-H17-115",
       "dependencies": [
         "GLM-H02-106",
