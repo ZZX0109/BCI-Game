@@ -914,7 +914,7 @@ def cmd_version_task_spec(args: argparse.Namespace) -> dict[str, Any]:
             raise BlackboardError(
                 f"task version conflict for {args.task_id}: expected {args.expected_task_version}, actual {current['version']}"
             )
-        if current["state"] not in {"TODO", "BLOCKED", "REWORK"}:
+        if current["state"] not in {"TODO", "BLOCKED", "REWORK", "PAUSED"}:
             raise BlackboardError(
                 f"task specification may only be versioned in TODO, BLOCKED or REWORK; actual {current['state']}"
             )

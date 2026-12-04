@@ -41,6 +41,7 @@ TEST_TOKENS = {
     "codex": "codex-test-token-0001",
     "glm": "glm-test-token-0000002",
     "deepseek": "deepseek-test-token-03",
+    "luna": "luna-test-token-00005",
     "chrome": "chrome-test-token-0004",
 }
 
@@ -188,6 +189,26 @@ class BlackboardTests(TempRoot):
                 spec_file=str(candidate_path),
                 evidence="must reject a repeated spec version",
             ))
+
+    def test_paused_task_can_be_respecified_without_resuming(self):
+        self.add_task(task_id="DS-H16-101", owner="deepseek")
+        self.transition("codex", "DS-H16-101", 1, "PAUSED", "pause-for-handoff")
+        old_path = self.root / "state" / "task_specs" / "DS-H16-101.v1.json"
+        candidate = json.loads(old_path.read_text(encoding="utf-8"))
+        candidate["spec_version"] = 2
+        candidate["planning_status"] = "LUNA_REVIEW_READY"
+        candidate_path = self.root / "paused-candidate-v2.json"
+        candidate_path.write_text(json.dumps(candidate), encoding="utf-8")
+
+        result = bb.cmd_version_task_spec(argparse.Namespace(
+            actor="codex", op_id="version-paused-h16", expected_version=self.version(),
+            retry_conflicts=0, task_id="DS-H16-101", expected_task_version=2,
+            spec_file=str(candidate_path), evidence="freeze review scope while paused",
+        ))
+        self.assertEqual(result["spec_version"], 2)
+        task = next(task for _match, task in bb.task_objects(bb.read_board()) if task["id"] == "DS-H16-101")
+        self.assertEqual(task["state"], "PAUSED")
+        self.assertEqual(task["spec_version"], 2)
 
     def test_acceptance_requires_evidence_and_cancel_is_codex_only(self):
         self.add_task(task_id="T-H02-ACCEPT", owner="glm")

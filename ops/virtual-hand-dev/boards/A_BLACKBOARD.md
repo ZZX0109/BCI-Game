@@ -2,9 +2,9 @@
 
 > 由唯一共享任务源 ../blackboard.md 生成；本文件是只读视图。状态和领取必须通过原角色网关写入共享 Blackboard。
 
-- 源版本：v2284；源 SHA-256：`fd83e1d5e678e8015b0918157a284c50aa32688274fd27871ae61c83282ea970`。
+- 源版本：v2292；源 SHA-256：`e1d89295a5edd71e5117e6ac9519ce271986af402f9f6f81c37a661b2963a3ff`。
 - 方向开放状态：**CURRENT_DEVELOPMENT_FOCUS**。PAUSED_BY_USER 禁止 READY 登记及领取；共享黑板正式周期门禁仍独立生效。
-- 本方向正式任务：237；ACCEPTED 145, IN_PROGRESS 1, REVIEW_PENDING 5, REWORK 12, READY 2, TODO 52, BLOCKED 8, PAUSED 4, CANCELLED 8。
+- 本方向正式任务：237；ACCEPTED 145, REVIEW_PENDING 6, REWORK 12, READY 3, TODO 52, BLOCKED 8, PAUSED 3, CANCELLED 8。
 - 模块规划不是任务登记或功能验收；未进入正式任务池的模块不能自动领取。
 
 ## 开发对象与归口
@@ -38,7 +38,7 @@
 | A15 | 步态与平衡 | 步态、足底接触、重心转移 | P2 | 0 | 0 | 0 |
 | A16 | 全身化身 | 头躯干骨盆与全身 IK；承接 H18 系统集成 | P2 | 28 | 16 | 0 |
 | A17 | 运动重建 | PICO、视觉、IMU、动捕及重定向 | P1 | 37 | 20 | 0 |
-| A18 | 康复训练 | ROM、镜像、引导、辅助、评价和应用适配 | P1 | 50 | 34 | 2 |
+| A18 | 康复训练 | ROM、镜像、引导、辅助、评价和应用适配 | P1 | 50 | 34 | 3 |
 
 ## 阶段性交付门
 
@@ -56,9 +56,9 @@
 
 | 状态 | 优先级 | 任务 ID | 模块 | 负责人 | 规格 |
 | --- | --- | --- | --- | --- | --- |
-| IN_PROGRESS | P0 | GLM-H12-106 | A12 | glm | ../state/task_specs/GLM-H12-106.v1.json |
 | REVIEW_PENDING | P0 | EXT-R19-STAGE2-INHAND | A10 | codex | ../state/task_specs/EXT-R19-STAGE2-INHAND.v4.json |
 | REVIEW_PENDING | P0 | GLM-H02-104 | A02 | glm | ../state/task_specs/GLM-H02-104.v1.json |
+| REVIEW_PENDING | P0 | GLM-H12-106 | A12 | glm | ../state/task_specs/GLM-H12-106.v1.json |
 | REVIEW_PENDING | P1 | DS-H04-020 | A17 | deepseek | ../state/task_specs/DS-H04-020.v1.json |
 | REVIEW_PENDING | P1 | DS-H07-101 | A17 | deepseek | ../state/task_specs/DS-H07-101.v1.json |
 | REVIEW_PENDING | P1 | DS-H18-101 | A16 | deepseek | ../state/task_specs/DS-H18-101.v1.json |
@@ -75,6 +75,7 @@
 | REWORK | P1 | GLM-H17-120 | A18 | glm | ../state/task_specs/GLM-H17-120.v4.json |
 | REWORK | P2 | GLM-H17-021 | A18 | glm | ../state/task_specs/GLM-H17-021.v2.json |
 | READY | P1 | GLM-H17-111 | A18 | glm | ../state/task_specs/GLM-H17-111.v2.json |
+| READY | P2 | DS-H16-101 | A18 | deepseek | ../state/task_specs/DS-H16-101.v2.json |
 | READY | P2 | GLM-H15-102 | A18 | glm | ../state/task_specs/GLM-H15-102.v4.json |
 | BLOCKED | P0 | CODEX-H10-001 | A10 | codex | ../state/task_specs/CODEX-H10-001.v6.json |
 | BLOCKED | P0 | CODEX-H18-101 | A16 | codex | ../state/task_specs/CODEX-H18-101.v1.json |
@@ -87,7 +88,6 @@
 | PAUSED | P0 | DS-H12-102 | A12 | deepseek | ../state/task_specs/DS-H12-102.v1.json |
 | PAUSED | P1 | DS-H04-021 | A17 | deepseek | ../state/task_specs/DS-H04-021.v1.json |
 | PAUSED | P1 | DS-H04-101 | A17 | deepseek | ../state/task_specs/DS-H04-101.v1.json |
-| PAUSED | P2 | DS-H16-101 | A18 | deepseek | ../state/task_specs/DS-H16-101.v1.json |
 
 ## 全量正式任务索引
 
@@ -180,7 +180,7 @@
 | DS-H15-023 | A18 | deepseek | ACCEPTED | 1 |
 | DS-H16-020 | A18 | deepseek | ACCEPTED | 1 |
 | DS-H16-021 | A18 | deepseek | ACCEPTED | 1 |
-| DS-H16-101 | A18 | deepseek | PAUSED | 1 |
+| DS-H16-101 | A18 | deepseek | READY | 2 |
 | DS-H17-020 | A18 | deepseek | ACCEPTED | 1 |
 | DS-H17-021 | A18 | deepseek | ACCEPTED | 1 |
 | DS-H18-022 | A16 | deepseek | ACCEPTED | 1 |
@@ -284,7 +284,7 @@
 | GLM-H12-103 | A12 | glm | REWORK | 1 |
 | GLM-H12-104 | A12 | glm | BLOCKED | 1 |
 | GLM-H12-105 | A12 | glm | BLOCKED | 2 |
-| GLM-H12-106 | A12 | glm | IN_PROGRESS | 1 |
+| GLM-H12-106 | A12 | glm | REVIEW_PENDING | 1 |
 | GLM-H12-151 | A12 | glm | ACCEPTED | 1 |
 | GLM-H13-020 | A17 | glm | TODO | 1 |
 | GLM-H13-021 | A17 | glm | ACCEPTED | 1 |
