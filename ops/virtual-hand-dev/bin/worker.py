@@ -41,6 +41,7 @@ TOKEN_ENV = {
     "codex": "NEURALIFE_CODEX_TOKEN",
     "glm": "NEURALIFE_GLM_TOKEN",
     "deepseek": "NEURALIFE_DEEPSEEK_TOKEN",
+    "luna": "NEURALIFE_LUNA_TOKEN",
 }
 
 
@@ -171,8 +172,9 @@ def select_task(run: dict[str, Any]) -> tuple[dict[str, Any] | None, Path | None
         if not path.is_file():
             raise WorkerError(f"task specification is missing: {task_id}")
         task = load_json(path)
-        if task.get("owner") != run.get("role"):
-            raise WorkerError(f"task owner {task.get('owner')} does not match run role {run.get('role')}")
+        executor = board_task.get("executor_role", task.get("owner"))
+        if executor != run.get("role"):
+            raise WorkerError(f"task executor {executor} does not match run role {run.get('role')}")
         if board_task.get("state") not in ELIGIBLE_TASK_STATES:
             raise WorkerError(f"task {task_id} is not executable from state {board_task.get('state')}")
         if not dependencies_satisfied(task, states):
@@ -192,7 +194,8 @@ def select_task(run: dict[str, Any]) -> tuple[dict[str, Any] | None, Path | None
         except (OSError, json.JSONDecodeError):
             continue
         state = board_task.get("state")
-        if (task.get("owner") == run.get("role") and state in ELIGIBLE_TASK_STATES
+        if (board_task.get("executor_role", task.get("owner")) == run.get("role")
+                and state in ELIGIBLE_TASK_STATES
                 and dependencies_satisfied(task, states)):
             candidates.append((state != "IN_PROGRESS", str(task.get("priority", "P9")),
                                STATE_RANK[state], str(task.get("id")), task, path))
@@ -277,6 +280,8 @@ def role_token(role: str) -> str:
 
 def command_for(role: str, cfg: dict[str, Any], prompt: str, workdir: Path, *, inject_token: bool = True) -> tuple[list[str], dict[str, str]]:
     item = cfg["roles"][role]
+    if item.get("enabled") is False:
+        raise WorkerError(f"worker bridge for {role} is disabled")
     command = executable(item["command"])
     if not command:
         raise WorkerError(f"configured executable is unavailable for {role}: {item['command']}")
@@ -513,14 +518,16 @@ def cmd_doctor(_args: argparse.Namespace) -> dict[str, Any]:
     cfg = worker_config()
     roles = {}
     for role, item in cfg["roles"].items():
-        roles[role] = {"status": "READY" if executable(item["command"]) else "MISSING",
+        status = "DISABLED" if item.get("enabled") is False else (
+            "READY" if executable(item["command"]) else "MISSING")
+        roles[role] = {"status": status,
                        "command": item["command"], "expected": item["expected"]}
     scheduler_cfg, scheduler_runtime = scheduler_state()
     required = scheduler_cfg.get("required_roles", [])
     optional = scheduler_cfg.get("optional_roles", [])
     enabled_optional = scheduler_cfg.get("optional_roles_enabled", [])
     profile_ok = set(required) == {"codex", "glm", "deepseek"} and "chrome" in optional
-    ready = all(item["status"] == "READY" for item in roles.values())
+    ready = all(item["status"] in {"READY", "DISABLED"} for item in roles.values())
     return {"status": "READY_DORMANT" if ready and profile_ok else "BLOCKED", "roles": roles,
             "profile": scheduler_cfg.get("profile"), "required_roles": required, "optional_roles": optional,
             "optional_roles_enabled": enabled_optional, "profile_ok": profile_ok,

@@ -22,6 +22,8 @@ ALLOWED = {
     "add-task",
     "register-batch",
     "transition-task",
+    "delegate-task",
+    "enroll-luna",
     "version-task-spec",
     "append-message",
     "transition-message",
@@ -35,11 +37,11 @@ class GatewayError(RuntimeError):
 
 
 def controller_argv(root: Path, role: str, forwarded: list[str]) -> list[str]:
-    if role not in {"codex", "glm", "deepseek"}:
-        raise GatewayError("manual Blackboard gateway only permits codex, glm or deepseek")
+    if role not in {"codex", "glm", "deepseek", "luna"}:
+        raise GatewayError("manual Blackboard gateway only permits codex, glm, deepseek or luna")
     if not forwarded or forwarded[0] not in ALLOWED:
         raise GatewayError(f"command must be one of: {', '.join(sorted(ALLOWED))}")
-    if forwarded[0] in {"add-task", "register-batch"} and role != "codex":
+    if forwarded[0] in {"add-task", "register-batch", "delegate-task", "enroll-luna"} and role != "codex":
         raise GatewayError(f"{forwarded[0]} is restricted to the codex role")
     if any(value == "--actor" or value.startswith("--actor=") or value == "--root" or value.startswith("--root=")
            for value in forwarded):
@@ -72,7 +74,7 @@ def run(root: Path, role: str, forwarded: list[str]) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=str(Path(__file__).resolve().parents[1]))
-    parser.add_argument("--role", required=True, choices=("codex", "glm", "deepseek"))
+    parser.add_argument("--role", required=True, choices=("codex", "glm", "deepseek", "luna"))
     args, forwarded = parser.parse_known_args(argv)
     try:
         return run(Path(args.root).resolve(), args.role, forwarded)

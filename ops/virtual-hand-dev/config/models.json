@@ -3,12 +3,13 @@
   "strict": true,
   "profile": "virtual_hand_dev",
   "required_roles": ["codex", "glm", "deepseek"],
-  "optional_roles": ["chrome"],
+  "optional_roles": ["chrome", "luna"],
   "optional_roles_enabled": [],
   "routes": {
     "codex": {"provider": "openai", "model": "gpt-5.6-sol", "reasoning": "medium", "aliases": ["sol5.6"]},
     "glm": {"provider": "new-provider", "model": "glm-5.3-flash", "reasoning": "max"},
     "deepseek": {"provider": "tencent-tokenhub", "model": "deepseek-v4.1-flash", "reasoning": null},
+    "luna": {"provider": null, "model": "gpt-5.6-luna", "reasoning": "max"},
     "chrome": {"provider": "chatgpt-web", "model": "GPT-5.6 Sol", "reasoning": "max"}
   },
   "fallback_allowed": false

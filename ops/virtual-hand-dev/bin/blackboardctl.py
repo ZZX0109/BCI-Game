@@ -8,6 +8,7 @@ one locked, versioned source without a second canonical state file.
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import hmac
 import json
@@ -19,6 +20,7 @@ import tempfile
 import time
 import uuid
 import secrets
+import subprocess
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -56,12 +58,13 @@ MESSAGE_RE = re.compile(r"<!-- MESSAGE (\{.*?\}) -->")
 REGION_RE = re.compile(r"<!-- REGION:(00|01|02|03) (START|END) -->")
 VIEW_RE = re.compile(r"<!-- BOARD_VIEW:(00|01|02|03) START -->.*?<!-- BOARD_VIEW:\1 END -->", re.DOTALL)
 
-ROLE_REGION = {"codex": {"00", "01"}, "glm": {"02"}, "deepseek": {"03"}, "chrome": set()}
-OWNER_REGION = {"codex": "01", "glm": "02", "deepseek": "03"}
+ROLE_REGION = {"codex": {"00", "01"}, "glm": {"02"}, "deepseek": {"03"}, "luna": {"03"}, "chrome": set()}
+OWNER_REGION = {"codex": "01", "glm": "02", "deepseek": "03", "luna": "03"}
 TOKEN_ENV = {
     "codex": "NEURALIFE_CODEX_TOKEN",
     "glm": "NEURALIFE_GLM_TOKEN",
     "deepseek": "NEURALIFE_DEEPSEEK_TOKEN",
+    "luna": "NEURALIFE_LUNA_TOKEN",
     "chrome": "NEURALIFE_CHROME_TOKEN",
 }
 PRIMARY_FLOW = {
@@ -121,6 +124,51 @@ def cmd_provision_auth(args: argparse.Namespace) -> dict[str, Any]:
     payload = {"schema": 1, "created_at": now(), "roles": roles, "plaintext_stored": False}
     atomic_write(ROLE_AUTH, json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
     return {"status": "AUTH_PROVISIONED", "path": str(ROLE_AUTH), "roles": sorted(roles), "plaintext_stored": False}
+
+
+def cmd_enroll_luna(args: argparse.Namespace) -> dict[str, Any]:
+    """Enroll a distinct Luna writer token in the existing current-user DPAPI vault."""
+    if args.actor != "codex":
+        raise BlackboardError("only codex may enroll Luna")
+    authenticate("codex")
+    vault_path = ROOT / "state" / "role_tokens.dpapi.json"
+    if not vault_path.is_file():
+        raise BlackboardError("DPAPI role token vault is missing")
+    state = json.loads(ROLE_AUTH.read_text(encoding="utf-8"))
+    vault = json.loads(vault_path.read_text(encoding="utf-8"))
+    existing_cipher = str(vault.get("LUNA", ""))
+    if ("luna" in state.get("roles", {}) and len(existing_cipher) % 2 == 0
+            and len(existing_cipher) >= 32
+            and all(ch in "0123456789abcdefABCDEF" for ch in existing_cipher)):
+        return {"status": "ALREADY_ENROLLED", "role": "luna", "plaintext_stored": False}
+    powershell = shutil.which("powershell.exe")
+    if not powershell:
+        raise BlackboardError("PowerShell unavailable for DPAPI enrollment")
+    token = secrets.token_urlsafe(48)
+    script = (
+        "$ErrorActionPreference='Stop';Add-Type -AssemblyName System.Security;"
+        "$s=[Console]::In.ReadToEnd();$b=[Text.Encoding]::Unicode.GetBytes($s);"
+        "try{$p=[Security.Cryptography.ProtectedData]::Protect($b,$null,"
+        "[Security.Cryptography.DataProtectionScope]::CurrentUser);"
+        "[Console]::Out.Write([Convert]::ToBase64String($p))}"
+        "finally{[Array]::Clear($b,0,$b.Length)}"
+    )
+    proc = subprocess.run(
+        [powershell, "-NoProfile", "-NonInteractive", "-Command", script],
+        input=token, text=True, encoding="utf-8", capture_output=True, check=False,
+    )
+    if proc.returncode or not proc.stdout.strip():
+        raise BlackboardError("Luna DPAPI encryption failed; no role record written")
+    salt = secrets.token_hex(16)
+    vault["LUNA"] = base64.b64decode(proc.stdout.strip(), validate=True).hex()
+    atomic_write(vault_path, json.dumps(vault, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    state.setdefault("roles", {})["luna"] = {
+        "env": TOKEN_ENV["luna"], "salt": salt, "iterations": 200_000,
+        "digest": token_digest(token, salt, 200_000),
+    }
+    atomic_write(ROLE_AUTH, json.dumps(state, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+    token = ""
+    return {"status": "ENROLLED", "role": "luna", "plaintext_stored": False}
 
 
 def now() -> str:
@@ -410,7 +458,8 @@ def _task_line(task: dict[str, Any]) -> str:
     source = task.get("source", "legacy")
     return (
         f'- [{checked}] `{task["id"]}` — **{task["state"]}**; '
-        f'task v{task["version"]}; spec v{task["spec_version"]}; source `{source}`'
+        f'task v{task["version"]}; spec v{task["spec_version"]}; '
+        f'owner `{task["owner"]}`; executor `{task.get("executor_role", task["owner"])}`; source `{source}`'
     )
 
 
@@ -969,6 +1018,43 @@ def cmd_version_task_spec(args: argparse.Namespace) -> dict[str, Any]:
         }
 
 
+def cmd_delegate_task(args: argparse.Namespace) -> dict[str, Any]:
+    """Assign an executor without rewriting the historical task owner or spec."""
+    if args.actor != "codex":
+        raise BlackboardError("only codex may delegate a task")
+    if not args.evidence.strip():
+        raise BlackboardError("delegation requires evidence")
+
+    def transform(text: str, _meta: dict[str, Any]) -> str:
+        hits = [(m, task) for m, task in task_objects(text) if task["id"] == args.task_id]
+        if len(hits) != 1:
+            raise BlackboardError(f"expected exactly one task {args.task_id}, found {len(hits)}")
+        match, task = hits[0]
+        if task["version"] != args.expected_task_version:
+            raise BlackboardError(f"task version conflict: expected {args.expected_task_version}, actual {task['version']}")
+        if task["owner"] != "deepseek" or task["state"] in TERMINAL_TASK_STATES:
+            raise BlackboardError("only nonterminal historical DeepSeek tasks may be delegated to Luna")
+        spec_path = (ROOT / task["spec_path"]).resolve()
+        if ROOT.resolve() not in spec_path.parents or not spec_path.is_file():
+            raise BlackboardError("immutable task specification missing or outside root")
+        spec_bytes = spec_path.read_bytes()
+        if hashlib.sha256(spec_bytes).hexdigest() != task.get("spec_sha256"):
+            raise BlackboardError("immutable task specification hash mismatch")
+        validate_task_spec(json.loads(spec_bytes.decode("utf-8")))
+        task["executor_role"] = "luna"
+        task["delegation_evidence"] = args.evidence
+        task["version"] += 1
+        task["updated_at"] = now()
+        task["last_actor"] = "codex"
+        return text[:match.start()] + f"<!-- TASK {json_compact(task)} -->" + text[match.end():]
+
+    return commit_mutation(
+        actor=args.actor, op_id=args.op_id, action="delegate_task",
+        expected_version=args.expected_version, retry_conflicts=args.retry_conflicts,
+        transform=transform, audit_extra={"task_id": args.task_id, "executor_role": "luna"},
+    )
+
+
 def cmd_transition_task(args: argparse.Namespace) -> dict[str, Any]:
     if args.to_state not in PRIMARY_FLOW:
         raise BlackboardError(f"unknown state: {args.to_state}")
@@ -987,8 +1073,11 @@ def cmd_transition_task(args: argparse.Namespace) -> dict[str, Any]:
             raise BlackboardError(f"immutable task specification hash mismatch for {args.task_id}")
         validate_task_spec(json.loads(spec_bytes.decode("utf-8")))
         enforce_program_admission(task["h_module"], args.to_state)
-        if args.actor != "codex" and task["owner"] != args.actor:
-            raise BlackboardError(f"actor {args.actor} does not own task {args.task_id}")
+        executor = task.get("executor_role", task["owner"])
+        if args.actor != "codex" and executor != args.actor:
+            raise BlackboardError(f"actor {args.actor} is not the delegated executor for {args.task_id}")
+        if args.actor == "luna" and task["state"] == "PAUSED":
+            raise BlackboardError("Luna cannot claim a PAUSED task; codex must release it under an authorized cycle")
         if args.to_state == "READY" and task["state"] == "TODO" and args.actor != "codex":
             raise BlackboardError("only codex may release TODO to READY")
         if args.to_state == "ACCEPTED" and args.actor != "codex":
@@ -1228,6 +1317,9 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("provision-auth")
     p.add_argument("--force", action="store_true")
     p.set_defaults(func=cmd_provision_auth)
+    p = sub.add_parser("enroll-luna")
+    p.add_argument("--actor", required=True, choices=("codex",))
+    p.set_defaults(func=cmd_enroll_luna)
 
     p = sub.add_parser("update-region")
     add_common_mutation(p)
@@ -1269,10 +1361,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--evidence", default="")
     p.set_defaults(func=cmd_transition_task)
 
+    p = sub.add_parser("delegate-task")
+    add_common_mutation(p)
+    p.add_argument("--task-id", required=True)
+    p.add_argument("--expected-task-version", required=True, type=int)
+    p.add_argument("--evidence", required=True)
+    p.set_defaults(func=cmd_delegate_task)
+
     p = sub.add_parser("append-message")
     add_common_mutation(p)
     p.add_argument("--message-id", required=True)
-    p.add_argument("--to", required=True, choices=("codex", "glm", "deepseek", "chrome"))
+    p.add_argument("--to", required=True, choices=("codex", "glm", "deepseek", "luna", "chrome"))
     p.add_argument("--task-id", required=True)
     p.add_argument("--h-module", required=True)
     p.add_argument("--severity", default="INFO", choices=("INFO", "WARNING", "ERROR", "CRITICAL"))
