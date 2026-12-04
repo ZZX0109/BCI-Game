@@ -1,0 +1,2841 @@
+{
+  "composition_source": "UnityGame-for-BCI/Assets/VirtualHand/Scripts/Runtime/UpperLimbCore/UpperLimbKinematics.cs",
+  "coordinates": {
+    "angles": "radians",
+    "position": "tracking-origin metres",
+    "rotation": "Unity XYZW",
+    "time": "seconds"
+  },
+  "forearm_alignment_tolerance_s": 0.005,
+  "limits": "Unity full software controller profile defaults; not human ROM or clinical limits",
+  "measurement_level": "SOFTWARE_REFERENCE_SYNTHETIC_FIXTURE",
+  "samples": [
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 0.0
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 1,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "neutral",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Left",
+      "side_signs": {
+        "forearm_pronation": -1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 1,
+      "source_id": "ds-h06-110-neutral",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 0.0,
+      "timestamp_unit": "s",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.349065850399
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.349065850399
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 1.0
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 2,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "isolated_flexion",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Left",
+      "side_signs": {
+        "forearm_pronation": -1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 1,
+      "source_id": "ds-h06-110-isolated_flexion",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          -0.173648177667,
+          0.0,
+          0.0,
+          0.984807753012
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 1.0,
+      "timestamp_unit": "s",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.209439510239,
+        "wrist_flexion": 0.0
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.209439510239,
+        "wrist_flexion": 0.0
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 2.0
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 3,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "isolated_deviation",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Left",
+      "side_signs": {
+        "forearm_pronation": -1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 1,
+      "source_id": "ds-h06-110-isolated_deviation",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          -0.104528463268,
+          0.994521895368
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 2.0,
+      "timestamp_unit": "s",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.436332312999,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.436332312999,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 3.0
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 4,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "isolated_pronation",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Left",
+      "side_signs": {
+        "forearm_pronation": -1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 1,
+      "source_id": "ds-h06-110-isolated_pronation",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.216439613938,
+          0.0,
+          0.97629600712
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 3.0,
+      "timestamp_unit": "s",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.349065850399,
+        "wrist_deviation": -0.174532925199,
+        "wrist_flexion": 0.261799387799
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.349065850399,
+        "wrist_deviation": -0.174532925199,
+        "wrist_flexion": 0.261799387799
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 4.0
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 5,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "combined",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Left",
+      "side_signs": {
+        "forearm_pronation": -1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 1,
+      "source_id": "ds-h06-110-combined",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          -0.113049101658,
+          0.18271074139,
+          0.107676735334,
+          0.970691715357
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 4.0,
+      "timestamp_unit": "s",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 5.0
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 1,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "continuous_combined_00",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Left",
+      "side_signs": {
+        "forearm_pronation": -1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 2,
+      "source_id": "ds-h06-110-continuous_combined",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 5.0,
+      "timestamp_unit": "s",
+      "trajectory_alpha": 0.0,
+      "trajectory_id": "left-combined-0-to-target",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.0872664626,
+        "wrist_deviation": -0.0436332313,
+        "wrist_flexion": 0.06544984695
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.0872664626,
+        "wrist_deviation": -0.0436332313,
+        "wrist_flexion": 0.06544984695
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 5.25
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 2,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "continuous_combined_01",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Left",
+      "side_signs": {
+        "forearm_pronation": -1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 2,
+      "source_id": "ds-h06-110-continuous_combined",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          -0.031729120212,
+          0.04429874201,
+          0.023209299968,
+          0.998244565616
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 5.25,
+      "timestamp_unit": "s",
+      "trajectory_alpha": 0.25,
+      "trajectory_id": "left-combined-0-to-target",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.174532925199,
+        "wrist_deviation": -0.0872664626,
+        "wrist_flexion": 0.1308996939
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.174532925199,
+        "wrist_deviation": -0.0872664626,
+        "wrist_flexion": 0.1308996939
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 5.5
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 3,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "continuous_combined_02",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Left",
+      "side_signs": {
+        "forearm_pronation": -1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 2,
+      "source_id": "ds-h06-110-continuous_combined",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          -0.061298697753,
+          0.08972834876,
+          0.04905519828,
+          0.992867000461
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 5.5,
+      "timestamp_unit": "s",
+      "trajectory_alpha": 0.5,
+      "trajectory_id": "left-combined-0-to-target",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.261799387799,
+        "wrist_deviation": -0.1308996939,
+        "wrist_flexion": 0.196349540849
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.261799387799,
+        "wrist_deviation": -0.1308996939,
+        "wrist_flexion": 0.196349540849
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 5.75
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 4,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "continuous_combined_03",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Left",
+      "side_signs": {
+        "forearm_pronation": -1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 2,
+      "source_id": "ds-h06-110-continuous_combined",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          -0.088474808996,
+          0.135975335926,
+          0.077297768336,
+          0.983721490669
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 5.75,
+      "timestamp_unit": "s",
+      "trajectory_alpha": 0.75,
+      "trajectory_id": "left-combined-0-to-target",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.349065850399,
+        "wrist_deviation": -0.174532925199,
+        "wrist_flexion": 0.261799387799
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.349065850399,
+        "wrist_deviation": -0.174532925199,
+        "wrist_flexion": 0.261799387799
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 6.0
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 5,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "continuous_combined_04",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Left",
+      "side_signs": {
+        "forearm_pronation": -1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 2,
+      "source_id": "ds-h06-110-continuous_combined",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          -0.113049101658,
+          0.18271074139,
+          0.107676735334,
+          0.970691715357
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 6.0,
+      "timestamp_unit": "s",
+      "trajectory_alpha": 1.0,
+      "trajectory_id": "left-combined-0-to-target",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SOFTWARE_REFERENCE_ESTIMATE_FROM_WRIST_ONLY",
+        "wrist_deviation": "SOFTWARE_REFERENCE_ESTIMATE_FROM_WRIST_ONLY",
+        "wrist_flexion": "SOFTWARE_REFERENCE_ESTIMATE_FROM_WRIST_ONLY"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.261799387799,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "NOT_OBSERVED_FROM_AUTHORIZED_HAND_INPUT_FRAME",
+        "present": false,
+        "pronation_provenance": "SOFTWARE_REFERENCE_ESTIMATE",
+        "source_tag": null,
+        "timestamp_s": null
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "NEUTRAL_WRIST_ESTIMATE",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": null,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 1,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "wrist_only_pronation_estimate",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Left",
+      "side_signs": {
+        "forearm_pronation": -1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 3,
+      "source_id": "ds-h06-110-wrist_only_pronation_estimate",
+      "source_tag": "MANUAL",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.13052619222,
+          0.0,
+          0.991444861374
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 10.0,
+      "timestamp_unit": "s",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.0872664626,
+        "wrist_deviation": -0.03490658504,
+        "wrist_flexion": 0.05235987756
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "INFERENCE",
+        "timestamp_s": 11.0
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "previous_epoch": 3,
+      "previous_source_tag": "MANUAL",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 1,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "source_switch",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Left",
+      "side_signs": {
+        "forearm_pronation": -1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 4,
+      "source_id": "ds-h06-110-source_switch",
+      "source_tag": "INFERENCE",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          -0.025387048161,
+          0.044054214844,
+          0.018571469345,
+          0.998533837417
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 11.0,
+      "timestamp_unit": "s",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 30.0
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 1,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "neutral_reset_roundtrip",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Left",
+      "side_signs": {
+        "forearm_pronation": -1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 5,
+      "source_id": "ds-h06-110-neutral_reset",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.043619387365,
+          0.0,
+          0.999048221582
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 30.0,
+      "timestamp_unit": "s",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 0.0
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 1,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "neutral",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Right",
+      "side_signs": {
+        "forearm_pronation": 1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 1,
+      "source_id": "ds-h06-110-neutral",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 0.0,
+      "timestamp_unit": "s",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.349065850399
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.349065850399
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 1.0
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 2,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "isolated_flexion",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Right",
+      "side_signs": {
+        "forearm_pronation": 1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 1,
+      "source_id": "ds-h06-110-isolated_flexion",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          -0.173648177667,
+          0.0,
+          0.0,
+          0.984807753012
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 1.0,
+      "timestamp_unit": "s",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.209439510239,
+        "wrist_flexion": 0.0
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.209439510239,
+        "wrist_flexion": 0.0
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 2.0
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 3,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "isolated_deviation",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Right",
+      "side_signs": {
+        "forearm_pronation": 1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 1,
+      "source_id": "ds-h06-110-isolated_deviation",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.104528463268,
+          0.994521895368
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 2.0,
+      "timestamp_unit": "s",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.436332312999,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.436332312999,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 3.0
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 4,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "isolated_pronation",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Right",
+      "side_signs": {
+        "forearm_pronation": 1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 1,
+      "source_id": "ds-h06-110-isolated_pronation",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          0.0,
+          -0.216439613938,
+          0.0,
+          0.97629600712
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 3.0,
+      "timestamp_unit": "s",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.349065850399,
+        "wrist_deviation": -0.174532925199,
+        "wrist_flexion": 0.261799387799
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.349065850399,
+        "wrist_deviation": -0.174532925199,
+        "wrist_flexion": 0.261799387799
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 4.0
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 5,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "combined",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Right",
+      "side_signs": {
+        "forearm_pronation": 1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 1,
+      "source_id": "ds-h06-110-combined",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          -0.113049101658,
+          -0.18271074139,
+          -0.107676735334,
+          0.970691715357
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 4.0,
+      "timestamp_unit": "s",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 5.0
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 1,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "continuous_combined_00",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Right",
+      "side_signs": {
+        "forearm_pronation": 1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 2,
+      "source_id": "ds-h06-110-continuous_combined",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 5.0,
+      "timestamp_unit": "s",
+      "trajectory_alpha": 0.0,
+      "trajectory_id": "right-combined-0-to-target",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.0872664626,
+        "wrist_deviation": -0.0436332313,
+        "wrist_flexion": 0.06544984695
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.0872664626,
+        "wrist_deviation": -0.0436332313,
+        "wrist_flexion": 0.06544984695
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 5.25
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 2,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "continuous_combined_01",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Right",
+      "side_signs": {
+        "forearm_pronation": 1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 2,
+      "source_id": "ds-h06-110-continuous_combined",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          -0.031729120212,
+          -0.04429874201,
+          -0.023209299968,
+          0.998244565616
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 5.25,
+      "timestamp_unit": "s",
+      "trajectory_alpha": 0.25,
+      "trajectory_id": "right-combined-0-to-target",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.174532925199,
+        "wrist_deviation": -0.0872664626,
+        "wrist_flexion": 0.1308996939
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.174532925199,
+        "wrist_deviation": -0.0872664626,
+        "wrist_flexion": 0.1308996939
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 5.5
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 3,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "continuous_combined_02",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Right",
+      "side_signs": {
+        "forearm_pronation": 1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 2,
+      "source_id": "ds-h06-110-continuous_combined",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          -0.061298697753,
+          -0.08972834876,
+          -0.04905519828,
+          0.992867000461
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 5.5,
+      "timestamp_unit": "s",
+      "trajectory_alpha": 0.5,
+      "trajectory_id": "right-combined-0-to-target",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.261799387799,
+        "wrist_deviation": -0.1308996939,
+        "wrist_flexion": 0.196349540849
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.261799387799,
+        "wrist_deviation": -0.1308996939,
+        "wrist_flexion": 0.196349540849
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 5.75
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 4,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "continuous_combined_03",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Right",
+      "side_signs": {
+        "forearm_pronation": 1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 2,
+      "source_id": "ds-h06-110-continuous_combined",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          -0.088474808996,
+          -0.135975335926,
+          -0.077297768336,
+          0.983721490669
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 5.75,
+      "timestamp_unit": "s",
+      "trajectory_alpha": 0.75,
+      "trajectory_id": "right-combined-0-to-target",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_error_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.349065850399,
+        "wrist_deviation": -0.174532925199,
+        "wrist_flexion": 0.261799387799
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "expected_components_rad": {
+        "forearm_pronation": 0.349065850399,
+        "wrist_deviation": -0.174532925199,
+        "wrist_flexion": 0.261799387799
+      },
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 6.0
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 5,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "continuous_combined_04",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Right",
+      "side_signs": {
+        "forearm_pronation": 1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 2,
+      "source_id": "ds-h06-110-continuous_combined",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          -0.113049101658,
+          -0.18271074139,
+          -0.107676735334,
+          0.970691715357
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 6.0,
+      "timestamp_unit": "s",
+      "trajectory_alpha": 1.0,
+      "trajectory_id": "right-combined-0-to-target",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SOFTWARE_REFERENCE_ESTIMATE_FROM_WRIST_ONLY",
+        "wrist_deviation": "SOFTWARE_REFERENCE_ESTIMATE_FROM_WRIST_ONLY",
+        "wrist_flexion": "SOFTWARE_REFERENCE_ESTIMATE_FROM_WRIST_ONLY"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.261799387799,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "NOT_OBSERVED_FROM_AUTHORIZED_HAND_INPUT_FRAME",
+        "present": false,
+        "pronation_provenance": "SOFTWARE_REFERENCE_ESTIMATE",
+        "source_tag": null,
+        "timestamp_s": null
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "NEUTRAL_WRIST_ESTIMATE",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": null,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 1,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "wrist_only_pronation_estimate",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Right",
+      "side_signs": {
+        "forearm_pronation": 1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 3,
+      "source_id": "ds-h06-110-wrist_only_pronation_estimate",
+      "source_tag": "MANUAL",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          0.0,
+          -0.13052619222,
+          0.0,
+          0.991444861374
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 10.0,
+      "timestamp_unit": "s",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.0872664626,
+        "wrist_deviation": -0.03490658504,
+        "wrist_flexion": 0.05235987756
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "INFERENCE",
+        "timestamp_s": 11.0
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "previous_epoch": 3,
+      "previous_source_tag": "MANUAL",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 1,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "source_switch",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Right",
+      "side_signs": {
+        "forearm_pronation": 1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 4,
+      "source_id": "ds-h06-110-source_switch",
+      "source_tag": "INFERENCE",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          -0.025387048161,
+          -0.044054214844,
+          -0.018571469345,
+          0.998533837417
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 11.0,
+      "timestamp_unit": "s",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "angle_unit": "rad",
+      "component_limits_rad": {
+        "forearm_pronation": [
+          -1.570796326795,
+          1.570796326795
+        ],
+        "wrist_deviation": [
+          -0.610865238198,
+          0.610865238198
+        ],
+        "wrist_flexion": [
+          -1.221730476396,
+          1.221730476396
+        ]
+      },
+      "component_provenance": {
+        "forearm_pronation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_deviation": "SEPARATE_FOREARM_AND_WRIST_INPUTS",
+        "wrist_flexion": "SEPARATE_FOREARM_AND_WRIST_INPUTS"
+      },
+      "components_rad": {
+        "forearm_pronation": 0.0,
+        "wrist_deviation": 0.0,
+        "wrist_flexion": 0.0
+      },
+      "coordinate_frame": "Unity tracking-origin coordinates; WristPositionM and WristRotationXyzw copied as spatial pose",
+      "decomposition_order": "forearm q = swing * pronation_twist; wrist delta = flexion_twist * deviation_twist",
+      "forearm_reference": {
+        "alignment_tolerance_s": 0.005,
+        "observability": "INPUT_ORIENTATION_AVAILABLE",
+        "present": true,
+        "pronation_provenance": "FOREARM_REFERENCE_INPUT",
+        "source_tag": "REPLAY",
+        "timestamp_s": 30.0
+      },
+      "invalid_reason": null,
+      "joint_limit_violations": [],
+      "orientation_swing_residual_frame": "FOREARM",
+      "orientation_swing_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_unit": "m",
+      "q_minus_q_equivalence": "rotation errors use shortest geodesic; q and -q are equivalent as whole rotations",
+      "residual_angles_rad": {
+        "forearm_decomposition": 0.0,
+        "forearm_swing": 0.0,
+        "spatial_composition": 0.0,
+        "wrist_component_fit": 0.0,
+        "wrist_deviation_extraction": 0.0,
+        "wrist_flexion_extraction": 0.0
+      },
+      "revision": 1,
+      "rom_limit_source": "Unity FullUpperLimbRomProfile software bounds; not clinical ROM",
+      "sample_id": "neutral_reset_roundtrip",
+      "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+      "side": "Right",
+      "side_signs": {
+        "forearm_pronation": 1.0,
+        "wrist_deviation_axis_local": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "wrist_flexion_axis_local": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source_epoch": 5,
+      "source_id": "ds-h06-110-neutral_reset",
+      "source_tag": "REPLAY",
+      "spatial_wrist_pose": {
+        "has_wrist": true,
+        "position_m": [
+          0.31,
+          0.52,
+          0.18
+        ],
+        "rotation_xyzw": [
+          0.0,
+          -0.043619387365,
+          0.0,
+          0.999048221582
+        ]
+      },
+      "status": "VALID",
+      "timestamp_s": 30.0,
+      "timestamp_unit": "s",
+      "wrist_rotation_residual_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "schema_version": "neuralife.wrist-forearm-reference/1.0.0",
+  "source_contract": "UnityGame-for-BCI/Assets/VirtualHand/Scripts/Runtime/Input/HandInputRouter.cs",
+  "source_type": "DETERMINISTIC_QUATERNION_REFERENCE"
+}
