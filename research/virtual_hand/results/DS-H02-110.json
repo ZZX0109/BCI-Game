@@ -1,0 +1,723 @@
+{
+  "coordinate_frame": "Per-hand wrist-local frame; world positions are transformed by inverse mapped Wrist rotation; positions in metres; quaternions XYZW.",
+  "hands": {
+    "Left": {
+      "asset_sha256": {
+        "Elena_Left_Skeleton.json": "389b3ab44648d5131cd6f8834992a308d8775127ce5ec8a056f2e81ccff48e07",
+        "Elena_Rig_Mapping.csv": "c10d21ed42710d5a0d6e53264aa7ac034a26b82dbbc606bce6165dbffca4cbd5"
+      },
+      "asset_topology_differences": [
+        {
+          "asset_parent": "Wrist",
+          "handling": "verified coincident bind pivots; reconstructed reference edge from measured asset transforms",
+          "joint": "ThumbMetacarpal",
+          "reference_parent": "Palm"
+        },
+        {
+          "handling": "1e-12 m numerical edge epsilon for existing FK positive-length invariant; compensated in ThumbProximal offset; not anatomical",
+          "joint": "ThumbMetacarpal"
+        }
+      ],
+      "continuous_switching": {
+        "order": [
+          "Index",
+          "Middle",
+          "Ring",
+          "Little"
+        ],
+        "transitions": [
+          {
+            "from_digit": "Index",
+            "from_refusal": "UNREACHABLE_TARGET",
+            "invalid_reason": "ENDPOINT_TARGET_REFUSED",
+            "samples": [],
+            "to_digit": "Middle",
+            "to_refusal": "UNREACHABLE_TARGET",
+            "valid": false
+          },
+          {
+            "from_digit": "Middle",
+            "from_refusal": "UNREACHABLE_TARGET",
+            "invalid_reason": "ENDPOINT_TARGET_REFUSED",
+            "samples": [],
+            "to_digit": "Ring",
+            "to_refusal": "UNREACHABLE_TARGET",
+            "valid": false
+          },
+          {
+            "from_digit": "Ring",
+            "from_refusal": "UNREACHABLE_TARGET",
+            "invalid_reason": "ENDPOINT_TARGET_REFUSED",
+            "samples": [],
+            "to_digit": "Little",
+            "to_refusal": "UNREACHABLE_TARGET",
+            "valid": false
+          }
+        ]
+      },
+      "coordinate_frame": "wrist-local, origin at mapped Wrist, axes aligned to mapped Wrist world rotation",
+      "hand": "Left",
+      "neutral_pose_source": "Elena exported bind pose with zero thumb command",
+      "non_target_control_policy": "Only the five thumb DOFs are present in the solver model; other finger commands remain fixed.",
+      "prefab_guid": "714ae2fc76729e34b82899778196734d",
+      "target_results": {
+        "Index": {
+          "best_effort_candidate_rad_not_for_control": {
+            "ThumbDistal.flex": 0.0,
+            "ThumbMetacarpal.flex": 1.5707963267948966,
+            "ThumbMetacarpal.spread": 0.7853981633974483,
+            "ThumbMetacarpal.twist": 0.07079733260808063,
+            "ThumbProximal.flex": 0.0
+          },
+          "certified_unreachable": true,
+          "converged": false,
+          "final_separation_m": 0.10588030682586363,
+          "initial_command_rad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "iterations": 25,
+          "joint_command_deg": null,
+          "joint_command_rad": null,
+          "joint_limit_violations": [],
+          "max_non_target_fingertip_displacement_m": 0.0,
+          "neutral_separation_m": 0.11869350329939325,
+          "non_target_fingertip_displacement_m": {
+            "IndexTip": 0.0,
+            "LittleTip": 0.0,
+            "MiddleTip": 0.0,
+            "RingTip": 0.0
+          },
+          "reach_certificate": {
+            "basis": "sum of bone-offset lengths from root to tip",
+            "bone_offsets": "caller-supplied",
+            "certified_unreachable": [
+              "ThumbTip"
+            ],
+            "margin_m": 1e-09,
+            "per_tip": {
+              "ThumbTip": {
+                "certified_unreachable": true,
+                "distance_m": 0.20770023758962386,
+                "reach_bound_m": 0.13215084648499514
+              }
+            },
+            "root_position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "reachable": false,
+          "refusal": "UNREACHABLE_TARGET",
+          "solver_residual_m": 0.10588030682586363,
+          "target_digit": "Index",
+          "target_position_m": [
+            0.011131740986896212,
+            -0.2037651759212875,
+            0.0386681538110317
+          ],
+          "target_tip_joint": "IndexTip",
+          "target_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/hand.R.001_011/index_base.R_012/index_01.R_017/index_02.R_018/index_03.R_019/index_03.R_end_053",
+          "thumb_reach_bound_m": 0.13215084648499514,
+          "thumb_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/thumb_base.R_03/thumb_01.R_08/thumb_02.R_09/thumb_03.R_010",
+          "thumb_tip_position_m": [
+            0.034498468350244796,
+            -0.11804270418147399,
+            -0.018919112704082842
+          ],
+          "wrist_to_target_distance_m": 0.20770023758962386
+        },
+        "Little": {
+          "best_effort_candidate_rad_not_for_control": {
+            "ThumbDistal.flex": 0.0,
+            "ThumbMetacarpal.flex": 1.5707963267948966,
+            "ThumbMetacarpal.spread": 0.785333418664871,
+            "ThumbMetacarpal.twist": -0.49957832938433333,
+            "ThumbProximal.flex": 0.0
+          },
+          "certified_unreachable": true,
+          "converged": false,
+          "final_separation_m": 0.06388844056334694,
+          "initial_command_rad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "iterations": 24,
+          "joint_command_deg": null,
+          "joint_command_rad": null,
+          "joint_limit_violations": [],
+          "max_non_target_fingertip_displacement_m": 0.0,
+          "neutral_separation_m": 0.14841236356481355,
+          "non_target_fingertip_displacement_m": {
+            "IndexTip": 0.0,
+            "LittleTip": 0.0,
+            "MiddleTip": 0.0,
+            "RingTip": 0.0
+          },
+          "reach_certificate": {
+            "basis": "sum of bone-offset lengths from root to tip",
+            "bone_offsets": "caller-supplied",
+            "certified_unreachable": [
+              "ThumbTip"
+            ],
+            "margin_m": 1e-09,
+            "per_tip": {
+              "ThumbTip": {
+                "certified_unreachable": true,
+                "distance_m": 0.17463506561064113,
+                "reach_bound_m": 0.13215084648499514
+              }
+            },
+            "root_position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "reachable": false,
+          "refusal": "UNREACHABLE_TARGET",
+          "solver_residual_m": 0.06388844056334694,
+          "target_digit": "Little",
+          "target_position_m": [
+            0.010427553186289247,
+            -0.16574080747476183,
+            -0.054024596370486413
+          ],
+          "target_tip_joint": "LittleTip",
+          "target_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/hand.R.001_011/pinky_base.R_036/pinky_01.R_041/pinky_02.R_042/pinky_03.R_043/pinky_03.R_end_062",
+          "thumb_reach_bound_m": 0.13215084648499514,
+          "thumb_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/thumb_base.R_03/thumb_01.R_08/thumb_02.R_09/thumb_03.R_010",
+          "thumb_tip_position_m": [
+            0.01470937977740781,
+            -0.12510864030043345,
+            -0.004908145059572927
+          ],
+          "wrist_to_target_distance_m": 0.17463506561064113
+        },
+        "Middle": {
+          "best_effort_candidate_rad_not_for_control": {
+            "ThumbDistal.flex": 0.0,
+            "ThumbMetacarpal.flex": 0.11377249653909766,
+            "ThumbMetacarpal.spread": -0.0778197240857954,
+            "ThumbMetacarpal.twist": 0.29496078482496735,
+            "ThumbProximal.flex": 0.0
+          },
+          "certified_unreachable": true,
+          "converged": false,
+          "final_separation_m": 0.11537738722180285,
+          "initial_command_rad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "iterations": 21,
+          "joint_command_deg": null,
+          "joint_command_rad": null,
+          "joint_limit_violations": [],
+          "max_non_target_fingertip_displacement_m": 0.0,
+          "neutral_separation_m": 0.13983207886496263,
+          "non_target_fingertip_displacement_m": {
+            "IndexTip": 0.0,
+            "LittleTip": 0.0,
+            "MiddleTip": 0.0,
+            "RingTip": 0.0
+          },
+          "reach_certificate": {
+            "basis": "sum of bone-offset lengths from root to tip",
+            "bone_offsets": "caller-supplied",
+            "certified_unreachable": [
+              "ThumbTip"
+            ],
+            "margin_m": 1e-09,
+            "per_tip": {
+              "ThumbTip": {
+                "certified_unreachable": true,
+                "distance_m": 0.2163853663443688,
+                "reach_bound_m": 0.13215084648499514
+              }
+            },
+            "root_position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "reachable": false,
+          "refusal": "UNREACHABLE_TARGET",
+          "solver_residual_m": 0.11537738722180285,
+          "target_digit": "Middle",
+          "target_position_m": [
+            0.008232524943759801,
+            -0.21586809613876984,
+            0.012482682823010956
+          ],
+          "target_tip_joint": "MiddleTip",
+          "target_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/hand.R.001_011/middle_base.R_020/middle_01.R_025/middle_02.R_026/middle_03.R_027/middle_03.R_end_056",
+          "thumb_reach_bound_m": 0.13215084648499514,
+          "thumb_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/thumb_base.R_03/thumb_01.R_08/thumb_02.R_09/thumb_03.R_010",
+          "thumb_tip_position_m": [
+            0.030058704203214413,
+            -0.10875193809500629,
+            0.04938374062637832
+          ],
+          "wrist_to_target_distance_m": 0.2163853663443688
+        },
+        "Ring": {
+          "best_effort_candidate_rad_not_for_control": {
+            "ThumbDistal.flex": 0.0,
+            "ThumbMetacarpal.flex": 0.7737802172707897,
+            "ThumbMetacarpal.spread": -0.05039606237826866,
+            "ThumbMetacarpal.twist": 1.1895588634533754,
+            "ThumbProximal.flex": 0.0
+          },
+          "certified_unreachable": true,
+          "converged": false,
+          "final_separation_m": 0.09912848120818737,
+          "initial_command_rad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "iterations": 15,
+          "joint_command_deg": null,
+          "joint_command_rad": null,
+          "joint_limit_violations": [],
+          "max_non_target_fingertip_displacement_m": 0.0,
+          "neutral_separation_m": 0.15047952386847743,
+          "non_target_fingertip_displacement_m": {
+            "IndexTip": 0.0,
+            "LittleTip": 0.0,
+            "MiddleTip": 0.0,
+            "RingTip": 0.0
+          },
+          "reach_certificate": {
+            "basis": "sum of bone-offset lengths from root to tip",
+            "bone_offsets": "caller-supplied",
+            "certified_unreachable": [
+              "ThumbTip"
+            ],
+            "margin_m": 1e-09,
+            "per_tip": {
+              "ThumbTip": {
+                "certified_unreachable": true,
+                "distance_m": 0.20680259957536987,
+                "reach_bound_m": 0.13215084648499514
+              }
+            },
+            "root_position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "reachable": false,
+          "refusal": "UNREACHABLE_TARGET",
+          "solver_residual_m": 0.09912848120818737,
+          "target_digit": "Ring",
+          "target_position_m": [
+            0.014363091301877868,
+            -0.20486627944884178,
+            -0.02430687853620364
+          ],
+          "target_tip_joint": "RingTip",
+          "target_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/hand.R.001_011/ring_base.R_028/ring_01.R_033/ring_02.R_034/ring_03.R_035/ring_03.R_end_059",
+          "thumb_reach_bound_m": 0.13215084648499514,
+          "thumb_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/thumb_base.R_03/thumb_01.R_08/thumb_02.R_09/thumb_03.R_010",
+          "thumb_tip_position_m": [
+            0.02180050030197753,
+            -0.10911297085343537,
+            -0.048851625979191585
+          ],
+          "wrist_to_target_distance_m": 0.20680259957536987
+        }
+      },
+      "unit": "metre; joint commands radians; transition time seconds"
+    },
+    "Right": {
+      "asset_sha256": {
+        "Elena_Rig_Mapping.csv": "c10d21ed42710d5a0d6e53264aa7ac034a26b82dbbc606bce6165dbffca4cbd5",
+        "Elena_Right_Skeleton.json": "e890efa3d6c0b9ed3ba7b3784fe5c07e9ade2fc3499164f9ae07dc7016c523e9"
+      },
+      "asset_topology_differences": [
+        {
+          "asset_parent": "Wrist",
+          "handling": "verified coincident bind pivots; reconstructed reference edge from measured asset transforms",
+          "joint": "ThumbMetacarpal",
+          "reference_parent": "Palm"
+        },
+        {
+          "handling": "1e-12 m numerical edge epsilon for existing FK positive-length invariant; compensated in ThumbProximal offset; not anatomical",
+          "joint": "ThumbMetacarpal"
+        }
+      ],
+      "continuous_switching": {
+        "order": [
+          "Index",
+          "Middle",
+          "Ring",
+          "Little"
+        ],
+        "transitions": [
+          {
+            "from_digit": "Index",
+            "from_refusal": "UNREACHABLE_TARGET",
+            "invalid_reason": "ENDPOINT_TARGET_REFUSED",
+            "samples": [],
+            "to_digit": "Middle",
+            "to_refusal": "UNREACHABLE_TARGET",
+            "valid": false
+          },
+          {
+            "from_digit": "Middle",
+            "from_refusal": "UNREACHABLE_TARGET",
+            "invalid_reason": "ENDPOINT_TARGET_REFUSED",
+            "samples": [],
+            "to_digit": "Ring",
+            "to_refusal": "UNREACHABLE_TARGET",
+            "valid": false
+          },
+          {
+            "from_digit": "Ring",
+            "from_refusal": "UNREACHABLE_TARGET",
+            "invalid_reason": "ENDPOINT_TARGET_REFUSED",
+            "samples": [],
+            "to_digit": "Little",
+            "to_refusal": "UNREACHABLE_TARGET",
+            "valid": false
+          }
+        ]
+      },
+      "coordinate_frame": "wrist-local, origin at mapped Wrist, axes aligned to mapped Wrist world rotation",
+      "hand": "Right",
+      "neutral_pose_source": "Elena exported bind pose with zero thumb command",
+      "non_target_control_policy": "Only the five thumb DOFs are present in the solver model; other finger commands remain fixed.",
+      "prefab_guid": "eb7b1c39537c77148bc2751297aee97d",
+      "target_results": {
+        "Index": {
+          "best_effort_candidate_rad_not_for_control": {
+            "ThumbDistal.flex": 0.0,
+            "ThumbMetacarpal.flex": 0.7673722526139043,
+            "ThumbMetacarpal.spread": 0.27330108286991905,
+            "ThumbMetacarpal.twist": 0.40999285054072043,
+            "ThumbProximal.flex": 0.0
+          },
+          "certified_unreachable": true,
+          "converged": false,
+          "final_separation_m": 0.09937377684039253,
+          "initial_command_rad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "iterations": 15,
+          "joint_command_deg": null,
+          "joint_command_rad": null,
+          "joint_limit_violations": [],
+          "max_non_target_fingertip_displacement_m": 0.0,
+          "neutral_separation_m": 0.11869350329939321,
+          "non_target_fingertip_displacement_m": {
+            "IndexTip": 0.0,
+            "LittleTip": 0.0,
+            "MiddleTip": 0.0,
+            "RingTip": 0.0
+          },
+          "reach_certificate": {
+            "basis": "sum of bone-offset lengths from root to tip",
+            "bone_offsets": "caller-supplied",
+            "certified_unreachable": [
+              "ThumbTip"
+            ],
+            "margin_m": 1e-09,
+            "per_tip": {
+              "ThumbTip": {
+                "certified_unreachable": true,
+                "distance_m": 0.20770023758962383,
+                "reach_bound_m": 0.13215084648571176
+              }
+            },
+            "root_position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "reachable": false,
+          "refusal": "UNREACHABLE_TARGET",
+          "solver_residual_m": 0.09937377684039253,
+          "target_digit": "Index",
+          "target_position_m": [
+            0.04798064533283894,
+            -0.18900147510109894,
+            0.07152404335493895
+          ],
+          "target_tip_joint": "IndexTip",
+          "target_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/hand.R.001_011/index_base.R_012/index_01.R_017/index_02.R_018/index_03.R_019/index_03.R_end_053",
+          "thumb_reach_bound_m": 0.13215084648571176,
+          "thumb_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/thumb_base.R_03/thumb_01.R_08/thumb_02.R_09/thumb_03.R_010",
+          "thumb_tip_position_m": [
+            -0.0069020551100452444,
+            -0.12245391026860963,
+            0.022183813010052955
+          ],
+          "wrist_to_target_distance_m": 0.20770023758962383
+        },
+        "Little": {
+          "best_effort_candidate_rad_not_for_control": {
+            "ThumbDistal.flex": 0.0,
+            "ThumbMetacarpal.flex": 1.567286656474664,
+            "ThumbMetacarpal.spread": 0.3385848792880044,
+            "ThumbMetacarpal.twist": -0.4301246378005952,
+            "ThumbProximal.flex": 0.0
+          },
+          "certified_unreachable": true,
+          "converged": false,
+          "final_separation_m": 0.05741553321201703,
+          "initial_command_rad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "iterations": 21,
+          "joint_command_deg": null,
+          "joint_command_rad": null,
+          "joint_limit_violations": [],
+          "max_non_target_fingertip_displacement_m": 0.0,
+          "neutral_separation_m": 0.14841236356481355,
+          "non_target_fingertip_displacement_m": {
+            "IndexTip": 0.0,
+            "LittleTip": 0.0,
+            "MiddleTip": 0.0,
+            "RingTip": 0.0
+          },
+          "reach_certificate": {
+            "basis": "sum of bone-offset lengths from root to tip",
+            "bone_offsets": "caller-supplied",
+            "certified_unreachable": [
+              "ThumbTip"
+            ],
+            "margin_m": 1e-09,
+            "per_tip": {
+              "ThumbTip": {
+                "certified_unreachable": true,
+                "distance_m": 0.17463506561064113,
+                "reach_bound_m": 0.13215084648571176
+              }
+            },
+            "root_position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "reachable": false,
+          "refusal": "UNREACHABLE_TARGET",
+          "solver_residual_m": 0.05741553321201703,
+          "target_digit": "Little",
+          "target_position_m": [
+            0.03980467420063712,
+            -0.1680224687604796,
+            -0.026104483221234688
+          ],
+          "target_tip_joint": "LittleTip",
+          "target_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/hand.R.001_011/pinky_base.R_036/pinky_01.R_041/pinky_02.R_042/pinky_03.R_043/pinky_03.R_end_062",
+          "thumb_reach_bound_m": 0.13215084648571176,
+          "thumb_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/thumb_base.R_03/thumb_01.R_08/thumb_02.R_09/thumb_03.R_010",
+          "thumb_tip_position_m": [
+            0.04251871999347156,
+            -0.11769414795648525,
+            0.001395290132465107
+          ],
+          "wrist_to_target_distance_m": 0.17463506561064113
+        },
+        "Middle": {
+          "best_effort_candidate_rad_not_for_control": {
+            "ThumbDistal.flex": 0.0,
+            "ThumbMetacarpal.flex": 0.9271116662224992,
+            "ThumbMetacarpal.spread": 0.48613771687830176,
+            "ThumbMetacarpal.twist": 0.6321641125951196,
+            "ThumbProximal.flex": 0.0
+          },
+          "certified_unreachable": true,
+          "converged": false,
+          "final_separation_m": 0.11133603405719429,
+          "initial_command_rad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "iterations": 15,
+          "joint_command_deg": null,
+          "joint_command_rad": null,
+          "joint_limit_violations": [],
+          "max_non_target_fingertip_displacement_m": 0.0,
+          "neutral_separation_m": 0.1398320788649626,
+          "non_target_fingertip_displacement_m": {
+            "IndexTip": 0.0,
+            "LittleTip": 0.0,
+            "MiddleTip": 0.0,
+            "RingTip": 0.0
+          },
+          "reach_certificate": {
+            "basis": "sum of bone-offset lengths from root to tip",
+            "bone_offsets": "caller-supplied",
+            "certified_unreachable": [
+              "ThumbTip"
+            ],
+            "margin_m": 1e-09,
+            "per_tip": {
+              "ThumbTip": {
+                "certified_unreachable": true,
+                "distance_m": 0.21638536634436878,
+                "reach_bound_m": 0.13215084648571176
+              }
+            },
+            "root_position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "reachable": false,
+          "refusal": "UNREACHABLE_TARGET",
+          "solver_residual_m": 0.11133603405719429,
+          "target_digit": "Middle",
+          "target_position_m": [
+            0.054930801859167294,
+            -0.2038146451674413,
+            0.04759016905166008
+          ],
+          "target_tip_joint": "MiddleTip",
+          "target_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/hand.R.001_011/middle_base.R_020/middle_01.R_025/middle_02.R_026/middle_03.R_027/middle_03.R_end_056",
+          "thumb_reach_bound_m": 0.13215084648571176,
+          "thumb_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/thumb_base.R_03/thumb_01.R_08/thumb_02.R_09/thumb_03.R_010",
+          "thumb_tip_position_m": [
+            -0.006512715748660969,
+            -0.1235460052142569,
+            0.0009280638309643891
+          ],
+          "wrist_to_target_distance_m": 0.21638536634436878
+        },
+        "Ring": {
+          "best_effort_candidate_rad_not_for_control": {
+            "ThumbDistal.flex": 0.9638622588647432,
+            "ThumbMetacarpal.flex": 0.7363442747747309,
+            "ThumbMetacarpal.spread": 0.7853981633974483,
+            "ThumbMetacarpal.twist": 0.8193048544258117,
+            "ThumbProximal.flex": 0.18597598407194876
+          },
+          "certified_unreachable": true,
+          "converged": false,
+          "final_separation_m": 0.09629682120379453,
+          "initial_command_rad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "iterations": 14,
+          "joint_command_deg": null,
+          "joint_command_rad": null,
+          "joint_limit_violations": [],
+          "max_non_target_fingertip_displacement_m": 0.0,
+          "neutral_separation_m": 0.1504795238684775,
+          "non_target_fingertip_displacement_m": {
+            "IndexTip": 0.0,
+            "LittleTip": 0.0,
+            "MiddleTip": 0.0,
+            "RingTip": 0.0
+          },
+          "reach_certificate": {
+            "basis": "sum of bone-offset lengths from root to tip",
+            "bone_offsets": "caller-supplied",
+            "certified_unreachable": [
+              "ThumbTip"
+            ],
+            "margin_m": 1e-09,
+            "per_tip": {
+              "ThumbTip": {
+                "certified_unreachable": true,
+                "distance_m": 0.2068025995753699,
+                "reach_bound_m": 0.13215084648571176
+              }
+            },
+            "root_position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "reachable": false,
+          "refusal": "UNREACHABLE_TARGET",
+          "solver_residual_m": 0.09629682120379453,
+          "target_digit": "Ring",
+          "target_position_m": [
+            0.046753399930431205,
+            -0.20121645681076633,
+            0.009662934057363114
+          ],
+          "target_tip_joint": "RingTip",
+          "target_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/hand.R.001_011/ring_base.R_028/ring_01.R_033/ring_02.R_034/ring_03.R_035/ring_03.R_end_059",
+          "thumb_reach_bound_m": 0.13215084648571176,
+          "thumb_tip_path": "Sketchfab_model/f02ee8bcd0644bfa96313f17aa2cca59.fbx/Object_2/RootNode/Armature/Object_11/_rootJoint/pulse.R_01/hand.R_02/thumb_base.R_03/thumb_01.R_08/thumb_02.R_09/thumb_03.R_010",
+          "thumb_tip_position_m": [
+            0.011376257226629173,
+            -0.11484269366440221,
+            -0.014024796690984017
+          ],
+          "wrist_to_target_distance_m": 0.2068025995753699
+        }
+      },
+      "unit": "metre; joint commands radians; transition time seconds"
+    }
+  },
+  "measurement_level": "SOFTWARE_REFERENCE",
+  "schema_version": "neuralife.thumb-opposition-reference/1.0.0",
+  "solver": {
+    "joint_limit_source": "reference_kinematics.default_dof_specs with explicit optional radian overrides",
+    "max_iterations": 400,
+    "method": "dls",
+    "name": "constrained_ik.ConstrainedIKSolver",
+    "target_acceptance_tolerance_m": 0.01,
+    "tolerance_m": 1e-05
+  },
+  "source_asset_sha256": {
+    "Elena_Left_Skeleton.json": "389b3ab44648d5131cd6f8834992a308d8775127ce5ec8a056f2e81ccff48e07",
+    "Elena_Rig_Mapping.csv": "c10d21ed42710d5a0d6e53264aa7ac034a26b82dbbc606bce6165dbffca4cbd5",
+    "Elena_Right_Skeleton.json": "e890efa3d6c0b9ed3ba7b3784fe5c07e9ade2fc3499164f9ae07dc7016c523e9"
+  },
+  "source_revision": "da3b8b1d9bf2d7072ac131aae679d4afa9d009d6",
+  "source_type": "PINNED_ELENA_EXPORT_AND_DETERMINISTIC_IK",
+  "target_digits": [
+    "Index",
+    "Middle",
+    "Ring",
+    "Little"
+  ],
+  "transition_config": {
+    "duration_s": 0.6,
+    "sample_rate_hz": 30.0
+  },
+  "unit": {
+    "joint_angle": "rad",
+    "position": "m",
+    "time": "s"
+  }
+}
