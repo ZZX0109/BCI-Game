@@ -13,8 +13,9 @@ source is not accepted as a license, and a CLINICAL claim that carries no declar
 evidence source is REFUSED rather than summarised, because a clinical sentence with no
 source behind it is the one output that must never be produced by a bookkeeping tool.
 
-There is NO network access here and nothing is downloaded: this checks DECLARED records
-for internal consistency and says so in the result.
+The checked-in source manifest contains source metadata retrieved for this revision. Runtime
+evaluation is offline: it reads that manifest and does not fetch sources or include full item
+text. Source research and offline execution are reported separately.
 """
 
 from __future__ import annotations
@@ -579,12 +580,68 @@ def _field(record, name, reason):
     return value
 
 
+SOURCE_MANIFEST_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                    "results", "DS-H16-101-sources.json")
+
+
+def load_source_manifest(path=None) -> Dict:
+    """Load and minimally validate the checked-in, source-backed evidence records."""
+    with open(path or SOURCE_MANIFEST_PATH, "r", encoding="utf-8") as handle:
+        document = json.load(handle)
+    if document.get("schema") != "embodiment-measure-source-manifest/v1" \
+            or document.get("task") != "DS-H16-101":
+        raise MeasureRefusal(REFUSAL_MALFORMED, "source manifest schema/task mismatch")
+    source_ids = [str(source.get("source_id", "")) for source in document.get("sources", [])]
+    if not source_ids or any(not source_id for source_id in source_ids) \
+            or len(source_ids) != len(set(source_ids)):
+        raise MeasureRefusal(REFUSAL_MALFORMED,
+                             "source manifest needs unique, non-empty source IDs")
+    known_sources = set(source_ids)
+    instrument_ids = []
+    for measure in document.get("instruments", []):
+        if not measure.get("instrument_id") or not measure.get("constructs"):
+            raise MeasureRefusal(REFUSAL_MALFORMED,
+                                 "each measure needs an ID and declared constructs")
+        instrument_ids.append(measure["instrument_id"])
+        missing = set(measure.get("source_ids", [])) - known_sources
+        if missing:
+            raise MeasureRefusal(REFUSAL_MALFORMED,
+                                 "measure references unknown sources: {}".format(
+                                     ", ".join(sorted(missing))))
+        for field in MANIFEST_FIELDS:
+            measure.setdefault(field, _unavailable("not declared in the source manifest"))
+    if len(instrument_ids) != len(set(instrument_ids)):
+        raise MeasureRefusal(REFUSAL_DUPLICATE_INSTRUMENT,
+                             "source manifest has duplicate instrument IDs")
+    return document
+
+
+def _open_paths(value, prefix=""):
+    """Return nested paths explicitly marked OPEN without expanding questionnaire text."""
+    found = []
+    if isinstance(value, dict):
+        if value.get("status") == "OPEN":
+            found.append((prefix or "value", value.get("reason", "not established")))
+        else:
+            for key, child in sorted(value.items()):
+                child_path = "{}.{}".format(prefix, key) if prefix else key
+                found.extend(_open_paths(child, child_path))
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            found.extend(_open_paths(child, "{}[{}]".format(prefix, index)))
+    return found
+
+
 def build_measure_manifest(instruments=None, sources=None) -> Dict:
-    """Versioned embodiment-measure manifest. Anything not sourced locally is OPEN."""
-    if instruments is None:
-        instruments = DECLARED_INSTRUMENTS if "DECLARED_INSTRUMENTS" in globals() else []
+    """Versioned manifest; default invocation uses the reviewed source-backed records."""
+    using_source_records = instruments is None
+    source_document = load_source_manifest() if using_source_records else None
+    if using_source_records:
+        instruments = source_document.get("instruments", [])
     if sources is None:
-        sources = []
+        sources = source_document.get("sources", []) if using_source_records else []
+    network_access_used = bool(source_document.get("network_access_used")) \
+        if using_source_records else False
     seen: Dict[str, Dict] = {}
     rows: List[Dict] = []
     open_items: List[Dict] = []
@@ -597,13 +654,16 @@ def build_measure_manifest(instruments=None, sources=None) -> Dict:
                                  "instrument {} is declared twice".format(instrument_id),
                                  instrument_id)
         seen[instrument_id] = record
-        construct = record.get("construct")
-        if construct not in CONSTRUCTS:
+        constructs = record.get("constructs")
+        if constructs is None:
+            constructs = [record.get("construct")]
+        constructs = list(dict.fromkeys(constructs))
+        unknown = [construct for construct in constructs if construct not in CONSTRUCTS]
+        if not constructs or unknown:
             raise MeasureRefusal(
                 REFUSAL_UNKNOWN_CONSTRUCT,
-                "instrument {} declares construct {}, which is not one of the three "
-                "constructs this manifest must separate".format(instrument_id, construct),
-                construct)
+                "instrument {} declares constructs outside the required three: {}".format(
+                    instrument_id, unknown or constructs), unknown or constructs)
         excerpt = record.get("item_text_excerpt")
         if excerpt is not None:
             if not isinstance(excerpt, str):
@@ -623,23 +683,23 @@ def build_measure_manifest(instruments=None, sources=None) -> Dict:
                 "instrument {} claims clinical validity without a declared clinical "
                 "evidence source, and software behaviour is not clinical evidence"
                 .format(instrument_id), instrument_id)
-        row = {"instrument_id": instrument_id, "construct": construct,
-               "excerpt_only": True}
+        row = {"instrument_id": instrument_id, "constructs": constructs,
+               "source_ids": list(record.get("source_ids", [])), "excerpt_only": True}
         for name in MANIFEST_FIELDS:
             row[name] = _field(record, name, "not declared in any local verifiable source")
-            if isinstance(row[name], dict) and row[name].get("status") == "OPEN":
-                open_items.append({"instrument_id": instrument_id, "field": name,
-                                   "reason": row[name]["reason"]})
-        if row["language_status"] != "OPEN" and isinstance(row["language_status"], dict) \
-                and (row["language_status"].get("chinese_norms") in (None, "OPEN")):
+            for path, reason in _open_paths(row[name], name):
+                open_items.append({"instrument_id": instrument_id, "field": path,
+                                   "reason": reason})
+        if not using_source_records and isinstance(row["language_status"], dict) \
+                and row["language_status"].get("chinese_norms") in (None, "OPEN"):
             row["language_status"] = dict(row["language_status"])
             row["language_status"]["chinese_norms"] = _unavailable(
-                "no Chinese norms are available in any local verifiable source")
+                "no Chinese norms are available in the caller-supplied record")
             open_items.append({"instrument_id": instrument_id, "field": "chinese_norms",
-                               "reason": "no Chinese norms available locally"})
+                               "reason": "no Chinese norms available in the record"})
         rows.append(row)
     by_construct = {name: [row["instrument_id"] for row in rows
-                           if row["construct"] == name] for name in CONSTRUCTS}
+                           if name in row["constructs"]] for name in CONSTRUCTS}
     findings = [{"code": FINDING_CONSTRUCTS_SEPARATED,
                  "detail": {name: len(by_construct[name]) for name in CONSTRUCTS}},
                 {"code": FINDING_OPEN_MARKED, "detail": len(open_items)},
@@ -651,13 +711,15 @@ def build_measure_manifest(instruments=None, sources=None) -> Dict:
     manifest = {"schema": MANIFEST_SCHEMA, "version": VERSION, "task": "DS-H16-101",
                 "constructs": list(CONSTRUCTS), "instruments": rows,
                 "instrument_count": len(rows),
-                "constructs_separated": all(by_construct[name] is not None
+                "constructs_separated": all(by_construct[name]
                                             for name in CONSTRUCTS),
                 "open_items": open_items, "open_items_count": len(open_items),
                 "source_manifest": {"sources": list(sources),
                                     "sources_declared": len(sources),
-                                    "network_access_used": False,
-                                    "note": source_note()},
+                                    "network_access_used": network_access_used,
+                                    "note": source_note() if not using_source_records else
+                                    source_document.get("coverage_limit")},
+                "construct_index": by_construct,
                 "field_names": list(MANIFEST_FIELDS),
                 "clinical_validity_claimed": False,
                 "full_instrument_reproduced": False,
@@ -674,78 +736,60 @@ REFUSAL_MALFORMED = globals().get("REFUSAL_MALFORMED", "MALFORMED_DOCUMENT")
 
 
 def source_note():
-    return ("no source was fetched: this manifest is built from DECLARED records and marks "
-            "every field it cannot support as OPEN rather than filling it in")
+    return ("caller-supplied records only; missing fields remain OPEN rather than being "
+            "filled by inference")
 
 
 def measure_digest(payload):
     return _digest({key: value for key, value in payload.items() if key != "digest"})
 
 
-DECLARED_INSTRUMENTS = []
-
-# ------------------------------------------------- BLOCKED evidence targets ---
-# The board reason says my manifest contained no named primary-source instrument cards and
-# that self-generated schema tests do not complete evidence supplementation. It is right, and
-# I cannot fix it by retrieving: I have no authorisation to fetch, and inventing an instrument
-# title, a scoring rule, a Chinese norm or a licence would fabricate exactly what this task
-# exists to prevent. So the target set the task names is recorded, every field that would need
-# a traceable source is BLOCKED with the reason and the authorisation it requires, and the
-# result says outright that supplementation is INCOMPLETE.
-
-STATUS_BLOCKED = "BLOCKED"
-STATUS_OPEN = "OPEN"
-#: the target window the task names: 2021/2025 embodiment questionnaires and Chinese scales
-TARGET_YEARS = (2021, 2025)
-#: the fields that require a traceable primary source before they may carry a value
-EVIDENCE_FIELDS = ("item_source", "scoring", "language_status", "chinese_norms",
+# ------------------------------------------------------ source-backed targets ---
+TARGET_YEARS = (2018, 2025)
+EVIDENCE_FIELDS = ("original_item_source", "scoring", "language_status",
                    "reliability_validity", "population", "licence", "permission")
 
 
-def blocked_field(reason, requires="an authorised primary-source record"):
-    """A field that CANNOT be filled here, distinct from one that is merely unknown."""
-    return {"status": STATUS_BLOCKED, "reason": reason, "requires": requires,
-            "download_authorised": False, "authorised_source_present": False}
-
-
 def build_target_manifest(targets=None) -> Dict:
-    """Name the target set and BLOCK every field until an authorised source exists."""
-    if targets is None:
-        targets = [{"target_id": "embodiment-questionnaires-2021-2025",
-                    "describes": ("2021/2025 embodiment questionnaires and Chinese scales, "
-                                  "the set this task names"),
-                    "year_window": list(TARGET_YEARS), "named_instrument": None},
-                   {"target_id": "clinical-evidence-supplement",
-                    "describes": "clinical evidence supplementation for the same set",
-                    "year_window": list(TARGET_YEARS), "named_instrument": None}]
-    reason = ("no authorised primary source is available on this machine and retrieval is not "
-              "authorised, so this field cannot be substantiated here")
-    cards = []
-    for target in targets:
-        card = dict(target)
-        card["constructs"] = ["ownership", "agency", "self_location"]
+    """Project curated source cards, retaining unavailable claims as OPEN."""
+    source_document = load_source_manifest()
+    cards = source_document.get("instruments", [])
+    if targets is not None:
+        wanted = set(targets)
+        cards = [card for card in cards if card.get("instrument_id") in wanted]
+    sources = list(source_document.get("sources", []))
+    source_ids = {source["source_id"] for source in sources}
+    open_items = []
+    for card in cards:
         for field in EVIDENCE_FIELDS:
-            card[field] = blocked_field(reason)
-        # the instrument IDENTITY is itself unverified, and naming one without a source would
-        # be an invented citation
-        card["identity_verified"] = False
-        card["identity_blocked"] = blocked_field(
-            "the instrument identity cannot be verified without its primary source")
-        card["item_text"] = blocked_field(
-            "item text may not be reproduced or invented without a permitted source")
-        cards.append(card)
-    blocked_items = [{"target_id": card["target_id"], "field": field, "reason": reason}
-                     for card in cards for field in EVIDENCE_FIELDS + ("identity", "item_text")]
-    return {"schema": MANIFEST_SCHEMA, "version": VERSION, "task": "DS-H16-101",
+            for path, reason in _open_paths(card.get(field), field):
+                open_items.append({"target_id": card["instrument_id"],
+                                   "field": path, "reason": reason})
+        missing = sorted(set(card.get("source_ids", [])) - source_ids)
+        if missing:
+            raise MeasureRefusal(REFUSAL_MALFORMED,
+                                 "card references unknown sources: {}".format(missing))
+    construct_index = {}
+    for construct in CONSTRUCTS:
+        construct_index[construct] = []
+        for card in cards:
+            mapping = card.get("construct_mapping", {}).get(construct)
+            if mapping:
+                construct_index[construct].append({
+                    "instrument_id": card["instrument_id"], "mapping": mapping})
+    result = {"schema": MANIFEST_SCHEMA, "version": VERSION, "task": "DS-H16-101",
             "target_year_window": list(TARGET_YEARS), "cards": cards,
-            "card_count": len(cards), "blocked_items": blocked_items,
-            "blocked_count": len(blocked_items),
-            "evidence_supplementation_complete": False,
-            "incomplete_because": ("no primary-source record was retrieved and none may be "
-                                   "fetched from here, so this manifest is the scaffold and "
-                                   "the refusal, not the completed evidence base"),
-            "network_access_used": False, "download_authorised": False,
+            "card_count": len(cards), "sources": sources, "source_count": len(sources),
+            "clinical_evidence": source_document.get("clinical_evidence", []),
+            "construct_index": construct_index, "open_items": open_items,
+            "open_count": len(open_items),
+            "evidence_supplementation_complete": bool(cards and sources),
+            "completion_scope": "Every evidence field in these curated source cards has a cited value or an explicit OPEN state; this is not exhaustive coverage of all measures or Chinese norms.",
+            "coverage_limit": source_document.get("coverage_limit"),
+            "network_access_used": bool(source_document.get("network_access_used")),
             "full_instrument_reproduced": False, "clinical_validity_claimed": False}
+    result["digest"] = measure_digest(result)
+    return result
 
 
 def build_summary() -> Dict:
@@ -762,9 +806,13 @@ def build_summary() -> Dict:
     permuted = json.loads(json.dumps(document))
     permuted["instruments"] = list(reversed(permuted["instruments"]))
     permutation = first == canonical_json(evaluate(permuted))
+    measure_manifest = build_measure_manifest()
+    target_manifest = build_target_manifest()
+    with open(SOURCE_MANIFEST_PATH, "rb") as source_file:
+        source_manifest_sha256 = hashlib.sha256(source_file.read()).hexdigest()
     return {
         "schema": RESULT_SCHEMA, "version": VERSION, "task": "DS-H16-101",
-        "route": "tencent-tokenhub/deepseek-v4.1-flash",
+        "authored_by": "Codex; DeepSeek remains the task owner",
         "module": "research/virtual_hand/ds_h16_101.py",
         "dependencies": ["DS-H16-020 ACCEPTED"],
         "input_contract": SCHEMA_ID, "supported_years": list(SUPPORTED_YEARS),
@@ -772,7 +820,17 @@ def build_summary() -> Dict:
         "items_scoring_psychometrics_and_license_reported": True,
         "missing_fields_retained_as_open": True,
         "clinical_claims_require_a_declared_source": True,
-        "network_access_used": False, "declared_records_only": True,
+        "network_access_used": False, "source_research_network_access_used": True,
+        "declared_records_only": True,
+        "source_manifest_sha256": source_manifest_sha256,
+        "measure_manifest": {"schema": measure_manifest["schema"],
+                             "version": measure_manifest["version"],
+                             "digest": measure_manifest["digest"],
+                             "instrument_count": measure_manifest["instrument_count"],
+                             "source_count": measure_manifest["source_manifest"]["sources_declared"],
+                             "constructs_separated": measure_manifest["constructs_separated"],
+                             "open_items_count": measure_manifest["open_items_count"]},
+        "target_manifest": target_manifest,
         "refusal_codes": list(ALL_REFUSALS), "finding_codes": list(ALL_FINDINGS),
         "cases": rows, "case_count": len(rows),
         "all_matched": all(row["matched"] for row in rows),
@@ -803,7 +861,7 @@ def main(argv=None) -> int:
             os.makedirs(directory, exist_ok=True)
         with open(args.out, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(text)
-    if args.emit_json or not args.quiet:
+    if not args.quiet:
         print(text, end="")
     return 0
 

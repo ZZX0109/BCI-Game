@@ -1,1 +1,159 @@
-{"blocked_items":20,"download_authorised":false,"evidence_supplementation_complete":false,"incomplete_because":"no primary-source record was retrieved and none may be fetched from here, so this manifest is the scaffold and the refusal, not the completed evidence base","network_access_used":false,"note":"No primary-source record was retrieved or consulted. Every evidence field is BLOCKED with the authorisation it needs rather than filled in, and the instrument identity itself is left unverified so that no citation is invented.","schema":"embodiment-measure-source-manifest/v1","sources":[],"sources_declared":0,"task":"DS-H16-101"}
+{
+  "schema": "embodiment-measure-source-manifest/v1",
+  "version": "1.1.0",
+  "task": "DS-H16-101",
+  "retrieved_on": "2026-12-04",
+  "network_access_used": true,
+  "coverage_limit": "Curated, traceable sources for AEQ (2018, 2021, 2025) and VEQ (2020), plus one clinical feasibility use example. This is not an exhaustive search of every Chinese-language measure or norm set. Only accessed claims are populated; unavailable details remain OPEN.",
+  "sources": [
+    {
+      "source_id": "AEQ-2018-FRONTIERS",
+      "source_type": "primary_review_and_proposal_full_text",
+      "title": "Avatar Embodiment. Towards a Standardized Questionnaire",
+      "authors": ["Mar Gonzalez-Franco", "Tabitha C. Peck"],
+      "year": 2018,
+      "doi": "10.3389/frobt.2018.00074",
+      "url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2018.00074/full",
+      "access_level": "FULL_TEXT",
+      "article_license": "Creative Commons Attribution (CC BY); publisher page states open access",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "source_id": "AEQ-2021-FRONTIERS",
+      "source_type": "primary_validation_study_full_text",
+      "title": "Avatar Embodiment. A Standardized Questionnaire",
+      "authors": ["Tabitha C. Peck", "Mar Gonzalez-Franco"],
+      "year": 2021,
+      "doi": "10.3389/frvir.2020.575943",
+      "url": "https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2020.575943/full",
+      "access_level": "FULL_TEXT",
+      "article_license": "Creative Commons Attribution (CC BY); publisher page states open access",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "source_id": "AEQ-2025-IEEE-PROGRAM",
+      "source_type": "primary_conference_program_abstract",
+      "title": "The Reliability and Validity of the Avatar Embodiment Questionnaire",
+      "authors": ["Tabitha C. Peck", "Pauline W. Cha"],
+      "year": 2025,
+      "doi": "10.1109/VR59515.2025.00095",
+      "url": "https://ieeevr.org/2025/program/papers/",
+      "access_level": "ABSTRACT_ONLY",
+      "article_license": {"status": "OPEN", "reason": "Full paper licence and item-level permission were not established from the public program page."}
+    },
+    {
+      "source_id": "VEQ-2020-PUBMED",
+      "source_type": "primary_validation_study_abstract_and_metadata",
+      "title": "Construction of the Virtual Embodiment Questionnaire (VEQ)",
+      "authors": ["Daniel Roth", "Marc Erich Latoschik"],
+      "year": 2020,
+      "doi": "10.1109/TVCG.2020.3023603",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32941148/",
+      "access_level": "ABSTRACT_AND_METADATA",
+      "article_license": {"status": "OPEN", "reason": "The accessed PubMed record does not specify a reuse licence."}
+    },
+    {
+      "source_id": "VEQ-AUTHOR-SITE",
+      "source_type": "author_maintained_measure_and_translation_page",
+      "title": "The Virtual Embodiment Questionnaire (VEQ): official questionnaire and language downloads",
+      "authors": ["Daniel Roth", "Marc Erich Latoschik"],
+      "year": 2020,
+      "url": "https://sites.google.com/view/virtualembodimentquestionnaire/download-the-questionnaire",
+      "access_level": "OFFICIAL_INSTRUMENT_PAGE",
+      "article_license": {"status": "OPEN", "reason": "The page offers downloads but does not state a reuse licence or permission for adaptation."}
+    },
+    {
+      "source_id": "AEQ-CLINICAL-2022-PMC",
+      "source_type": "primary_clinical_feasibility_study_full_text",
+      "title": "A novel immersive virtual reality environment for the motor rehabilitation of stroke patients: A feasibility study",
+      "year": 2022,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9465047/",
+      "access_level": "FULL_TEXT",
+      "article_license": {"status": "OPEN", "reason": "The instrument-specific reuse permission was not established; this record stores methodology metadata only."}
+    }
+  ],
+  "instruments": [
+    {
+      "instrument_id": "AEQ-2018-PROPOSED",
+      "instrument_name": "Avatar Embodiment Questionnaire (AEQ), 2018 proposal",
+      "source_ids": ["AEQ-2018-FRONTIERS"],
+      "construct_mapping": {
+        "ownership": {"status": "DIRECT", "reported_dimension": "body ownership"},
+        "agency": {"status": "DIRECT", "reported_dimension": "agency and motor control"},
+        "self_location": {"status": "DIRECT", "reported_dimension": "location of the body"}
+      },
+      "constructs": ["ownership", "agency", "self_location"],
+      "original_item_source": {"status": "VERIFIED", "source_ids": ["AEQ-2018-FRONTIERS"], "item_count": 25, "item_text": {"status": "OPEN", "reason": "Full questionnaire text is intentionally not copied into this manifest."}},
+      "scoring": {"status": "VERIFIED", "response_scale": "7-point Likert, -3 to +3", "reported_subscales": ["ownership", "agency", "tactile_sensation", "location", "appearance", "response"], "proposed_total": "PCA aggregation, or ((ownership/5)*2 + (agency/4)*2 + tactile_sensation/4 + (location/3)*2 + appearance/4 + response/5)/9; ownership, agency, and location receive double weight.", "limitation": "2018 proposal; the later 2021 revision retained 16 of 25 items and replaced the six dimensions with four correlated subscales."},
+      "language_status": {"status": "PARTIAL", "original_language": "English", "chinese_translation": {"status": "OPEN", "reason": "No AEQ Chinese translation record was found in the accessed primary sources."}, "chinese_norms": {"status": "OPEN", "reason": "No Chinese-language norm sample was established in the accessed sources."}},
+      "reliability_validity": {"status": "PROPOSAL_ONLY", "evidence": "The article reviews prior embodiment questions and proposes a 25-item questionnaire; it is not the later 2021 factor-validation study."},
+      "population": {"status": "VERIFIED", "evidence": "Literature review of earlier virtual embodiment experiments; not a new validation cohort."},
+      "licence": {"status": "VERIFIED", "article_license": "CC BY", "instrument_specific_terms": {"status": "OPEN", "reason": "No separate questionnaire-use licence was identified; this record does not reproduce instrument text."}},
+      "permission": {"status": "OPEN", "reason": "No separate permission statement for instrument administration or adaptation was confirmed."}
+    },
+    {
+      "instrument_id": "AEQ-2021-REVISED",
+      "instrument_name": "Avatar Embodiment Questionnaire (AEQ), validated 2021 revision",
+      "source_ids": ["AEQ-2021-FRONTIERS"],
+      "construct_mapping": {
+        "ownership": {"status": "DIRECT", "reported_dimension": "Ownership subscale"},
+        "agency": {"status": "INDIRECT", "reported_dimension": "agency/motor-control items contribute to Response and Multi-Sensory; agency is not a standalone subscale"},
+        "self_location": {"status": "INDIRECT", "reported_dimension": "location contributes to revised subscales; self-location is not a standalone subscale"}
+      },
+      "constructs": ["ownership", "agency", "self_location"],
+      "original_item_source": {"status": "VERIFIED", "source_ids": ["AEQ-2018-FRONTIERS", "AEQ-2021-FRONTIERS"], "original_item_count": 25, "revised_item_count": 16, "item_text": {"status": "OPEN", "reason": "Full questionnaire text is intentionally not copied into this manifest."}},
+      "scoring": {"status": "VERIFIED", "response_scale": "7-point Likert, 1 to 7", "subscale_aggregation": "Arithmetic mean of listed response items within each subscale; final score is the unweighted mean of four subscale scores.", "subscales": {"Appearance": "mean(R1,R2,R3,R4,R5,R6,R9,R16)", "Response": "mean(R4,R6,R7,R8,R9,R15)", "Ownership": "mean(R5,R10,R11,R12,R13,R14)", "Multi-Sensory": "mean(R3,R12,R13,R14,R15,R16)"}, "cross_loading_note": "Some response items contribute to two subscales; the source paper reports the groups as interrelated."},
+      "language_status": {"status": "PARTIAL", "original_language": "English", "chinese_translation": {"status": "OPEN", "reason": "No AEQ Chinese translation record was found in the accessed primary sources."}, "chinese_norms": {"status": "OPEN", "reason": "No Chinese-language norm sample was established in the accessed sources."}},
+      "reliability_validity": {"status": "VERIFIED", "evidence": "Exploratory factor analysis/revision using 443 completed questionnaires from nine experiments; revised scale has four subscales. Cronbach alpha: Appearance .79, Response .82, Ownership .76, Multi-Sensory .72.", "scope_limit": "These reported scale-development results do not establish clinical validity or Chinese-language validity."},
+      "population": {"status": "VERIFIED", "questionnaires": 443, "experiments": 9, "age_range_years": [18, 76], "mean_age_years": 31.65, "sd_age_years": 11.22, "note": "443 is the number of completed questionnaires, not a verified count of unique participants."},
+      "licence": {"status": "VERIFIED", "article_license": "CC BY", "instrument_specific_terms": {"status": "OPEN", "reason": "No separate questionnaire-use licence was identified; this record does not reproduce instrument text."}},
+      "permission": {"status": "OPEN", "reason": "No separate permission statement for instrument administration or adaptation was confirmed."}
+    },
+    {
+      "instrument_id": "AEQ-2025-RELIABILITY",
+      "instrument_name": "Avatar Embodiment Questionnaire (AEQ), repeated-exposure reliability study",
+      "source_ids": ["AEQ-2025-IEEE-PROGRAM", "AEQ-2021-FRONTIERS"],
+      "construct_mapping": {
+        "ownership": {"status": "DIRECT", "reported_dimension": "AEQ total and subscales"},
+        "agency": {"status": "INDIRECT", "reported_dimension": "AEQ response-related content; no separate agency score established by the program abstract"},
+        "self_location": {"status": "INDIRECT", "reported_dimension": "AEQ content; no separate self-location score established by the program abstract"}
+      },
+      "constructs": ["ownership", "agency", "self_location"],
+      "original_item_source": {"status": "VERIFIED", "source_ids": ["AEQ-2021-FRONTIERS"], "item_count": 16, "item_text": {"status": "OPEN", "reason": "Full questionnaire text is intentionally not copied into this manifest."}},
+      "scoring": {"status": "VERIFIED", "source_ids": ["AEQ-2021-FRONTIERS"], "rule": "Use the 2021 revised AEQ scoring specification; the 2025 public abstract does not report a new scoring rule."},
+      "language_status": {"status": "PARTIAL", "original_language": "English", "chinese_translation": {"status": "OPEN", "reason": "No AEQ Chinese translation record was found in the accessed primary sources."}, "chinese_norms": {"status": "OPEN", "reason": "No Chinese-language norm sample was established in the accessed sources."}},
+      "reliability_validity": {"status": "ABSTRACT_ONLY", "design": "2 to 5 repeated exposures approximately two weeks apart; same-gender avatar results were acceptable or better; cross-gender results were questionable on the initial trial and acceptable to excellent thereafter.", "sample_size": {"status": "OPEN", "reason": "Exact sample size is not given in the public conference program abstract."}, "coefficients": {"status": "OPEN", "reason": "Exact reliability coefficients are not given in the public conference program abstract."}},
+      "population": {"status": "PARTIAL", "population": "Participants exposed to same-gender or cross-gender avatars", "sample_size": {"status": "OPEN", "reason": "Exact participant count is not given in the public conference program abstract."}},
+      "licence": {"status": "OPEN", "reason": "Full paper licence was not established from the public conference program abstract."},
+      "permission": {"status": "OPEN", "reason": "Instrument-specific permission was not established from the public conference program abstract."}
+    },
+    {
+      "instrument_id": "VEQ-2020",
+      "instrument_name": "Virtual Embodiment Questionnaire (VEQ)",
+      "source_ids": ["VEQ-2020-PUBMED", "VEQ-AUTHOR-SITE"],
+      "construct_mapping": {
+        "ownership": {"status": "DIRECT", "reported_dimension": "Ownership/Acceptance"},
+        "agency": {"status": "DIRECT", "reported_dimension": "Agency/Control"},
+        "self_location": {"status": "NOT_EQUIVALENT", "reported_dimension": "VEQ Change is perceived body-schema change, not a dedicated self-location factor."}
+      },
+      "constructs": ["ownership", "agency"],
+      "original_item_source": {"status": "VERIFIED", "source_ids": ["VEQ-2020-PUBMED", "VEQ-AUTHOR-SITE"], "item_count": 12, "items_per_factor": 4, "item_text": {"status": "OPEN", "reason": "Full questionnaire text is intentionally not copied into this manifest."}},
+      "scoring": {"status": "VERIFIED", "source_ids": ["VEQ-AUTHOR-SITE"], "response_scale": "7-point agreement scale, 1 to 7", "subscales": {"Acceptance/Ownership": "mean of 4 items", "Control/Agency": "mean of 4 items", "Change/body-schema change": "mean of 4 items"}, "note": "The three original factors are kept distinct; Change is not relabelled as self-location."},
+      "language_status": {"status": "PARTIAL", "original_language": "English", "chinese_translation": {"status": "VERIFIED", "evidence": "Author-maintained VEQ site lists a Simplified Chinese download."}, "chinese_norms": {"status": "OPEN", "reason": "The accessed sources do not report Chinese-language psychometric validation or norms."}},
+      "reliability_validity": {"status": "VERIFIED", "evidence": "CFA on three experiments (N=196) confirmed Ownership, Agency, and Change factors; a fourth study (N=22) examined reliability and validity under latency and latency jitter."},
+      "population": {"status": "VERIFIED", "development_samples": [{"experiments": 3, "n": 196}, {"experiments": 1, "n": 22}], "note": "Study cohorts were not established as clinical or Chinese norm samples."},
+      "licence": {"status": "OPEN", "reason": "Author-maintained download page does not state a reuse licence."},
+      "permission": {"status": "OPEN", "reason": "The page provides questionnaire downloads but no separate reuse/adaptation permission statement."}
+    }
+  ],
+  "clinical_evidence": [
+    {
+      "evidence_id": "AEQ-STROKE-FEASIBILITY-2022",
+      "source_ids": ["AEQ-CLINICAL-2022-PMC", "AEQ-2018-FRONTIERS"],
+      "evidence_class": "clinical feasibility/use example; not instrument validation",
+      "population": {"status": "VERIFIED", "n": 16, "cohort": "subacute and chronic post-stroke patients", "female": 4, "mean_age_years": 62, "sd_age_years": 9},
+      "instrument_use": {"status": "VERIFIED", "measure": "2018 AEQ subset", "item_count": 6, "language": "Italian", "response_scale": "7-point Likert, -3 to +3", "scoring": {"ownership": "Q1 - Q2 - Q3", "agency": "Q4 + Q5 - Q6"}},
+      "interpretation_limit": "A feasibility study using an adapted subset does not validate the full AEQ, establish Chinese norms, or establish clinical efficacy of Neuralife software. No clinical-validity claim is made."
+    }
+  ]
+}

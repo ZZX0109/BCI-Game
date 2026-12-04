@@ -26,6 +26,7 @@ class CorpusTests(unittest.TestCase):
         self.assertTrue(summary["missing_fields_retained_as_open"])
         self.assertTrue(summary["clinical_claims_require_a_declared_source"])
         self.assertFalse(summary["network_access_used"])
+        self.assertTrue(summary["source_research_network_access_used"])
         self.assertEqual(summary["supported_years"], [2021, 2025])
 
     def test_the_declared_vocabularies_are_complete(self):
@@ -348,58 +349,83 @@ class MeasureManifestTests(unittest.TestCase):
 import ds_h16_101 as _hb  # noqa: E402
 
 
-class BlockedTargetTests(unittest.TestCase):
-    """The third rework: fields that cannot be substantiated here are BLOCKED, not OPEN."""
+class SourceBackedTargetTests(unittest.TestCase):
+    """Source cards record what is known and leave inaccessible facts OPEN."""
 
-    def test_the_target_set_the_task_names_is_recorded(self):
+    def test_unique_primary_sources_and_cross_references(self):
+        document = _hb.load_source_manifest()
+        ids = [source["source_id"] for source in document["sources"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertGreaterEqual(len(ids), 6)
         manifest = _hb.build_target_manifest()
-        self.assertEqual(manifest["target_year_window"], [2021, 2025])
-        self.assertGreaterEqual(manifest["card_count"], 1)
+        self.assertTrue(manifest["evidence_supplementation_complete"])
+        self.assertEqual(manifest["source_count"], len(ids))
 
-    def test_every_evidence_field_is_blocked_rather_than_open(self):
+    def test_ownership_agency_and_self_location_are_independently_indexed(self):
         manifest = _hb.build_target_manifest()
-        for card in manifest["cards"]:
-            for field in _hb.EVIDENCE_FIELDS:
-                self.assertEqual(card[field]["status"], _hb.STATUS_BLOCKED, field)
-                self.assertNotEqual(card[field]["status"], _hb.STATUS_OPEN)
+        for construct in ("ownership", "agency", "self_location"):
+            self.assertTrue(manifest["construct_index"][construct], construct)
+        aeq21 = next(card for card in manifest["cards"]
+                     if card["instrument_id"] == "AEQ-2021-REVISED")
+        self.assertEqual(aeq21["construct_mapping"]["agency"]["status"], "INDIRECT")
+        self.assertEqual(aeq21["construct_mapping"]["self_location"]["status"], "INDIRECT")
 
-    def test_a_blocked_field_states_what_it_requires(self):
-        field = _hb.build_target_manifest()["cards"][0]["scoring"]
-        self.assertIn("authorised primary-source record", field["requires"])
-        self.assertFalse(field["authorised_source_present"])
-        self.assertFalse(field["download_authorised"])
+    def test_aeq_2021_scoring_and_reliability_are_source_backed(self):
+        aeq = next(card for card in _hb.build_target_manifest()["cards"]
+                   if card["instrument_id"] == "AEQ-2021-REVISED")
+        self.assertEqual(aeq["original_item_source"]["revised_item_count"], 16)
+        self.assertEqual(aeq["reliability_validity"]["status"], "VERIFIED")
+        self.assertIn(".79", aeq["reliability_validity"]["evidence"])
+        self.assertIn("Appearance", aeq["scoring"]["subscales"])
 
-    def test_no_instrument_identity_is_invented(self):
+    def test_veq_chinese_download_does_not_imply_chinese_norms(self):
+        veq = next(card for card in _hb.build_target_manifest()["cards"]
+                   if card["instrument_id"] == "VEQ-2020")
+        language = veq["language_status"]
+        self.assertEqual(language["chinese_translation"]["status"], "VERIFIED")
+        self.assertEqual(language["chinese_norms"]["status"], "OPEN")
+        self.assertNotIn("self_location", veq["constructs"])
+        self.assertEqual(veq["construct_mapping"]["self_location"]["status"],
+                         "NOT_EQUIVALENT")
+
+    def test_2025_abstract_only_keeps_sample_and_coefficients_open(self):
+        aeq = next(card for card in _hb.build_target_manifest()["cards"]
+                   if card["instrument_id"] == "AEQ-2025-RELIABILITY")
+        self.assertEqual(aeq["reliability_validity"]["status"], "ABSTRACT_ONLY")
+        self.assertEqual(aeq["reliability_validity"]["sample_size"]["status"], "OPEN")
+        self.assertEqual(aeq["reliability_validity"]["coefficients"]["status"], "OPEN")
+
+    def test_unknown_chinese_norms_and_permissions_are_machine_readable_open_fields(self):
         manifest = _hb.build_target_manifest()
-        for card in manifest["cards"]:
-            self.assertFalse(card["identity_verified"])
-            self.assertEqual(card["identity_blocked"]["status"], _hb.STATUS_BLOCKED)
+        open_items = manifest["open_items"]
+        self.assertGreater(len(open_items), 0)
+        self.assertTrue(any("chinese_norms" in item["field"] for item in open_items))
+        self.assertTrue(any(item["field"].endswith("permission") for item in open_items))
+        self.assertEqual(manifest["open_count"], len(open_items))
 
-    def test_item_text_is_blocked_and_never_reproduced(self):
+    def test_clinical_feasibility_is_not_measure_or_software_validation(self):
         manifest = _hb.build_target_manifest()
-        self.assertEqual(manifest["cards"][0]["item_text"]["status"], _hb.STATUS_BLOCKED)
-        self.assertFalse(manifest["full_instrument_reproduced"])
-
-    def test_the_manifest_says_supplementation_is_incomplete(self):
-        manifest = _hb.build_target_manifest()
-        self.assertFalse(manifest["evidence_supplementation_complete"])
-        self.assertIn("no primary-source record", manifest["incomplete_because"])
-
-    def test_no_network_and_no_clinical_claim(self):
-        manifest = _hb.build_target_manifest()
-        self.assertFalse(manifest["network_access_used"])
-        self.assertFalse(manifest["download_authorised"])
+        evidence = manifest["clinical_evidence"][0]
+        self.assertEqual(evidence["population"]["n"], 16)
+        self.assertIn("not instrument validation", evidence["evidence_class"])
         self.assertFalse(manifest["clinical_validity_claimed"])
 
-    def test_the_blocked_list_is_machine_readable(self):
+    def test_item_text_is_never_embedded(self):
         manifest = _hb.build_target_manifest()
-        self.assertEqual(manifest["blocked_count"], len(manifest["blocked_items"]))
-        for item in manifest["blocked_items"]:
-            for key in ("target_id", "field", "reason"):
-                self.assertIn(key, item)
+        self.assertFalse(manifest["full_instrument_reproduced"])
+        for card in manifest["cards"]:
+            self.assertNotIn("items", card)
+            self.assertEqual(card["original_item_source"]["item_text"]["status"], "OPEN")
 
-    def test_blocked_is_distinct_from_open(self):
-        self.assertNotEqual(_hb.STATUS_BLOCKED, _hb.STATUS_OPEN)
+    def test_source_manifest_and_projection_are_deterministic(self):
+        first = _hb.canonical_json(_hb.build_target_manifest())
+        self.assertEqual(first, _hb.canonical_json(_hb.build_target_manifest()))
+        measured = _hb.build_measure_manifest()
+        self.assertEqual(measured["source_manifest"]["sources_declared"], 6)
+        self.assertTrue(measured["constructs_separated"])
+        summary = _hb.build_summary()
+        self.assertEqual(summary["measure_manifest"]["source_count"], 6)
+        self.assertEqual(summary["measure_manifest"]["digest"], measured["digest"])
 
     def test_the_earlier_manifest_still_refuses_a_clinical_claim_without_a_source(self):
         with self.assertRaises(_hb.MeasureRefusal) as caught:
