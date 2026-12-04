@@ -5,6 +5,7 @@
 - Worktree: `C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261130\ds-h16-101`
 - Branch: `agent/deepseek-h16-101-r19`
 - Pinned code/data commit before the review correction: `6d31995634e82b859cadf80543ec36d8afa796f2`.
+- Source correction commit: `612b061`.
 - Blackboard state observed: `READY` v15; formal scheduler `SAFE_STOP`. Owner and task state were not changed.
 - Independent review: `evidence/DS-H16-101-luna-review.md`.
 - Minimal corrections: separated the 2022 article CC BY 4.0 license from `OPEN` instrument-use permission; corrected AEQ-2021 optional agency-score mapping; represented VEQ's body-schema-change factor in `reported_factors` without changing the three target construct vocabulary.
