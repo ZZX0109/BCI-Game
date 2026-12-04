@@ -126,6 +126,19 @@ class WristForearmReferenceTests(unittest.TestCase):
             self.oracle.analyze(frame)
         self.assertEqual(caught.exception.code, "NONFINITE_VALUE")
 
+    def test_numeric_strings_are_refused_for_timestamp_and_vector_fields(self):
+        frame, _ = self._frame_for("Left")
+        frame["timestamp_s"] = "1.5"
+        with self.assertRaises(wf.WristRefusal) as caught:
+            self.oracle.analyze(frame)
+        self.assertEqual(caught.exception.code, "INVALID_NUMBER")
+
+        frame, _ = self._frame_for("Left")
+        frame["wrist_position_m"] = (0.1, "0.2", 0.3)
+        with self.assertRaises(wf.WristRefusal) as caught:
+            self.oracle.analyze(frame)
+        self.assertEqual(caught.exception.code, "INVALID_NUMBER")
+
     def test_singular_twist_axis_is_refused(self):
         q_180_x_xyzw = (1.0, 0.0, 0.0, 0.0)
         with self.assertRaises(wf.WristRefusal) as caught:

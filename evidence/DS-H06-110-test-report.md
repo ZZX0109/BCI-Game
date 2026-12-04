@@ -51,3 +51,18 @@ The earlier implementation paired an optional forearm orientation to a wrist fra
 - Updated hashes: runtime `69D78A9488BBA36D22708C69B35BCEC89096DE3F967A21173D4C4A7592180089`; tests `54A89C221E8136F48072BCE809DD23F056F506F02BFAA6461928A93C8382685A`; task note `4FCF09A938936AA3EAA48A10E70765994BD98436D0E03E5A732A1F99928A09B7`.
 
 This is an incremental software-reference correction, not a production Unity change or device measurement. The actual Luna provider/session remains unverified and Blackboard task state/Owner were not changed.
+
+## Incremental numeric-type validation (2026-12-04)
+
+The shared finite-number adapter now accepts only JSON/Python integer and float
+values, excluding booleans and numeric strings. This makes malformed timestamps,
+vectors, axes, limits and tolerances fail with `INVALID_NUMBER` instead of
+being silently coerced. Valid Unity-style numeric fields continue to parse.
+
+- Targeted malformed-input test: `python -B -m unittest research.virtual_hand.test_wrist_forearm_reference -k numeric_strings` — exit 0, 1 test passed (timestamp and vector string cases).
+- Valid-field regression: `python -B -m unittest research.virtual_hand.test_wrist_forearm_reference -k unity_authorized_frame_fields` — exit 0, 1 test passed.
+- Deterministic exporter: `python -B research/virtual_hand/wrist_forearm_reference.py --out research/virtual_hand/results/DS-H06-110.json` — exit 0; output SHA-256 unchanged at `134AF69C40F78496A49CE78E469551D74BB136E05F1F8E1872C3F5BB681A0077`.
+- `git diff --check` — exit 0. The previous 15-test suite was not rerun.
+
+This is a typed-input safety correction to the offline reference only; it does
+not change Unity runtime code, provenance, or task status/Owner.

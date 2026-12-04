@@ -64,12 +64,9 @@ class SideCalibration:
 
 
 def _finite_float(value, label: str) -> float:
-    if isinstance(value, bool):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise WristRefusal("INVALID_NUMBER", "{} must be finite numeric".format(label))
-    try:
-        result = float(value)
-    except (TypeError, ValueError, OverflowError) as exc:
-        raise WristRefusal("INVALID_NUMBER", "{} must be finite numeric".format(label)) from exc
+    result = float(value)
     if not math.isfinite(result):
         raise WristRefusal("NONFINITE_VALUE", "{} must be finite".format(label))
     return result
