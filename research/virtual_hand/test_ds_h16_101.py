@@ -417,6 +417,19 @@ class SourceBackedTargetTests(unittest.TestCase):
         self.assertIn("not instrument validation", evidence["evidence_class"])
         self.assertFalse(manifest["clinical_validity_claimed"])
 
+    def test_chinese_rehabilitation_use_is_not_mislabeled_as_chinese_validation(self):
+        manifest = _hb.build_target_manifest()
+        evidence = next(item for item in manifest["clinical_evidence"]
+                        if item["evidence_id"] == "AEQ-CHINESE-HEALTHY-POC-2026")
+        self.assertEqual(evidence["population"]["n"], 27)
+        self.assertEqual(evidence["instrument_use"]["translation_language"]["status"], "OPEN")
+        self.assertEqual(evidence["instrument_use"]["psychometric_validation"]["status"],
+                         "OPEN")
+        self.assertTrue(any(item["target_id"] == evidence["evidence_id"]
+                            and item["field"].endswith("psychometric_validation")
+                            for item in manifest["open_items"]))
+        self.assertFalse(manifest["clinical_validity_claimed"])
+
     def test_item_text_is_never_embedded(self):
         manifest = _hb.build_target_manifest()
         self.assertFalse(manifest["full_instrument_reproduced"])
@@ -428,10 +441,10 @@ class SourceBackedTargetTests(unittest.TestCase):
         first = _hb.canonical_json(_hb.build_target_manifest())
         self.assertEqual(first, _hb.canonical_json(_hb.build_target_manifest()))
         measured = _hb.build_measure_manifest()
-        self.assertEqual(measured["source_manifest"]["sources_declared"], 8)
+        self.assertEqual(measured["source_manifest"]["sources_declared"], 9)
         self.assertTrue(measured["constructs_separated"])
         summary = _hb.build_summary()
-        self.assertEqual(summary["measure_manifest"]["source_count"], 8)
+        self.assertEqual(summary["measure_manifest"]["source_count"], 9)
         self.assertEqual(summary["measure_manifest"]["digest"], measured["digest"])
 
     def test_the_earlier_manifest_still_refuses_a_clinical_claim_without_a_source(self):

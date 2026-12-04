@@ -760,6 +760,7 @@ def build_target_manifest(targets=None) -> Dict:
     sources = list(source_document.get("sources", []))
     source_ids = {source["source_id"] for source in sources}
     open_items = []
+    clinical_evidence = list(source_document.get("clinical_evidence", []))
     for card in cards:
         for field in EVIDENCE_FIELDS:
             for path, reason in _open_paths(card.get(field), field):
@@ -769,6 +770,10 @@ def build_target_manifest(targets=None) -> Dict:
         if missing:
             raise MeasureRefusal(REFUSAL_MALFORMED,
                                  "card references unknown sources: {}".format(missing))
+    for evidence in clinical_evidence:
+        for path, reason in _open_paths(evidence):
+            open_items.append({"target_id": evidence.get("evidence_id", "clinical_evidence"),
+                               "field": path, "reason": reason})
     construct_index = {}
     for construct in CONSTRUCTS:
         construct_index[construct] = []
@@ -780,7 +785,7 @@ def build_target_manifest(targets=None) -> Dict:
     result = {"schema": MANIFEST_SCHEMA, "version": VERSION, "task": "DS-H16-101",
             "target_year_window": list(TARGET_YEARS), "cards": cards,
             "card_count": len(cards), "sources": sources, "source_count": len(sources),
-            "clinical_evidence": source_document.get("clinical_evidence", []),
+            "clinical_evidence": clinical_evidence,
             "construct_index": construct_index, "open_items": open_items,
             "open_count": len(open_items),
             "evidence_supplementation_complete": bool(cards and sources),

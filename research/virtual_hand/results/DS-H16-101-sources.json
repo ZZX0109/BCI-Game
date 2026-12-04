@@ -4,7 +4,7 @@
   "task": "DS-H16-101",
   "retrieved_on": "2026-12-04",
   "network_access_used": true,
-  "coverage_limit": "Curated, traceable sources for AEQ (2018, 2021, 2025) and VEQ (2020), plus one clinical feasibility use example. This is not an exhaustive search of every Chinese-language measure or norm set. Only accessed claims are populated; unavailable details remain OPEN.",
+  "coverage_limit": "Curated, traceable sources for AEQ (2018, 2021, 2025) and VEQ (2020), plus one stroke feasibility use example and one Chinese-language healthy-volunteer rehabilitation proof-of-concept using AEQ. This is not an exhaustive search of every Chinese-language measure or norm set. Only accessed claims are populated; unavailable details remain OPEN.",
   "sources": [
     {
       "source_id": "AEQ-2018-FRONTIERS",
@@ -94,6 +94,17 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9465047/",
       "access_level": "FULL_TEXT",
       "article_license": {"status": "OPEN", "reason": "The instrument-specific reuse permission was not established; this record stores methodology metadata only."}
+    },
+    {
+      "source_id": "AEQ-CHINESE-REHAB-POC-2026",
+      "source_type": "primary_chinese_rehabilitation_proof_of_concept_full_text",
+      "title": "Embodied virtual reality system design and evaluation for rehabilitation training",
+      "authors": ["Ruiqi Wen", "Jian Lv", "Dingan Song", "Le Su", "Zhibin Liang"],
+      "year": 2026,
+      "doi": "10.11996/JG.j.2095-302X.2026040776",
+      "url": "https://castjournals.cast.org.cn/joweb/txxb/CN/1332764281386906141",
+      "access_level": "FULL_TEXT",
+      "article_license": {"status": "OPEN", "reason": "The accessed journal page does not state the article reuse licence or questionnaire-specific permission."}
     }
   ],
   "instruments": [
@@ -178,6 +189,14 @@
       "population": {"status": "VERIFIED", "n": 16, "cohort": "subacute and chronic post-stroke patients", "female": 4, "mean_age_years": 62, "sd_age_years": 9},
       "instrument_use": {"status": "VERIFIED", "measure": "2018 AEQ subset", "item_count": 6, "language": "Italian", "response_scale": "7-point Likert, -3 to +3", "scoring": {"ownership": "Q1 - Q2 - Q3", "agency": "Q4 + Q5 - Q6"}},
       "interpretation_limit": "A feasibility study using an adapted subset does not validate the full AEQ, establish Chinese norms, or establish clinical efficacy of Neuralife software. No clinical-validity claim is made."
+    },
+    {
+      "evidence_id": "AEQ-CHINESE-HEALTHY-POC-2026",
+      "source_ids": ["AEQ-CHINESE-REHAB-POC-2026", "AEQ-2018-FRONTIERS"],
+      "evidence_class": "Chinese-language healthy-volunteer rehabilitation proof-of-concept use; not instrument validation or patient evidence",
+      "population": {"status": "VERIFIED", "n": 27, "cohort": "healthy volunteers; no stroke patients in the AEQ experiment", "age_mean_years": 23.67, "age_sd_years": 1.54},
+      "instrument_use": {"status": "PARTIAL", "measure": "Avatar Embodiment Questionnaire (AEQ), cited to the 2018 proposal", "translation_language": {"status": "OPEN", "reason": "The Chinese-language article does not state which language version or translation procedure was administered."}, "scoring": {"status": "OPEN", "reason": "Item-level scoring is not reported in the accessed full text."}, "psychometric_validation": {"status": "OPEN", "reason": "No AEQ translation validation, reliability coefficient, or measurement-invariance analysis is reported."}, "reported_result": "After lower-limb visibility conditions, AEQ scores differed: F(2,52)=4.91, p=0.011; the fully invisible condition scored below the transparent and opaque conditions."},
+      "interpretation_limit": "The Chinese-language publication reports a healthy-volunteer proof-of-concept use of AEQ in a rehabilitation-oriented system. It does not establish a validated Chinese AEQ, patient evidence, treatment efficacy, or clinical effectiveness."
     }
   ]
 }
