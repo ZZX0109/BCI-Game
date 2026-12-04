@@ -686,6 +686,19 @@ def validate_task_spec(spec: dict[str, Any]) -> None:
         raise BlackboardError("task specification gate failed: " + "; ".join(failures))
 
 
+def enforce_program_admission(module: str, target_state: str, root: Path | None = None) -> None:
+    """Fail closed when a user-paused direction is being opened for execution."""
+    if target_state not in {"READY", "IN_PROGRESS"} or not module.startswith(("B", "C")):
+        return
+    catalog_path = (root or ROOT) / "boards" / "catalog.json"
+    if not catalog_path.is_file():
+        return  # Legacy/temp deployments without the four-board catalog.
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    direction = catalog.get("boards", {}).get(module[0], {})
+    if direction.get("admission") != "CURRENT_DEVELOPMENT_FOCUS":
+        raise BlackboardError(f"{module[0]} direction is not open for task execution: {direction.get('admission', 'UNSPECIFIED')}")
+
+
 def cmd_add_task(args: argparse.Namespace) -> dict[str, Any]:
     if args.actor != "codex":
         raise BlackboardError("only codex may dispatch tasks")
@@ -715,6 +728,7 @@ def _load_registration_spec(path: Path, source: str) -> tuple[dict[str, Any], by
     initial_state = str(spec.get("initial_state", "TODO"))
     if initial_state not in {"READY", "TODO", "BLOCKED"}:
         raise BlackboardError(f"unsupported initial_state for {spec['id']}: {initial_state}")
+    enforce_program_admission(spec["h_module"], initial_state)
     task = {
         "id": spec["id"], "owner": spec["owner"], "state": initial_state, "version": 1,
         "spec_version": spec["spec_version"], "h_module": spec["h_module"], "phase": spec["phase"],
@@ -972,6 +986,7 @@ def cmd_transition_task(args: argparse.Namespace) -> dict[str, Any]:
         if actual_spec_hash != task.get("spec_sha256"):
             raise BlackboardError(f"immutable task specification hash mismatch for {args.task_id}")
         validate_task_spec(json.loads(spec_bytes.decode("utf-8")))
+        enforce_program_admission(task["h_module"], args.to_state)
         if args.actor != "codex" and task["owner"] != args.actor:
             raise BlackboardError(f"actor {args.actor} does not own task {args.task_id}")
         if args.to_state == "READY" and task["state"] == "TODO" and args.actor != "codex":

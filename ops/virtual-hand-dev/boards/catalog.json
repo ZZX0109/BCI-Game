@@ -21,6 +21,7 @@
   ],
   "boards": {
     "S": {
+      "admission": "SHARED_SUPPORT_ONLY",
       "title": "总控与公共技术",
       "objective": "统一多模态信号、意图、授权、时钟和记录契约，供 A/B/C 复用；Neuralife Signal Lab 是首个产品目标。",
       "code_ownership": "公共协议、信号与跨黑板依赖由 Codex 归口；拟新增的 research/signal_lab 和共享契约目录须在任务源码审计后冻结，不能视为现有代码。",
@@ -48,11 +49,12 @@
       ]
     },
     "A": {
+      "admission": "CURRENT_DEVELOPMENT_FOCUS",
       "title": "虚拟人体",
-      "objective": "继承现有 H01–H18 全部历史任务，先完成上肢、自由抓取与康复训练，再扩展下肢和全身化身。",
+      "objective": "继承现有 H01–H18 全部历史任务，以虚拟手为起点完成上肢、自由抓取和康复训练；为后续虚拟轮椅和机械臂协作保留人体动作、目标与控制接口，不在 A 中重复开发设备本体。",
       "code_ownership": "现有 Unity/Game04-VirtualHand、Qt 游戏和研究代码按 H01–H18 原任务及 PUBLIC_FILE_OWNERSHIP.md 归口；本视图不复制任务或改写历史验收。",
       "algorithm_focus": "人体运动学、姿态重建、IK、接触、抓握、共享控制及训练评价；验证软件、设备与人体证据等级。",
-      "applications": "FreeHandSandbox、十指键盘、钢琴、ADL、上肢到达抓取及康复游戏。",
+      "applications": "当前：FreeHandSandbox、十指键盘、钢琴、ADL、上肢到达抓取及康复游戏。后续对接目标：虚拟轮椅和机械臂。",
       "milestones": [
         ["A-M1", "完整手部及双手腕自由控制"],
         ["A-M2", "FreeHandSandbox 自由操作实验室"],
@@ -84,8 +86,9 @@
       ]
     },
     "B": {
+      "admission": "PAUSED_BY_USER",
       "title": "脑控移动与辅助设备",
-      "objective": "先形成虚拟轮椅手动控制与安全停机，再接共享导航；随后扩展六轴夹爪机械臂、灵巧手和外骨骼仿真。",
+      "objective": "规划目标依次为虚拟轮椅、六轴夹爪机械臂、灵巧手和外骨骼仿真。当前按用户要求暂停 B 的任务开放和设备本体开发，保留与 A 的未来接口规划。",
       "code_ownership": "B 的模拟设备、运动学、场景和测试应在独立工作区新增；公共 BCI/控制/时钟契约只由 S/Codex 归口，不复制 A 的人手骨架或物权执行器。拟新增源码路径须先审计与冻结。",
       "algorithm_focus": "轮椅运动学、避障、路径规划、共享导航；机械臂 FK/IK、轨迹和抓取；人手到机器人重定向；软件辅助贡献。",
       "applications": "室内轮椅导航、脑控目标选择、虚拟机械臂抓取、机器人灵巧操作与外骨骼康复仿真。",
@@ -122,8 +125,9 @@
       ]
     },
     "C": {
+      "admission": "PAUSED_BY_USER",
       "title": "眼动与视觉感知",
-      "objective": "先建立眼动数据回放、校准和注视交互，再发展环境视觉、认知训练与 EEG 融合；当前不安排固定外部模型。",
+      "objective": "规划目标为眼动数据回放、校准、注视交互和环境视觉；当前按用户要求暂停 C 的任务开放和视觉专项开发。",
       "code_ownership": "眼动数据、视觉算法和 Unity 合成场景由 C 任务归口；S 负责共同时钟、数据来源和控制协议；真实设备接入须另经许可与测试。拟新增路径先审计。",
       "algorithm_focus": "注视/扫视/平滑追踪识别、质量与漂移、目标射线、物体识别和三维位姿；仿真真值和真实相机估计分开。",
       "applications": "注视选择、视觉搜索、眼手协调、SSVEP/P300 软件范式、眼动加 EEG 辅助取物。",

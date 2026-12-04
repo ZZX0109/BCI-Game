@@ -2,19 +2,20 @@
 
 > 由唯一共享任务源 ../blackboard.md 生成；本文件是只读视图。状态和领取必须通过原角色网关写入共享 Blackboard。
 
-- 源版本：v2157；源 SHA-256：`d7fa30956a2cdbd2a253b35f10bca2c52619d253144c3a101596d7b0eab3dae9`。
-- 本方向正式任务：237；ACCEPTED 144, IN_PROGRESS 3, REVIEW_PENDING 10, REWORK 1, READY 5, TODO 54, BLOCKED 8, PAUSED 4, CANCELLED 8。
+- 源版本：v2166；源 SHA-256：`0082665b9f780c9f21327d4d003a48a6fb88459fd14559aa1649e59ed1baf20c`。
+- 方向开放状态：**CURRENT_DEVELOPMENT_FOCUS**。PAUSED_BY_USER 禁止 READY 登记及领取；共享黑板正式周期门禁仍独立生效。
+- 本方向正式任务：237；ACCEPTED 144, IN_PROGRESS 3, REVIEW_PENDING 12, REWORK 1, READY 4, TODO 54, BLOCKED 7, PAUSED 4, CANCELLED 8。
 - 模块规划不是任务登记或功能验收；未进入正式任务池的模块不能自动领取。
 
 ## 开发对象与归口
 
-继承现有 H01–H18 全部历史任务，先完成上肢、自由抓取与康复训练，再扩展下肢和全身化身。
+继承现有 H01–H18 全部历史任务，以虚拟手为起点完成上肢、自由抓取和康复训练；为后续虚拟轮椅和机械臂协作保留人体动作、目标与控制接口，不在 A 中重复开发设备本体。
 
 **代码归口：** 现有 Unity/Game04-VirtualHand、Qt 游戏和研究代码按 H01–H18 原任务及 PUBLIC_FILE_OWNERSHIP.md 归口；本视图不复制任务或改写历史验收。
 
 **算法任务：** 人体运动学、姿态重建、IK、接触、抓握、共享控制及训练评价；验证软件、设备与人体证据等级。
 
-**应用场景：** FreeHandSandbox、十指键盘、钢琴、ADL、上肢到达抓取及康复游戏。
+**应用场景：** 当前：FreeHandSandbox、十指键盘、钢琴、ADL、上肢到达抓取及康复游戏。后续对接目标：虚拟轮椅和机械臂。
 
 ## 功能模块与正式任务
 
@@ -37,7 +38,7 @@
 | A15 | 步态与平衡 | 步态、足底接触、重心转移 | P2 | 0 | 0 | 0 |
 | A16 | 全身化身 | 头躯干骨盆与全身 IK；承接 H18 系统集成 | P2 | 28 | 16 | 0 |
 | A17 | 运动重建 | PICO、视觉、IMU、动捕及重定向 | P1 | 37 | 20 | 0 |
-| A18 | 康复训练 | ROM、镜像、引导、辅助、评价和应用适配 | P1 | 50 | 34 | 3 |
+| A18 | 康复训练 | ROM、镜像、引导、辅助、评价和应用适配 | P1 | 50 | 34 | 2 |
 
 ## 阶段性交付门
 
@@ -56,29 +57,29 @@
 | 状态 | 优先级 | 任务 ID | 模块 | 负责人 | 规格 |
 | --- | --- | --- | --- | --- | --- |
 | IN_PROGRESS | P0 | GLM-H06-110 | A03 | glm | ../state/task_specs/GLM-H06-110.v1.json |
-| IN_PROGRESS | P0 | GLM-H08-110 | A08 | glm | ../state/task_specs/GLM-H08-110.v1.json |
 | IN_PROGRESS | P0 | GLM-H12-106 | A12 | glm | ../state/task_specs/GLM-H12-106.v1.json |
+| IN_PROGRESS | P1 | DS-H18-101 | A16 | deepseek | ../state/task_specs/DS-H18-101.v1.json |
 | REVIEW_PENDING | P0 | EXT-R19-STAGE2-INHAND | A10 | codex | ../state/task_specs/EXT-R19-STAGE2-INHAND.v4.json |
 | REVIEW_PENDING | P0 | GLM-H02-102 | A02 | glm | ../state/task_specs/GLM-H02-102.v1.json |
 | REVIEW_PENDING | P0 | GLM-H02-104 | A02 | glm | ../state/task_specs/GLM-H02-104.v1.json |
 | REVIEW_PENDING | P0 | GLM-H03-101 | A17 | glm | ../state/task_specs/GLM-H03-101.v1.json |
 | REVIEW_PENDING | P0 | GLM-H05-101 | A07 | glm | ../state/task_specs/GLM-H05-101.v1.json |
 | REVIEW_PENDING | P0 | GLM-H08-101 | A08 | glm | ../state/task_specs/GLM-H08-101.v3.json |
+| REVIEW_PENDING | P0 | GLM-H08-110 | A08 | glm | ../state/task_specs/GLM-H08-110.v1.json |
 | REVIEW_PENDING | P0 | GLM-H18-101 | A16 | glm | ../state/task_specs/GLM-H18-101.v1.json |
 | REVIEW_PENDING | P1 | DS-H04-020 | A17 | deepseek | ../state/task_specs/DS-H04-020.v1.json |
 | REVIEW_PENDING | P1 | DS-H07-101 | A17 | deepseek | ../state/task_specs/DS-H07-101.v1.json |
 | REVIEW_PENDING | P1 | GLM-H01-103 | A01 | glm | ../state/task_specs/GLM-H01-103.v1.json |
+| REVIEW_PENDING | P1 | GLM-H14-101 | A18 | glm | ../state/task_specs/GLM-H14-101.v3.json |
 | REWORK | P1 | GLM-H12-103 | A12 | glm | ../state/task_specs/GLM-H12-103.v1.json |
 | READY | P0 | GLM-H06-120 | A03 | glm | ../state/task_specs/GLM-H06-120.v1.json |
 | READY | P1 | GLM-H10-110 | A10 | glm | ../state/task_specs/GLM-H10-110.v2.json |
-| READY | P1 | GLM-H14-101 | A18 | glm | ../state/task_specs/GLM-H14-101.v3.json |
 | READY | P1 | GLM-H17-120 | A18 | glm | ../state/task_specs/GLM-H17-120.v4.json |
 | READY | P2 | GLM-H17-021 | A18 | glm | ../state/task_specs/GLM-H17-021.v2.json |
 | BLOCKED | P0 | CODEX-H10-001 | A10 | codex | ../state/task_specs/CODEX-H10-001.v6.json |
 | BLOCKED | P0 | CODEX-H18-101 | A16 | codex | ../state/task_specs/CODEX-H18-101.v1.json |
 | BLOCKED | P0 | EXT-FREE-HAND-SANDBOX | A16 | codex | ../state/task_specs/EXT-FREE-HAND-SANDBOX.v5.json |
 | BLOCKED | P0 | GLM-H01-101 | A01 | glm | ../state/task_specs/GLM-H01-101.v2.json |
-| BLOCKED | P1 | DS-H18-101 | A16 | deepseek | ../state/task_specs/DS-H18-101.v1.json |
 | BLOCKED | P1 | GLM-H12-104 | A12 | glm | ../state/task_specs/GLM-H12-104.v1.json |
 | BLOCKED | P1 | GLM-H12-105 | A12 | glm | ../state/task_specs/GLM-H12-105.v2.json |
 | BLOCKED | P1 | GLM-H18-102 | A16 | glm | ../state/task_specs/GLM-H18-102.v1.json |
@@ -183,7 +184,7 @@
 | DS-H17-021 | A18 | deepseek | ACCEPTED | 1 |
 | DS-H18-022 | A16 | deepseek | ACCEPTED | 1 |
 | DS-H18-023 | A16 | deepseek | ACCEPTED | 1 |
-| DS-H18-101 | A16 | deepseek | BLOCKED | 1 |
+| DS-H18-101 | A16 | deepseek | IN_PROGRESS | 1 |
 | DS-H18-102 | A16 | deepseek | ACCEPTED | 2 |
 | EXT-FREE-HAND-SANDBOX | A16 | codex | BLOCKED | 5 |
 | EXT-R19-PHYSICAL-GRASP | A09 | codex | ACCEPTED | 1 |
@@ -250,7 +251,7 @@
 | GLM-H08-101 | A08 | glm | REVIEW_PENDING | 3 |
 | GLM-H08-102 | A08 | glm | ACCEPTED | 1 |
 | GLM-H08-103 | A08 | glm | TODO | 2 |
-| GLM-H08-110 | A08 | glm | IN_PROGRESS | 1 |
+| GLM-H08-110 | A08 | glm | REVIEW_PENDING | 1 |
 | GLM-H08-111 | A08 | glm | TODO | 1 |
 | GLM-H09-020 | A09 | glm | ACCEPTED | 1 |
 | GLM-H09-021 | A09 | glm | CANCELLED | 1 |
@@ -291,7 +292,7 @@
 | GLM-H13-103 | A17 | glm | TODO | 1 |
 | GLM-H13-104 | A17 | glm | TODO | 1 |
 | GLM-H14-021 | A18 | glm | ACCEPTED | 1 |
-| GLM-H14-101 | A18 | glm | READY | 3 |
+| GLM-H14-101 | A18 | glm | REVIEW_PENDING | 3 |
 | GLM-H14-102 | A18 | glm | TODO | 1 |
 | GLM-H15-020 | A18 | glm | ACCEPTED | 1 |
 | GLM-H15-101 | A18 | glm | ACCEPTED | 1 |

@@ -31,6 +31,8 @@ def read_catalog(root: Path) -> dict:
         raise ValueError("duplicate module ID in catalog")
     expected_modules = {"S": 12, "A": 18, "B": 21, "C": 18}
     for board_id, board in data["boards"].items():
+        if board.get("admission") not in {"SHARED_SUPPORT_ONLY", "CURRENT_DEVELOPMENT_FOCUS", "PAUSED_BY_USER"}:
+            raise ValueError(f"invalid admission for {board_id}")
         expected = {f"{board_id}{i:02d}" for i in range(1, expected_modules[board_id] + 1)}
         actual = {row[0] for row in board["modules"]}
         if actual != expected:
@@ -81,6 +83,7 @@ def render_one(board_id: str, board: dict, board_text: str, catalog: dict,
         f"# {board_id} · {board['title']} Blackboard", "",
         "> 由唯一共享任务源 ../blackboard.md 生成；本文件是只读视图。状态和领取必须通过原角色网关写入共享 Blackboard。", "",
         f"- 源版本：v{version}；源 SHA-256：`{digest(board_text)}`。",
+        f"- 方向开放状态：**{board['admission']}**。PAUSED_BY_USER 禁止 READY 登记及领取；共享黑板正式周期门禁仍独立生效。",
         f"- 本方向正式任务：{len(here)}；" + ", ".join(f"{state} {states[state]}" for state in
             ("ACCEPTED", "IN_PROGRESS", "REVIEW_PENDING", "REWORK", "READY", "TODO", "BLOCKED", "PAUSED", "FAILED", "CANCELLED") if states[state]) + "。",
         "- 模块规划不是任务登记或功能验收；未进入正式任务池的模块不能自动领取。", "",
@@ -99,13 +102,14 @@ def render_one(board_id: str, board: dict, board_text: str, catalog: dict,
     for milestone_id, label in board["milestones"]:
         lines.append(f"| {milestone_id} | {label} | 未单独验收；按任务与实际测试证据裁决 |")
     lines += ["", "## 当前任务队列", "", "| 状态 | 优先级 | 任务 ID | 模块 | 负责人 | 规格 |", "| --- | --- | --- | --- | --- | --- |"]
-    queued = sorted((t for t in here if t["state"] in ACTIVE),
+    queued = sorted((t for t in here if t["state"] in ACTIVE and board["admission"] != "PAUSED_BY_USER"),
                     key=lambda t: (ACTIVE.index(t["state"]), t["priority"], t["id"]))
     for task in queued:
         lines.append(f"| {task['state']} | {task['priority']} | {task['id']} | {module_by_task[task['id']]} | "
                      f"{task['owner']} | ../{task['spec_path']} |")
     if not queued:
-        lines.append("| — | — | 尚无活跃任务；已登记 TODO 见下表 | — | — | — |")
+        reason = "方向暂停；已登记 PAUSED 任务见下表" if board["admission"] == "PAUSED_BY_USER" else "尚无活跃任务；已登记 TODO 见下表"
+        lines.append(f"| — | — | {reason} | — | — | — |")
     lines += ["", "## 全量正式任务索引", "", "| 任务 ID | 模块 | 负责人 | 状态 | 规格版本 |", "| --- | --- | --- | --- | ---: |"]
     for task in sorted(here, key=lambda t: t["id"]):
         lines.append(f"| {task['id']} | {module_by_task[task['id']]} | {task['owner']} | {task['state']} | {task['spec_version']} |")

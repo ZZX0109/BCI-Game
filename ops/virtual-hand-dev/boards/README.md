@@ -11,6 +11,8 @@
 
 `catalog.json` 是模块、里程碑、方向归属和跨方向应用的规划目录。`manifest.json` 记录四份视图对应的共享黑板版本与 SHA-256。控制器每次完成正式写入后刷新四个视图；刷新失败记录在 `../logs/audit/program_view_refresh_failures.jsonl`，可运行以下命令修复：
 
+当前开放范围：A 虚拟人体为研发重点；S 仅支持 A 所需公共契约。B 辅助设备和 C 眼动视觉按用户要求暂停任务开放，已登记任务保留历史并进入 PAUSED。A 保留与未来虚拟轮椅、机械臂对接的接口目标，但 B 的设备本体开发尚未启动。控制器会拒绝 B/C 的 READY 登记和领取，直到管理员依据新的用户指令调整目录门禁。
+
 ```powershell
 python ../bin/render_program_boards.py --root ..
 python ../bin/render_program_boards.py --root .. --check

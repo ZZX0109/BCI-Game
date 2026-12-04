@@ -15,6 +15,15 @@ import render_program_boards as views
 
 
 class ProgramBoardTests(unittest.TestCase):
+    def test_user_paused_directions_cannot_be_released_or_claimed(self):
+        for module in ("B01", "B21", "C01", "C18"):
+            for state in ("READY", "IN_PROGRESS"):
+                with self.assertRaises(ctl.BlackboardError):
+                    ctl.enforce_program_admission(module, state, ROOT)
+            ctl.enforce_program_admission(module, "PAUSED", ROOT)
+        ctl.enforce_program_admission("H02", "READY", ROOT)
+        ctl.enforce_program_admission("S01", "READY", ROOT)
+
     def test_module_gate_accepts_four_directions_and_rejects_out_of_range(self):
         sample = json.loads(next((ROOT / "task_batches" / "program-init-20261204").glob("*.json")).read_text(encoding="utf-8"))
         for module in ("H18", "S12", "A18", "B21", "C18"):
