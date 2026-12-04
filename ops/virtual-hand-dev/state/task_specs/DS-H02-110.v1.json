@@ -1,0 +1,144 @@
+{
+  "parent_task_id": "NONE",
+  "owner": "deepseek",
+  "spec_version": 1,
+  "initial_state": "TODO",
+  "source_document_sha256": "2026-12-04 user-requested Luna successor queue; source pinned by exact commits below",
+  "data_contract": {
+    "coordinates": [
+      "Unity right-handed/left-handed conversion must be explicit; keep Unity asset matrices in their declared convention",
+      "Quaternion fields XYZW and q/-q rotation equivalence"
+    ],
+    "units": [
+      "metres for positions; radians internally for angles; seconds for time"
+    ],
+    "provenance": [
+      "Software reference and exported rig asset are not device measurements",
+      "User command, model inference and assistance remain distinct"
+    ],
+    "permissions": [
+      "Read-only use of pinned local Unity export; do not redistribute third-party mesh or patient data"
+    ]
+  },
+  "failure_handling": [
+    "Reject malformed/non-finite input and record exact reason",
+    "On dependency or asset mismatch, mark BLOCKED and preserve worktree; continue another READY item"
+  ],
+  "rollback": [
+    "Revert only isolated task branch commit; preserve source assets and accepted branches"
+  ],
+  "forbidden_scope": [
+    "Do not modify Unity production, Elena assets, bindposes or public 26-joint contract",
+    "No dependency installation, Unity upgrade, device or human experiment",
+    "No claim of actual Luna execution until model route/session are logged; formal scheduler remains SAFE_STOP without new cycle authorization"
+  ],
+  "execution_route": "Historical DeepSeek owner; delegate to Luna internal gpt-5.6-luna/max. Record actual route/session on execution.",
+  "id": "DS-H02-110",
+  "h_module": "H02",
+  "phase": "R21-THUMB-OPPOSITION-REFERENCE",
+  "priority": "P0",
+  "problem": "Four distinct thumb-to-finger opposition targets and continuous switching lack a reproducible anatomical reference for the real Elena left/right rigs.",
+  "current_code": "research/virtual_hand/reference_kinematics.py supplies 26-joint FK/IK and quaternion math at codex/virtual-hand-research-20261201@c7c1161. Accepted Elena export at codex/codex-elena-skeleton-export-r15@da3b8b1 contains independent left/right skeleton and rig mapping. No four-target opposition oracle is asserted.",
+  "dependencies": [
+    "GLM-H01-151 ACCEPTED",
+    "GLM-H02-106 ACCEPTED",
+    "DS-H05-022 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261204/luna-h02-110-opposition",
+  "git_baseline": "agent/luna-h02-110-opposition@c7c11610d700d016c75538e37550311d7448cb5e; clean at registration",
+  "targets": {
+    "files": [
+      "research/virtual_hand/thumb_opposition_reference.py",
+      "research/virtual_hand/test_thumb_opposition_reference.py",
+      "research/virtual_hand/results/DS-H02-110.json",
+      "research/virtual_hand/DS-H02-110.md"
+    ],
+    "classes": [
+      "ThumbOppositionReference"
+    ],
+    "functions": [
+      "load and validate left/right Elena skeleton exports",
+      "solve four thumb tip targets with existing FK/IK and joint limits",
+      "score contact distance, continuity and non-target finger disturbance"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Deterministic left/right thumb-to-index/middle/ring/little target and continuous transition oracle",
+      "Explicit reachability and incomplete-rig refusals"
+    ],
+    "modify": [
+      "New task-owned Python files only; existing reference_kinematics.py remains read-only"
+    ],
+    "preserve": [
+      "No hidden left/right mirror assumption",
+      "No change to 20-channel Unity control mapping or asset bytes"
+    ]
+  },
+  "algorithm": {
+    "method": "Use pinned Elena rig path/index mappings; define opposition as measured thumb/finger tip distance after FK, solve constrained thumb joints using existing IK primitives and smooth transitions between each target.",
+    "rationale": "Separates available geometric reach from a clinically measured movement; tests four real skeleton targets rather than naming a fixed animation."
+  },
+  "io": {
+    "inputs": [
+      "Pinned Elena_Left_Skeleton.json, Elena_Right_Skeleton.json and Elena_Rig_Mapping.csv from da3b8b1",
+      "Requested hand side, target digit, neutral pose, user-specified joint limits and transition duration"
+    ],
+    "outputs": [
+      "Per-target reachable/refused status, joint command sequence, FK fingertip distances and continuity metrics with asset SHA-256"
+    ]
+  },
+  "steps": [
+    "Validate exported paths, side identity and asset digest",
+    "Map exact thumb/finger tip bones without guessing UNMAPPED rows",
+    "Implement four-target constrained solve and continuous interpolation",
+    "Generate left/right fixtures, invalid-input tests and migration note for GLM"
+  ],
+  "edge_cases": [
+    "Left/right assets are not assumed mirrored",
+    "Missing tip bone or ambiguous mapping is UNMAPPED and refused",
+    "Unreachable target is reported, not silently clamped as success",
+    "q/-q gives equal rotation score"
+  ],
+  "experiments": [
+    "Four targets on each hand, including continuous index-to-little switching",
+    "Compare existing unconstrained IK baseline versus constrained opposition on same assets"
+  ],
+  "tests": {
+    "unit": [
+      "Deterministic frozen fixture and refusal cases for missing mappings, nonfinite pose and unreachable target"
+    ],
+    "integration": [
+      "Read real pinned Elena exports, verify path/index integrity and reproduce outputs on a second run"
+    ],
+    "visual": [
+      "Optional diagnostic plot only, explicitly software reference; no Unity visual acceptance claimed"
+    ]
+  },
+  "metrics": [
+    "Per-side 4 target outcomes and exact denominator",
+    "For declared reachable test targets, final thumb-finger tip separation <= 0.01 m; zero joint-limit violations",
+    "Non-target fingertip displacement and transition angular jump are reported, not hidden"
+  ],
+  "reproduce_commands": [
+    "python -B -m unittest research.virtual_hand.test_thumb_opposition_reference",
+    "python -B research/virtual_hand/thumb_opposition_reference.py --asset-root C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261201/codex-elena-skeleton-export-r15/Assets/VirtualHand/Exports/ElenaSkeleton --out research/virtual_hand/results/DS-H02-110.json"
+  ],
+  "artifacts": [
+    "research/virtual_hand/results/DS-H02-110.json",
+    "evidence/DS-H02-110-test-report.md"
+  ],
+  "deliverables": [
+    "Task-scoped Python implementation, tests, results and GLM integration note",
+    "Clean commit and exact asset hashes"
+  ],
+  "acceptance": [
+    "All eight side/target combinations are evaluated with real pinned export; unsupported mappings remain explicit",
+    "Repeat run is byte-identical, target tolerances and refusal tests pass",
+    "Codex verifies no Unity or third-party asset modifications and records actual Luna route"
+  ],
+  "downstream_dependencies": [
+    "GLM-H02-103 or successor thumb control integration",
+    "GLM-H17 opposition training scene"
+  ]
+}

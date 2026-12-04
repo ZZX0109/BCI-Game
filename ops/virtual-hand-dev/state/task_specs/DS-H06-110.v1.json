@@ -1,0 +1,143 @@
+{
+  "parent_task_id": "NONE",
+  "owner": "deepseek",
+  "spec_version": 1,
+  "initial_state": "TODO",
+  "source_document_sha256": "2026-12-04 user-requested Luna successor queue; source pinned by exact commits below",
+  "data_contract": {
+    "coordinates": [
+      "Unity right-handed/left-handed conversion must be explicit; keep Unity asset matrices in their declared convention",
+      "Quaternion fields XYZW and q/-q rotation equivalence"
+    ],
+    "units": [
+      "metres for positions; radians internally for angles; seconds for time"
+    ],
+    "provenance": [
+      "Software reference and exported rig asset are not device measurements",
+      "User command, model inference and assistance remain distinct"
+    ],
+    "permissions": [
+      "Read-only use of pinned local Unity export; do not redistribute third-party mesh or patient data"
+    ]
+  },
+  "failure_handling": [
+    "Reject malformed/non-finite input and record exact reason",
+    "On dependency or asset mismatch, mark BLOCKED and preserve worktree; continue another READY item"
+  ],
+  "rollback": [
+    "Revert only isolated task branch commit; preserve source assets and accepted branches"
+  ],
+  "forbidden_scope": [
+    "Do not modify Unity production, Elena assets, bindposes or public 26-joint contract",
+    "No dependency installation, Unity upgrade, device or human experiment",
+    "No claim of actual Luna execution until model route/session are logged; formal scheduler remains SAFE_STOP without new cycle authorization"
+  ],
+  "execution_route": "Historical DeepSeek owner; delegate to Luna internal gpt-5.6-luna/max. Record actual route/session on execution.",
+  "id": "DS-H06-110",
+  "h_module": "H06",
+  "phase": "R21-WRIST-FOREARM-REFERENCE",
+  "priority": "P0",
+  "problem": "R20 wrist has spatial pose input but no independently reproducible separation of wrist flexion/extension, radial/ulnar deviation and forearm pronation/supination.",
+  "current_code": "Accepted research/virtual_hand/arm_coordination.py at agent/ds-h06-021@6d354f6 solves three-joint arm reachability to a wrist point; it does not decompose wrist/forearm orientation. R20 a0fb647 supplies side-specific spatial wrist pose but its demo shares UI target state.",
+  "dependencies": [
+    "DS-H06-021 ACCEPTED",
+    "GLM-H01-151 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261204/luna-h06-110-wrist",
+  "git_baseline": "agent/luna-h06-110-wrist@6d354f613474019f8261d013db2c897b8ddd0113; clean at registration",
+  "targets": {
+    "files": [
+      "research/virtual_hand/wrist_forearm_reference.py",
+      "research/virtual_hand/test_wrist_forearm_reference.py",
+      "research/virtual_hand/results/DS-H06-110.json",
+      "research/virtual_hand/DS-H06-110.md"
+    ],
+    "classes": [
+      "WristForearmReference"
+    ],
+    "functions": [
+      "compose separate forearm and wrist orientation frames",
+      "extract pronation by swing-twist with residual",
+      "apply side-specific neutral calibration and declared ROM limits"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Deterministic software reference for two-sided wrist and forearm orientation",
+      "Four-axis motion sequence fixtures and explicit anatomical-versus-spatial provenance"
+    ],
+    "modify": [
+      "Only new task-owned Python files; accepted arm_coordination.py remains read-only"
+    ],
+    "preserve": [
+      "No Euler-as-anatomy shortcut",
+      "No fixed human ROM claim or device measurement"
+    ]
+  },
+  "algorithm": {
+    "method": "Compose tracking origin O, forearm F, wrist W and palm P quaternion frames in documented order; extract forearm pronation twist around calibrated forearm axis, then wrist flexion/extension and radial/ulnar residual with q/-q invariant geodesic checks.",
+    "rationale": "The existing arm solver handles wrist position only; a separate orientation oracle lets GLM verify left/right wrist controls without treating world rotation as joint anatomy."
+  },
+  "io": {
+    "inputs": [
+      "Side-specific neutral forearm/wrist frames, calibrated local axes and limits",
+      "Spatial wrist quaternion/position commands and optional forearm reference; source tag MANUAL/DEVICE/INFERENCE/ASSISTANCE"
+    ],
+    "outputs": [
+      "Separate spatial wrist pose, anatomical wrist components, forearm rotation component, residual, validity and source tag"
+    ]
+  },
+  "steps": [
+    "Freeze quaternion convention and side-specific neutral frames",
+    "Implement finite normalized rotation composition and swing-twist decomposition",
+    "Add limit/refusal and missing-forearm software-reference behavior",
+    "Compare to R20 AuthorizedHandInputFrame contract and document GLM integration"
+  ],
+  "edge_cases": [
+    "No forearm transform: output software-reference estimate, never measured pronation",
+    "Invalid quaternion/zero norm and impossible axis are refused",
+    "q and -q yield same anatomical result",
+    "Wrist and finger command changes remain independent in the reference"
+  ],
+  "experiments": [
+    "Left/right isolated flexion, deviation and pronation then continuous combined trajectories",
+    "Synthetic source switch and neutral-reset roundtrip"
+  ],
+  "tests": {
+    "unit": [
+      "Quaternion roundtrip, q/-q equivalence, nonfinite refusal and limit behavior"
+    ],
+    "integration": [
+      "Read-only comparison to R20 AuthorizedHandInputFrame field conventions and existing DS-H06-021 arm point solver"
+    ],
+    "visual": [
+      "Optional diagnostic curves labelled software-only; no Unity scene claim"
+    ]
+  },
+  "metrics": [
+    "Quaternion compose-decompose roundtrip geodesic error <= 1e-6 rad on non-singular synthetic cases",
+    "Zero unreported joint-limit violations; singular cases explicitly refused",
+    "Left/right per-axis sign and neutral-reset results separately enumerated"
+  ],
+  "reproduce_commands": [
+    "python -B -m unittest research.virtual_hand.test_wrist_forearm_reference",
+    "python -B research/virtual_hand/wrist_forearm_reference.py --out research/virtual_hand/results/DS-H06-110.json"
+  ],
+  "artifacts": [
+    "research/virtual_hand/results/DS-H06-110.json",
+    "evidence/DS-H06-110-test-report.md"
+  ],
+  "deliverables": [
+    "Task-scoped Python reference, unit fixtures, results and Unity mapping note",
+    "Clean commit, exact source hashes and actual Luna route receipt"
+  ],
+  "acceptance": [
+    "Both sides and all three anatomical components plus spatial pose distinguished",
+    "Deterministic tests pass, limits and missing-forearm provenance are explicit",
+    "Codex confirms no duplicate Unity driver, no clinical ROM assertion"
+  ],
+  "downstream_dependencies": [
+    "GLM-H06-110 wrist control rework",
+    "GLM-H06-111 anatomical wrist UI integration"
+  ]
+}
