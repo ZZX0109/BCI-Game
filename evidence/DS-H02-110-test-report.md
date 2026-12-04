@@ -10,7 +10,7 @@ modified.
 $env:NEURALIFE_ELENA_EXPORT_ROOT='C:\Users\Ait\Desktop\Neuralife-worktrees\VH72-dev-20261201\codex-elena-skeleton-export-r15\Assets\VirtualHand\Exports\ElenaSkeleton'
 python -B -m unittest research.virtual_hand.test_thumb_opposition_reference
 exit code: 0
-Ran 12 tests ... OK
+Ran 13 tests ... OK
 ```
 
 The integration suite loaded the actual pinned left/right exports and checked
@@ -18,6 +18,13 @@ the bind-pose FK round trip, all eight real tip targets, deterministic reruns,
 joint-limit overrides, q/-q invariant wrist-frame geometry, missing/ambiguous
 mapping refusals, zero-norm quaternion refusal, non-finite neutral/target
 refusal, and invalid joint-limit refusal.
+
+The suite also covers the reachable solver path separately from the eight
+real fingertip opposition targets: for each pinned side, it generates a test
+target by forwarding a bounded 0.15 rad thumb pose through that Elena-derived
+FK model, then verifies the constrained solver returns a command within the
+1 cm tolerance and with no limit violations. This is a synthetic software
+positive control, not a measured or anatomically validated opposition target.
 
 ```text
 python -B research/virtual_hand/thumb_opposition_reference.py --asset-root C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261201/codex-elena-skeleton-export-r15/Assets/VirtualHand/Exports/ElenaSkeleton --out research/virtual_hand/results/DS-H02-110.json

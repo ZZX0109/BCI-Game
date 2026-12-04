@@ -57,6 +57,23 @@ class PinnedElenaIntegrationTests(unittest.TestCase):
             self.assertEqual(len(transitions), 3)
             self.assertTrue(all(not t["valid"] and not t["samples"] for t in transitions))
 
+    def test_fk_generated_reachable_control_produces_a_bounded_thumb_command(self):
+        hands = opposition.load_pinned_hands(ASSET_ROOT)
+        for side, hand in hands.items():
+            with self.subTest(side=side):
+                # A reproducible solver positive control, distinct from the four actual
+                # fingertip targets, all of which are outside this rig's thumb reach.
+                target_params = [0.15] * len(hand.model.dof_specs)
+                target = hand.fk(target_params).position("ThumbTip")
+                result = opposition.solve_thumb_target(
+                    hand, target, initial_params_rad=hand.neutral_pose_rad)
+                self.assertTrue(result["reachable"])
+                self.assertLessEqual(result["final_separation_m"],
+                                     opposition.TARGET_TOLERANCE_M)
+                self.assertIsNotNone(result["joint_command_rad"])
+                self.assertIsNone(result["best_effort_candidate_rad_not_for_control"])
+                self.assertEqual(result["joint_limit_violations"], [])
+
     def test_same_input_emits_byte_identical_json(self):
         first = opposition.ThumbOppositionReference(ASSET_ROOT).run()
         second = opposition.ThumbOppositionReference(ASSET_ROOT).run()
