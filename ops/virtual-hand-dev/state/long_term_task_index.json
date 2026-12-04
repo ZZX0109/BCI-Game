@@ -2,8 +2,8 @@
   "schema": 2,
   "generated_from": {
     "board": "blackboard.md",
-    "board_version": 2130,
-    "board_sha256": "6ff016a5d9beacf02336d84e85dc6b9cdb477ad37690f672c52b84e41258df00"
+    "board_version": 2139,
+    "board_sha256": "c97506dbd0f13afb2486c608eba28322c5ae30b4df9541a054826334703ede29"
   },
   "task_count": 237,
   "spec_count": 237,
@@ -18,9 +18,10 @@
     "BLOCKED": 8,
     "REVIEW_PENDING": 2,
     "CANCELLED": 8,
-    "READY": 8,
-    "REWORK": 8,
-    "PAUSED": 5
+    "READY": 7,
+    "REWORK": 7,
+    "IN_PROGRESS": 3,
+    "PAUSED": 4
   },
   "records": [
     {
@@ -902,8 +903,8 @@
       "owner": "deepseek",
       "h_module": "H04",
       "priority": "P1",
-      "state": "PAUSED",
-      "task_version": 6,
+      "state": "IN_PROGRESS",
+      "task_version": 7,
       "spec_version": 1,
       "spec_path": "state/task_specs/DS-H04-020.v1.json",
       "parent_task_id": "NONE",
@@ -2658,8 +2659,8 @@
       "owner": "glm",
       "h_module": "H06",
       "priority": "P0",
-      "state": "READY",
-      "task_version": 1,
+      "state": "IN_PROGRESS",
+      "task_version": 2,
       "spec_version": 1,
       "spec_path": "state/task_specs/GLM-H06-110.v1.json",
       "parent_task_id": "GLM-H06-020",
@@ -3558,7 +3559,7 @@
       "h_module": "H12",
       "priority": "P0",
       "state": "REWORK",
-      "task_version": 5,
+      "task_version": 8,
       "spec_version": 1,
       "spec_path": "state/task_specs/GLM-H12-106.v1.json",
       "parent_task_id": "NONE",
@@ -4298,8 +4299,8 @@
       "owner": "glm",
       "h_module": "H18",
       "priority": "P0",
-      "state": "REWORK",
-      "task_version": 5,
+      "state": "IN_PROGRESS",
+      "task_version": 6,
       "spec_version": 1,
       "spec_path": "state/task_specs/GLM-H18-101.v1.json",
       "parent_task_id": "NONE",

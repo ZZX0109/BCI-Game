@@ -1,6 +1,6 @@
 # 当前持续执行队列
 
-Blackboard v2130（2026-12-04 01:36 +08）：237 项，ACCEPTED 144、READY 8、REWORK 8、REVIEW_PENDING 2、TODO 54。8 项 READY 均满足已验收依赖，独立工作区均存在且干净。READY 表示可领取，不表示模型已执行。正式周期 SAFE_STOP，截止 2026-12-03 10:51:17 +08；不自动启动模型或延长预算。
+Blackboard v2139（2026-12-04 09:32 +08）：237 项，ACCEPTED 144、READY 7、REWORK 7、REVIEW_PENDING 2、IN_PROGRESS 3、TODO 54。7 项 READY 均满足已验收依赖，独立工作区均存在且干净。READY 表示可领取，不表示模型已执行。正式周期 SAFE_STOP，截止 2026-12-03 10:51:17 +08；本队列不自动启动模型或延长预算。
 
 | 负责人 | 顺序 | ID | 状态 | 优先级 | 核验 |
 | --- | ---: | --- | --- | --- | --- |
@@ -9,10 +9,10 @@ Blackboard v2130（2026-12-04 01:36 +08）：237 项，ACCEPTED 144、READY 8、
 | glm | 3 | GLM-H03-101 | REWORK | P0 | 保留原返工 |
 | glm | 4 | GLM-H05-101 | REWORK | P0 | 保留原返工 |
 | glm | 5 | GLM-H12-106 | REWORK | P0 | 保留原返工 |
-| glm | 6 | GLM-H18-101 | REWORK | P0 | 保留原返工 |
+| glm | 6 | GLM-H18-101 | IN_PROGRESS | P0 | 合同/回放返工已由 GLM 领取；工作区有未提交改动 |
 | glm | 7 | GLM-H01-103 | REWORK | P1 | 保留原返工 |
 | glm | 8 | GLM-H12-103 | REWORK | P1 | 保留原返工 |
-| glm | 9 | GLM-H06-110 | READY | P0 | 双手腕，干净工作区 |
+| glm | 9 | GLM-H06-110 | IN_PROGRESS | P0 | 双手腕，由 GLM 领取；工作区有未提交改动 |
 | glm | 10 | GLM-H06-120 | READY | P0 | 去袖化，干净工作区 |
 | glm | 11 | GLM-H08-101 | READY | P0 | v3 冻结；接触区域，干净工作区 |
 | glm | 12 | GLM-H08-110 | READY | P0 | 非抓握按压，干净工作区 |
@@ -20,6 +20,7 @@ Blackboard v2130（2026-12-04 01:36 +08）：237 项，ACCEPTED 144、READY 8、
 | glm | 14 | GLM-H14-101 | READY | P1 | v3 冻结；意图动作桥，干净工作区 |
 | glm | 15 | GLM-H17-120 | READY | P1 | v4 冻结；康复练习 profile，干净工作区 |
 | glm | 16 | GLM-H17-021 | READY | P2 | 范式一致性，干净根仓工作区 |
+| deepseek | 1 | DS-H04-020 | IN_PROGRESS | P1 | Codex 恢复旧任务；尚无 DeepSeek 本轮模型调用证据 |
 
 ## 选择规则
 
@@ -35,3 +36,9 @@ Blackboard v2130（2026-12-04 01:36 +08）：237 项，ACCEPTED 144、READY 8、
 - CODEX-H18-102/103、GLM-H13-020、GLM-H14-102、GLM-H16-103、GLM-H17-111 原 READY 缺工作区或仅为占位规格，退回 TODO。CODEX-R19-INTEGRATION-001 等待 EXT-R19-STAGE2-INHAND 验收，退回 TODO。
 - GLM-H15-102 保持 TODO：R20 已有 HandSynergyInputProvider 推断路径，新 provider 可能重复，须先确定增量。
 - 机器校验：237 项，依赖缺失 0、循环 0；18 个活跃工作区中 17 个干净、1 个有修改；READY 工作区异常 0。证据：state/long_term_pool_audit.json 与 state/active_workspace_audit.json。
+
+## 2026-12-04 09:25 审核增量
+
+- GLM-H06-110 与 GLM-H18-101 正在开发；DS-H04-020 由 Codex 恢复为 IN_PROGRESS，DeepSeek 原模型调用未核实，不把该状态当作真实 DeepSeek 执行证据。
+- GLM-H12-106 的三个既有返工缺陷已修复，GLM 提交 4036a26 的 16/16 EditMode 回执通过；Codex 独立复跑生成 16/16 XML，但 Unity 进程未正常退出，已手动停止，不能声称退出码 0。Codex 修正结果 JSON 与最小 episode ID 常量，提交 d79e5fe；审查回执补充于 24aa7f9。因仍缺规范要求的真实逐指帧接入、已验收消费链接线和功能键路径，状态从 REVIEW_PENDING 转 REWORK，消息发往 GLM。
+- READY 当前 7 项；工作区审计无 READY 异常。任务状态以 Blackboard v2139 为准，旧段落仅保留当时记录。
