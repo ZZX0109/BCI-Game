@@ -1,0 +1,148 @@
+{
+  "id": "GLM-H06-103",
+  "parent_task_id": "NONE",
+  "h_module": "H06",
+  "phase": "LONG-TERM-V112-103",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_AUDITED_READY_CANDIDATE__SAFE_STOP",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "Reproduce and, only if demonstrated, repair Game03 first-person arm-length/wrist-offset error across seated, standing and mirror cases on the clean release; preserve real wrist measurement and source identity.",
+  "current_code": "Game03 clean release 50a6961 includes StreetTrackedHands.ApplyTrackedWrist, ElenaWristAligner.AlignNow, SeatedArmSolver and FullBodyStreetCrossingTests. The separate integration/fullbody-game03 worktree has uncommitted changes; no defect is asserted until reproduced in this isolated release. Accepted H06-101/102 are reference evidence, not assumed merged into this branch.",
+  "dependencies": [
+    "GLM-H06-101 ACCEPTED",
+    "GLM-H06-102 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H06-101；GLM-H06-102",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h06-103",
+  "git_baseline": "Unity/Game03-Repair codex/game03-integrated-repair@50a6961 (clean release), isolated branch agent/glm-h06-103-ready-20261205; integration/fullbody-game03 contains user dirty changes and is read-only",
+  "targets": {
+    "files": [
+      "Assets/StreetCrossing/Integration/StreetTrackedHands.cs",
+      "Assets/VirtualHand/Scripts/Runtime/Body/ElenaWristAligner.cs",
+      "Assets/VirtualHand/Scripts/Runtime/SeatedArmSolver.cs",
+      "Assets/StreetCrossing/Tests/EditMode/TrackedArmContinuityTests.cs",
+      "Assets/VirtualHand/Tests/Editor/SeatedArmSolverTests.cs",
+      "evidence/GLM-H06-103/**"
+    ],
+    "classes": [
+      "StreetTrackedHands",
+      "ElenaWristAligner",
+      "SeatedArmSolver"
+    ],
+    "functions": [
+      "ApplyTrackedWrist",
+      "AlignNow",
+      "Solve"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Game03长臂、腕错位及坐站/镜像回归"
+    ],
+    "modify": [
+      "Only inspected, task-owned files frozen before READY"
+    ],
+    "preserve": [
+      "public joint-frame/1.0.0 provenance, authority, measurement and assistance separation",
+      "legacy behavior and unrelated user changes"
+    ]
+  },
+  "algorithm": {
+    "method": "Game03长臂、腕错位及坐站/镜像回归",
+    "rationale": "Candidate decomposition from the user-supplied v112 extension; exact implementation must be frozen against current source before execution."
+  },
+  "io": {
+    "inputs": [
+      "versioned joint/source/event data appropriate to the capability; freeze exact types and rates before READY"
+    ],
+    "outputs": [
+      "deterministic implementation or reference result plus evidence; freeze exact schema before READY"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "neuralife.virtual-hand.joint-frame/1.0.0 or an explicitly versioned adapter"
+    ],
+    "units": [
+      "SI units/radians unless the inspected provider contract explicitly states and converts otherwise"
+    ],
+    "provenance": [
+      "raw measurement, device estimate, inference, prediction, mirror, preset, assistance and final output remain distinct"
+    ],
+    "permissions": [
+      "no new hardware, dataset, asset or human use without license/access/authorization evidence"
+    ]
+  },
+  "steps": [
+    "Record clean branch SHA, prefab asset paths and reproduction input; compare left/right wrist and shoulder in one declared frame.",
+    "Reproduce long-arm or wrist-offset defect with deterministic seated/standing/mirror fixtures and before evidence; if no defect, submit a negative finding without speculative production edits.",
+    "Apply minimal fix only in the three named production files and task-owned tests; do not edit the user-dirty Game03 Integration worktree.",
+    "Run scoped EditMode and PlayMode cases including left/right mirror and tracking-loss recovery; capture actual visual comparison only when reproducible.",
+    "Submit one clean local commit, exact Unity version/exit code and residual measurements; remain REVIEW_PENDING."
+  ],
+  "edge_cases": [
+    "missing/invalid/stale input cancels safely without ghost events",
+    "left/right hand and crossed-hand identity remain explicit",
+    "predicted or assisted motion never becomes measured user motion",
+    "blocked hardware/license/ethics paths remain BLOCKED rather than simulated as passed"
+  ],
+  "experiments": [
+    "baseline vs new method on the same versioned input",
+    "failure injection appropriate to the capability",
+    "ablation only where it answers an implementation decision"
+  ],
+  "tests": {
+    "unit": [
+      "left/right shoulder-wrist segment length and finite residual in metres",
+      "mirrored and unmirrored wrist target sign, seated and standing"
+    ],
+    "integration": [
+      "Game03 tracked wrist through StreetTrackedHands into existing arm solver, no parallel writer"
+    ],
+    "visual": [
+      "before/after same camera, pose and scale; if no repro, label NO_REPRO rather than claim repair"
+    ]
+  },
+  "metrics": [
+    "实际复现、修复前后截图及回归；不覆盖用户改动",
+    "all event counts use explicit denominators; zero ghost/duplicate terminal events"
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 -batchmode -runTests -testPlatform EditMode -testFilter TrackedArmContinuityTests; record XML, log and exit code",
+    "Unity 2022.3.62f3c1 -batchmode -runTests -testPlatform PlayMode -testFilter FullBodyStreetCrossingTests; record XML, log and exit code"
+  ],
+  "artifacts": [
+    "evidence/GLM-H06-103-test-report.md",
+    "evidence/GLM-H06-103-results.json"
+  ],
+  "deliverables": [
+    "Game03长臂、腕错位及坐站/镜像回归",
+    "实际复现、修复前后截图及回归；不覆盖用户改动",
+    "source-freeze record and local commit/test receipts"
+  ],
+  "acceptance": [
+    "repro and root cause tied to actual clean baseline, or documented NO_REPRO with no speculative change",
+    "finite shoulder/elbow/wrist; measured wrist untouched; mirrored side identity correct",
+    "same-input before/after residual and exact test exit code, no user-dirty worktree changes",
+    "Codex independent review of source, route, SHA and evidence"
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "revert the isolated local commit; do not reset, delete user files, or rewrite accepted history"
+  ],
+  "forbidden_scope": [
+    "no push or merge",
+    "no dependency installation or Unity upgrade",
+    "no main-worktree overwrite",
+    "no human/FES/clinical/robot-hardware action without separate authorization",
+    "no simulated result presented as real measurement"
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "GLM-H06-104",
+  "parent_task_id": "NONE",
+  "h_module": "H06",
+  "phase": "P1-FIRST-PERSON-BODY-CAMERA-CLEARANCE",
+  "owner": "glm",
+  "spec_version": 3,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_AUDITED_READY_CANDIDATE__SAFE_STOP",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "Verify and correct first-person torso/arm/camera intersections and renderer restore across seated, standing, movement and view switch, without redoing sleeve/cuff work.",
+  "current_code": "Game03 clean release 50a6961 has FirstPersonVisibility.SetFirstPerson renderer snapshot/restore and StreetCrossingFullBodyBinding.ConfigureView camera/layer setup. Source worktree is clean. The separate integration/fullbody-game03 checkout has user dirty changes and remains read-only. Sleeve-free acceptance is a separate GLM-H06-120 result, not yet assumed integrated in this branch.",
+  "dependencies": [
+    "GLM-H01-022 ACCEPTED",
+    "GLM-H06-101 ACCEPTED",
+    "GLM-H06-120 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H01-022；GLM-H06-101",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h06-104",
+  "git_baseline": "Unity/Game03-Repair codex/game03-integrated-repair@50a6961 (clean release), isolated branch agent/glm-h06-104-ready-20261205; integration/fullbody-game03 contains user dirty changes and is read-only",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Runtime/Body/FirstPersonVisibility.cs",
+      "Assets/StreetCrossing/Integration/StreetCrossingFullBodyBinding.cs",
+      "Assets/StreetCrossing/Resources/FirstPersonFullBody.prefab",
+      "Assets/Tests/Game03Integration/FullBodyBindingTests.cs",
+      "Assets/StreetCrossing/Tests/PlayMode/FullBodyStreetCrossingTests.cs",
+      "evidence/GLM-H06-104/**"
+    ],
+    "classes": [
+      "FirstPersonVisibility",
+      "StreetCrossingFullBodyBinding"
+    ],
+    "functions": [
+      "SetFirstPerson",
+      "ConfigureView",
+      "ResolvedFirstPersonCamera"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "First-person body/camera intersection handling and seated/standing/movement/view-switch validation"
+    ],
+    "modify": [
+      "Only source-frozen torso/arm body visibility or camera clearance files"
+    ],
+    "preserve": [
+      "public joint-frame/1.0.0 provenance, authority, measurement and assistance separation",
+      "legacy behavior and unrelated user changes",
+      "Sleeve-free/cuff-free default is owned by GLM-H06-120 and CODEX-H06-120; this task must not duplicate or reverse it."
+    ]
+  },
+  "algorithm": {
+    "method": "Reuse FirstPersonVisibility renderer snapshots and existing camera/layer setup; correct only demonstrated body-camera occlusion or stale visibility, keeping skin, bones, contact and tracking intact.",
+    "rationale": "A body/camera clearance task is distinct from the accepted garment removal and from H06-103 arm geometry."
+  },
+  "io": {
+    "inputs": [
+      "current view mode, camera pose, avatar body renderers and seated/standing state"
+    ],
+    "outputs": [
+      "correct body visibility and camera clearance, with reversible renderer state and no bone writes"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "neuralife.virtual-hand.joint-frame/1.0.0 or an explicitly versioned adapter"
+    ],
+    "units": [
+      "SI units/radians unless the inspected provider contract explicitly states and converts otherwise"
+    ],
+    "provenance": [
+      "raw measurement, device estimate, inference, prediction, mirror, preset, assistance and final output remain distinct"
+    ],
+    "permissions": [
+      "no new hardware, dataset, asset or human use without license/access/authorization evidence"
+    ]
+  },
+  "steps": [
+    "Freeze clean 50a6961 source and exact renderer/camera ownership; inspect prefab links without overwriting original assets.",
+    "Capture reproducible seated, standing, motion and first/third-person switch cases; mark NO_REPRO if none.",
+    "Fix only FirstPersonVisibility or ConfigureView and approved prefab/test paths; no cuff/sleeve changes and no duplicate camera controller.",
+    "Run focused EditMode/PlayMode tests, paired visual captures at identical camera settings, and confirm renderer states restore after disable/destroy.",
+    "Submit one local commit and structured evidence; remain REVIEW_PENDING."
+  ],
+  "edge_cases": [
+    "missing/invalid/stale input cancels safely without ghost events",
+    "left/right hand and crossed-hand identity remain explicit",
+    "predicted or assisted motion never becomes measured user motion",
+    "blocked hardware/license/ethics paths remain BLOCKED rather than simulated as passed"
+  ],
+  "experiments": [
+    "baseline vs new method on the same versioned input",
+    "failure injection appropriate to the capability",
+    "ablation only where it answers an implementation decision"
+  ],
+  "tests": {
+    "unit": [
+      "renderer snapshot/restore including duplicates, missing camera and disable/destroy"
+    ],
+    "integration": [
+      "Game03 body-camera first/third-person switch and seated/standing movement"
+    ],
+    "visual": [
+      "same-camera baseline/fix images; no garment edits; software evidence only"
+    ]
+  },
+  "metrics": [
+    "zero visible head/torso camera intersections in declared captures",
+    "renderer enabled states restored exactly after switch/disable",
+    "zero cuff/sleeve/hand asset changes in task commit"
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 -batchmode -runTests -testPlatform EditMode -testFilter FullBodyBindingTests; record XML/log/exit code",
+    "Unity 2022.3.62f3c1 -batchmode -runTests -testPlatform PlayMode -testFilter FullBodyStreetCrossingTests; record XML/log/exit code"
+  ],
+  "artifacts": [
+    "evidence/GLM-H06-104-test-report.md",
+    "evidence/GLM-H06-104-results.json"
+  ],
+  "deliverables": [
+    "第一人称完整身体、袖口和身体/相机穿插修复",
+    "坐姿、站姿、移动、视角切换视觉测试",
+    "source-freeze record and local commit/test receipts"
+  ],
+  "acceptance": [
+    "reproducible body-camera issue or honest NO_REPRO with no speculative production change",
+    "identical camera/pose before-after captures for a claimed fix",
+    "renderer state restored; hands and wrist geometry untouched",
+    "independent Codex review and exact Unity test exit code"
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "revert the isolated local commit; do not reset, delete user files, or rewrite accepted history"
+  ],
+  "forbidden_scope": [
+    "no push or merge",
+    "no dependency installation or Unity upgrade",
+    "no main-worktree overwrite",
+    "no human/FES/clinical/robot-hardware action without separate authorization",
+    "no simulated result presented as real measurement",
+    "No sleeve/cuff removal or generation changes; no FirstPersonHands prefab edits; no hand or wrist anatomy rewrite."
+  ]
+}
