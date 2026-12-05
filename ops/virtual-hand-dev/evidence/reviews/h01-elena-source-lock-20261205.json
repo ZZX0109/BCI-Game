@@ -1,0 +1,39 @@
+{
+  "schema": "neuralife.h01.reviewer-source-lock/v1",
+  "reviewer": "codex",
+  "created_at": "2026-12-05T15:13:00+08:00",
+  "purpose": "Independent source asset identity for GLM-H01-103 acceptance; this does not freeze per-pose BakeMesh vertices or approve the correction.",
+  "source_export_worktree_head": "da3b8b1d9bf2d7072ac131aae679d4afa9d009d6",
+  "source_export_commit": "3d5ce35",
+  "source_export_manifest_sha256": "3c46b6bf9c9b37f0d39e52d0b1aba6ff708a6749c35975568c19a4a9f9de00a1",
+  "checked_candidate_head": "0f19c5af02b8515704952b9550dbb9ff010e94a3",
+  "assets": [
+    {
+      "path": "Assets/VirtualHand/Models/ElenaFF/ElenaHand_R.glb",
+      "guid": "d408a0916afd87c4ab831e603864d54e",
+      "sha256": "3eb51d0b612fb4b5f3b63c9e32ac145be191abcfd38ca7d3c5cf4fe0a7ee2d58"
+    },
+    {
+      "path": "Assets/VirtualHand/Prefabs/ElenaFF/ElenaHand_L.prefab",
+      "guid": "714ae2fc76729e34b82899778196734d",
+      "sha256": "5fc52c133b72ec7695ef59c9d4166f39d152a9cf84b0a6615eb94aaa172351e6"
+    },
+    {
+      "path": "Assets/VirtualHand/Prefabs/ElenaFF/ElenaHand_R.prefab",
+      "guid": "eb7b1c39537c77148bc2751297aee97d",
+      "sha256": "7f68d05e21cc7328574f220de51426c69f6e9be1340da19d6758cceaf36f7dbb"
+    },
+    {
+      "path": "Assets/VirtualHand/Resources/Rig/ElenaFF/ElenaNativeRig_R.asset",
+      "guid": "4bb3abbb17fc02447b5fbfb277dc3ce0",
+      "sha256": "b4613801530dffa5517289bd058e979f6b8ef5109b26bda4bb15ff3af9606ef9"
+    }
+  ],
+  "independent_export_sha256": {
+    "Elena_Left_Skeleton.json": "389b3ab44648d5131cd6f8834992a308d8775127ce5ec8a056f2e81ccff48e07",
+    "Elena_Right_Skeleton.json": "e890efa3d6c0b9ed3ba7b3784fe5c07e9ade2fc3499164f9ae07dc7016c523e9",
+    "Elena_SkinningBindings.json": "5d91c97f5f6c385659b4e5af49b807557f574ee82eb6016d03c3287f2f6b5fa2"
+  },
+  "verification": "All listed asset file SHA-256 values, .meta GUIDs and export file SHA-256 values matched the independent exporter manifest in the candidate checkout on 2026-12-05. Candidate worktree was read-only.",
+  "remaining_gate": "Freeze reviewer-owned L/R four-pose defect-free BakeMesh vertices, topology and masks; verify content hash against that independent reference and run negative controls before ACCEPTED."
+}
