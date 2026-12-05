@@ -1,5 +1,13 @@
 # 当前持续执行队列
 
+## 2026-12-05 20:21 最新快照（Blackboard v2710）
+
+下方 v2709 审核后，`GLM-H05-102` 被原执行者从 REWORK 领取为 IN_PROGRESS；当前 2 IN_PROGRESS、2 REWORK、6 READY、5 REVIEW_PENDING。H05-102 仍须按 `MSG-CODEX-HOUR20-REWORK-GLM-H05-102-20261205` 修复，领取本身不构成验收。正式周期继续 SAFE_STOP。
+
+## 2026-12-05 20:20 当前快照（Blackboard v2709）
+
+8 项初始 REVIEW_PENDING 已全部审查，三项 GLM 新候选 `GLM-H05-102`、`GLM-H05-103`、`GLM-H18-104` 因可区分的集成、真实左手资产或来源时钟缺口退回 REWORK；其余五项保持 REVIEW_PENDING。`GLM-H06-104` 已领取为 IN_PROGRESS（工作区有 12 项未提交改动，审核只读）。当前 6 READY：`CODEX-H08-112` 和历史 DS owner、Luna 计划执行的五项 `DS-H16-101`、`DS-H02-110`、`DS-H06-110`、`DS-H09-110`、`DS-H11-110`；六个工作区均干净，规格依赖均满足。Luna 角色已注册但无实际角色写入或新模型路由回执；三项 DS PAUSED 未恢复。详见 `evidence/reviews/codex-review-20261205-hour20.md`。正式周期保持 SAFE_STOP。
+
 ## 2026-12-05 19:21 当前快照（Blackboard v2694）
 
 本轮 9 项初始 REVIEW_PENDING 均已逐项核对；执行期间 `GLM-H05-102` 再次提交的 r4 也已审查。`GLM-H06-103` 的清洁 Game03 回归门经 Codex 独立 Unity 定向 5/5 后 ACCEPTED（仅确认未复现，不宣称修复）；`GLM-H05-102`、`GLM-H05-103`、`GLM-H18-104` 仍需具体返工，旧五项保持 REVIEW_PENDING。当前 7 READY：GLM `GLM-H06-104`，Codex `CODEX-H08-112`，历史 DS owner/Luna 计划执行五项 `DS-H16-101`、`DS-H02-110`、`DS-H06-110`、`DS-H09-110`、`DS-H11-110`。Luna 网关已注册，仍无实际 Luna 角色领取或模型路由回执；DS 的三项 PAUSED 保持暂停。详见 `evidence/reviews/codex-review-20261205-hour19.md`。正式周期仍 SAFE_STOP。
