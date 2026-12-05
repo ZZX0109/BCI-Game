@@ -1,5 +1,9 @@
 # 当前持续执行队列
 
+## 2026-12-06 02:16 每小时审核（Blackboard v2837）
+
+起始 8 项、期间新增 1 项待审均逐项核查：GLM-H12-022、GLM-H08-111、GLM-H02-104 因可复算的真实场景/多指接触点/真骨骼四目标缺口退回 REWORK；另外 6 项保留独立证据门。当前 9 READY：Codex 2、GLM 1、历史 DS owner/Luna 规划 6；工作区和已验收依赖均核实。正式周期 SAFE_STOP，Luna 实际角色领取及 Max 路由均无回执。详见 `evidence/reviews/codex-review-20261206-hour02.md`。
+
 ## 2026-12-06 01:30 每小时审核与 READY 扩容（Blackboard v2820）
 
 9 项待审逐项审核：GLM-H08-103、GLM-H08-111、GLM-H05-104 因真实场景/接触点缺陷退回 REWORK；6 项保留待审并给出独立核验门。冻结并开放 GLM-H02-104（真实 Elena 对掌）、GLM-H12-022（复用现有十指键盘消费者）、GLM-H06-121（腕康复软件评估核心）、CODEX-H02-110（唯一控制链三模式）。当前 **11 READY**：GLM 3、Codex 2、历史 DS/Luna 规划 6；全部隔离工作区干净，声明依赖满足。正式周期 SAFE_STOP，READY 不启动模型或预算。详见 `evidence/reviews/codex-review-20261206-hour01.md`。
