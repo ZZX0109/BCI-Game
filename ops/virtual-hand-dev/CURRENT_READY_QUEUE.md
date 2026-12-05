@@ -1,5 +1,9 @@
 # 当前持续执行队列
 
+## 2026-12-05 23:22 每小时审核（Blackboard v2776）
+
+本轮初始 9 项 REVIEW_PENDING 均已逐项核对。四项 GLM 新候选 `GLM-H17-110`、`GLM-H05-104`、`GLM-H08-111`、`GLM-H09-110` 因源码级反例退回 REWORK；另外五项因独立审查或冻结证据缺口保留 REVIEW_PENDING。当前 7 READY：GLM `GLM-H08-103`，历史 DS owner/Luna 规划 executor 六项；均有干净隔离工作区和满足的已验收依赖。正式周期 SAFE_STOP，未见 Luna 角色实际领取或精确 Max 路由回执。详见 `evidence/reviews/codex-review-20261205-hour23.md`。
+
 ## 2026-12-05 22:43 每小时审核（Blackboard v2759）
 
 本轮初始 7 项待审，期间新增 GLM-H17-110 1 项；8 项均有逐项结论：GLM-H06-104 范围限定验收；GLM-H05-104 r6 和 GLM-H17-110 r2 因实际运行路径缺陷退回 REWORK（前者已由 GLM 重新领取）；另外 5 项保留 REVIEW_PENDING 并记录独立审查或证据缺口。9 项 READY 的依赖、干净隔离工作区和 SHA 均已复查；没有为凑数新增任务。Luna 6 项为规划可执行队列，尚无实际 Luna 角色领取或精确路由回执。详见 `evidence/reviews/codex-review-20261205-hour22.md`。正式周期仍 SAFE_STOP。
