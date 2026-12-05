@@ -1,5 +1,9 @@
 # 当前持续执行队列
 
+## 2026-12-05 17:17 当前快照（Blackboard v2655）
+
+8 项待审已逐项审核，新增的 `GLM-H05-102`、`GLM-H05-103`、`GLM-H18-104` 均因具体源码缺陷转 REWORK；其余 5 项仍 REVIEW_PENDING。当前 **6 READY、3 REWORK**：Codex READY 为 `CODEX-H08-112`，历史 DS owner/Luna 计划 executor READY 为 `DS-H16-101`、`DS-H02-110`、`DS-H06-110`、`DS-H09-110`、`DS-H11-110`。GLM 先按黑板交互消息完成三项返工；缺源冻结或依赖门的其他任务不放行。逐项证据见 `evidence/reviews/codex-review-20261205-hour17.md`。正式周期仍 SAFE_STOP，队列更新不启动模型调用。
+
 ## 2026-12-05 16:20 当前快照（Blackboard v2640）
 
 在下方 v2637 快照后，`GLM-H05-103` 的两项已验收源码依赖合并并通过 Unity 定向 9/9，现已升规格 v2、开放 READY。当前 8 READY、1 IN_PROGRESS：GLM READY 为 `GLM-H05-103`（个体化骨架重定向）和 `GLM-H18-104`（性能监测）；`GLM-H05-102` 已被领取但路由及当前周期授权待核。Codex READY 为 `CODEX-H08-112`，历史 DS/Luna 计划执行 READY 为五项。详情见 `evidence/reviews/ready-expansion-20261205-1611.md`；正式周期仍 SAFE_STOP。
