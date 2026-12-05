@@ -1,12 +1,12 @@
 # 当前持续执行队列
 
-## 2026-12-05 16:11 审核快照（Blackboard v2636）
+## 2026-12-05 16:11 审核快照（Blackboard v2636；v2637 领取增量）
 
-当前共 8 项 READY：GLM 2、历史 DS 任务/Luna 计划执行 5、Codex 1。新增三项的依赖、洁净工作区、规格版本和文件归属见 `evidence/reviews/ready-expansion-20261205-1611.md`；本表是快照，状态始终以 canonical `blackboard.md` 为准。
+v2636 曾有 8 项 READY：GLM 2、历史 DS 任务/Luna 计划执行 5、Codex 1。v2637 中 GLM 将 `GLM-H05-102` 领取为 IN_PROGRESS，故当前 READY 为 7、IN_PROGRESS 为 1。新增三项的依赖、洁净工作区、规格版本和文件归属见 `evidence/reviews/ready-expansion-20261205-1611.md`；本表是快照，状态始终以 canonical `blackboard.md` 为准。
 
 | 负责人 | 当前 READY | 领取条件 |
 | --- | --- | --- |
-| GLM | `GLM-H05-102`（多指尖受约束 IK）、`GLM-H18-104`（长时性能监测） | 每个会话一次一个主任务，按 v3/v2 规格在指定独立工作区开发；H05 优先。 |
+| GLM | `GLM-H18-104`（长时性能监测）READY；`GLM-H05-102`（多指尖受约束 IK）已被领取 | 每个会话一次一个主任务，按 v3/v2 规格在指定独立工作区开发；领取记录尚不等于路由和交付验收。 |
 | Luna 计划执行，保留 DS owner | `DS-H16-101`、`DS-H02-110`、`DS-H06-110`、`DS-H09-110`、`DS-H11-110` | 无本轮真实 Luna claim；执行前核验实际路由、会话和当前授权。 |
 | Codex | `CODEX-H08-112`（接触区域公共契约） | 公共文件唯一写入者；旧 trace 兼容与来源、序号、取消语义必须独立验证。 |
 
