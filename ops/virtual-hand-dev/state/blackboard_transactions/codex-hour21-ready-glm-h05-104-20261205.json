@@ -1,0 +1,16 @@
+{
+  "board_sha256": "f0f9cf03e7fd3087a7649084df4a832b7da985ee2b79bd6f5061dad90f97b01e",
+  "committed_at": "2026-12-05T21:27:00+08:00",
+  "created_at": "2026-12-05T21:27:00+08:00",
+  "from_version": 2720,
+  "op_id": "codex-hour21-ready-glm-h05-104-20261205",
+  "schema": 1,
+  "spec_paths": [
+    "state/task_specs/GLM-H05-104.v1.json"
+  ],
+  "status": "COMMITTED",
+  "task_ids": [
+    "GLM-H05-104"
+  ],
+  "to_version": 2721
+}

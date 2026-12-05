@@ -1,0 +1,41 @@
+{
+  "id": "GLM-H05-104",
+  "parent_task_id": "GLM-H05-102",
+  "h_module": "H05",
+  "phase": "P0-REAL-ELENA-INTERACTIVE-MULTITIP-LAB",
+  "owner": "glm",
+  "spec_version": 1,
+  "priority": "P0",
+  "initial_state": "READY",
+  "planning_status": "SOURCE_AUDITED_READY__FORMAL_CYCLE_SAFE_STOP",
+  "problem": "H05-102/103 are accepted as IK and retarget proposals, but the user cannot move arbitrary fingertip targets on actual Elena hands in a Unity scene and observe the resulting controlled pose.",
+  "current_code": "Accepted H05-102 at 38bc5f3 and H05-103 at 63d1a6b are combined in clean isolated merge baseline 3bf4e7faf08e1a4e32e4f9ce825347ac9e80a713. H05-102 FingertipIkHostRouteTests proves proposal consumption through the existing HandInputRouter in a harness, not an interactive scene.",
+  "dependencies": ["GLM-H05-102 ACCEPTED", "GLM-H05-103 ACCEPTED", "GLM-H05-101 ACCEPTED", "GLM-H02-106 ACCEPTED"],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261205/glm-h05-104",
+  "git_baseline": "agent/glm-h05-104-target-lab@3bf4e7faf08e1a4e32e4f9ce825347ac9e80a713; clean; merge parents 63d1a6b and 38bc5f3; Retargeting.meta retained from H05-103 (GUID 7d2e7bbce6fd84c45a1be3365165fce4)",
+  "targets": {
+    "files": ["PLANNED:Assets/VirtualHand/Scripts/Runtime/Retargeting/FingertipTargetLab.cs", "PLANNED:Assets/VirtualHand/Scripts/Editor/FingertipTargetLabBuilder.cs", "PLANNED:Assets/VirtualHand/Scenes/FingertipTargetLab.unity", "PLANNED:Assets/VirtualHand/Tests/PlayMode/FingertipTargetLabTests.cs", "PLANNED:evidence/GLM-H05-104/**"],
+    "classes": ["FingertipTargetLab", "FingertipTargetLabBuilder"],
+    "functions": ["SetTarget", "ClearTarget", "ResetHand", "ApplyAuthorizedProposal"]
+  },
+  "change_plan": {
+    "add": ["Scene and task-owned adapter with manipulable left/right fingertip targets and live residual/status display", "PlayMode tests for previously unseen two-tip target combinations and unreachable/invalid target refusals"],
+    "modify": ["Only task-owned scene, scripts, tests and evidence"],
+    "preserve": ["Existing Host, HandInputRouter, HandRigDriver and joint-frame public contract remain the single writers and unmodified", "Actual Elena L/R prefabs and accepted IK/retarget algorithms are reused, not copied"]
+  },
+  "algorithm": {"method": "Convert user-edited world-space fingertip targets to the accepted IK proposal in the declared hand-local frame, then submit a provider proposal through the accepted authorized Router path each frame; display measured solver residual and refusal state.", "rationale": "Turns accepted reference math into a controllable Unity capability without inventing a second hand writer."},
+  "io": {"inputs": ["MANUAL left/right fingertip target position in world metres", "accepted 20-channel hand state and source epoch", "optional accepted H05-103 skeleton profile"], "outputs": ["bounded 20-channel proposal through existing Router", "per-target residual in metres, status and provenance"]},
+  "data_contract": {"coordinates": ["world metres at UI boundary; explicit hand-local conversion before IK"], "units": ["metres, seconds, existing normalized 20 controls"], "provenance": ["MANUAL target is not device measurement; IK is INFERENCE; final authorized output stays separate"], "permissions": ["software desktop scene only; no live hardware or patient claim"]},
+  "steps": ["Confirm merged baseline and exact APIs remain clean", "Build reusable left/right Elena scene with independent draggable targets and reset", "Wire accepted IK proposals through existing Router/Host; do not write bone Transforms directly", "Display solver residual, reject reasons and source labels", "Exercise arbitrary bilateral target combinations, hand switching, unreachable/NaN/stale cases and original joint-mode preservation", "Run focused PlayMode plus relevant H05 regression and provide reproducible scene/open instructions", "Submit one clean local commit and REVIEW_PENDING receipt"],
+  "edge_cases": ["Unreachable target must not be shown as reached", "One hand or fingertip losing target must not clear unrelated fingers", "Nonfinite and stale targets are refused", "Mode change cannot leave an IK proposal or alter unaffected finger channels", "Left and right geometry is evaluated independently"],
+  "experiments": ["Compare direct accepted IK fixture against the same arbitrary targets in the interactive scene", "Move two targets to previously untested reachable and unreachable positions on each hand while recording residual, refusal and untouched controls"],
+  "tests": {"unit": ["world-to-local target conversion, ROM and refusal invariants"], "integration": ["actual Elena L/R prefab PlayMode, arbitrary two-tip combinations through existing Router path"], "visual": ["desktop screenshots or capture of pose, targets and residual labels; show unsupported/device-unverified status"]},
+  "metrics": ["two simultaneously user-moved targets on either hand", "all output controls finite and within accepted ROM", "residual <= 0.01 m for preverified reachable fixtures; unreachable cases report failure", "zero direct Transform or second Router writes"],
+  "reproduce_commands": ["Unity 2022.3.62f3c1 -batchmode -projectPath <workdir> -runTests -testPlatform PlayMode -testFilter Neuralife.VirtualHand.Tests.FingertipTargetLabTests -testResults <temp XML>; exact command and exit code in receipt", "Open Assets/VirtualHand/Scenes/FingertipTargetLab.unity and move unscripted bilateral targets"],
+  "artifacts": ["FingertipTargetLab scene and code", "test XML/results.json", "one desktop capture and report with exact SHA"],
+  "deliverables": ["Interactive real Elena bilateral multi-tip target scene", "authorized control-path implementation", "reproducible PlayMode evidence and limitations"],
+  "acceptance": ["Unscripted target positions visibly move actual Elena bones through existing Router/Host", "left/right and non-target channels remain independent", "negative cases refuse correctly", "Codex independently verifies scene, exact commit and focused tests; desktop scene does not imply real device/clinical validation"],
+  "downstream_dependencies": ["CODEX-H02-110 unified Joint/Synergy/IK mode integration", "F01/F04 free-hand demonstration"],
+  "rollback": ["Revert only this task branch commit; preserve accepted H05 parents and user files"],
+  "forbidden_scope": ["No change to shared Host/Router/Driver, public 26-joint frame, accepted algorithms or original Elena assets", "No package installation, Unity upgrade, push, main merge or unapproved model-cycle start", "No synthetic target presented as physical sensor measurement"]
+}

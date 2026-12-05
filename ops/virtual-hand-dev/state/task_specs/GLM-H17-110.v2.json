@@ -1,0 +1,149 @@
+{
+  "id": "GLM-H17-110",
+  "parent_task_id": "NONE",
+  "h_module": "H17",
+  "phase": "LONG-TERM-V112-110",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_AUDITED_READY__FORMAL_CYCLE_SAFE_STOP",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "Unity Game03-StreetCrossing手部操作与判断/移动解耦",
+  "current_code": "Game03-Integration b8fbd433 has IStreetInput movement/look/interact, PedestrianPlayerController raycast sign inspection, StreetGameManager safety evaluation, FirstPersonFullBodyBinding, VirtualHandHost and HandInteractionRouter. Existing user changes in Unity/Game03-Integration are dirty and excluded; this task uses clean isolated worktree. No direct hand-to-Game03 decision bridge exists.",
+  "dependencies": [
+    "GLM-H17-020 ACCEPTED",
+    "GLM-H06-103 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H17-020；GLM-H06-103",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261205/glm-h17-110",
+  "git_baseline": "agent/glm-h17-110-hand-decision@b8fbd433c06519ba95c3847d489f25c5e634d4ac; clean; based on Game03 integration branch, not dirty main Game03-Integration checkout",
+  "targets": {
+    "files": [
+      "Assets/StreetCrossing/Integration/StreetHandDecisionInput.cs",
+      "Assets/StreetCrossing/Integration/StreetCrossingFullBodyBinding.cs",
+      "Assets/StreetCrossing/Tests/PlayMode/StreetHandDecisionInputTests.cs",
+      "evidence/GLM-H17-110/**"
+    ],
+    "classes": [
+      "StreetHandDecisionInput",
+      "StreetCrossingFullBodyBinding",
+      "existing IStreetInput/HandInteractionRouter"
+    ],
+    "functions": [
+      "ConsumeAuthorizedHandEdge",
+      "SetInputSource",
+      "ResetOnTrackingLoss"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Game03 integration adapter that converts accepted hand interaction edge to the existing sign/decision InteractPressed input while preserving independent Movement and Look"
+    ],
+    "modify": [
+      "Only Game03 integration binding and task-owned adapter/tests; if IStreetInput must change, stop for Codex public-interface review"
+    ],
+    "preserve": [
+      "StreetGameManager crossing evaluation and ObservationTracker safety logic",
+      "PedestrianPlayerController locomotion speed and legacy keyboard/controller input",
+      "VirtualHandHost and HandInteractionRouter remain unique gesture/source owners"
+    ]
+  },
+  "algorithm": {
+    "method": "Join an authorized per-hand interaction edge to existing Game03 input boundary for one frame, without coupling movement/observation decisions to gesture and without direct game success writes.",
+    "rationale": "Candidate decomposition from the user-supplied v112 extension; exact implementation must be frozen against current source before execution."
+  },
+  "io": {
+    "inputs": [
+      "existing IStreetInput movement/look/pause/restart",
+      "HandInteractionRouter trusted per-hand edge and tracking validity"
+    ],
+    "outputs": [
+      "one-frame InteractPressed for valid sign operation",
+      "unchanged movement/look stream",
+      "explicit drop reason for stale/lost/duplicate edge"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "neuralife.virtual-hand.joint-frame/1.0.0 or an explicitly versioned adapter"
+    ],
+    "units": [
+      "SI units/radians unless the inspected provider contract explicitly states and converts otherwise"
+    ],
+    "provenance": [
+      "raw measurement, device estimate, inference, prediction, mirror, preset, assistance and final output remain distinct"
+    ],
+    "permissions": [
+      "no new hardware, dataset, asset or human use without license/access/authorization evidence"
+    ]
+  },
+  "steps": [
+    "Verify b8fbd433 source, accepted dependencies and clean isolated worktree",
+    "Implement task-owned hand decision adapter consuming the existing authorized gesture edge, with per-frame dedupe and tracking-loss reset",
+    "Mount it through StreetCrossingFullBodyBinding without changing StreetGameManager evaluation or movement logic",
+    "PlayMode verify sign inspection from hand input with movement zero and movement with no hand event leaves evaluation unchanged",
+    "Inject loss, duplicate frame and restart; prove no ghost inspection or crossing safety success",
+    "Run focused Game03 regression, record exact Unity version, commands, exit code and scene evidence",
+    "Commit locally and submit REVIEW_PENDING"
+  ],
+  "edge_cases": [
+    "missing/invalid/stale input cancels safely without ghost events",
+    "left/right hand and crossed-hand identity remain explicit",
+    "predicted or assisted motion never becomes measured user motion",
+    "blocked hardware/license/ethics paths remain BLOCKED rather than simulated as passed"
+  ],
+  "experiments": [
+    "baseline vs new method on the same versioned input",
+    "failure injection appropriate to the capability",
+    "ablation only where it answers an implementation decision"
+  ],
+  "tests": {
+    "unit": [
+      "one-frame hand edge, duplicate, loss and reset without accidental Move/Look mutation"
+    ],
+    "integration": [
+      "actual StreetCrossingScene PlayMode sign inspection through existing game input, plus pedestrian movement/road safety regression"
+    ],
+    "visual": [
+      "desktop scene capture for hand-triggered sign inspection; distinguish simulation from real tracking"
+    ]
+  },
+  "metrics": [
+    "zero duplicate sign inspections per accepted edge",
+    "zero hand-induced crossing safety success without actual observation/road conditions",
+    "unchanged pedestrian displacement for identical Movement/Look inputs"
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 -batchmode -projectPath <workdir> -runTests -testPlatform PlayMode -testFilter StreetHandDecisionInputTests -testResults <temp XML>; report exact command/exit",
+    "Run existing StreetAcceptanceTests and CourseObservationRefreshTests on same branch"
+  ],
+  "artifacts": [
+    "evidence/GLM-H17-110-test-report.md",
+    "evidence/GLM-H17-110-results.json"
+  ],
+  "deliverables": [
+    "Unity Game03-StreetCrossing手部操作与判断/移动解耦",
+    "决策时序和原交互回归；路灯方向/比例问题按复现修复",
+    "source-freeze record and local commit/test receipts"
+  ],
+  "acceptance": [
+    "Actual Game03 scene routes a trusted hand interaction to inspect a sign without changing movement or safety decision predicates",
+    "Loss, stale and duplicate edges create no ghost inspection; old keyboard/controller input still works",
+    "Exact local commit, tests and desktop evidence independently reviewed by Codex; no real PICO claim"
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "revert the isolated local commit; do not reset, delete user files, or rewrite accepted history"
+  ],
+  "forbidden_scope": [
+    "Do not modify VirtualHandHost, HandInputRouter, HandInteractionRouter, joint-frame contract, StreetGameManager or ObservationTracker",
+    "Do not write evaluation success directly or infer actual observation from a hand gesture",
+    "Do not modify dirty Unity/Game03-Integration checkout, install/upgrade packages, push/merge or start new model cycle"
+  ]
+}

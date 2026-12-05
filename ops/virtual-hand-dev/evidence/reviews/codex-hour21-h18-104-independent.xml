@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="13" result="Passed" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-05 13:30:08Z" end-time="2026-12-05 13:30:10Z" duration="2.0814021">
+  <test-suite type="TestSuite" id="1210" name="Game04-VirtualHand" fullname="Game04-VirtualHand" runstate="Runnable" testcasecount="168" result="Passed" start-time="2026-12-05 13:30:08Z" end-time="2026-12-05 13:30:10Z" duration="2.081402" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1407" name="Neuralife.VirtualHand.Tests.dll" fullname="C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h18-104/Library/ScriptAssemblies/Neuralife.VirtualHand.Tests.dll" runstate="Runnable" testcasecount="143" result="Passed" start-time="2026-12-05 13:30:08Z" end-time="2026-12-05 13:30:10Z" duration="2.072656" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="16300" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1408" name="Neuralife" fullname="Neuralife" runstate="Runnable" testcasecount="141" result="Passed" start-time="2026-12-05 13:30:08Z" end-time="2026-12-05 13:30:10Z" duration="2.071797" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1409" name="VirtualHand" fullname="Neuralife.VirtualHand" runstate="Runnable" testcasecount="141" result="Passed" start-time="2026-12-05 13:30:08Z" end-time="2026-12-05 13:30:10Z" duration="2.068068" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1411" name="Tests" fullname="Neuralife.VirtualHand.Tests" runstate="Runnable" testcasecount="116" result="Passed" start-time="2026-12-05 13:30:08Z" end-time="2026-12-05 13:30:10Z" duration="2.065013" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1310" name="LongRunPerformanceMonitorTests" fullname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests" classname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-05 13:30:08Z" end-time="2026-12-05 13:30:10Z" duration="2.060187" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1322" name="DesktopProbe_RealSampledReport_WrittenToEvidence" fullname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests.DesktopProbe_RealSampledReport_WrittenToEvidence" methodname="DesktopProbe_RealSampledReport_WrittenToEvidence" classname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests" runstate="Runnable" seed="421357442" result="Passed" start-time="2026-12-05 13:30:08Z" end-time="2026-12-05 13:30:10Z" duration="2.032532" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1323" name="DesktopProbe_ReplayFedReport_WrittenToEvidence" fullname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests.DesktopProbe_ReplayFedReport_WrittenToEvidence" methodname="DesktopProbe_ReplayFedReport_WrittenToEvidence" classname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests" runstate="Runnable" seed="932736099" result="Passed" start-time="2026-12-05 13:30:10Z" end-time="2026-12-05 13:30:10Z" duration="0.016085" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1320" name="DesktopProbe_SamplesRealClocks_IntoTheMonitor" fullname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests.DesktopProbe_SamplesRealClocks_IntoTheMonitor" methodname="DesktopProbe_SamplesRealClocks_IntoTheMonitor" classname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests" runstate="Runnable" seed="1850207263" result="Passed" start-time="2026-12-05 13:30:10Z" end-time="2026-12-05 13:30:10Z" duration="0.000558" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1321" name="DesktopReport_AnnotatesSceneDeviceClock_AndCounterSources" fullname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests.DesktopReport_AnnotatesSceneDeviceClock_AndCounterSources" methodname="DesktopReport_AnnotatesSceneDeviceClock_AndCounterSources" classname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests" runstate="Runnable" seed="1838593926" result="Passed" start-time="2026-12-05 13:30:10Z" end-time="2026-12-05 13:30:10Z" duration="0.000250" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1317" name="EmptyMonitor_ReportsUnsupported_NotZero" fullname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests.EmptyMonitor_ReportsUnsupported_NotZero" methodname="EmptyMonitor_ReportsUnsupported_NotZero" classname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests" runstate="Runnable" seed="279728290" result="Passed" start-time="2026-12-05 13:30:10Z" end-time="2026-12-05 13:30:10Z" duration="0.000116" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1318" name="FrameDuration_RejectsZeroNegativeAndNonFinite" fullname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests.FrameDuration_RejectsZeroNegativeAndNonFinite" methodname="FrameDuration_RejectsZeroNegativeAndNonFinite" classname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests" runstate="Runnable" seed="1356538305" result="Passed" start-time="2026-12-05 13:30:10Z" end-time="2026-12-05 13:30:10Z" duration="0.000640" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1314" name="GpuMeasured_WhenSamplesRecorded" fullname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests.GpuMeasured_WhenSamplesRecorded" methodname="GpuMeasured_WhenSamplesRecorded" classname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests" runstate="Runnable" seed="1755044963" result="Passed" start-time="2026-12-05 13:30:10Z" end-time="2026-12-05 13:30:10Z" duration="0.000140" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1313" name="GpuUnsupported_IsDeclaredNotFabricated" fullname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests.GpuUnsupported_IsDeclaredNotFabricated" methodname="GpuUnsupported_IsDeclaredNotFabricated" classname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests" runstate="Runnable" seed="606339003" result="Passed" start-time="2026-12-05 13:30:10Z" end-time="2026-12-05 13:30:10Z" duration="0.000108" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1319" name="LatencyPair_RejectsNonFiniteTimestamps" fullname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests.LatencyPair_RejectsNonFiniteTimestamps" methodname="LatencyPair_RejectsNonFiniteTimestamps" classname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests" runstate="Runnable" seed="244625750" result="Passed" start-time="2026-12-05 13:30:10Z" end-time="2026-12-05 13:30:10Z" duration="0.000224" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1315" name="LatencyPairing_RejectsNegativeLatency" fullname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests.LatencyPairing_RejectsNegativeLatency" methodname="LatencyPairing_RejectsNegativeLatency" classname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests" runstate="Runnable" seed="1903894713" result="Passed" start-time="2026-12-05 13:30:10Z" end-time="2026-12-05 13:30:10Z" duration="0.000181" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1316" name="NonFiniteAndNegativeSamples_AreRefused" fullname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests.NonFiniteAndNegativeSamples_AreRefused" methodname="NonFiniteAndNegativeSamples_AreRefused" classname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests" runstate="Runnable" seed="110861850" result="Passed" start-time="2026-12-05 13:30:10Z" end-time="2026-12-05 13:30:10Z" duration="0.000146" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1311" name="Quantiles_AreExact_OnAKnownWindow" fullname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests.Quantiles_AreExact_OnAKnownWindow" methodname="Quantiles_AreExact_OnAKnownWindow" classname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests" runstate="Runnable" seed="1380074817" result="Passed" start-time="2026-12-05 13:30:10Z" end-time="2026-12-05 13:30:10Z" duration="0.000153" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1312" name="RingMemory_IsBounded_WithExactDenominator" fullname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests.RingMemory_IsBounded_WithExactDenominator" methodname="RingMemory_IsBounded_WithExactDenominator" classname="Neuralife.VirtualHand.Tests.LongRunPerformanceMonitorTests" runstate="Runnable" seed="82996383" result="Passed" start-time="2026-12-05 13:30:10Z" end-time="2026-12-05 13:30:10Z" duration="0.000119" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

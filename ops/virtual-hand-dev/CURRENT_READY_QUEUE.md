@@ -1,5 +1,9 @@
 # 当前持续执行队列
 
+## 2026-12-05 21:31 最新快照（Blackboard v2726）
+
+初始九项 REVIEW_PENDING 已逐项审核：GLM-H05-102、GLM-H05-103、GLM-H18-104 经独立定向 Unity 复跑后 ACCEPTED；GLM-H06-104 因缺同相机可视证据退回 REWORK；其余五项保留 REVIEW_PENDING 并列出独立复核缺口。新增 `GLM-H05-104`、升版开放 `GLM-H17-110`，两者均有干净独立工作区与明确规格。当前 **8 READY**：GLM `GLM-H05-104`、`GLM-H17-110`；Codex `CODEX-H08-112`；历史 DS owner、Luna 计划执行 `DS-H16-101`、`DS-H02-110`、`DS-H06-110`、`DS-H09-110`、`DS-H11-110`。Luna 尚无实际本轮领取或模型路由回执。完整逐项证据见 `evidence/reviews/codex-review-20261205-hour21.md`。正式调度仍 `SAFE_STOP`，READY 不触发调用或延长预算。
+
 ## 2026-12-05 20:21 最新快照（Blackboard v2710）
 
 下方 v2709 审核后，`GLM-H05-102` 被原执行者从 REWORK 领取为 IN_PROGRESS；当前 2 IN_PROGRESS、2 REWORK、6 READY、5 REVIEW_PENDING。H05-102 仍须按 `MSG-CODEX-HOUR20-REWORK-GLM-H05-102-20261205` 修复，领取本身不构成验收。正式周期继续 SAFE_STOP。
