@@ -1,0 +1,138 @@
+{
+  "id": "CODEX-H02-110",
+  "parent_task_id": "GLM-H02-105",
+  "h_module": "H02",
+  "phase": "P0-UNIFIED-NATURAL-CONTROL-MODES",
+  "owner": "codex",
+  "spec_version": 3,
+  "priority": "P0",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_AUDITED_READY_FOR_SINGLE_WRITER_INTEGRATION",
+  "problem": "R20已有Joint控制和HandSynergyDecoder/InputProvider及Host ConfigureIntent/TrySubmitIntent，但Demo无连续Synergy面板；目标IK未验收；三者须共用控制权。 还需要核实20通道中哪些真实驱动手指外展/内收；掌弓与小鱼际收拢只有在Elena骨骼/轴确实支持时才暴露，不能把控制通道数当作解剖自由度证据。",
+  "current_code": "R20 a0fb647 has NeuralifeDemoController, HandSynergyDecoder/InputProvider, VirtualHandHost and one Router/Driver. H05-102 accepted IK proposal @38bc5f3 and H15-102 accepted model provider @39163c7 are separate candidate branches, not assumed merged into this base.",
+  "dependencies": [
+    "GLM-H06-110 ACCEPTED",
+    "GLM-H05-102 ACCEPTED",
+    "GLM-H15-102 ACCEPTED",
+    "CODEX-H15-003 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261206/codex-h02-110",
+  "git_baseline": "agent/codex-h02-110-control-modes-20261206@a0fb6473cadd44de2255b57c502783893540dea2; git status porcelain empty on 2026-12-06; Codex is sole public-controller writer.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Experiments/PhysicalGrasp/NeuralifeDemoController.cs",
+      "Assets/VirtualHand/Tests/PlayMode/UnifiedHandControlModesTests.cs (new)",
+      "task-owned mode adapter only if needed; no second Router/Host/Driver"
+    ],
+    "classes": [
+      "NeuralifeDemoController",
+      "UnifiedHandControlModesTests"
+    ],
+    "functions": [
+      "Joint/Synergy/IK mode selection through existing Host ingress",
+      "preserve bilateral wrist and finger state during mode change"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "把逐关节、Synergy和目标IK接为同一手部控制模式"
+    ],
+    "modify": [
+      "Assets/VirtualHand/Experiments/PhysicalGrasp/NeuralifeDemoController.cs",
+      "Assets/VirtualHand/Tests/PlayMode/UnifiedHandControlModesTests.cs"
+    ],
+    "preserve": [
+      "唯一 HandInputRouter/VirtualHandHost/HandRigDriver 写入链和现有授权边界",
+      "已验收 R19/H08/H09/H10 功能及其证据",
+      "原始传感器、设备估计、推断、预测、镜像、预设、手动、辅助和最终输出的区别"
+    ]
+  },
+  "algorithm": {
+    "method": "在同一Demo为Joint、低维Synergy和目标IK提供模式选择；复用已有Basis/Decoder/Provider与未来H05已验收IK provider；单一Host/Router/HandRigDriver写骨。",
+    "rationale": "用户不必永远依赖40个滑块，但精细逐关节仍保留并可以微调。"
+  },
+  "io": {
+    "inputs": [
+      "Joint controls; frozen Synergy basis/coefficients; valid IK fingertip/wrist targets; source/epoch/time/authority"
+    ],
+    "outputs": [
+      "活动模式、通道输出、来源与IK可达/拒绝摘要。"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "按既有组件声明 Unity local/world 坐标；位置 m，旋转按既有 XYZW/角度契约显式换算"
+    ],
+    "units": [
+      "SI；内部角度 rad；UI角度显式换算"
+    ],
+    "provenance": [
+      "来源/手/指/物体/epoch/sequence/time/真值等级独立记录；模拟作用力标 SIMULATED"
+    ],
+    "permissions": [
+      "只消费当前授权的 MANUAL/REPLAY/DEVICE/INFERENCE/ASSISTANCE；预测、镜像和展示帧不提升接触资格"
+    ]
+  },
+  "steps": [
+    "Verify accepted dependency SHAs and import only needed H05-102/H15-102 code into isolated branch with conflict review; report any interface conflict before continuing.",
+    "Bind Joint, frozen Synergy and IK proposal to the existing Host/Router only; distinguish MANUAL, MODEL_PREDICTION and ASSISTANCE.",
+    "Preserve both hands wrist/finger state and reject stale/invalid mode transitions atomically.",
+    "Add target PlayMode tests for two-hand switching, same output writer, stale proposal refusal and unsupported Elena axes.",
+    "Record exact commit, Unity version, test XML, exit code and accepted modules used; submit REVIEW_PENDING."
+  ],
+  "edge_cases": [
+    "无效/过期/失追/source epoch变化时安全拒绝和清理，不产生幽灵事件。",
+    "不同 hand/objectId/epoch 不得拼接；Up 与 Cancel 语义不同。",
+    "不可观测或不可达时给出明确拒绝码，不预设成功。"
+  ],
+  "experiments": [
+    "固定种子确定性输入及失败注入；对照已有实现；结果只标软件/模拟层。"
+  ],
+  "tests": {
+    "unit": [
+      "basis缺失、IK不可达、mode切换、左右手同时输入、手指/腕帧保留。",
+      "左右手逐通道映射报告的索引、骨骼路径与局部轴可复算；不存在的外展/掌弓通道必须明确拒绝，不得通过缩放或改蒙皮伪造。"
+    ],
+    "integration": [
+      "模式切换PlayMode，联合用户未预设的关节/target组合。"
+    ],
+    "visual": [
+      "可见交互保存Unity画面并标注SIMULATION/REPLAY/DEVICE；当前管理轮不运行Unity测试。"
+    ]
+  },
+  "metrics": [
+    "任一时刻只一个active source；零重写/重复提交；IK按H05容差；MANUAL和MODEL_PREDICTION可区分。",
+    "未声明的外展/内收或掌弓运动通道数=0；每项支持结论均链接实际Elena骨骼路径和当前控制来源。"
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 -batchmode -projectPath <workdir> -runTests -testPlatform PlayMode -testFilter UnifiedHandControlModesTests -testResults <temporary>/CODEX-H02-110.xml -quit; record exit code."
+  ],
+  "artifacts": [
+    "evidence/CODEX-H02-110/report.md",
+    "evidence/CODEX-H02-110/results.json",
+    "evidence/CODEX-H02-110/control-capability-map.json"
+  ],
+  "deliverables": [
+    "把逐关节、Synergy和目标IK接为同一手部控制模式",
+    "最小实现、定向测试、结构化证据、来源/许可及局限说明。",
+    "逐侧通道到骨骼映射及外展/内收、掌弓结构支持矩阵；不存在可控结构时给出明确UNSUPPORTED结果。"
+  ],
+  "acceptance": [
+    "Three selectable control modes actually reach the same Host/Router/Driver path in a running scene; no second bone writer.",
+    "Left/right wrist and finger state survives switching; invalid/stale input does not move hand.",
+    "Elena abduction/adduction and palm arch exposed only where observed bone/axis mapping supports them; otherwise UNSUPPORTED.",
+    "Codex independently reviews exact commit and targeted PlayMode evidence; no device or clinical claim."
+  ],
+  "downstream_dependencies": [
+    "F01/F04/F05/F06、BCI共享控制后续。"
+  ],
+  "rollback": [
+    "仅回滚独立分支提交；保留证据与用户文件；不改共享主分支。"
+  ],
+  "forbidden_scope": [
+    "不得与GLM-H06-110并发改控制器；不得复制Synergy/IK/router/driver。",
+    "This task is planned under the user capability-expansion instruction. Current formal cycle is SAFE_STOP; no model call or execution begins in this registration turn.",
+    "No push/merge, Unity upgrade, dependency install, human/clinical/FES/real-device claim.",
+    "不得仅凭20通道数量推断20个独立解剖自由度；不得添加未冻结的公共控制通道、缩放手掌骨或用蒙皮形变伪造掌弓。"
+  ]
+}

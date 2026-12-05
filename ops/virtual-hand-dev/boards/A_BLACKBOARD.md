@@ -2,9 +2,9 @@
 
 > 由唯一共享任务源 ../blackboard.md 生成；本文件是只读视图。状态和领取必须通过原角色网关写入共享 Blackboard。
 
-- 源版本：v2798；源 SHA-256：`dcdb2df082c3e38dd4f27c684220b21eb505db26874030b668c96c3db3e70d3f`。
+- 源版本：v2821；源 SHA-256：`c7af1388d621a8d0106ea79cf1eae639aa8b5187e2b050f0cbb903e1cc7223cd`。
 - 方向开放状态：**CURRENT_DEVELOPMENT_FOCUS**。PAUSED_BY_USER 禁止 READY 登记及领取；共享黑板正式周期门禁仍独立生效。
-- 本方向正式任务：242；ACCEPTED 166, REVIEW_PENDING 6, REWORK 3, READY 7, TODO 39, BLOCKED 10, PAUSED 3, CANCELLED 8。
+- 本方向正式任务：242；ACCEPTED 166, IN_PROGRESS 1, REVIEW_PENDING 6, REWORK 2, READY 11, TODO 36, BLOCKED 9, PAUSED 3, CANCELLED 8。
 - 模块规划不是任务登记或功能验收；未进入正式任务池的模块不能自动领取。
 
 ## 开发对象与归口
@@ -22,8 +22,8 @@
 | 模块 | 能力 | 范围 | 优先级 | 正式任务 | 已验收 | 当前可执行 |
 | --- | --- | --- | --- | ---: | ---: | ---: |
 | A01 | 人体资产 | 骨骼、蒙皮、比例、解剖轴和无袖模型 | P0 | 11 | 8 | 0 |
-| A02 | 高自由度虚拟手 | 逐指、拇指对掌、协同、限位和骨骼响应 | P0 | 18 | 15 | 1 |
-| A03 | 双侧手腕 | 六自由度、解剖屈伸与偏转、位姿保存 | P0 | 14 | 11 | 1 |
+| A02 | 高自由度虚拟手 | 逐指、拇指对掌、协同、限位和骨骼响应 | P0 | 18 | 15 | 3 |
+| A03 | 双侧手腕 | 六自由度、解剖屈伸与偏转、位姿保存 | P0 | 14 | 11 | 2 |
 | A04 | 前臂 | 旋前旋后、腕臂对齐与连续旋转 | P0 | 0 | 0 | 0 |
 | A05 | 肘关节 | 屈伸、可达性及运动限制 | P0 | 0 | 0 | 0 |
 | A06 | 肩关节 | 多轴运动及肩肘腕协同 | P0 | 0 | 0 | 0 |
@@ -32,7 +32,7 @@
 | A09 | 抓握 | 捏取、侧捏、钩握、球形、圆柱与释放 | P0 | 17 | 10 | 2 |
 | A10 | 掌内操作 | 平移、旋转、换指、重抓、滑移与恢复 | P0 | 14 | 9 | 0 |
 | A11 | 双手协作 | 交接、固定与操作、装配 | P0 | 10 | 5 | 1 |
-| A12 | 精细输入 | 十指键盘、钢琴、按钮与悬空输入 | P0 | 18 | 12 | 0 |
+| A12 | 精细输入 | 十指键盘、钢琴、按钮与悬空输入 | P0 | 18 | 12 | 1 |
 | A13 | 复杂物体交互 | 推拨按拉、旋拧、插拔和工具 | P1 | 0 | 0 | 0 |
 | A14 | 下肢运动 | 髋膝踝足趾、踏步与踢腿 | P1 | 0 | 0 | 0 |
 | A15 | 步态与平衡 | 步态、足底接触、重心转移 | P2 | 0 | 0 | 0 |
@@ -56,27 +56,30 @@
 
 | 状态 | 优先级 | 任务 ID | 模块 | 负责人 | 规格 |
 | --- | --- | --- | --- | --- | --- |
+| IN_PROGRESS | P0 | GLM-H05-104 | A07 | glm | ../state/task_specs/GLM-H05-104.v1.json |
 | REVIEW_PENDING | P0 | EXT-R19-STAGE2-INHAND | A10 | codex | ../state/task_specs/EXT-R19-STAGE2-INHAND.v4.json |
 | REVIEW_PENDING | P1 | DS-H04-020 | A17 | deepseek | ../state/task_specs/DS-H04-020.v1.json |
 | REVIEW_PENDING | P1 | DS-H07-101 | A17 | deepseek | ../state/task_specs/DS-H07-101.v1.json |
 | REVIEW_PENDING | P1 | DS-H18-101 | A16 | deepseek | ../state/task_specs/DS-H18-101.v1.json |
 | REVIEW_PENDING | P1 | GLM-H01-103 | A01 | glm | ../state/task_specs/GLM-H01-103.v2.json |
 | REVIEW_PENDING | P1 | GLM-H17-110 | A18 | glm | ../state/task_specs/GLM-H17-110.v2.json |
-| REWORK | P0 | GLM-H05-104 | A07 | glm | ../state/task_specs/GLM-H05-104.v1.json |
 | REWORK | P0 | GLM-H08-111 | A08 | glm | ../state/task_specs/GLM-H08-111.v2.json |
 | REWORK | P1 | GLM-H08-103 | A08 | glm | ../state/task_specs/GLM-H08-103.v3.json |
+| READY | P0 | CODEX-H02-110 | A02 | codex | ../state/task_specs/CODEX-H02-110.v3.json |
 | READY | P0 | CODEX-H09-110 | A09 | codex | ../state/task_specs/CODEX-H09-110.v2.json |
 | READY | P0 | DS-H02-110 | A02 | deepseek | ../state/task_specs/DS-H02-110.v1.json |
 | READY | P0 | DS-H06-110 | A03 | deepseek | ../state/task_specs/DS-H06-110.v1.json |
+| READY | P0 | GLM-H02-104 | A02 | glm | ../state/task_specs/GLM-H02-104.v2.json |
+| READY | P0 | GLM-H12-022 | A12 | glm | ../state/task_specs/GLM-H12-022.v3.json |
 | READY | P1 | DS-H08-110 | A08 | deepseek | ../state/task_specs/DS-H08-110.v2.json |
 | READY | P1 | DS-H09-110 | A09 | deepseek | ../state/task_specs/DS-H09-110.v1.json |
 | READY | P1 | DS-H11-110 | A11 | deepseek | ../state/task_specs/DS-H11-110.v1.json |
+| READY | P1 | GLM-H06-121 | A03 | glm | ../state/task_specs/GLM-H06-121.v2.json |
 | READY | P2 | DS-H16-101 | A18 | deepseek | ../state/task_specs/DS-H16-101.v2.json |
 | BLOCKED | P0 | CODEX-H10-001 | A10 | codex | ../state/task_specs/CODEX-H10-001.v6.json |
 | BLOCKED | P0 | CODEX-H18-101 | A16 | codex | ../state/task_specs/CODEX-H18-101.v1.json |
 | BLOCKED | P0 | EXT-FREE-HAND-SANDBOX | A16 | codex | ../state/task_specs/EXT-FREE-HAND-SANDBOX.v5.json |
 | BLOCKED | P0 | GLM-H01-101 | A01 | glm | ../state/task_specs/GLM-H01-101.v2.json |
-| BLOCKED | P0 | GLM-H02-104 | A02 | glm | ../state/task_specs/GLM-H02-104.v1.json |
 | BLOCKED | P0 | GLM-H03-101 | A17 | glm | ../state/task_specs/GLM-H03-101.v1.json |
 | BLOCKED | P1 | GLM-H12-104 | A12 | glm | ../state/task_specs/GLM-H12-104.v1.json |
 | BLOCKED | P1 | GLM-H12-105 | A12 | glm | ../state/task_specs/GLM-H12-105.v2.json |
@@ -92,7 +95,7 @@
 | --- | --- | --- | --- | ---: |
 | CODEX-H01-110 | A01 | codex | TODO | 1 |
 | CODEX-H02-001 | A02 | codex | ACCEPTED | 1 |
-| CODEX-H02-110 | A02 | codex | TODO | 2 |
+| CODEX-H02-110 | A02 | codex | READY | 3 |
 | CODEX-H04-001 | A17 | codex | TODO | 1 |
 | CODEX-H05-002 | A07 | codex | ACCEPTED | 1 |
 | CODEX-H06-001 | A03 | codex | ACCEPTED | 1 |
@@ -210,7 +213,7 @@
 | GLM-H02-101 | A02 | glm | ACCEPTED | 1 |
 | GLM-H02-102 | A02 | glm | ACCEPTED | 1 |
 | GLM-H02-103 | A02 | glm | ACCEPTED | 2 |
-| GLM-H02-104 | A02 | glm | BLOCKED | 1 |
+| GLM-H02-104 | A02 | glm | READY | 2 |
 | GLM-H02-105 | A02 | glm | ACCEPTED | 1 |
 | GLM-H02-106 | A02 | glm | ACCEPTED | 1 |
 | GLM-H02-107 | A02 | glm | ACCEPTED | 2 |
@@ -231,7 +234,7 @@
 | GLM-H05-101 | A07 | glm | ACCEPTED | 1 |
 | GLM-H05-102 | A07 | glm | ACCEPTED | 3 |
 | GLM-H05-103 | A07 | glm | ACCEPTED | 2 |
-| GLM-H05-104 | A07 | glm | REWORK | 1 |
+| GLM-H05-104 | A07 | glm | IN_PROGRESS | 1 |
 | GLM-H06-020 | A03 | glm | ACCEPTED | 1 |
 | GLM-H06-021 | A03 | glm | ACCEPTED | 1 |
 | GLM-H06-101 | A03 | glm | ACCEPTED | 1 |
@@ -241,7 +244,7 @@
 | GLM-H06-110 | A03 | glm | ACCEPTED | 1 |
 | GLM-H06-111 | A03 | glm | ACCEPTED | 1 |
 | GLM-H06-120 | A03 | glm | ACCEPTED | 1 |
-| GLM-H06-121 | A03 | glm | TODO | 1 |
+| GLM-H06-121 | A03 | glm | READY | 2 |
 | GLM-H07-013 | A17 | glm | ACCEPTED | 1 |
 | GLM-H07-022 | A17 | glm | ACCEPTED | 1 |
 | GLM-H07-101 | A17 | glm | ACCEPTED | 1 |
@@ -280,7 +283,7 @@
 | GLM-H11-103 | A11 | glm | TODO | 3 |
 | GLM-H12-020 | A12 | glm | TODO | 2 |
 | GLM-H12-021 | A12 | glm | ACCEPTED | 1 |
-| GLM-H12-022 | A12 | glm | TODO | 2 |
+| GLM-H12-022 | A12 | glm | READY | 3 |
 | GLM-H12-101 | A12 | glm | ACCEPTED | 1 |
 | GLM-H12-102 | A12 | glm | ACCEPTED | 1 |
 | GLM-H12-103 | A12 | glm | ACCEPTED | 2 |

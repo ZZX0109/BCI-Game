@@ -1,5 +1,9 @@
 # 当前持续执行队列
 
+## 2026-12-06 01:30 每小时审核与 READY 扩容（Blackboard v2820）
+
+9 项待审逐项审核：GLM-H08-103、GLM-H08-111、GLM-H05-104 因真实场景/接触点缺陷退回 REWORK；6 项保留待审并给出独立核验门。冻结并开放 GLM-H02-104（真实 Elena 对掌）、GLM-H12-022（复用现有十指键盘消费者）、GLM-H06-121（腕康复软件评估核心）、CODEX-H02-110（唯一控制链三模式）。当前 **11 READY**：GLM 3、Codex 2、历史 DS/Luna 规划 6；全部隔离工作区干净，声明依赖满足。正式周期 SAFE_STOP，READY 不启动模型或预算。详见 `evidence/reviews/codex-review-20261206-hour01.md`。
+
 ## 2026-12-06 00:20 每小时审核（Blackboard v2798）
 
 起始 9 项待审、期间新增 GLM-H08-103 1 项，共 10 项逐项核查：GLM-H09-110 的七类几何抓型候选按限定范围验收；GLM-H08-111、GLM-H08-103、GLM-H05-104 退回 REWORK；GLM-H17-110 因工作区仍在变动保留待审，另外五项维持独立证据门。新开放 `CODEX-H09-110`（唯一抓握协调器的几何门集成），当前 7 READY：Codex 1、历史 DS owner/Luna 规划 executor 6；隔离工作区均干净、依赖满足。正式周期仍 SAFE_STOP。详见 `evidence/reviews/codex-review-20261206-hour00.md`。

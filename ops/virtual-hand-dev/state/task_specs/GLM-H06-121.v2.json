@@ -1,0 +1,133 @@
+{
+  "id": "GLM-H06-121",
+  "parent_task_id": "GLM-H06-110",
+  "h_module": "H06",
+  "phase": "P1-WRIST-REHAB-SOFTWARE-CORE",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_AUDITED_READY_SOFTWARE_ONLY",
+  "execution_slot": "GLM-03",
+  "problem": "A reusable software-only wrist exercise evaluator is missing. Build the record/metric core now; FreeHandSandbox scene binding remains a later dependency and is not claimed by this task.",
+  "current_code": "Accepted bilateral wrist control H06-110, anatomical H06-111 and sleeve-free generator H06-120 exist as separate candidates. This isolated baseline 5fd67fb has wrist sources but no wrist rehabilitation evaluator. H17-120 accepted exercise profiles may be consumed through a later integration seam.",
+  "dependencies": [
+    "GLM-H06-110 ACCEPTED",
+    "GLM-H06-111 ACCEPTED",
+    "GLM-H06-120 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261206/glm-h06-121",
+  "git_baseline": "agent/glm-h06-121-wrist-rehab-core-20261206@5fd67fb8b461ae5e6429c10e597b1f0604e1844c; clean 2026-12-06; H06-110/111 may require explicit interface import after branch review, not assumed merged.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Experiments/WristRehab/WristRehabTaskAdapter.cs (new)",
+      "Assets/VirtualHand/Tests/EditMode/WristRehabTaskAdapterTests.cs (new)",
+      "evidence/GLM-H06-121/**"
+    ],
+    "classes": [
+      "WristRehabTaskAdapter",
+      "WristRehabTrialRecord"
+    ],
+    "functions": [
+      "BeginTrial",
+      "RecordAuthorizedWristOutput",
+      "EndTrial",
+      "ComputeTrialMetrics"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Software trial evaluator for flexion/extension, radial/ulnar deviation, forearm pronation/supination with explicit reference frame and ROM."
+    ],
+    "modify": [
+      "Task-owned files only; no FreeHandSandbox scene or public Host/Router edits."
+    ],
+    "preserve": [
+      "Wrist vs forearm anatomical labels, per-side state, software command vs measured human motion, assistance proportion."
+    ]
+  },
+  "algorithm": {
+    "method": "Compute ROM=max-min; timing from event timestamps; smoothness from declared normalized jerk/spectral arc length; repetitions from explicit phases; assistance ratio from logged authority. Keep measured human values in a separate namespace.",
+    "rationale": "Reusable software trial adapter; no efficacy or patient-safe-range claim."
+  },
+  "io": {
+    "inputs": [
+      "Target trajectory, command/output angles, side/source/time/assistance."
+    ],
+    "outputs": [
+      "Trial trace and recomputable metrics/refusal reasons."
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "Named per-side calibrated anatomical frame."
+    ],
+    "units": [
+      "rad, s; smoothness formula/version."
+    ],
+    "provenance": [
+      "MANUAL/REPLAY separate from RAW_SENSOR/DEVICE_ESTIMATE/ASSISTANCE_COMMAND."
+    ],
+    "permissions": [
+      "Software-only until separate device/human authorization."
+    ]
+  },
+  "steps": [
+    "Define typed bilateral trial record with target angle, software output angle, source, assistance, monotonic time and anatomical reference.",
+    "Compute ROM, smoothness, timing, repetitions and side difference with unavailable state for missing/invalid measurements.",
+    "Add individual calibration limits and reject nonfinite/out-of-range input without mutating an active trial.",
+    "Test known-answer metrics and missing-source/clock/cross-hand/zero-denominator failures.",
+    "Commit software core and document FreeHandSandbox binding as downstream only."
+  ],
+  "edge_cases": [
+    "Missing timestamps, aborted trial, stale source, side mismatch, unknown assistance, out-of-range, incomplete trial."
+  ],
+  "experiments": [
+    "Known synthetic trajectories, start/stop/repeat, asymmetry and assist on/off."
+  ],
+  "tests": {
+    "unit": [
+      "Metric formula and state-machine tests."
+    ],
+    "integration": [
+      "Existing sandbox unique Host/Router; no duplicate scene."
+    ],
+    "visual": [
+      "Label capture as software simulation and source."
+    ]
+  },
+  "metrics": [
+    "Stored trace recomputes metrics exactly; timing within one frame; no source conflation."
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 -batchmode -projectPath <workdir> -runTests -testPlatform EditMode -testFilter WristRehabTaskAdapterTests -testResults <temporary>/GLM-H06-121.xml -quit; record exit code."
+  ],
+  "artifacts": [
+    "artifacts/GLM-H06-121.xml; evidence/GLM-H06-121-method.md; evidence/GLM-H06-121-trace.json"
+  ],
+  "deliverables": [
+    "Rehab task adapter and replayable software trials in accepted sandbox."
+  ],
+  "acceptance": [
+    "Deterministic metric recomputation from recorded authorized software output; no claim of actual patient wrist measurement.",
+    "Flexion/extension, radial/ulnar and forearm pronation/supination have distinct anatomical frames; left and right independent.",
+    "Missing clock, ROM or source yields typed unavailable/refusal rather than invented score.",
+    "EditMode targeted pass with exact SHA and exit code. Full FreeHandSandbox binding waits for CODEX-H06-120 and EXT-FREE-HAND-SANDBOX acceptance."
+  ],
+  "downstream_dependencies": [
+    "F10 wrist rehabilitation functional view"
+  ],
+  "rollback": [
+    "Revert only this task branch commit; preserve R20 and all other worktrees."
+  ],
+  "forbidden_scope": [
+    "No duplicate scene/router/contact/owner; no patient test, unverified ROM prescription or clinical result.",
+    "No push/merge, Unity upgrade, dependency install, human/clinical test, or formal-cycle restart."
+  ],
+  "authorization": {
+    "source": "User wrist/sleeve-free supplement, 2026-12-03",
+    "cycle_deadline": "2026-12-03T10:51:17+08:00",
+    "extension_authorized": false,
+    "model_execution_started": false
+  }
+}

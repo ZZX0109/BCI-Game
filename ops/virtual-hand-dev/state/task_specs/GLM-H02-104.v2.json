@@ -1,0 +1,143 @@
+{
+  "id": "GLM-H02-104",
+  "parent_task_id": "GLM-H02-011",
+  "h_module": "H02",
+  "phase": "P0-REAL-ELENA-THUMB-OPPOSITION-ADAPTER",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P0",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_AUDITED_READY_REAL_RIG_EXTENSION",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "The existing GLMH02104Runtime is explicitly a synthetic reference and cannot demonstrate anatomical thumb opposition. Add a real Elena bilateral CMC/MCP/IP to four-finger target adapter while preserving that reference as historical code.",
+  "current_code": "Clean agent/glm-h02-104@3b89f4c has GLMH02104Runtime synthetic reference, 12/12 EditMode receipt, ElenaNativeRigProfile, HandRigDriver and actual Elena L/R prefabs. The source/NaN gap is closed; only prior administrative spec freeze remained. Real rig work is new scope, not accepted from the synthetic tests.",
+  "dependencies": [
+    "GLM-H01-102 ACCEPTED",
+    "GLM-H02-102 ACCEPTED",
+    "GLM-H05-102 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H02-011（子项）；GLM-H01-102",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h02-104",
+  "git_baseline": "agent/glm-h02-104@3b89f4c8a509f5684b6107e228a24eaa5ee9324a; clean 2026-12-06; old synthetic 12/12 receipt is baseline only.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/H02/glm-h02-104.cs (preserve synthetic reference)",
+      "Assets/VirtualHand/Scripts/H02/ElenaThumbOppositionAdapter.cs (new, task-owned)",
+      "Assets/VirtualHand/Tests/PlayMode/ElenaThumbOppositionTests.cs (new)",
+      "Assets/VirtualHand/Prefabs/ElenaFF/ElenaHand_L.prefab (read-only)",
+      "Assets/VirtualHand/Prefabs/ElenaFF/ElenaHand_R.prefab (read-only)",
+      "evidence/GLM-H02-104-real-rig/**"
+    ],
+    "classes": [
+      "ElenaThumbOppositionAdapter",
+      "ElenaThumbOppositionTests"
+    ],
+    "functions": [
+      "resolve actual bilateral thumb/fingertip transforms",
+      "emit bounded 20-channel proposal via existing input path"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Real Elena left/right thumb-to-index/middle/ring/little target solver/adapter without a second bone writer."
+    ],
+    "modify": [
+      "New task-owned adapter and tests only; no HandRigDriver, Host, Router or prefabs modified."
+    ],
+    "preserve": [
+      "GLMH02104Runtime synthetic reference and its honest scope label, existing 20-control channel order and authorized writer."
+    ]
+  },
+  "algorithm": {
+    "method": "Read actual Elena thumb chain and target fingertip transforms per hand; use measured prefab local axes/lengths to solve bounded channel proposal, then route through existing 20-control/Host path in tests.",
+    "rationale": "Real bone response, not fixed declared lengths or arbitrary points, is needed to claim thumb opposition."
+  },
+  "io": {
+    "inputs": [
+      "hand side, actual Elena transform hierarchy, user-authorized target finger, bounded control state, source/authority"
+    ],
+    "outputs": [
+      "20-channel proposal with confidence/unsupported reason and actual thumb-target residual in metres"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "neuralife.virtual-hand.joint-frame/1.0.0 or an explicitly versioned adapter"
+    ],
+    "units": [
+      "SI units/radians unless the inspected provider contract explicitly states and converts otherwise"
+    ],
+    "provenance": [
+      "raw measurement, device estimate, inference, prediction, mirror, preset, assistance and final output remain distinct"
+    ],
+    "permissions": [
+      "no new hardware, dataset, asset or human use without license/access/authorization evidence"
+    ]
+  },
+  "steps": [
+    "Inspect both Elena prefabs and native profile mapping; record bone paths, axes and left/right differences.",
+    "Retain synthetic runtime unchanged; add adapter using real thumb/fingertip transforms and finite ROM bounds.",
+    "For each side and four targets, produce a valid proposal or typed UNSUPPORTED without inventing a CMC degree of freedom.",
+    "Drive the existing Host/Router/HandRigDriver in a PlayMode test, measure actual post-drive bone rotation and thumb-target residual.",
+    "Test target switches, reset, invalid/missing bones, out-of-reach and non-finite input; save exact SHA, scene trace, XML and exit code."
+  ],
+  "edge_cases": [
+    "missing/invalid/stale input cancels safely without ghost events",
+    "left/right hand and crossed-hand identity remain explicit",
+    "predicted or assisted motion never becomes measured user motion",
+    "blocked hardware/license/ethics paths remain BLOCKED rather than simulated as passed"
+  ],
+  "experiments": [
+    "baseline vs new method on the same versioned input",
+    "failure injection appropriate to the capability",
+    "ablation only where it answers an implementation decision"
+  ],
+  "tests": {
+    "unit": [
+      "four-target mapping and finite/limit refusal"
+    ],
+    "integration": [
+      "real bilateral Elena prefabs through authorized route, actual bone response and residual"
+    ],
+    "visual": [
+      "left/right thumb reaching each of four fingers with visible target and bone identity"
+    ]
+  },
+  "metrics": [
+    "分别测试拇指各运动轴及四种接触目标",
+    "all event counts use explicit denominators; zero ghost/duplicate terminal events"
+  ],
+  "reproduce_commands": [
+    "Unity 2022.3.62f3c1 -batchmode -projectPath <workdir> -runTests -testPlatform PlayMode -testFilter ElenaThumbOppositionTests -testResults <temporary>/GLM-H02-104-real.xml -quit; record exit code."
+  ],
+  "artifacts": [
+    "evidence/GLM-H02-104-test-report.md",
+    "evidence/GLM-H02-104-results.json"
+  ],
+  "deliverables": [
+    "new real-rig adapter and PlayMode tests",
+    "bilateral bone path/axis/length table and residual evidence",
+    "one local commit then REVIEW_PENDING"
+  ],
+  "acceptance": [
+    "For both actual Elena prefabs, all four finger targets yield measured post-drive thumb bone response or explicitly UNSUPPORTED with asset evidence; no synthetic lengths used as truth.",
+    "Target switching and neutral reset preserve hand identity and stay inside declared ROM; non-finite/missing target refused.",
+    "A single existing Host/Router/Driver writes bones; no second runtime bone writer.",
+    "Targeted real-prefab PlayMode XML, exact SHA, result table and labelled visual trace; synthetic 12/12 alone does not satisfy this task."
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "GLM-H02-011 parent acceptance"
+  ],
+  "rollback": [
+    "revert the isolated local commit; do not reset, delete user files, or rewrite accepted history"
+  ],
+  "forbidden_scope": [
+    "no modifications to public Host, Router, Driver or 26-joint contract",
+    "no synthetic geometry presented as real Elena response",
+    "no prefab destructive edit or Unity upgrade",
+    "no push/merge or new cycle automatically"
+  ]
+}
