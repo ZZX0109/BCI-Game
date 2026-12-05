@@ -2,9 +2,9 @@
 
 > 由唯一共享任务源 ../blackboard.md 生成；本文件是只读视图。状态和领取必须通过原角色网关写入共享 Blackboard。
 
-- 源版本：v2838；源 SHA-256：`743582b9cc03c77e16006b92e86508260a05d3119fba4a51341f3521d30a6bd0`。
+- 源版本：v2844；源 SHA-256：`f48e68db4037b79f8ccaca9177cd7cbe080eb3a5d365e8ad5db85a7e252d1c5d`。
 - 方向开放状态：**CURRENT_DEVELOPMENT_FOCUS**。PAUSED_BY_USER 禁止 READY 登记及领取；共享黑板正式周期门禁仍独立生效。
-- 本方向正式任务：242；ACCEPTED 166, IN_PROGRESS 1, REVIEW_PENDING 7, REWORK 3, READY 9, TODO 36, BLOCKED 9, PAUSED 3, CANCELLED 8。
+- 本方向正式任务：242；ACCEPTED 166, IN_PROGRESS 1, REVIEW_PENDING 6, REWORK 4, READY 9, TODO 36, BLOCKED 9, PAUSED 3, CANCELLED 8。
 - 模块规划不是任务登记或功能验收；未进入正式任务池的模块不能自动领取。
 
 ## 开发对象与归口
@@ -56,17 +56,17 @@
 
 | 状态 | 优先级 | 任务 ID | 模块 | 负责人 | 规格 |
 | --- | --- | --- | --- | --- | --- |
-| IN_PROGRESS | P1 | GLM-H08-103 | A08 | glm | ../state/task_specs/GLM-H08-103.v3.json |
+| IN_PROGRESS | P0 | GLM-H08-111 | A08 | glm | ../state/task_specs/GLM-H08-111.v2.json |
 | REVIEW_PENDING | P0 | EXT-R19-STAGE2-INHAND | A10 | codex | ../state/task_specs/EXT-R19-STAGE2-INHAND.v4.json |
-| REVIEW_PENDING | P0 | GLM-H05-104 | A07 | glm | ../state/task_specs/GLM-H05-104.v1.json |
 | REVIEW_PENDING | P1 | DS-H04-020 | A17 | deepseek | ../state/task_specs/DS-H04-020.v1.json |
 | REVIEW_PENDING | P1 | DS-H07-101 | A17 | deepseek | ../state/task_specs/DS-H07-101.v1.json |
 | REVIEW_PENDING | P1 | DS-H18-101 | A16 | deepseek | ../state/task_specs/DS-H18-101.v1.json |
 | REVIEW_PENDING | P1 | GLM-H01-103 | A01 | glm | ../state/task_specs/GLM-H01-103.v2.json |
 | REVIEW_PENDING | P1 | GLM-H17-110 | A18 | glm | ../state/task_specs/GLM-H17-110.v2.json |
 | REWORK | P0 | GLM-H02-104 | A02 | glm | ../state/task_specs/GLM-H02-104.v2.json |
-| REWORK | P0 | GLM-H08-111 | A08 | glm | ../state/task_specs/GLM-H08-111.v2.json |
+| REWORK | P0 | GLM-H05-104 | A07 | glm | ../state/task_specs/GLM-H05-104.v1.json |
 | REWORK | P0 | GLM-H12-022 | A12 | glm | ../state/task_specs/GLM-H12-022.v3.json |
+| REWORK | P1 | GLM-H08-103 | A08 | glm | ../state/task_specs/GLM-H08-103.v3.json |
 | READY | P0 | CODEX-H02-110 | A02 | codex | ../state/task_specs/CODEX-H02-110.v3.json |
 | READY | P0 | CODEX-H09-110 | A09 | codex | ../state/task_specs/CODEX-H09-110.v2.json |
 | READY | P0 | DS-H02-110 | A02 | deepseek | ../state/task_specs/DS-H02-110.v1.json |
@@ -234,7 +234,7 @@
 | GLM-H05-101 | A07 | glm | ACCEPTED | 1 |
 | GLM-H05-102 | A07 | glm | ACCEPTED | 3 |
 | GLM-H05-103 | A07 | glm | ACCEPTED | 2 |
-| GLM-H05-104 | A07 | glm | REVIEW_PENDING | 1 |
+| GLM-H05-104 | A07 | glm | REWORK | 1 |
 | GLM-H06-020 | A03 | glm | ACCEPTED | 1 |
 | GLM-H06-021 | A03 | glm | ACCEPTED | 1 |
 | GLM-H06-101 | A03 | glm | ACCEPTED | 1 |
@@ -256,9 +256,9 @@
 | GLM-H08-023 | A08 | glm | ACCEPTED | 1 |
 | GLM-H08-101 | A08 | glm | ACCEPTED | 3 |
 | GLM-H08-102 | A08 | glm | ACCEPTED | 1 |
-| GLM-H08-103 | A08 | glm | IN_PROGRESS | 3 |
+| GLM-H08-103 | A08 | glm | REWORK | 3 |
 | GLM-H08-110 | A08 | glm | ACCEPTED | 1 |
-| GLM-H08-111 | A08 | glm | REWORK | 2 |
+| GLM-H08-111 | A08 | glm | IN_PROGRESS | 2 |
 | GLM-H09-020 | A09 | glm | ACCEPTED | 1 |
 | GLM-H09-021 | A09 | glm | CANCELLED | 1 |
 | GLM-H09-022 | A09 | glm | CANCELLED | 1 |

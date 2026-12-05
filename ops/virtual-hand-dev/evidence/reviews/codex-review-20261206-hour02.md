@@ -21,3 +21,14 @@
 最新 Blackboard v2837：ACCEPTED 166、READY **9**、REVIEW_PENDING 6、REWORK 3、IN_PROGRESS 2、TODO 38、BLOCKED 9、PAUSED 7。READY 为 Codex `CODEX-H02-110`、`CODEX-H09-110`；GLM `GLM-H06-121`；历史 DS owner 且 `executor_role=luna` 的六项 `DS-H16-101`、`DS-H08-110`、`DS-H02-110`、`DS-H06-110`、`DS-H09-110`、`DS-H11-110`。九项工作区存在且干净，声明的 ACCEPTED 依赖均满足。GLM-H12-022、H02-104 已因本轮缺陷撤出 READY/待审，没有通过数量目标豁免依赖门。H13 的 XRI 包、H03 真机、H17 的 H17-110/H08-103 等仍有真实依赖，不开放。
 
 Luna 角色已注册，六项为已规划委派/可领取；审计日志中 `actor=luna` 写入 0，精确 `gpt-5.6-luna` Max 路由回执 0，实际运行 0。旧三项 DS PAUSED 未迁移/未恢复。正式周期仍 SAFE_STOP；本轮未启动模型、未续期或加预算。GLM 已有自动角色写入不等于正式周期已恢复，调用路由和授权门须单独核验。
+
+## 02:19 同轮新增两项待审与最终结算
+
+本轮提交审核/推送过程中，GLM 又交付 `GLM-H05-104` r10 `2558987` 与 `GLM-H08-103` r3 `8d29bd0`。两项已加入同一审核清单，并非留给下轮：
+
+| ID | 独立核验与裁决 |
+| --- | --- |
+| GLM-H05-104 | 保存的 `FingertipTargetLab.unity` 已进入 BuildSettings，PlayMode 4/4、EditMode 611/611，`FingertipTargetHandle.ApplyPosition` 与 Router provider 重注册有源码和测试证据，属实质进展。但独立打开提交的三张 1280×720 PNG，只看到双手和红/青点，没有可读身份、实际残差或 `UNSUPPORTED/device-unverified` 状态。测试新建 ScreenSpace Canvas 后用 `Camera.Render` 取 RenderTexture，UI 未出现在图像里；`.txt` 只写声明，没有数值。v1 要求的“姿态、目标和残差标签可见”仍无证据。经网关 REWORK v2843、GLM 消息 v2844，仅要求补实际 GameView/相机空间标签与数字，不重做已通过的场景接线。 |
+| GLM-H08-103 | r3 `8d29bd0` 提交左右 sidecar、16 个保存场景 marker，EditMode 3/3、PlayMode 8/8，修复上轮文件缺失。但 `ContactGraspLabDriver` 的每次 Poll 先调用 `ProcessHostOutputs`（其中 `host.DrainFingerContactEvents`），再调用 `ConsumeRegionOverlayEvents`（第二次 Drain）。因此真实同批事件已被 trace 清空，overlay 永远读空，marker 不亮；单独的 sidecar/marker 存在性测试未覆盖此反例。经网关 REWORK v2841、GLM 消息 v2842；须只 Drain 一次并向 trace 与 overlay 复用同一批事件。 |
+
+**最终本轮结算：初始 8、新增 3、ACCEPTED 0、REWORK 决定 5、BLOCKED 0、保留 REVIEW_PENDING 6；11/11 均有本轮结论。** GLM 已重新领取 H08-111 为 IN_PROGRESS，因此实时 REWORK 存量低于本轮退回次数；领取不等于修复。其他正在变化工作区只读。管理分支需将 v2844 及本增量推送后再核远端。
