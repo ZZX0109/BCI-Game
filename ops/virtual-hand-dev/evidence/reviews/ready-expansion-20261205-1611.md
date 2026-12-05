@@ -10,6 +10,12 @@
 
 文件归属表中 `FingerContactStateMachine.cs` 的路径已按 R20 源码纠正，并将 `CODEX-H08-112` 加入唯一 Codex 写入任务；`FingerContactEvent.cs` 也加入同一冻结。GLM/其他模型不得编辑这两个文件。
 
-仍不放行 `GLM-H05-103`：其已验收的 H05-101 与 H01-104 位于不同 Git 分支，当前无同时含两项实现的已验证基线。`GLM-H12-022` 与现有键盘接触消费者需先去重；`GLM-H13-020` 依赖未安装 XRI；`GLM-H06-103` 缺 Game03 实际复现和源冻结。未改变历史 ACCEPTED 数。
+截至 16:11 暂不放行 `GLM-H05-103`：其已验收的 H05-101 与 H01-104 位于不同 Git 分支，当时无同时含两项实现的已验证基线；16:20 的基线闭合见下文。`GLM-H12-022` 与现有键盘接触消费者需先去重；`GLM-H13-020` 依赖未安装 XRI；`GLM-H06-103` 缺 Game03 实际复现和源冻结。未改变历史 ACCEPTED 数。
 
 受控网关操作：`codex-20261205-h05-102-spec-v3/ready`、`codex-20261205-h18-104-spec-v2/ready`、`codex-20261205-h08-112-spec-v2/ready`，以及 `codex-20261205-glm-ready-batch-msg`。结束时 Blackboard v2636，247 项、159 ACCEPTED、8 READY、5 REVIEW_PENDING、50 TODO，投影一致。正式周期继续 SAFE_STOP；READY 是开发资格，不代表本轮调用 ZCode/Luna、重启自动化或增加预算。
+
+## 16:20 追加：H05-103 基线闭合
+
+`GLM-H05-103` 原来因 H01-104 与 H05-101 两条已验收实现不在同一基线而保持 TODO。本轮在独立 `agent/glm-h05-103-ready-20261205` 分支将两条已验收提交 `e4b86c2` 与 `4216d34` 无冲突合并为 `6f4293549798a02c799f093b16c9733e58e34336`；合并增量只引入 H05-101 自有源码、测试与旧证据，未改公共生产文件。Unity 2022.3.62f3c1 首次资产导入和第二次带 `-quit` 的调用均未生成测试 XML，不能计为测试通过；第三次去掉 `-quit` 后进程退出码 0，`GLMH05101RuntimeTests` 9/9 PASS，XML 存于 `h05-103-merge-targeted-20261205.xml`，SHA-256 `1819A2F13A7A74D57B1EEFE5CA334D873785A5E7FD72F9DFF6EC8D5A5EFAD147`。规格 v2 冻结为 H01 个体测量与 H05 Elena 骨架的配置化重定向，任务自有文件，不宣称已有第二套真实手型资产。网关操作 `codex-20261205-h05-103-spec-v2/ready` 将其开放 READY。
+
+开放后的并发增量：ZCode 曾把 `GLM-H05-102` 领取为 IN_PROGRESS；其实际路由、当前周期授权和开发结果尚未核实。Blackboard 仍 SAFE_STOP，已向 GLM 写入 `MSG-CODEX-H05-102-SAFE-STOP-20261205`，要求先核实授权，不能以领取状态宣称完成。v2640 口径为 247 项、159 ACCEPTED、8 READY、1 IN_PROGRESS、5 REVIEW_PENDING、49 TODO；后续状态以 canonical 网关为准。

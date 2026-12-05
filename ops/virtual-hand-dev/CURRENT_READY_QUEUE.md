@@ -1,5 +1,9 @@
 # 当前持续执行队列
 
+## 2026-12-05 16:20 当前快照（Blackboard v2640）
+
+在下方 v2637 快照后，`GLM-H05-103` 的两项已验收源码依赖合并并通过 Unity 定向 9/9，现已升规格 v2、开放 READY。当前 8 READY、1 IN_PROGRESS：GLM READY 为 `GLM-H05-103`（个体化骨架重定向）和 `GLM-H18-104`（性能监测）；`GLM-H05-102` 已被领取但路由及当前周期授权待核。Codex READY 为 `CODEX-H08-112`，历史 DS/Luna 计划执行 READY 为五项。详情见 `evidence/reviews/ready-expansion-20261205-1611.md`；正式周期仍 SAFE_STOP。
+
 ## 2026-12-05 16:11 审核快照（Blackboard v2636；v2637 领取增量）
 
 v2636 曾有 8 项 READY：GLM 2、历史 DS 任务/Luna 计划执行 5、Codex 1。v2637 中 GLM 将 `GLM-H05-102` 领取为 IN_PROGRESS，故当前 READY 为 7、IN_PROGRESS 为 1。新增三项的依赖、洁净工作区、规格版本和文件归属见 `evidence/reviews/ready-expansion-20261205-1611.md`；本表是快照，状态始终以 canonical `blackboard.md` 为准。

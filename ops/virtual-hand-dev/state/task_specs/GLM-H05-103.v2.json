@@ -1,0 +1,145 @@
+{
+  "id": "GLM-H05-103",
+  "parent_task_id": "NONE",
+  "h_module": "H05",
+  "phase": "LONG-TERM-V112-103",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_FROZEN_READY_CANDIDATE",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "不同手型和人体骨架的可配置重定向测试",
+  "current_code": "Combined accepted baseline 6f429354 has GLM-H01-104 anthropometry profile/14-segment source contract and GLM-H05-101 real Elena path-to-parent retarget runtime. Merge parents e4b86c2 and 4216d34 are both accepted. Fresh merged worktree targeted GLMH05101RuntimeTests: 9/9 passed, Unity exit 0, temp XML retained locally.",
+  "dependencies": [
+    "GLM-H05-101 ACCEPTED",
+    "GLM-H01-104 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H05-101；GLM-H01-104",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h05-103",
+  "git_baseline": "agent/glm-h05-103-ready-20261205@6f4293549798a02c799f093b16c9733e58e34336; clean isolated merge of accepted H01-104 and H05-101 heads; no main or shared production file changed.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/H05/glm-h05-103.cs (new)",
+      "Assets/VirtualHand/Scripts/H05/glm-h05-103.cs.meta (new)",
+      "Assets/VirtualHand/Tests/Editor/glm-h05-103Tests.cs (new)",
+      "Assets/VirtualHand/Tests/Editor/glm-h05-103Tests.cs.meta (new)",
+      "evidence/GLM-H05-103/**"
+    ],
+    "classes": [
+      "GLMH05103RetargetProfile",
+      "GLMH05103RetargetResult"
+    ],
+    "functions": [
+      "BuildProfile",
+      "MapSegmentLengths",
+      "RetargetPose",
+      "RejectInvalidProfile"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "不同手型和人体骨架的可配置重定向测试"
+    ],
+    "modify": [
+      "None in accepted H01-104/H05-101 implementations or shared Host/Router/HandRigDriver; request a separate Codex seam for production wiring."
+    ],
+    "preserve": [
+      "public joint-frame/1.0.0 provenance, authority, measurement and assistance separation",
+      "legacy behavior and unrelated user changes"
+    ]
+  },
+  "algorithm": {
+    "method": "Consume H01-104 provenance-tagged hand/finger/14-segment measurements and H05-101 real Elena path/bind-local mapping. Build explicit source-to-target segment map, apply bounded scale only to a preview FK/reference rig, retarget local quaternions through the accepted H05-101 runtime, and report unmapped/invalid segments instead of guessing.",
+    "rationale": "Separate hand-shape calibration and pose retargeting from the unique production bone writer; leave original Elena mesh/bindposes unchanged."
+  },
+  "io": {
+    "inputs": [
+      "Explicit source and target handedness, H01-104 HandAnthropometryProfile (schema 1, metres, provenance per value), target ElenaNativeRigProfile and canonical local joint rotations; left/right mapping keyed by bone path, never array-position guess."
+    ],
+    "outputs": [
+      "Configured immutable bone-path and 14-segment mapping, length ratios and provenance, retargeted local quaternion proposal, unmapped/refusal list, per-segment FK length residual. No direct Transform writes or measured-user claim for synthetic target."
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "neuralife.virtual-hand.joint-frame/1.0.0 or an explicitly versioned adapter"
+    ],
+    "units": [
+      "SI units/radians unless the inspected provider contract explicitly states and converts otherwise"
+    ],
+    "provenance": [
+      "raw measurement, device estimate, inference, prediction, mirror, preset, assistance and final output remain distinct"
+    ],
+    "permissions": [
+      "no new hardware, dataset, asset or human use without license/access/authorization evidence"
+    ]
+  },
+  "steps": [
+    "Inspect both accepted baselines in the combined clean branch; enumerate exact Elena L/R paths and H01 14-segment keys.",
+    "Implement task-owned configurable mapping and quaternion retarget adapter without edits to accepted source files.",
+    "Test left/right Elena independently, identity and synthetic 0.8/1.2 scale profiles, missing segment, nonfinite/zero length and wrong-handed profile refusal.",
+    "Record exact command, exit code, segment map coverage and residuals; submit one scoped local commit and REVIEW_PENDING."
+  ],
+  "edge_cases": [
+    "missing/invalid/stale input cancels safely without ghost events",
+    "left/right hand and crossed-hand identity remain explicit",
+    "predicted or assisted motion never becomes measured user motion",
+    "blocked hardware/license/ethics paths remain BLOCKED rather than simulated as passed"
+  ],
+  "experiments": [
+    "baseline vs new method on the same versioned input",
+    "failure injection appropriate to the capability",
+    "ablation only where it answers an implementation decision"
+  ],
+  "tests": {
+    "unit": [
+      "H01 14-segment coverage, left/right identity, controlled scale invariance, missing/ambiguous path and invalid provenance/length refusal."
+    ],
+    "integration": [
+      "Read actual Elena left and right rig profiles; verify output is proposal only, with no mesh/bindpose/HandRigDriver mutation."
+    ],
+    "visual": [
+      "capture only when geometry/interaction is visible; label desktop, replay, simulator and real device separately"
+    ]
+  },
+  "metrics": [
+    "Every accepted segment has explicit source/target key and finite positive length ratio; zero silent unmapped segments.",
+    "Identity mapping preserves quaternion orientation modulo q/-q; preview FK segment length residual <=1e-5 m on synthetic fixtures.",
+    "Report real Elena L/R and synthetic scaled tests separately; no untested second asset or patient anthropometry claim."
+  ],
+  "reproduce_commands": [
+    "D:/SoftwareManagement/Unity/2022.3.62f3c1/Editor/Unity.exe -batchmode -nographics -projectPath C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h05-103 -runTests -testPlatform EditMode -testFilter Neuralife.VirtualHand.Tests.GLMH05103RetargetTests -testResults C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h05-103/evidence/GLM-H05-103/targeted.xml -logFile C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h05-103/evidence/GLM-H05-103/targeted.log",
+    "Baseline merge check: temp h05-103-merge-targeted-r3.xml reports 9/9 GLMH05101RuntimeTests passed, Unity exit 0."
+  ],
+  "artifacts": [
+    "evidence/GLM-H05-103-test-report.md",
+    "evidence/GLM-H05-103-results.json"
+  ],
+  "deliverables": [
+    "不同手型和人体骨架的可配置重定向测试",
+    "至少已获许可且实际可用的骨架逐一报告；不虚构跨骨架验证",
+    "source-freeze record and local commit/test receipts"
+  ],
+  "acceptance": [
+    "Real Elena L/R profiles mapped with explicit 14-segment coverage and refusal evidence; synthetic scales labelled synthetic.",
+    "Local quaternion output and length ratios reproducible, no changes to original Elena assets, bindposes or unique bone writer.",
+    "Codex independently checks merge parents, clean task diff, test XML counts and actual rig mapping coverage."
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "revert the isolated local commit; do not reset, delete user files, or rewrite accepted history"
+  ],
+  "forbidden_scope": [
+    "no push or merge",
+    "no dependency installation or Unity upgrade",
+    "no main-worktree overwrite",
+    "no human/FES/clinical/robot-hardware action without separate authorization",
+    "no simulated result presented as real measurement"
+  ]
+}
