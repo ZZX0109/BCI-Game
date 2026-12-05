@@ -1,0 +1,130 @@
+{
+  "id": "GLM-H09-110",
+  "parent_task_id": "GLM-H09-101",
+  "h_module": "H09",
+  "phase": "P0-GEOMETRIC-GRASP-POLICY",
+  "owner": "glm",
+  "spec_version": 2,
+  "priority": "P0",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_FROZEN_READY_ELIGIBLE",
+  "problem": "Coordinator现按手指组合匹配Pinch/Tripod/Power/FingerCage；同向多指碰触也可能满足规则，且不能辨别接触区域。",
+  "current_code": "Frozen branch contains accepted H08-101 region sidecar, H08-102 hysteresis, H08-112 event region and H09-101 geometry targets; keep Coordinator/PhysicalGraspExecutor unchanged.",
+  "dependencies": [
+    "CODEX-H08-112 ACCEPTED",
+    "GLM-H08-101 ACCEPTED (spec v3)",
+    "GLM-H08-102 ACCEPTED",
+    "GLM-H09-101 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261205/glm-h09-110",
+  "git_baseline": "agent/glm-h09-110-geometric-policy@4216ff700329525085e913f9b5db356dd705746e; clean isolated worktree verified 2026-12-05; acceptance is scoped to source commits, no main merge",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Runtime/Interaction/Grasp/Geometry/GeometricGraspPolicy.cs",
+      "Assets/VirtualHand/Tests/Editor/GeometricGraspPolicyTests.cs"
+    ],
+    "classes": [
+      "GeometricGraspPolicy",
+      "GraspContactSet",
+      "GraspCandidate"
+    ],
+    "functions": [
+      "EvaluateCandidate",
+      "ComputeOpposition",
+      "ClassifyRegionPattern"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "建立接触区域和对向几何驱动的抓型候选策略"
+    ],
+    "modify": [
+      "Assets/VirtualHand/Scripts/Runtime/Interaction/Grasp/Geometry/GeometricGraspPolicy.cs",
+      "Assets/VirtualHand/Tests/Editor/GeometricGraspPolicyTests.cs"
+    ],
+    "preserve": [
+      "唯一 HandInputRouter/VirtualHandHost/HandRigDriver 写入链和现有授权边界",
+      "已验收 R19/H08/H09/H10 功能及其证据",
+      "原始传感器、设备估计、推断、预测、镜像、预设、手动、辅助和最终输出的区别"
+    ]
+  },
+  "algorithm": {
+    "method": "从同一物体接触点、法线、region和形状计算对向性/分布，输出Tip/Pad/Lateral pinch、Hook、Cylindrical、Spherical、PalmSupport候选；无数据=Unknown，输出不授予物权。",
+    "rationale": "把“多指碰到物体”与有效几何抓握区别开，供既有Coordinator评估。"
+  },
+  "io": {
+    "inputs": [
+      "同物体contact points/normals/regions与解析几何/Collider profile"
+    ],
+    "outputs": [
+      "候选模式、可复算score分量、参与区域和拒绝码。"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "按既有组件声明 Unity local/world 坐标；位置 m，旋转按既有 XYZW/角度契约显式换算"
+    ],
+    "units": [
+      "SI；内部角度 rad；UI角度显式换算"
+    ],
+    "provenance": [
+      "来源/手/指/物体/epoch/sequence/time/真值等级独立记录；模拟作用力标 SIMULATED"
+    ],
+    "permissions": [
+      "只消费当前授权的 MANUAL/REPLAY/DEVICE/INFERENCE/ASSISTANCE；预测、镜像和展示帧不提升接触资格"
+    ]
+  },
+  "steps": [
+    "定义向量对向性和接触分布指标。",
+    "添加七种可配置候选策略及shape条件。",
+    "构造同向/异向、多区域、同/异物体案例。",
+    "输出候选与不确定性，不改Coordinator。"
+  ],
+  "edge_cases": [
+    "无效/过期/失追/source epoch变化时安全拒绝和清理，不产生幽灵事件。",
+    "不同 hand/objectId/epoch 不得拼接；Up 与 Cancel 语义不同。",
+    "不可观测或不可达时给出明确拒绝码，不预设成功。"
+  ],
+  "experiments": [
+    "固定种子确定性输入及失败注入；对照已有实现；结果只标软件/模拟层。"
+  ],
+  "tests": {
+    "unit": [
+      "共面同向触碰、Unknown区、退化法线、object switch、双手交接。"
+    ],
+    "integration": [
+      "采用独立DS-H08-110 oracle样例进行向量级对照。"
+    ],
+    "visual": [
+      "可见交互保存Unity画面并标注SIMULATION/REPLAY/DEVICE；当前管理轮不运行Unity测试。"
+    ]
+  },
+  "metrics": [
+    "同方向接触低于门槛；各分量可复算；Unknown不自动升格；跨物体永不拼。"
+  ],
+  "reproduce_commands": [
+    "& 'D:/SoftwareManagement/Unity/2022.3.62f3c1/Editor/Unity.exe' -batchmode -quit -projectPath 'C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261205/glm-h09-110' -runTests -testPlatform EditMode -testFilter Neuralife.VirtualHand.Tests.GeometricGraspPolicyTests -testResults '<TEMP>/GLM-H09-110.xml' -logFile '<TEMP>/GLM-H09-110.log'"
+  ],
+  "artifacts": [
+    "evidence/GLM-H09-110/report.md",
+    "evidence/GLM-H09-110/results.json"
+  ],
+  "deliverables": [
+    "建立接触区域和对向几何驱动的抓型候选策略",
+    "最小实现、定向测试、结构化证据、来源/许可及局限说明。"
+  ],
+  "acceptance": [
+    "七类候选有独立定义和正负例；仍由单一Coordinator授予状态。"
+  ],
+  "downstream_dependencies": [
+    "CODEX-H09-110集成；FreeHandSandbox随机初始姿势。"
+  ],
+  "rollback": [
+    "仅回滚独立分支提交；保留证据与用户文件；不改共享主分支。"
+  ],
+  "forbidden_scope": [
+    "不得改公共FSM/Coordinator/PhysicalGraspExecutor；不得将分类器分数解释成真实稳定力。",
+    "This task is planned under the user capability-expansion instruction. Current formal cycle is SAFE_STOP; no model call or execution begins in this registration turn.",
+    "No push/merge, Unity upgrade, dependency install, human/clinical/FES/real-device claim."
+  ]
+}

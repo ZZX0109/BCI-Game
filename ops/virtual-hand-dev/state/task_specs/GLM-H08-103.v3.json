@@ -1,0 +1,141 @@
+{
+  "id": "GLM-H08-103",
+  "parent_task_id": "NONE",
+  "h_module": "H08",
+  "phase": "LONG-TERM-V112-103",
+  "owner": "glm",
+  "spec_version": 3,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_FROZEN_READY_ELIGIBLE",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "ContactGraspLab无可视化不同皮肤区域采样覆盖和区域化trace回放。",
+  "current_code": "Accepted H08-101 region sidecar, H08-102 hysteresis and H08-112 additive FingerContactRegion contract are all in frozen branch; overlay must consume the same event region and not infer truth from display.",
+  "dependencies": [
+    "GLM-H08-101 ACCEPTED (spec v3)",
+    "GLM-H08-102 ACCEPTED",
+    "CODEX-H08-112 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "GLM-H08-101；GLM-H08-102",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261205/glm-h08-103",
+  "git_baseline": "agent/glm-h08-103-region-overlay@87f3b1eae76a626dca8c597aa08774caa7047bdc; clean isolated worktree verified 2026-12-05; acceptance is scoped to source commits, no main merge",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Experiments/ContactGrasp/ContactGraspLabDriver.cs",
+      "Assets/VirtualHand/Experiments/ContactGrasp/ContactGraspLab.unity",
+      "Assets/VirtualHand/Tests/PlayMode/ContactRegionLabTests.cs (planned)",
+      "evidence/GLM-H08-103/**"
+    ],
+    "classes": [
+      "ContactGraspLabDriver",
+      "ContactRegionOverlay"
+    ],
+    "functions": [
+      "load region sidecar",
+      "render coverage/point/normal per region",
+      "replay new and legacy traces"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "Contact Lab：不同形状、穿透、粘滞、弹飞及释放"
+    ],
+    "modify": [
+      "Only inspected, task-owned files frozen before READY"
+    ],
+    "preserve": [
+      "public joint-frame/1.0.0 provenance, authority, measurement and assistance separation",
+      "legacy behavior and unrelated user changes"
+    ]
+  },
+  "algorithm": {
+    "method": "扩展同一个ContactGraspLab以显示区域sidecar和事件映射，旧trace缺region显示Unknown。",
+    "rationale": "使区域标注可复查并和Unity/Python一致。"
+  },
+  "io": {
+    "inputs": [
+      "ElenaSkinContactSampler region sidecar; accepted FingerContactEvent.Region; legacy trace with absent region"
+    ],
+    "outputs": [
+      "Per-hand per-region coverage/point/normal overlay and replay evidence; missing region remains Unknown"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "neuralife.virtual-hand.joint-frame/1.0.0 or an explicitly versioned adapter"
+    ],
+    "units": [
+      "SI units/radians unless the inspected provider contract explicitly states and converts otherwise"
+    ],
+    "provenance": [
+      "raw measurement, device estimate, inference, prediction, mirror, preset, assistance and final output remain distinct"
+    ],
+    "permissions": [
+      "no new hardware, dataset, asset or human use without license/access/authorization evidence"
+    ]
+  },
+  "steps": [
+    "加载双侧区域sidecar与新/旧trace。",
+    "绘制tip/pad/side/phalange/palm/Unknown分区覆盖及法线。",
+    "显式区分 estimated region 与 confirmed event。",
+    "保存覆盖率、无数据与回放对齐证据。"
+  ],
+  "edge_cases": [
+    "missing/invalid/stale input cancels safely without ghost events",
+    "left/right hand and crossed-hand identity remain explicit",
+    "predicted or assisted motion never becomes measured user motion",
+    "blocked hardware/license/ethics paths remain BLOCKED rather than simulated as passed"
+  ],
+  "experiments": [
+    "baseline vs new method on the same versioned input",
+    "failure injection appropriate to the capability",
+    "ablation only where it answers an implementation decision"
+  ],
+  "tests": {
+    "unit": [
+      "仿真参考独立记录，失败类别可回放；不称真实力测量"
+    ],
+    "integration": [
+      "task-owned input-to-output path with deterministic replay and source/authority assertions"
+    ],
+    "visual": [
+      "capture only when geometry/interaction is visible; label desktop, replay, simulator and real device separately"
+    ]
+  },
+  "metrics": [
+    "仿真参考独立记录，失败类别可回放；不称真实力测量",
+    "all event counts use explicit denominators; zero ghost/duplicate terminal events"
+  ],
+  "reproduce_commands": [
+    "& 'D:/SoftwareManagement/Unity/2022.3.62f3c1/Editor/Unity.exe' -batchmode -quit -projectPath 'C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261205/glm-h08-103' -runTests -testPlatform PlayMode -testFilter Neuralife.VirtualHand.Tests.ContactRegionLabTests -testResults '<TEMP>/GLM-H08-103.xml' -logFile '<TEMP>/GLM-H08-103.log'"
+  ],
+  "artifacts": [
+    "evidence/GLM-H08-103-test-report.md",
+    "evidence/GLM-H08-103-results.json"
+  ],
+  "deliverables": [
+    "Contact Lab：不同形状、穿透、粘滞、弹飞及释放",
+    "仿真参考独立记录，失败类别可回放；不称真实力测量",
+    "source-freeze record and local commit/test receipts"
+  ],
+  "acceptance": [
+    "左右显示独立；Unknown不伪造；区域不改变接触真值等级。",
+    "逐帧追溯原始事件及区域依据；旧功能回归。"
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "revert the isolated local commit; do not reset, delete user files, or rewrite accepted history"
+  ],
+  "forbidden_scope": [
+    "no push or merge",
+    "no dependency installation or Unity upgrade",
+    "no main-worktree overwrite",
+    "no human/FES/clinical/robot-hardware action without separate authorization",
+    "no simulated result presented as real measurement"
+  ]
+}

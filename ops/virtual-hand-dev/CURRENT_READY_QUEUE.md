@@ -1,5 +1,11 @@
 # 当前持续执行队列
 
+## 2026-12-05 22:35 最新快照（Blackboard v2751）
+
+逐项核对 46 项原 TODO 后，将依赖已验收且源码与工作区可冻结的四项升版开放：GLM-H08-111（非抓握推滑，P0）、GLM-H09-110（几何抓型，P0）、GLM-H08-103（接触区域显示回放，P1）、DS-H08-110（独立几何 oracle，P1，历史 DeepSeek owner、Luna executor）。四个独立工作区均干净，规格记录实际分支 SHA。当前 **9 READY**：GLM 3 项；Luna 可执行的历史 DS 6 项。另有 2 IN_PROGRESS、6 REVIEW_PENDING。正式周期仍 SAFE_STOP；READY 不触发模型调用或重开预算。详见 `evidence/reviews/ready-expansion-20261205-2235.md`。
+
+本轮还独立验收 CODEX-H08-112 公共区域事件契约（Unity 定向 7/7，既有接触 20/20、差分 12/12），由此解锁上述四项；GLM-H17-110 和 GLM-H05-104 的候选实现发现实际接线路径缺口，已退回 REWORK。其余 TODO 保留依赖、重复职责、外部包或源码冻结门。
+
 ## 2026-12-05 21:31 最新快照（Blackboard v2726）
 
 初始九项 REVIEW_PENDING 已逐项审核：GLM-H05-102、GLM-H05-103、GLM-H18-104 经独立定向 Unity 复跑后 ACCEPTED；GLM-H06-104 因缺同相机可视证据退回 REWORK；其余五项保留 REVIEW_PENDING 并列出独立复核缺口。新增 `GLM-H05-104`、升版开放 `GLM-H17-110`，两者均有干净独立工作区与明确规格。当前 **8 READY**：GLM `GLM-H05-104`、`GLM-H17-110`；Codex `CODEX-H08-112`；历史 DS owner、Luna 计划执行 `DS-H16-101`、`DS-H02-110`、`DS-H06-110`、`DS-H09-110`、`DS-H11-110`。Luna 尚无实际本轮领取或模型路由回执。完整逐项证据见 `evidence/reviews/codex-review-20261205-hour21.md`。正式调度仍 `SAFE_STOP`，READY 不触发调用或延长预算。
