@@ -1,0 +1,128 @@
+{
+  "id": "CODEX-H09-110",
+  "parent_task_id": "GLM-H09-110",
+  "h_module": "H09",
+  "phase": "P0-GRASP-POLICY-INTEGRATION",
+  "owner": "codex",
+  "spec_version": 2,
+  "priority": "P0",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_FROZEN_READY_ELIGIBLE",
+  "problem": "新候选策略应由既有Coordinator唯一消费；拒绝候选必须不能创建/维护owner。",
+  "current_code": "Frozen branch contains sole BimanualGraspCoordinator, PhysicalGraspExecutor and accepted GeometricGraspPolicy. Add an optional gate at existing coordinator acquisition/maintain decision, preserving legacy semantics when gate disabled; hand/object/episode and Unknown refusal explicit.",
+  "dependencies": [
+    "GLM-H09-110 ACCEPTED",
+    "EXT-R19-PHYSICAL-GRASP ACCEPTED",
+    "CODEX-H18-001 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261206/codex-h09-110",
+  "git_baseline": "agent/codex-h09-110-policy-integration@27bd2433afd9c4fcc7141f44984202db266a1b39; isolated clean Unity worktree verified 2026-12-06; includes accepted GLM-H09-110 policy and ancestor accepted physical grasp 885f5a7",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Runtime/Interaction/Grasp/BimanualGraspCoordinator.cs",
+      "Assets/VirtualHand/Tests/Editor/GeometricGraspCoordinatorTests.cs",
+      "Assets/VirtualHand/Tests/PlayMode/GeometricGraspPhysicsTests.cs"
+    ],
+    "classes": [
+      "BimanualGraspCoordinator"
+    ],
+    "functions": [
+      "gate acquisition/maintain and preserve handover"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "将区域几何抓型门接入唯一双手Coordinator"
+    ],
+    "modify": [
+      "Assets/VirtualHand/Scripts/Runtime/Interaction/Grasp/BimanualGraspCoordinator.cs",
+      "Assets/VirtualHand/Tests/Editor/GeometricGraspCoordinatorTests.cs",
+      "Assets/VirtualHand/Tests/PlayMode/GeometricGraspPhysicsTests.cs"
+    ],
+    "preserve": [
+      "唯一 HandInputRouter/VirtualHandHost/HandRigDriver 写入链和现有授权边界",
+      "已验收 R19/H08/H09/H10 功能及其证据",
+      "原始传感器、设备估计、推断、预测、镜像、预设、手动、辅助和最终输出的区别"
+    ]
+  },
+  "algorithm": {
+    "method": "在现有状态机前门消费GLM候选；只扩展一个Coordinator；旧Pinch/Tripod/Power/FingerCage及双手逻辑保持。",
+    "rationale": "策略负责建议，单一协调器负责ownership。"
+  },
+  "io": {
+    "inputs": [
+      "授权接触和几何策略候选"
+    ],
+    "outputs": [
+      "既有GraspTransition及模式/拒绝原因。"
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "按既有组件声明 Unity local/world 坐标；位置 m，旋转按既有 XYZW/角度契约显式换算"
+    ],
+    "units": [
+      "SI；内部角度 rad；UI角度显式换算"
+    ],
+    "provenance": [
+      "来源/手/指/物体/epoch/sequence/time/真值等级独立记录；模拟作用力标 SIMULATED"
+    ],
+    "permissions": [
+      "只消费当前授权的 MANUAL/REPLAY/DEVICE/INFERENCE/ASSISTANCE；预测、镜像和展示帧不提升接触资格"
+    ]
+  },
+  "steps": [
+    "验证现有模式和handover。",
+    "在唯一Coordinator加可配置资格门。",
+    "对照旧场景与新shape-aware场景。",
+    "留下独立验收commit，不能自动合main。"
+  ],
+  "edge_cases": [
+    "无效/过期/失追/source epoch变化时安全拒绝和清理，不产生幽灵事件。",
+    "不同 hand/objectId/epoch 不得拼接；Up 与 Cancel 语义不同。",
+    "不可观测或不可达时给出明确拒绝码，不预设成功。"
+  ],
+  "experiments": [
+    "固定种子确定性输入及失败注入；对照已有实现；结果只标软件/模拟层。"
+  ],
+  "tests": {
+    "unit": [
+      "缺候选/Unknown/错误object/同时交接/接收者失抓。"
+    ],
+    "integration": [
+      "物理执行场景和仅预览分别标注；同向触碰必须拒绝。"
+    ],
+    "visual": [
+      "可见交互保存Unity画面并标注SIMULATION/REPLAY/DEVICE；当前管理轮不运行Unity测试。"
+    ]
+  },
+  "metrics": [
+    "无第二owner/FSM/executor；旧场景可复现；候选门按geometry决定。"
+  ],
+  "reproduce_commands": [
+    "& 'D:/SoftwareManagement/Unity/2022.3.62f3c1/Editor/Unity.exe' -batchmode -projectPath 'C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261206/codex-h09-110' -runTests -testPlatform EditMode -testFilter GeometricGraspCoordinatorTests -testResults '<TEMP>/CODEX-H09-110-edit.xml' -logFile '<TEMP>/CODEX-H09-110-edit.log'",
+    "& 'D:/SoftwareManagement/Unity/2022.3.62f3c1/Editor/Unity.exe' -batchmode -projectPath 'C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261206/codex-h09-110' -runTests -testPlatform PlayMode -testFilter GeometricGraspPhysicsTests -testResults '<TEMP>/CODEX-H09-110-play.xml' -logFile '<TEMP>/CODEX-H09-110-play.log'"
+  ],
+  "artifacts": [
+    "evidence/CODEX-H09-110/report.md",
+    "evidence/CODEX-H09-110/results.json"
+  ],
+  "deliverables": [
+    "将区域几何抓型门接入唯一双手Coordinator",
+    "最小实现、定向测试、结构化证据、来源/许可及局限说明。"
+  ],
+  "acceptance": [
+    "满足后进入统一SHA；不宣称真人抓握效果。"
+  ],
+  "downstream_dependencies": [
+    "EXT-FREE-HAND-SANDBOX v5；EXT-R19-STAGE4-TOOLS v2。"
+  ],
+  "rollback": [
+    "仅回滚独立分支提交；保留证据与用户文件；不改共享主分支。"
+  ],
+  "forbidden_scope": [
+    "不得修改皮肤采样或事件Contract owner，不得创建第二coordinator。",
+    "This task is planned under the user capability-expansion instruction. Current formal cycle is SAFE_STOP; no model call or execution begins in this registration turn.",
+    "No push/merge, Unity upgrade, dependency install, human/clinical/FES/real-device claim."
+  ]
+}

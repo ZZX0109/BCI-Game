@@ -2,9 +2,9 @@
 
 > 由唯一共享任务源 ../blackboard.md 生成；本文件是只读视图。状态和领取必须通过原角色网关写入共享 Blackboard。
 
-- 源版本：v2776；源 SHA-256：`cf32e0114c7c28800577e3430c9872776add64a5110cb42be2e0c9c736ff3855`。
+- 源版本：v2798；源 SHA-256：`dcdb2df082c3e38dd4f27c684220b21eb505db26874030b668c96c3db3e70d3f`。
 - 方向开放状态：**CURRENT_DEVELOPMENT_FOCUS**。PAUSED_BY_USER 禁止 READY 登记及领取；共享黑板正式周期门禁仍独立生效。
-- 本方向正式任务：242；ACCEPTED 165, REVIEW_PENDING 5, REWORK 4, READY 7, TODO 40, BLOCKED 10, PAUSED 3, CANCELLED 8。
+- 本方向正式任务：242；ACCEPTED 166, REVIEW_PENDING 6, REWORK 3, READY 7, TODO 39, BLOCKED 10, PAUSED 3, CANCELLED 8。
 - 模块规划不是任务登记或功能验收；未进入正式任务池的模块不能自动领取。
 
 ## 开发对象与归口
@@ -28,8 +28,8 @@
 | A05 | 肘关节 | 屈伸、可达性及运动限制 | P0 | 0 | 0 | 0 |
 | A06 | 肩关节 | 多轴运动及肩肘腕协同 | P0 | 0 | 0 | 0 |
 | A07 | 上肢运动规划 | 目标到达、避障及肩肘腕 IK | P0 | 9 | 8 | 0 |
-| A08 | 手部接触 | 指尖、指腹、指侧、指节、掌面与穿透 | P0 | 16 | 12 | 2 |
-| A09 | 抓握 | 捏取、侧捏、钩握、球形、圆柱与释放 | P0 | 17 | 9 | 1 |
+| A08 | 手部接触 | 指尖、指腹、指侧、指节、掌面与穿透 | P0 | 16 | 12 | 1 |
+| A09 | 抓握 | 捏取、侧捏、钩握、球形、圆柱与释放 | P0 | 17 | 10 | 2 |
 | A10 | 掌内操作 | 平移、旋转、换指、重抓、滑移与恢复 | P0 | 14 | 9 | 0 |
 | A11 | 双手协作 | 交接、固定与操作、装配 | P0 | 10 | 5 | 1 |
 | A12 | 精细输入 | 十指键盘、钢琴、按钮与悬空输入 | P0 | 18 | 12 | 0 |
@@ -61,16 +61,16 @@
 | REVIEW_PENDING | P1 | DS-H07-101 | A17 | deepseek | ../state/task_specs/DS-H07-101.v1.json |
 | REVIEW_PENDING | P1 | DS-H18-101 | A16 | deepseek | ../state/task_specs/DS-H18-101.v1.json |
 | REVIEW_PENDING | P1 | GLM-H01-103 | A01 | glm | ../state/task_specs/GLM-H01-103.v2.json |
+| REVIEW_PENDING | P1 | GLM-H17-110 | A18 | glm | ../state/task_specs/GLM-H17-110.v2.json |
 | REWORK | P0 | GLM-H05-104 | A07 | glm | ../state/task_specs/GLM-H05-104.v1.json |
 | REWORK | P0 | GLM-H08-111 | A08 | glm | ../state/task_specs/GLM-H08-111.v2.json |
-| REWORK | P0 | GLM-H09-110 | A09 | glm | ../state/task_specs/GLM-H09-110.v2.json |
-| REWORK | P1 | GLM-H17-110 | A18 | glm | ../state/task_specs/GLM-H17-110.v2.json |
+| REWORK | P1 | GLM-H08-103 | A08 | glm | ../state/task_specs/GLM-H08-103.v3.json |
+| READY | P0 | CODEX-H09-110 | A09 | codex | ../state/task_specs/CODEX-H09-110.v2.json |
 | READY | P0 | DS-H02-110 | A02 | deepseek | ../state/task_specs/DS-H02-110.v1.json |
 | READY | P0 | DS-H06-110 | A03 | deepseek | ../state/task_specs/DS-H06-110.v1.json |
 | READY | P1 | DS-H08-110 | A08 | deepseek | ../state/task_specs/DS-H08-110.v2.json |
 | READY | P1 | DS-H09-110 | A09 | deepseek | ../state/task_specs/DS-H09-110.v1.json |
 | READY | P1 | DS-H11-110 | A11 | deepseek | ../state/task_specs/DS-H11-110.v1.json |
-| READY | P1 | GLM-H08-103 | A08 | glm | ../state/task_specs/GLM-H08-103.v3.json |
 | READY | P2 | DS-H16-101 | A18 | deepseek | ../state/task_specs/DS-H16-101.v2.json |
 | BLOCKED | P0 | CODEX-H10-001 | A10 | codex | ../state/task_specs/CODEX-H10-001.v6.json |
 | BLOCKED | P0 | CODEX-H18-101 | A16 | codex | ../state/task_specs/CODEX-H18-101.v1.json |
@@ -103,7 +103,7 @@
 | CODEX-H08-110 | A08 | codex | TODO | 1 |
 | CODEX-H08-112 | A08 | codex | ACCEPTED | 2 |
 | CODEX-H09-001 | A09 | codex | ACCEPTED | 2 |
-| CODEX-H09-110 | A09 | codex | TODO | 1 |
+| CODEX-H09-110 | A09 | codex | READY | 2 |
 | CODEX-H10-001 | A10 | codex | BLOCKED | 6 |
 | CODEX-H11-001 | A11 | codex | ACCEPTED | 2 |
 | CODEX-H12-002 | A12 | codex | ACCEPTED | 1 |
@@ -253,7 +253,7 @@
 | GLM-H08-023 | A08 | glm | ACCEPTED | 1 |
 | GLM-H08-101 | A08 | glm | ACCEPTED | 3 |
 | GLM-H08-102 | A08 | glm | ACCEPTED | 1 |
-| GLM-H08-103 | A08 | glm | READY | 3 |
+| GLM-H08-103 | A08 | glm | REWORK | 3 |
 | GLM-H08-110 | A08 | glm | ACCEPTED | 1 |
 | GLM-H08-111 | A08 | glm | REWORK | 2 |
 | GLM-H09-020 | A09 | glm | ACCEPTED | 1 |
@@ -262,7 +262,7 @@
 | GLM-H09-101 | A09 | glm | ACCEPTED | 1 |
 | GLM-H09-102 | A09 | glm | ACCEPTED | 1 |
 | GLM-H09-103 | A09 | glm | CANCELLED | 1 |
-| GLM-H09-110 | A09 | glm | REWORK | 2 |
+| GLM-H09-110 | A09 | glm | ACCEPTED | 2 |
 | GLM-H09-111 | A09 | glm | TODO | 1 |
 | GLM-H09-151 | A09 | glm | ACCEPTED | 1 |
 | GLM-H10-020 | A10 | glm | CANCELLED | 1 |
@@ -315,7 +315,7 @@
 | GLM-H17-107 | A18 | glm | TODO | 1 |
 | GLM-H17-108 | A18 | glm | ACCEPTED | 2 |
 | GLM-H17-109 | A18 | glm | ACCEPTED | 2 |
-| GLM-H17-110 | A18 | glm | REWORK | 2 |
+| GLM-H17-110 | A18 | glm | REVIEW_PENDING | 2 |
 | GLM-H17-111 | A18 | glm | BLOCKED | 2 |
 | GLM-H17-112 | A18 | glm | TODO | 1 |
 | GLM-H17-113 | A18 | glm | TODO | 1 |
