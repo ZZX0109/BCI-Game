@@ -1,5 +1,9 @@
 # 当前持续执行队列
 
+## 2026-12-05 22:43 每小时审核（Blackboard v2759）
+
+本轮初始 7 项待审，期间新增 GLM-H17-110 1 项；8 项均有逐项结论：GLM-H06-104 范围限定验收；GLM-H05-104 r6 和 GLM-H17-110 r2 因实际运行路径缺陷退回 REWORK（前者已由 GLM 重新领取）；另外 5 项保留 REVIEW_PENDING 并记录独立审查或证据缺口。9 项 READY 的依赖、干净隔离工作区和 SHA 均已复查；没有为凑数新增任务。Luna 6 项为规划可执行队列，尚无实际 Luna 角色领取或精确路由回执。详见 `evidence/reviews/codex-review-20261205-hour22.md`。正式周期仍 SAFE_STOP。
+
 ## 2026-12-05 22:35 最新快照（Blackboard v2751）
 
 逐项核对 46 项原 TODO 后，将依赖已验收且源码与工作区可冻结的四项升版开放：GLM-H08-111（非抓握推滑，P0）、GLM-H09-110（几何抓型，P0）、GLM-H08-103（接触区域显示回放，P1）、DS-H08-110（独立几何 oracle，P1，历史 DeepSeek owner、Luna executor）。四个独立工作区均干净，规格记录实际分支 SHA。当前 **9 READY**：GLM 3 项；Luna 可执行的历史 DS 6 项。另有 2 IN_PROGRESS、6 REVIEW_PENDING。正式周期仍 SAFE_STOP；READY 不触发模型调用或重开预算。详见 `evidence/reviews/ready-expansion-20261205-2235.md`。

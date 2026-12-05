@@ -2,9 +2,9 @@
 
 > 由唯一共享任务源 ../blackboard.md 生成；本文件是只读视图。状态和领取必须通过原角色网关写入共享 Blackboard。
 
-- 源版本：v2751；源 SHA-256：`edf3764c6079e633c59c9771524cdf48c2cd66781029c8ffaae17d1f1884a421`。
+- 源版本：v2759；源 SHA-256：`d5f66516ac7d52296f8db427f9e6c74e94dccba2ebfcfd4817bc06f2d9693094`。
 - 方向开放状态：**CURRENT_DEVELOPMENT_FOCUS**。PAUSED_BY_USER 禁止 READY 登记及领取；共享黑板正式周期门禁仍独立生效。
-- 本方向正式任务：242；ACCEPTED 164, IN_PROGRESS 2, REVIEW_PENDING 6, READY 9, TODO 40, BLOCKED 10, PAUSED 3, CANCELLED 8。
+- 本方向正式任务：242；ACCEPTED 165, IN_PROGRESS 1, REVIEW_PENDING 5, REWORK 1, READY 9, TODO 40, BLOCKED 10, PAUSED 3, CANCELLED 8。
 - 模块规划不是任务登记或功能验收；未进入正式任务池的模块不能自动领取。
 
 ## 开发对象与归口
@@ -23,7 +23,7 @@
 | --- | --- | --- | --- | ---: | ---: | ---: |
 | A01 | 人体资产 | 骨骼、蒙皮、比例、解剖轴和无袖模型 | P0 | 11 | 8 | 0 |
 | A02 | 高自由度虚拟手 | 逐指、拇指对掌、协同、限位和骨骼响应 | P0 | 18 | 15 | 1 |
-| A03 | 双侧手腕 | 六自由度、解剖屈伸与偏转、位姿保存 | P0 | 14 | 10 | 1 |
+| A03 | 双侧手腕 | 六自由度、解剖屈伸与偏转、位姿保存 | P0 | 14 | 11 | 1 |
 | A04 | 前臂 | 旋前旋后、腕臂对齐与连续旋转 | P0 | 0 | 0 | 0 |
 | A05 | 肘关节 | 屈伸、可达性及运动限制 | P0 | 0 | 0 | 0 |
 | A06 | 肩关节 | 多轴运动及肩肘腕协同 | P0 | 0 | 0 | 0 |
@@ -57,13 +57,12 @@
 | 状态 | 优先级 | 任务 ID | 模块 | 负责人 | 规格 |
 | --- | --- | --- | --- | --- | --- |
 | IN_PROGRESS | P0 | GLM-H05-104 | A07 | glm | ../state/task_specs/GLM-H05-104.v1.json |
-| IN_PROGRESS | P1 | GLM-H17-110 | A18 | glm | ../state/task_specs/GLM-H17-110.v2.json |
 | REVIEW_PENDING | P0 | EXT-R19-STAGE2-INHAND | A10 | codex | ../state/task_specs/EXT-R19-STAGE2-INHAND.v4.json |
 | REVIEW_PENDING | P1 | DS-H04-020 | A17 | deepseek | ../state/task_specs/DS-H04-020.v1.json |
 | REVIEW_PENDING | P1 | DS-H07-101 | A17 | deepseek | ../state/task_specs/DS-H07-101.v1.json |
 | REVIEW_PENDING | P1 | DS-H18-101 | A16 | deepseek | ../state/task_specs/DS-H18-101.v1.json |
 | REVIEW_PENDING | P1 | GLM-H01-103 | A01 | glm | ../state/task_specs/GLM-H01-103.v2.json |
-| REVIEW_PENDING | P1 | GLM-H06-104 | A03 | glm | ../state/task_specs/GLM-H06-104.v3.json |
+| REWORK | P1 | GLM-H17-110 | A18 | glm | ../state/task_specs/GLM-H17-110.v2.json |
 | READY | P0 | DS-H02-110 | A02 | deepseek | ../state/task_specs/DS-H02-110.v1.json |
 | READY | P0 | DS-H06-110 | A03 | deepseek | ../state/task_specs/DS-H06-110.v1.json |
 | READY | P0 | GLM-H08-111 | A08 | glm | ../state/task_specs/GLM-H08-111.v2.json |
@@ -238,7 +237,7 @@
 | GLM-H06-101 | A03 | glm | ACCEPTED | 1 |
 | GLM-H06-102 | A03 | glm | ACCEPTED | 1 |
 | GLM-H06-103 | A03 | glm | ACCEPTED | 2 |
-| GLM-H06-104 | A03 | glm | REVIEW_PENDING | 3 |
+| GLM-H06-104 | A03 | glm | ACCEPTED | 3 |
 | GLM-H06-110 | A03 | glm | ACCEPTED | 1 |
 | GLM-H06-111 | A03 | glm | ACCEPTED | 1 |
 | GLM-H06-120 | A03 | glm | ACCEPTED | 1 |
@@ -316,7 +315,7 @@
 | GLM-H17-107 | A18 | glm | TODO | 1 |
 | GLM-H17-108 | A18 | glm | ACCEPTED | 2 |
 | GLM-H17-109 | A18 | glm | ACCEPTED | 2 |
-| GLM-H17-110 | A18 | glm | IN_PROGRESS | 2 |
+| GLM-H17-110 | A18 | glm | REWORK | 2 |
 | GLM-H17-111 | A18 | glm | BLOCKED | 2 |
 | GLM-H17-112 | A18 | glm | TODO | 1 |
 | GLM-H17-113 | A18 | glm | TODO | 1 |
