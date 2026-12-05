@@ -52,12 +52,20 @@
       "dependent_consumers": ["HandInputRouter", "ControllerHandPair", "FirstPersonHands chain"]
     },
     {
-      "path": "Assets/VirtualHand/Scripts/Runtime/Contact/FingerContactStateMachine.cs",
+      "path": "Assets/VirtualHand/Scripts/Runtime/Interaction/FingerContactStateMachine.cs",
       "current_owner": "codex (GLM-H08-014 accepted baseline; H08-023 contract)",
-      "allowed_task_ids": ["CODEX-R19-INTEGRATION-001", "CODEX-H08-003"],
+      "allowed_task_ids": ["CODEX-R19-INTEGRATION-001", "CODEX-H08-003", "CODEX-H08-112"],
       "frozen_since": "2026-12-03T09:35:00+08:00",
       "freeze_end": "CODEX-R19-INTEGRATION-001 ACCEPTED",
       "dependent_consumers": ["FrameContactAdapter (GLM-H08-021)", "Host contact feeds", "H08-022 logger", "piano bridge", "FreeHandSandbox"]
+    },
+    {
+      "path": "Assets/VirtualHand/Scripts/Runtime/Interaction/FingerContactEvent.cs",
+      "current_owner": "codex (shared generic contact event contract; CODEX-H08-112 region extension)",
+      "allowed_task_ids": ["CODEX-R19-INTEGRATION-001", "CODEX-H08-112"],
+      "frozen_since": "2026-12-05T16:09:25+08:00",
+      "freeze_end": "CODEX-R19-INTEGRATION-001 ACCEPTED",
+      "dependent_consumers": ["FingerContactStateMachine", "FrameContactAdapter", "BimanualGraspCoordinator", "keyboard and piano contact consumers"]
     },
     {
       "path": "Assets/VirtualHand/Scripts/Runtime/Interaction/Grasp/BimanualGraspCoordinator.cs",

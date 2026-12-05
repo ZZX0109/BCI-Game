@@ -1,5 +1,17 @@
 # 当前持续执行队列
 
+## 2026-12-05 16:11 审核快照（Blackboard v2636）
+
+当前共 8 项 READY：GLM 2、历史 DS 任务/Luna 计划执行 5、Codex 1。新增三项的依赖、洁净工作区、规格版本和文件归属见 `evidence/reviews/ready-expansion-20261205-1611.md`；本表是快照，状态始终以 canonical `blackboard.md` 为准。
+
+| 负责人 | 当前 READY | 领取条件 |
+| --- | --- | --- |
+| GLM | `GLM-H05-102`（多指尖受约束 IK）、`GLM-H18-104`（长时性能监测） | 每个会话一次一个主任务，按 v3/v2 规格在指定独立工作区开发；H05 优先。 |
+| Luna 计划执行，保留 DS owner | `DS-H16-101`、`DS-H02-110`、`DS-H06-110`、`DS-H09-110`、`DS-H11-110` | 无本轮真实 Luna claim；执行前核验实际路由、会话和当前授权。 |
+| Codex | `CODEX-H08-112`（接触区域公共契约） | 公共文件唯一写入者；旧 trace 兼容与来源、序号、取消语义必须独立验证。 |
+
+仍有 5 项 REVIEW_PENDING，未因扩容而自动验收。正式周期保持 SAFE_STOP；READY 仅表示后续开发资格，不会自动调用模型或延长预算。
+
 ## 2026-12-04 17:22 审核快照（Blackboard v2359）
 
 以下为本轮待审处理后的时间点快照；后续任务状态仍以 canonical Blackboard 为准。GLM-H17-021、GLM-H02-102、GLM-H08-110 已因可复现的源码缺陷退回 REWORK，分别是非白名单脚本重执行、合成骨链冒充真实 Elena 验证、以及批内序号回退。新增 GLM-H08-101、GLM-H17-120 均已审查并留待独立运行/路由及范围核验。完整逐项证据见 `evidence/reviews/codex-review-20261204-hour17.md`。

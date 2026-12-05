@@ -1,0 +1,130 @@
+{
+  "id": "CODEX-H08-112",
+  "parent_task_id": "GLM-H08-101",
+  "h_module": "H08",
+  "phase": "P0-CONTACT-REGION-CONTRACT",
+  "owner": "codex",
+  "spec_version": 2,
+  "priority": "P0",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_FROZEN_READY_CANDIDATE",
+  "problem": "事件有 hand/finger/object/point/normal/truth，但没有 tip/pad/side/phalange/palm 区域；采样与公共契约需分开。",
+  "current_code": "R20 a0fb647 has FingerContactSample/Event and FingerContactStateMachine in Runtime/Interaction (not Runtime/Interaction/Contact). GLM-H08-101 accepted region sidecar is separate; legacy event struct has no region.",
+  "dependencies": [
+    "GLM-H08-101 ACCEPTED (spec v2)",
+    "GLM-H08-021 ACCEPTED",
+    "GLM-H08-022 ACCEPTED"
+  ],
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261203/codex-h08-region-contract",
+  "git_baseline": "agent/codex-h08-112-ready-20261205@a0fb6473cadd44de2255b57c502783893540dea2; clean isolated R20 worktree; Codex sole writer under public_file_ownership.json.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Runtime/Interaction/FingerContactEvent.cs",
+      "Assets/VirtualHand/Scripts/Runtime/Interaction/FingerContactStateMachine.cs",
+      "Assets/VirtualHand/Tests/Editor/ContactRegionContractTests.cs (new)",
+      "Assets/VirtualHand/Tests/Editor/ContactRegionContractTests.cs.meta (new)"
+    ],
+    "classes": [
+      "FingerContactEvent",
+      "FingerContactRegion"
+    ],
+    "functions": [
+      "serialize/validate/replay region with Unknown fallback"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "为逐指接触事件增加可回放的解剖区域字段"
+    ],
+    "modify": [
+      "Assets/VirtualHand/Scripts/Runtime/Interaction/FingerContactEvent.cs",
+      "Assets/VirtualHand/Scripts/Runtime/Interaction/FingerContactStateMachine.cs",
+      "Assets/VirtualHand/Tests/Editor/ContactRegionContractTests.cs (new)",
+      "Assets/VirtualHand/Tests/Editor/ContactRegionContractTests.cs.meta (new)"
+    ],
+    "preserve": [
+      "唯一 HandInputRouter/VirtualHandHost/HandRigDriver 写入链和现有授权边界",
+      "已验收 R19/H08/H09/H10 功能及其证据",
+      "原始传感器、设备估计、推断、预测、镜像、预设、手动、辅助和最终输出的区别"
+    ]
+  },
+  "algorithm": {
+    "method": "Add explicit Unknown=0 plus Tip/Pad/Side/Distal/Middle/Proximal/Palm region to sample and event, propagate through state transitions including Cancel and object switch. Preserve all existing field values and ordering; refuse undefined enum at input boundary.",
+    "rationale": "避免把皮肤网格估计冒充真实接触；使抓型/overlay可读写统一区域标签。"
+  },
+  "io": {
+    "inputs": [
+      "Existing FingerContactSample with optional region; omitted/default maps to Unknown; region from accepted H08-101 sidecar is inferred geometry, not independent contact truth."
+    ],
+    "outputs": [
+      "FingerContactEvent carries the same region at Contact/Down/Held/Up/Cancel; legacy traces deserialize with Unknown and unchanged hand/finger/object/source/sequence/cancel semantics."
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "按既有组件声明 Unity local/world 坐标；位置 m，旋转按既有 XYZW/角度契约显式换算"
+    ],
+    "units": [
+      "SI；内部角度 rad；UI角度显式换算"
+    ],
+    "provenance": [
+      "来源/手/指/物体/epoch/sequence/time/真值等级独立记录；模拟作用力标 SIMULATED"
+    ],
+    "permissions": [
+      "只消费当前授权的 MANUAL/REPLAY/DEVICE/INFERENCE/ASSISTANCE；预测、镜像和展示帧不提升接触资格"
+    ]
+  },
+  "steps": [
+    "冻结枚举与序列化。",
+    "以 additive字段更新事件契约和必要校验。",
+    "回放旧/新trace，逐项比较序号/来源/取消语义。"
+  ],
+  "edge_cases": [
+    "无效/过期/失追/source epoch变化时安全拒绝和清理，不产生幽灵事件。",
+    "不同 hand/objectId/epoch 不得拼接；Up 与 Cancel 语义不同。",
+    "不可观测或不可达时给出明确拒绝码，不预设成功。"
+  ],
+  "experiments": [
+    "固定种子确定性输入及失败注入；对照已有实现；结果只标软件/模拟层。"
+  ],
+  "tests": {
+    "unit": [
+      "Legacy default=Unknown, every region round trip, invalid enum rejection, object switch and lost tracking carry correct final region, no changed event order."
+    ],
+    "integration": [
+      "连接H08-101区域sidecar并确认旧消费者。"
+    ],
+    "visual": [
+      "可见交互保存Unity画面并标注SIMULATION/REPLAY/DEVICE；当前管理轮不运行Unity测试。"
+    ]
+  },
+  "metrics": [
+    "旧trace读取100%；缺字段=Unknown；既有事件字段差异为0。"
+  ],
+  "reproduce_commands": [
+    "D:/SoftwareManagement/Unity/2022.3.62f3c1/Editor/Unity.exe -batchmode -nographics -projectPath C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261203/codex-h08-region-contract -runTests -testPlatform EditMode -testFilter Neuralife.VirtualHand.Tests.ContactRegionContractTests -testResults C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261203/codex-h08-region-contract/evidence/CODEX-H08-112/targeted.xml"
+  ],
+  "artifacts": [
+    "evidence/CODEX-H08-112/report.md",
+    "evidence/CODEX-H08-112/results.json"
+  ],
+  "deliverables": [
+    "为逐指接触事件增加可回放的解剖区域字段",
+    "最小实现、定向测试、结构化证据、来源/许可及局限说明。"
+  ],
+  "acceptance": [
+    "Old trace defaults to Unknown; 100% old event fixture compatibility; new region preserves event order, provenance, hand identity and Cancel/Up distinction.",
+    "Contact truth source is separate from inferred skin region; Codex is sole writer of the two shared runtime files."
+  ],
+  "downstream_dependencies": [
+    "H08-103区域overlay；H09-110抓型策略。"
+  ],
+  "rollback": [
+    "仅回滚独立分支提交；保留证据与用户文件；不改共享主分支。"
+  ],
+  "forbidden_scope": [
+    "不改接触阈值；不把skin区域推断称作碰撞或传感器真值。",
+    "This task is planned under the user capability-expansion instruction. Current formal cycle is SAFE_STOP; no model call or execution begins in this registration turn.",
+    "No push/merge, Unity upgrade, dependency install, human/clinical/FES/real-device claim."
+  ]
+}

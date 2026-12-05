@@ -1,0 +1,144 @@
+{
+  "id": "GLM-H05-102",
+  "parent_task_id": "NONE",
+  "h_module": "H05",
+  "phase": "LONG-TERM-V112-102",
+  "owner": "glm",
+  "spec_version": 3,
+  "priority": "P1",
+  "initial_state": "TODO",
+  "planning_status": "SOURCE_FROZEN_READY_CANDIDATE",
+  "source_document_sha256": "1facafb0d045e4444e376a1bdba9f9aea4ec2e1cce9ca1a6366805708b043784",
+  "problem": "将Python多指尖IK参考映射为受约束Unity provider；固定骨长、遵守ROM并报告不可达目标。",
+  "current_code": "Accepted GLM-H05-101 at 4216d349 supplies the real Elena profile path-to-parent skeleton and bind-local quaternion retargeting; HandRigDriver exists but is the sole bone writer. Accepted DS-H05-022 is an independent Python DLS/CCD/Jacobian comparison oracle, not Unity production code.",
+  "dependencies": [
+    "DS-H05-022 ACCEPTED",
+    "GLM-H05-101 ACCEPTED"
+  ],
+  "raw_planning_dependencies": "DS-H05-022；GLM-H05-101",
+  "workdir": "C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h05-102",
+  "git_baseline": "agent/glm-h05-102-ready-20261205@4216d349e944c1494c13c92e75dc3933956a15e9; clean isolated worktree; accepted GLM-H05-101 code present. DS-H05-022 reference is read-only cross-repo evidence.",
+  "targets": {
+    "files": [
+      "Assets/VirtualHand/Scripts/Runtime/Retargeting/FingertipIkPoseProvider.cs (new)",
+      "Assets/VirtualHand/Scripts/Runtime/Retargeting/FingertipIkPoseProvider.cs.meta (new)",
+      "Assets/VirtualHand/Tests/Editor/FingertipIkPoseProviderTests.cs (new)",
+      "Assets/VirtualHand/Tests/Editor/FingertipIkPoseProviderTests.cs.meta (new)",
+      "evidence/GLM-H05-102/**"
+    ],
+    "classes": [
+      "FingertipIkPoseProvider",
+      "FingertipIkResult"
+    ],
+    "functions": [
+      "SolveTargets",
+      "RejectUnreachable",
+      "PreserveBoneLengths"
+    ]
+  },
+  "change_plan": {
+    "add": [
+      "多指尖IK实时移植、固定骨长及不可达回退"
+    ],
+    "modify": [
+      "None in shared production files; if a seam is missing, submit a minimal Codex patch request and keep the provider isolated."
+    ],
+    "preserve": [
+      "public joint-frame/1.0.0 provenance, authority, measurement and assistance separation",
+      "legacy behavior and unrelated user changes"
+    ]
+  },
+  "algorithm": {
+    "method": "Port the accepted DS-H05-022 damped least-squares reference first. Derive fingertip chains and fixed segment lengths from actual Elena prefab transforms, use accepted H05-101 mapping for bone identity/orientation, project joint controls to declared ROM each iteration, bound iterations and time; use CCD only as an explicit comparator.",
+    "rationale": "Provide a real-rig, multi-tip target solver without direct Transform writes or a second hand controller."
+  },
+  "io": {
+    "inputs": [
+      "Explicit hand side, Elena rig/profile identity, palm-local fingertip targets in metres (1-5 distinct digits), current 20-control pose, declared ROM and solver budget; reject non-finite/duplicate or stale targets."
+    ],
+    "outputs": [
+      "Result with 20 finite control values in existing channel order, per-tip achieved positions/error, reached/unreachable/nonconverged reason, iteration count, source=INFERENCE; no autonomous Host/Router write."
+    ]
+  },
+  "data_contract": {
+    "coordinates": [
+      "neuralife.virtual-hand.joint-frame/1.0.0 or an explicitly versioned adapter"
+    ],
+    "units": [
+      "SI units/radians unless the inspected provider contract explicitly states and converts otherwise"
+    ],
+    "provenance": [
+      "raw measurement, device estimate, inference, prediction, mirror, preset, assistance and final output remain distinct"
+    ],
+    "permissions": [
+      "no new hardware, dataset, asset or human use without license/access/authorization evidence"
+    ]
+  },
+  "steps": [
+    "Read accepted H05-101 and DS-H05-022 code/fixtures, freeze exact Elena chain indices and ROM before implementation.",
+    "Implement task-owned solver/provider with deterministic convergence and failure results; keep fixed bone lengths and preserve handedness.",
+    "Use actual Elena prefab in a targeted Unity test; compare paired rigid transform, reachable, outside-reach, singular and tight-ROM cases to Python oracle where frames agree.",
+    "Record command, exit code, per-target residual, segment-length deviation and unmodified shared-file diff; submit local commit and REVIEW_PENDING."
+  ],
+  "edge_cases": [
+    "missing/invalid/stale input cancels safely without ghost events",
+    "left/right hand and crossed-hand identity remain explicit",
+    "predicted or assisted motion never becomes measured user motion",
+    "blocked hardware/license/ethics paths remain BLOCKED rather than simulated as passed"
+  ],
+  "experiments": [
+    "baseline vs new method on the same versioned input",
+    "failure injection appropriate to the capability",
+    "ablation only where it answers an implementation decision"
+  ],
+  "tests": {
+    "unit": [
+      "Reachable and certified unreachable targets, paired rigid transform, non-finite/duplicate target rejection, ROM projection, fixed-length and zero shared-bone writes."
+    ],
+    "integration": [
+      "Read actual Elena profile and prefab; output is a control proposal only and has an explicit consumption path through existing Host/Router in a test harness."
+    ],
+    "visual": [
+      "capture only when geometry/interaction is visible; label desktop, replay, simulator and real device separately"
+    ]
+  },
+  "metrics": [
+    "All output controls finite and within declared ROM; segment lengths match cached rest lengths within 1e-5 m in solver FK.",
+    "Per-tip residual and reason reported for every target; unreachable and nonconverged cases never report success.",
+    "Python/Unity parity reported on identical frame and fixture, with a stated numeric tolerance rather than an assumed match."
+  ],
+  "reproduce_commands": [
+    "D:/SoftwareManagement/Unity/2022.3.62f3c1/Editor/Unity.exe -batchmode -nographics -projectPath C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h05-102 -runTests -testPlatform EditMode -testFilter Neuralife.VirtualHand.Tests.FingertipIkPoseProviderTests -testResults C:/Users/Ait/Desktop/Neuralife-worktrees/VH72-dev-20261130/glm-h05-102/evidence/GLM-H05-102/targeted.xml",
+    "Python reference parity command and fixture path to be recorded from the accepted DS-H05-022 checkout before comparison."
+  ],
+  "artifacts": [
+    "evidence/GLM-H05-102-test-report.md",
+    "evidence/GLM-H05-102-results.json"
+  ],
+  "deliverables": [
+    "多指尖IK实时移植、固定骨长及不可达回退",
+    "与Python参考结果对比；不可达目标不会强行拉长骨骼",
+    "source-freeze record and local commit/test receipts"
+  ],
+  "acceptance": [
+    "Actual Elena rig target solving demonstrated for at least two simultaneous fingertips; residual/reason and ROM/fixed-length checks recorded.",
+    "Invalid/unreachable targets refuse or report nonconvergence without ghost success; no direct Transform or shared production file writes.",
+    "Codex independently checks exact SHA, Unity test receipt, oracle frame compatibility and downstream integration limits."
+  ],
+  "failure_handling": [
+    "Preserve worktree and evidence, transition BLOCKED for external gates or REWORK for code/test defects, then select another READY task."
+  ],
+  "downstream_dependencies": [
+    "LONG-TERM-INDEX: capability closure and later integration"
+  ],
+  "rollback": [
+    "revert the isolated local commit; do not reset, delete user files, or rewrite accepted history"
+  ],
+  "forbidden_scope": [
+    "no push or merge",
+    "no dependency installation or Unity upgrade",
+    "no main-worktree overwrite",
+    "no human/FES/clinical/robot-hardware action without separate authorization",
+    "no simulated result presented as real measurement"
+  ]
+}

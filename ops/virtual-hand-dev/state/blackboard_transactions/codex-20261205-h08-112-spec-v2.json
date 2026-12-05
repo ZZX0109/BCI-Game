@@ -1,0 +1,14 @@
+{
+  "board_sha256": "b1ab4efc1f8ab9c3e9ed7901e716d3f3b474af089e542fea77d80e984691b569",
+  "committed_at": "2026-12-05T16:10:29+08:00",
+  "created_at": "2026-12-05T16:10:29+08:00",
+  "from_spec_version": 1,
+  "from_version": 2633,
+  "op_id": "codex-20261205-h08-112-spec-v2",
+  "schema": 1,
+  "spec_path": "state/task_specs/CODEX-H08-112.v2.json",
+  "status": "COMMITTED",
+  "task_id": "CODEX-H08-112",
+  "to_spec_version": 2,
+  "to_version": 2634
+}
