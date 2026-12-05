@@ -1,5 +1,9 @@
 # 当前持续执行队列
 
+## 2026-12-06 03:20 每小时审核（Blackboard v2868）
+
+12 项待审逐项复核：GLM-H08-103、GLM-H08-111 由 Codex 独立 Unity PlayMode 9/9 与 25/25 后按软件模块范围验收；GLM-H12-022、H02-104、H06-121、H05-104 因保存场景/唯一写链/指标/产品 HUD 缺口退回 REWORK；六项保留明确独立证据门。当前 8 READY（Codex 2、历史 DS owner/Luna 规划 6），工作区干净、依赖满足。正式周期 SAFE_STOP，Luna 无实际领取或 Max 路由回执。详见 `evidence/reviews/codex-review-20261206-hour03.md`。
+
 ## 2026-12-06 02:19 每小时审核（Blackboard v2844）
 
 起始 8 项、期间新增 3 项待审均逐项核查：GLM-H12-022、GLM-H08-111、GLM-H02-104、GLM-H05-104、GLM-H08-103 共 5 项因具体功能或证据缺口退回 REWORK；另外 6 项保留独立证据门。当前 9 READY：Codex 2、GLM 1、历史 DS owner/Luna 规划 6；工作区和已验收依赖均核实。正式周期 SAFE_STOP，Luna 实际角色领取及 Max 路由均无回执。详见 `evidence/reviews/codex-review-20261206-hour02.md`。
